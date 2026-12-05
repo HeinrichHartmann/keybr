@@ -1,6 +1,6 @@
 import { Screen } from "@keybr/pages-shared";
 import { type LineList, makeStats } from "@keybr/textinput";
-import { useSoundPlayer } from "@keybr/textinput-sounds";
+import { useKeySoundPlayer, useSoundPlayer } from "@keybr/textinput-sounds";
 import { TextArea } from "@keybr/textinput-ui";
 import { Box, type Focusable, Spacer, useView } from "@keybr/widget";
 import { useEffect, useRef, useState } from "react";
@@ -37,6 +37,7 @@ function Controller({
   const settings = useCompositeSettings();
   const focusRef = useRef<Focusable>(null);
   const player = useSoundPlayer();
+  const keyPlayer = useKeySoundPlayer();
   const [session, setSession] = useState(() => nextTest(settings, generator));
   const [lines, setLines] = useState<LineList>(Session.emptyLines);
   const [progress, setProgress] = useState(Session.emptyProgress);
@@ -70,7 +71,10 @@ function Controller({
               setSession(session);
               setLines(session.getLines());
             }}
-            onKeyDown={session.handleKeyDown}
+            onKeyDown={(event) => {
+              keyPlayer(event);
+              session.handleKeyDown(event);
+            }}
             onKeyUp={session.handleKeyUp}
             onInput={(event) => {
               const { feedback, progress, completed } =

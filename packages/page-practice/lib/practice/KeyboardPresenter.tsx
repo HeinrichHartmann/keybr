@@ -9,6 +9,11 @@ import {
   ZonesLayer,
 } from "@keybr/keyboard-ui";
 import { useSettings } from "@keybr/settings";
+import {
+  soundGroupOfShape,
+  soundProps,
+  SoundTheme,
+} from "@keybr/textinput-sounds";
 import { type CodePoint } from "@keybr/unicode";
 import { withDeferred } from "@keybr/widget";
 import { memo, type ReactNode } from "react";
@@ -30,6 +35,7 @@ export const KeyboardPresenter = memo(function KeyboardPresenter({
   const { settings } = useSettings();
   const keyboard = useKeyboard();
   const colors = settings.get(keyboardProps.colors);
+  const soundColors = settings.get(soundProps.soundTheme) === SoundTheme.PIANO;
   const pointers = settings.get(keyboardProps.pointers);
   return (
     <VirtualKeyboard keyboard={keyboard} height="16rem">
@@ -37,6 +43,7 @@ export const KeyboardPresenter = memo(function KeyboardPresenter({
         depressedKeys={depressedKeys}
         toggledKeys={toggledKeys}
         showColors={colors}
+        colorGroupOf={soundColors ? soundGroupOfShape : null}
       />
       {focus && pointers && <PointersLayer suffix={suffix} />}
       {focus && lastLesson && (

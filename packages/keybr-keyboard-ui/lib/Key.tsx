@@ -19,9 +19,19 @@ export type KeyProps = {
   readonly showColors?: boolean;
 } & MouseProps;
 
+/**
+ * Alternative key coloring by the sound group of the key's character,
+ * see the melodic sound theme in `@keybr/textinput-sounds`.
+ */
+export type KeyColorGroup =
+  "vowel" | "stop" | "fricative" | "nasal" | "liquid" | "digit" | "drum";
+
+export type KeyColorGroupOf = (shape: KeyShape) => KeyColorGroup | null;
+
 export function makeKeyComponent(
   { letterName }: Language,
   shape: KeyShape,
+  colorGroupOf: KeyColorGroupOf | null = null,
 ): FunctionComponent<KeyProps> {
   const { isCodePoint, isDead, isLigature } = KeyCharacters;
   const { id, a, b, c, d } = shape;
@@ -93,7 +103,10 @@ export function makeKeyComponent(
   if (isLigature(d)) {
     children.push(makeLigatureLabel(d, 25, 12, styles.secondarySymbol));
   }
-  const zoneClassName = zoneClassNameOf(shape);
+  const zoneClassName =
+    colorGroupOf != null
+      ? groupClassNameOf(colorGroupOf(shape))
+      : zoneClassNameOf(shape);
   function KeyComponent({
     depressed,
     toggled,
@@ -223,6 +236,27 @@ function makeLabel(label: LabelShape, className: ClassName = null): ReactNode {
 
 function zoneClassNameOf(shape: KeyShape): string | null {
   return clsx(handClassNameOf(shape), fingerClassNameOf(shape));
+}
+
+function groupClassNameOf(group: KeyColorGroup | null): string | null {
+  switch (group) {
+    case "vowel":
+      return styles.soundVowel;
+    case "stop":
+      return styles.soundStop;
+    case "fricative":
+      return styles.soundFricative;
+    case "nasal":
+      return styles.soundNasal;
+    case "liquid":
+      return styles.soundLiquid;
+    case "digit":
+      return styles.soundDigit;
+    case "drum":
+      return styles.soundDrum;
+    default:
+      return null;
+  }
 }
 
 function handClassNameOf({ hand }: KeyShape): string | null {

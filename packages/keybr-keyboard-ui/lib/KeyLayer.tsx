@@ -11,13 +11,18 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { type KeyProps, makeKeyComponent } from "./Key.tsx";
+import {
+  type KeyColorGroupOf,
+  type KeyProps,
+  makeKeyComponent,
+} from "./Key.tsx";
 import { Surface } from "./shapes.tsx";
 
 export const KeyLayer = memo(function KeyLayer({
   depressedKeys = [],
   toggledKeys = [],
   showColors = false,
+  colorGroupOf = null,
   onKeyHoverIn,
   onKeyHoverOut,
   onKeyClick,
@@ -25,13 +30,18 @@ export const KeyLayer = memo(function KeyLayer({
   readonly depressedKeys?: readonly KeyId[];
   readonly toggledKeys?: readonly KeyId[];
   readonly showColors?: boolean;
+  /** Color keys by sound group instead of by finger zone. */
+  readonly colorGroupOf?: KeyColorGroupOf | null;
   readonly onKeyHoverIn?: (key: KeyId, elem: Element) => void;
   readonly onKeyHoverOut?: (key: KeyId, elem: Element) => void;
   readonly onKeyClick?: (key: KeyId, elem: Element) => void;
 }) {
   const keyboard = useKeyboard();
   const svgRef = useRef<SVGSVGElement>(null);
-  const children = useMemo(() => getKeyElements(keyboard), [keyboard]);
+  const children = useMemo(
+    () => getKeyElements(keyboard, colorGroupOf),
+    [keyboard, colorGroupOf],
+  );
   return (
     <Surface
       ref={svgRef}
@@ -71,9 +81,12 @@ function relayEvent(
   }
 }
 
-function getKeyElements(keyboard: Keyboard): MemoizedKeyElements[] {
+function getKeyElements(
+  keyboard: Keyboard,
+  colorGroupOf: KeyColorGroupOf | null,
+): MemoizedKeyElements[] {
   return [...keyboard.shapes.values()].map(
-    (shape) => new MemoizedKeyElements(keyboard, shape),
+    (shape) => new MemoizedKeyElements(keyboard, shape, colorGroupOf),
   );
 }
 
@@ -91,8 +104,13 @@ class MemoizedKeyElements {
   constructor(
     readonly keyboard: Keyboard,
     readonly shape: KeyShape,
+    colorGroupOf: KeyColorGroupOf | null,
   ) {
-    const Component = makeKeyComponent(keyboard.layout.language, shape);
+    const Component = makeKeyComponent(
+      keyboard.layout.language,
+      shape,
+      colorGroupOf,
+    );
     this.component = Component;
     this.state0 = (
       <Component

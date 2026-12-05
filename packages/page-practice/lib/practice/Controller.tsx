@@ -2,7 +2,7 @@ import { type KeyId, useKeyboard } from "@keybr/keyboard";
 import { type Result } from "@keybr/result";
 import { type LineList } from "@keybr/textinput";
 import { addKey, deleteKey, emulateLayout } from "@keybr/textinput-events";
-import { makeSoundPlayer } from "@keybr/textinput-sounds";
+import { makeKeySoundPlayer, makeSoundPlayer } from "@keybr/textinput-sounds";
 import {
   useDocumentEvent,
   useHotkeys,
@@ -92,11 +92,13 @@ function useLessonState(
       timeout.cancel();
     };
     const playSounds = makeSoundPlayer(state.settings);
+    const playKeySound = makeKeySoundPlayer(state.settings);
     const { onKeyDown, onKeyUp, onInput } = emulateLayout(
       state.settings,
       keyboard,
       {
         onKeyDown: (event) => {
+          playKeySound(event);
           setDepressedKeys(
             (state.depressedKeys = addKey(state.depressedKeys, event.code)),
           );

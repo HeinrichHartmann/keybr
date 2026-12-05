@@ -14,6 +14,11 @@ import { KeyLayer, PointersLayer, VirtualKeyboard } from "@keybr/keyboard-ui";
 import { Tasks } from "@keybr/lang";
 import { useSettings } from "@keybr/settings";
 import { ModifierState, useDepressedKeys } from "@keybr/textinput-events";
+import {
+  soundGroupOfShape,
+  soundProps,
+  SoundTheme,
+} from "@keybr/textinput-sounds";
 import { type CodePoint } from "@keybr/unicode";
 import {
   CheckBox,
@@ -276,6 +281,7 @@ const KeyboardPreview = memo(function KeyboardPreview(): ReactNode {
   const keyboard = useKeyboard();
   const depressedKeys = useDepressedKeys(settings, keyboard);
   const colors = settings.get(keyboardProps.colors);
+  const soundColors = settings.get(soundProps.soundTheme) === SoundTheme.PIANO;
   const pointers = settings.get(keyboardProps.pointers);
   return (
     <VirtualKeyboard keyboard={keyboard} height="16rem">
@@ -283,6 +289,7 @@ const KeyboardPreview = memo(function KeyboardPreview(): ReactNode {
         depressedKeys={depressedKeys}
         toggledKeys={ModifierState.modifiers}
         showColors={colors}
+        colorGroupOf={soundColors ? soundGroupOfShape : null}
       />
       {pointers && <PointersPreview />}
     </VirtualKeyboard>

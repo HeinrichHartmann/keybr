@@ -79,6 +79,45 @@
   }
 }
 
+/* Sound groups reuse the theme's zone colors, so that every theme works. */
+
+.soundVowel {
+  .button {
+    fill: var(--sound-vowel-color, var(--left-index-zone-color));
+  }
+}
+
+.soundStop {
+  .button {
+    fill: var(--sound-stop-color, var(--pinky-zone-color));
+  }
+}
+
+.soundFricative {
+  .button {
+    fill: var(--sound-fricative-color, var(--ring-zone-color));
+  }
+}
+
+.soundNasal {
+  .button {
+    fill: var(--sound-nasal-color, var(--middle-zone-color));
+  }
+}
+
+.soundLiquid {
+  .button {
+    fill: var(--sound-liquid-color, var(--right-index-zone-color));
+  }
+}
+
+.soundDigit,
+.soundDrum {
+  .button {
+    fill: var(--sound-drum-color, var(--thumb-zone-color));
+  }
+}
+
 .key {
   .button {
     /* Empty. */

@@ -12,6 +12,7 @@ import {
   WhitespaceStyle,
 } from "@keybr/textinput";
 import {
+  makeKeySoundPlayer,
   makeSoundPlayer,
   PlaySounds,
   soundProps,
@@ -558,30 +559,40 @@ function SoundThemePreview() {
   const { settings } = useSettings();
   const soundVolume = settings.get(soundProps.soundVolume);
   const soundTheme = settings.get(soundProps.soundTheme);
-  const player = useMemo(() => {
-    if (process.env.NODE_ENV === "test") {
-      // Do not load sound assets in tests.
-      return () => {};
-    }
-    return makeSoundPlayer(
+  const previewSettings = useMemo(
+    () =>
       new Settings()
         .set(soundProps.playSounds, PlaySounds.All)
         .set(soundProps.soundVolume, soundVolume)
         .set(soundProps.soundTheme, soundTheme),
-    );
-  }, [soundVolume, soundTheme]);
+    [soundVolume, soundTheme],
+  );
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const tasks = new Tasks();
-    if (playing) {
-      tasks.repeated(300, () => {
-        player(Feedback.Succeeded);
+    // Do not load sound assets in tests.
+    if (playing && process.env.NODE_ENV !== "test") {
+      const playFeedback = makeSoundPlayer(previewSettings);
+      const playKey = makeKeySoundPlayer(previewSettings);
+      // Simulate typing a pangram on a QWERTY keyboard.
+      const text = "the quick brown fox jumps over the lazy dog. ";
+      let n = 0;
+      tasks.repeated(200, () => {
+        const key = text[n++ % text.length];
+        const code =
+          key === " "
+            ? "Space"
+            : key === "."
+              ? "Period"
+              : `Key${key.toUpperCase()}`;
+        playKey({ key, code });
+        playFeedback(Feedback.Succeeded);
       });
     }
     return () => {
       tasks.cancelAll();
     };
-  }, [player, playing]);
+  }, [previewSettings, playing]);
   return (
     <IconButton
       icon={
