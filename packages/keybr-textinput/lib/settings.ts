@@ -55,6 +55,8 @@ export type TextDisplaySettings = {
   readonly caretShapeStyle: CaretShapeStyle;
   readonly caretMovementStyle: CaretMovementStyle;
   readonly whitespaceStyle: WhitespaceStyle;
+  /** Display all letters in uppercase. Does not change what is typed. */
+  readonly uppercase: boolean;
   readonly language: Language;
 };
 
@@ -81,6 +83,7 @@ export const textDisplaySettings = {
   caretShapeStyle: CaretShapeStyle.Underline,
   caretMovementStyle: CaretMovementStyle.Smooth,
   whitespaceStyle: WhitespaceStyle.Bullet,
+  uppercase: false,
   language: Language.EN,
 } as const satisfies TextDisplaySettings;
 
@@ -101,12 +104,14 @@ export const textDisplayProps = {
     WhitespaceStyle,
     WhitespaceStyle.Bullet,
   ),
+  uppercase: booleanProp("textDisplay.uppercase", true),
 } as const;
 
 export function toTextDisplaySettings(settings: Settings): TextDisplaySettings {
   const caretShapeStyle = settings.get(textDisplayProps.caretShapeStyle);
   const caretMovementStyle = settings.get(textDisplayProps.caretMovementStyle);
   const whitespaceStyle = settings.get(textDisplayProps.whitespaceStyle);
+  const uppercase = settings.get(textDisplayProps.uppercase);
   const { language } = KeyboardOptions.from(settings);
   const fonts = Font.select(language);
   const font = Font.find(fonts, settings.get(textDisplayProps.font));
@@ -115,6 +120,7 @@ export function toTextDisplaySettings(settings: Settings): TextDisplaySettings {
     caretShapeStyle,
     caretMovementStyle,
     whitespaceStyle,
+    uppercase,
     language,
   };
 }

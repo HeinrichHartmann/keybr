@@ -24,7 +24,9 @@ export function renderChars(
           className={getClassName(span)}
           style={getTextStyle(span, /* special= */ false)}
         >
-          {String.fromCodePoint(...span.chars)}
+          {settings.uppercase
+            ? toUpperCase(settings, span.chars)
+            : String.fromCodePoint(...span.chars)}
         </span>,
       );
     }
@@ -52,6 +54,22 @@ export function renderChars(
   }
   pushSpan({ chars: [], attrs: 0, cls: null });
   return nodes;
+}
+
+function toUpperCase(
+  { language }: TextDisplaySettings,
+  chars: readonly CodePoint[],
+): string {
+  let s = "";
+  for (const codePoint of chars) {
+    // Keep one character per code point, e.g. "ß" becomes "ẞ", not "SS".
+    const upper =
+      codePoint === /* "ß" */ 0x00df
+        ? "ẞ"
+        : language.upperCase(String.fromCodePoint(codePoint));
+    s += [...upper].length === 1 ? upper : String.fromCodePoint(codePoint);
+  }
+  return s;
 }
 
 function specialChar(whitespaceStyle: WhitespaceStyle, codePoint: CodePoint) {

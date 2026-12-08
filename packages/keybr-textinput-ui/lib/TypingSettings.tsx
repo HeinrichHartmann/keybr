@@ -68,6 +68,7 @@ export function TypingSettings() {
         <ExampleText />
         <FontProp />
         <WhitespaceProp />
+        <UppercaseProp />
         <CursorShapeProp />
         <CursorMovementProp />
         <SoundsProp />
@@ -281,6 +282,27 @@ function WhitespaceProp() {
                 WhitespaceStyle.Bullet,
               ),
             );
+          }}
+        />
+      </Field>
+    </FieldList>
+  );
+}
+
+function UppercaseProp() {
+  const { formatMessage } = useIntl();
+  const { settings, updateSettings } = useSettings();
+  return (
+    <FieldList>
+      <Field>
+        <CheckBox
+          label={formatMessage({
+            id: "t_Uppercase_letters",
+            defaultMessage: "Show all letters in uppercase",
+          })}
+          checked={settings.get(textDisplayProps.uppercase)}
+          onChange={(value) => {
+            updateSettings(settings.set(textDisplayProps.uppercase, value));
           }}
         />
       </Field>
