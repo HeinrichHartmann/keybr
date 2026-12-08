@@ -1,0 +1,73 @@
+schema: spec-driven
+
+# Project context: the principles every OpenSpec artifact must follow.
+context: |
+  ## What this project is
+
+  A family-friendly, special-purpose fork of keybr.com (upstream:
+  https://github.com/aradzie/keybr.com). It is used by one family (including
+  children) to learn touch typing. It is NOT a competitor to keybr.com and is
+  deliberately much less featureful: we remove or hide whatever the family
+  does not need, rather than adding product features.
+
+  ## Deployment: static web space, no server
+
+  - The app is deployed as plain static files (HTML/JS/CSS/assets) to static
+    web space on AWS (S3, possibly behind CloudFront), next to an existing blog.
+    There is no application server, no database, no constant running cost.
+  - No server-side state. Settings and progress live only in the browser
+    (localStorage / IndexedDB), as upstream already does for anonymous users.
+  - No login, no accounts, no identity provider. At most a lightweight
+    "forget me" action that clears all locally stored data.
+  - Features that require a server are out of scope and must be excluded from
+    our build: accounts/login, settings/result sync, public profiles,
+    high scores, multiplayer, payments (Paddle), ads and analytics.
+  - The final hosting location (subdomain vs. sub-folder of the blog) is not
+    decided yet, so the build must not hard-code the site root: the base path
+    must be configurable.
+
+  ## Upstream compatibility (guiding principle)
+
+  We stay largely compatible with upstream so that we can keep merging
+  upstream changes (`git merge origin/master`, done regularly). Upstream
+  activity is low and mostly in content/keyboard packages, so this is cheap.
+  To keep merges conflict-free:
+  1. Add, don't delete. New behavior goes into new files or new packages.
+     Unwanted upstream features are excluded from our build (not part of our
+     entry point/route table), not deleted from the repo.
+  2. Keep edits to upstream files minimal (small hook points of a few lines),
+     with the logic in our own files. Every touched upstream file is listed in
+     one document (docs/fork.md).
+  3. Our build is selected by its own entry point, configuration and build
+     scripts; upstream's own build and behavior keep working unchanged.
+  4. If compatibility ever costs more than it gains, we may consciously
+     decide to become an independent fork; until then, preserve it.
+
+  ## License
+
+  Upstream is licensed under AGPL-3.0 (see LICENSE). Our fork stays under
+  AGPL-3.0. Whenever the app is served, it must offer its users the
+  corresponding source of the deployed version (a visible link to our public
+  fork), keep upstream copyright and license notices, and carry a prominent
+  notice that it is a modified version of keybr.com. We do not use the
+  "keybr" name or branding for our deployment, to avoid confusion with the
+  original product. Third-party assets (fonts, books, word lists) keep their
+  own licenses.
+
+  ## Working conventions
+
+  - We develop locally on `master`. Pushes to GitHub go to feature branches
+    on our fork and are merged via pull requests (never push to master).
+  - Follow AGENTS.md for commands, tests and code style.
+
+# Per-artifact rules.
+rules:
+  proposal:
+    - State what is out of scope, especially features we deliberately drop.
+    - List every upstream file the change will touch, and why a new file is not enough.
+  design:
+    - Prefer new packages/files and small hook points over edits to upstream code.
+    - Explain how the design keeps upstream merges conflict-free.
+  tasks:
+    - Include a task to update docs/fork.md with touched upstream files.
+    - Include verification (compile, lint, relevant tests, static build check).
