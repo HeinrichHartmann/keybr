@@ -31,8 +31,18 @@ achievable without changing how the app works for the user.
 - The **UI language is switchable inside the app** (e.g. English for a parent,
   German for the kids): the choice is remembered in the browser, defaults to
   the browser's language, and does not use URL prefixes such as `/de/`.
-- The static app shows a **source code link** to our public fork and a notice
-  that it is a modified version of keybr.com (AGPL-3.0 compliance).
+- The static app shows a **source code link** to the exact commit of our public
+  fork it was built from, and a notice that it is a modified version of
+  keybr.com (AGPL-3.0 compliance). The build warns when that commit has not
+  been pushed to the fork.
+- The few texts our shell adds (source link, notice, language selector) are
+  shown in the current UI language without adding entries to upstream's
+  translation files.
+- The static build includes the favicon and asks search engines not to index
+  it (`noindex`); it is a family tool, not a public product.
+- The build and its checks make sure the app's binary data files (language
+  models) load on common static hosts, including S3, whose default content
+  type for unknown file types the app would otherwise reject.
 - Upstream's existing server build, server-rendered pages and behavior remain
   unchanged.
 
@@ -43,15 +53,23 @@ achievable without changing how the app works for the user.
 - High scores and multiplayer.
 - Payments (Paddle, premium), ads, analytics, Discord/mail/translation links.
 - Not in this change, but planned as follow-ups: a "forget me" action,
-  German defaults, the musical sound mode, custom/URL-loaded texts, renaming
-  and branding of our deployment, and the actual upload/deploy automation.
+  German defaults (e.g. German typing language for the kids), the musical
+  sound mode, custom/URL-loaded texts, renaming and branding of our
+  deployment, and the actual upload/deploy automation.
+- **No public deployment before the branding follow-up:** until our deployment
+  no longer uses the keybr name and branding, a deployment is for private
+  family use only (an unlisted URL, not linked or promoted, `noindex`).
 
 ### Upstream files touched
 
 None of upstream's source files need to change. The static build is a new
 workspace package with its own entry point, app shell and webpack
-configuration that *imports* upstream's webpack configuration and pages
-instead of editing them. The only shared files that change are:
+configuration that *imports* upstream's webpack configuration and page
+packages instead of editing them. Three small upstream shell components that
+are not importable from outside their app package (translation loader, theme
+provider, theme switcher) are copied into our package rather than edited
+upstream; the copies are listed in `docs/fork.md` for review after upstream
+merges. The only shared files that change are:
 
 - `package-lock.json` — regenerated because a new workspace package is
   added (unavoidable for any new package).
@@ -81,8 +99,12 @@ None (no specs exist yet; upstream behavior is unchanged).
   shell, page data, webpack config and a small verification script.
 - New build command (package-local npm script) producing an output directory
   of static files.
-- Reuses upstream packages unchanged: `@keybr/pages-browser` (pages, theme and
-  intl loaders via deep imports), page packages, settings and result loaders.
+- Reuses upstream packages unchanged through their public APIs: page packages
+  (practice, typing test, profile, help, layouts), settings and result
+  loaders, intl and theme packages. Copies of three small shell components
+  from `@keybr/pages-browser` live in our package.
+- Deployment to S3 needs an explicit content type for the language model files
+  (documented; the check verifies it).
 - No change to the server, the database, or upstream's `npm run build`.
 - Users' data is per browser and per origin; deploying next to another app on
   the same origin shares that origin's localStorage namespace (see design).

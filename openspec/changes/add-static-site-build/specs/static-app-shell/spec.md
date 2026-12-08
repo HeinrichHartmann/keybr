@@ -54,9 +54,10 @@ same browser and site.
 
 ### Requirement: Switchable UI language
 The static app SHALL let the user switch the UI language from within the app
-among upstream's supported UI languages. The choice SHALL be remembered in
-the browser and SHALL NOT be encoded in the URL. The typing language and
-keyboard layout remain separate user settings as in upstream.
+among all UI languages included in the build. The choice SHALL be remembered
+in the browser and SHALL NOT be encoded in the URL. The UI language does not
+change the typing language or keyboard layout, which remain separate user
+settings as in upstream.
 
 #### Scenario: First visit uses the browser language
 - **WHEN** the static app is opened for the first time in a browser whose preferred language is German
@@ -75,14 +76,39 @@ keyboard layout remain separate user settings as in upstream.
 - **WHEN** the user has selected German and later reopens the app in the same browser
 - **THEN** the user interface is shown in German
 
+#### Scenario: All included languages are offered
+- **WHEN** the user opens the language selector
+- **THEN** every UI language included in the build is offered, each with its name
+
+#### Scenario: Selector hidden with a single language
+- **WHEN** the build includes only one UI language
+- **THEN** no language selector is shown
+
+#### Scenario: UI language does not change typing material
+- **WHEN** the user switches the UI language from English to German
+- **THEN** the typing language, keyboard layout and lesson text stay as they were
+
+### Requirement: Shell texts follow the UI language
+Texts added by the static app shell (such as the source link, the
+modification notice and the language selector label) SHALL be shown in the
+current UI language when a translation exists, and in English otherwise.
+
+#### Scenario: German shell texts
+- **WHEN** the UI language is German
+- **THEN** the shell's own texts, such as the source code link, are shown in German
+
+#### Scenario: Language without shell translation
+- **WHEN** the UI language is one for which the shell has no translation
+- **THEN** the shell's own texts are shown in English while upstream texts use that language
+
 ### Requirement: Source code and modification notice
 The static app SHALL show, reachable from every page, a link to the public
-source code of this fork and a notice that it is a modified version of
-keybr.com, licensed under AGPL-3.0.
+source code of the exact version it was built from, and a notice that it is
+a modified version of keybr.com, licensed under AGPL-3.0.
 
 #### Scenario: Source link is available
 - **WHEN** the user opens the navigation menu on any page
-- **THEN** a link to the fork's public source code repository is shown
+- **THEN** a link to the fork's public source code at the commit the build was made from is shown
 - **AND** a notice states the app is a modified version of keybr.com under AGPL-3.0
 
 ### Requirement: Theme preference persists
