@@ -21,7 +21,11 @@ export type RemoteFont = {
   readonly group: FontGroup;
 };
 
-/** Google Fonts offered in the font menu, a panorama of styles. */
+/**
+ * Google Fonts offered in the font menu, a panorama of styles. Every family
+ * must exist on Google Fonts and cover the Latin letters including German
+ * umlauts and ß.
+ */
 export const remoteFonts: readonly RemoteFont[] = [
   { family: "Caveat", group: "handwriting" },
   { family: "Patrick Hand", group: "handwriting" },
@@ -31,6 +35,22 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Schoolbell", group: "handwriting" },
   { family: "Architects Daughter", group: "handwriting" },
   { family: "Dancing Script", group: "handwriting" },
+  { family: "Handlee", group: "handwriting" },
+  { family: "Gloria Hallelujah", group: "handwriting" },
+  { family: "Shadows Into Light", group: "handwriting" },
+  { family: "Permanent Marker", group: "handwriting" },
+  { family: "Gochi Hand", group: "handwriting" },
+  { family: "Neucha", group: "handwriting" },
+  { family: "Pacifico", group: "handwriting" },
+  { family: "Satisfy", group: "handwriting" },
+  { family: "Great Vibes", group: "handwriting" },
+  { family: "Sacramento", group: "handwriting" },
+  { family: "Parisienne", group: "handwriting" },
+  { family: "Courgette", group: "handwriting" },
+  { family: "Kaushan Script", group: "handwriting" },
+  { family: "Marck Script", group: "handwriting" },
+  { family: "Yellowtail", group: "handwriting" },
+  { family: "Playball", group: "handwriting" },
   { family: "EB Garamond", group: "historic" },
   { family: "Cormorant Garamond", group: "historic" },
   { family: "Libre Baskerville", group: "historic" },
@@ -39,15 +59,35 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Uncial Antiqua", group: "historic" },
   { family: "Cinzel", group: "historic" },
   { family: "Pirata One", group: "historic" },
+  { family: "Cardo", group: "historic" },
+  { family: "Crimson Text", group: "historic" },
+  { family: "MedievalSharp", group: "historic" },
+  { family: "Grenze Gotisch", group: "historic" },
+  { family: "Fondamento", group: "historic" },
   { family: "Literata", group: "book" },
   { family: "Merriweather", group: "book" },
   { family: "Playfair Display", group: "book" },
+  { family: "Lora", group: "book" },
+  { family: "Crimson Pro", group: "book" },
+  { family: "Source Serif 4", group: "book" },
+  { family: "Libre Caslon Text", group: "book" },
+  { family: "Bitter", group: "book" },
+  { family: "PT Serif", group: "book" },
+  { family: "Vollkorn", group: "book" },
+  { family: "Alegreya", group: "book" },
   { family: "Andika", group: "reading" },
   { family: "Lexend", group: "reading" },
   { family: "Atkinson Hyperlegible", group: "reading" },
   { family: "Comic Neue", group: "reading" },
   { family: "Quicksand", group: "reading" },
   { family: "Fredoka", group: "reading" },
+  { family: "Inter", group: "reading" },
+  { family: "DM Sans", group: "reading" },
+  { family: "Poppins", group: "reading" },
+  { family: "Mulish", group: "reading" },
+  { family: "Baloo 2", group: "reading" },
+  { family: "Varela Round", group: "reading" },
+  { family: "Sniglet", group: "reading" },
   { family: "JetBrains Mono", group: "code" },
   { family: "Fira Code", group: "code" },
   { family: "Source Code Pro", group: "code" },
@@ -55,9 +95,26 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Space Mono", group: "code" },
   { family: "Courier Prime", group: "code" },
   { family: "Special Elite", group: "code" },
+  { family: "Inconsolata", group: "code" },
+  { family: "DM Mono", group: "code" },
+  { family: "Cousine", group: "code" },
+  { family: "Red Hat Mono", group: "code" },
+  { family: "Share Tech Mono", group: "code" },
+  { family: "Cutive Mono", group: "code" },
+  { family: "Anonymous Pro", group: "code" },
   { family: "VT323", group: "retro" },
   { family: "Press Start 2P", group: "retro" },
   { family: "Lobster", group: "retro" },
+  { family: "Orbitron", group: "retro" },
+  { family: "Audiowide", group: "retro" },
+  { family: "Bungee", group: "retro" },
+  { family: "Righteous", group: "retro" },
+  { family: "Chewy", group: "retro" },
+  { family: "Bangers", group: "retro" },
+  { family: "Silkscreen", group: "retro" },
+  { family: "Black Ops One", group: "retro" },
+  { family: "Luckiest Guy", group: "retro" },
+  { family: "Shrikhand", group: "retro" },
 ];
 
 /** Groups of the built-in fonts, by name. Unlisted fonts go to "other". */
@@ -138,11 +195,23 @@ export function previewUrl(): string {
   );
 }
 
-/** CSS that makes the typing text use a remote font. */
-export function overrideCss(selector: string, font: RemoteFont): string {
+/**
+ * CSS that makes the typing text use a remote font.
+ *
+ * The typing text draws spaces, tabs and line breaks as private use characters
+ * (U+E000..U+E003) that only the built-in fonts have glyphs for. Remote fonts
+ * lack them (the browser would draw "E000" boxes), so the built-in font family
+ * of the typing text follows the remote font in the font list and supplies
+ * these glyphs.
+ */
+export function overrideCss(
+  selector: string,
+  font: RemoteFont,
+  builtinFamily: string,
+): string {
   return (
     `${selector} {` +
-    ` font-family: "${font.family}", ${fallbackOf(font.group)} !important;` +
+    ` font-family: "${font.family}", ${builtinFamily} !important;` +
     ` font-weight: 400 !important;` +
     ` font-style: normal !important;` +
     ` }`

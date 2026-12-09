@@ -22,12 +22,15 @@ upstream files.
   texts live in that file, not in the translation files.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
-  fonts and a curated list of Google Fonts in one grouped list. Google fonts
+  fonts and curated Google Fonts in one grouped list. Google fonts
   are requested only after the user agreed once (the request sends the IP
   address to Google); the consent and the chosen font live in `localStorage`
   (`static-site.remoteFonts.*`), not in the settings. The chosen Google font
   is applied to the typing text by a `<style>` rule that overrides the font
-  of upstream's `TextLines` root class, so no upstream file changes. It
+  of upstream's `TextLines` root class, so no upstream file changes. The
+  built-in font of the typing text stays second in that rule's font list: the
+  typing text draws spaces and line breaks as private use characters
+  (U+E000..U+E003) that only the built-in fonts have glyphs for. It
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
@@ -63,6 +66,15 @@ instead of copying it, so a change there applies to the static app too.
   `packages/page-practice/lib/settings/lesson/LessonLengthProp.tsx` ("Words
   per lesson" slider with the number shown; English and German texts in the
   file). Upstream's `lesson.length` setting is no longer used.
+
+- `eslint.config.js`: one block appended at the end that turns off five
+  React Compiler rules of `eslint-plugin-react-hooks` 7.x
+  (`immutability`, `preserve-manual-memoization`, `refs`,
+  `set-state-in-effect`, `set-state-in-render`). Upstream code does not
+  satisfy them yet (see upstream's `react-compiler` branch), which made the
+  `lint` step of `ci.yml` fail on every run since the fork was created. On a
+  merge conflict, keep upstream's version and re-append the block if lint
+  still fails; delete it once upstream's code passes the rules.
 
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the

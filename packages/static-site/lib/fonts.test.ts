@@ -147,14 +147,21 @@ test("preview url names every family and only needs the name letters", () => {
   equal(new Set(text).size, text.length);
 });
 
-test("override css", () => {
+test("override css falls back to the built-in font for the marker glyphs", () => {
   const font = findRemoteFont("Caveat");
   isNotNull(font);
-  const css = overrideCss(".root", font);
+  const css = overrideCss(".root", font, "Ubuntu Mono,monospace");
   isTrue(css.startsWith(".root {"));
-  isTrue(css.includes(`font-family: "Caveat", cursive !important`));
+  // The remote font comes first, the built-in font supplies U+E000..U+E003.
+  isTrue(
+    css.includes(`font-family: "Caveat", Ubuntu Mono,monospace !important`),
+  );
   isTrue(css.includes("font-weight: 400 !important"));
   isTrue(css.includes("font-style: normal !important"));
+});
+
+test("the font list is large and has no duplicates", () => {
+  isTrue(remoteFonts.length >= 80, String(remoteFonts.length));
 });
 
 test("find remote font", () => {

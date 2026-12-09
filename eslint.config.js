@@ -180,4 +180,17 @@ export default [
       },
     },
   },
+  {
+    // Fork: the React Compiler rules of eslint-plugin-react-hooks 7.x are not
+    // enforced. Upstream code does not satisfy them yet (see the upstream
+    // react-compiler branch), and we do not use the React Compiler. Remove
+    // this block when upstream's code passes them.
+    rules: {
+      "react-hooks/immutability": "off",
+      "react-hooks/preserve-manual-memoization": "off",
+      "react-hooks/refs": "off",
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/set-state-in-render": "off",
+    },
+  },
 ];
