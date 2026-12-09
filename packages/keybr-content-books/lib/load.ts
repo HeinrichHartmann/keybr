@@ -50,6 +50,14 @@ export async function loadContent(book: Book): Promise<Content> {
           { with: { type: "json" } }
         )
       ).default as any;
+    case Book.DE_WEIHNACHTSLIEDER:
+      return (
+        await import(
+          /* webpackChunkName: "book-de-weihnachtslieder" */
+          "./data/de-weihnachtslieder.json",
+          { with: { type: "json" } }
+        )
+      ).default as any;
     default:
       throw new Error();
   }

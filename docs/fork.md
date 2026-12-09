@@ -34,6 +34,15 @@ upstream files.
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
+- `packages/static-site/songbook/` (plain text files, one per song), with
+  `scripts/build-songbook.js` and `scripts/build-songbook-cover.js` (and a
+  test): the source of the book "Weihnachtslieder", public-domain German
+  Christmas songs in modern spelling, one chapter per song. The build script
+  generates `packages/keybr-content-books/lib/data/de-weihnachtslieder.json`;
+  the cover image `packages/keybr-content/assets/cover-image-de-weihnachtslieder.jpg`
+  is an original illustration rendered by the cover script. Both generated
+  files are committed. Songs still under copyright are not bundled, see
+  `packages/static-site/songbook/README.md`.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
 
@@ -64,6 +73,14 @@ instead of copying it, so a change there applies to the static app too.
   per lesson" slider with the number shown; English and German texts in the
   file). Upstream's `lesson.length` setting is no longer used.
 
+- `packages/keybr-content/lib/books/book.ts` and
+  `packages/keybr-content-books/lib/load.ts`: one `Book.DE_WEIHNACHTSLIEDER`
+  entry (also in `Book.ALL`, plus the cover import) and one `case` that loads
+  its data. Upstream's `Book` is a closed enum with a fixed loader `switch`,
+  so a new book cannot be added without these lines. New files in the same
+  packages: the data file, the cover image and
+  `lib/de-weihnachtslieder.test.ts`. On a merge conflict, keep both sides'
+  entries.
 - `eslint.config.js`: one block appended at the end that turns off five
   React Compiler rules of `eslint-plugin-react-hooks` 7.x
   (`immutability`, `preserve-manual-memoization`, `refs`,

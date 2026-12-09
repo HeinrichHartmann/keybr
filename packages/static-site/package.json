@@ -36,6 +36,8 @@
     "test": "tstest --import=@keybr/test-env-browser --import=@keybr/test-env-bundler --test 'lib/**/*.test.{ts,tsx}' 'scripts/**/*.test.js'",
     "build-static": "node scripts/source-state.js && env NODE_ENV=production webpack --config webpack.config.js",
     "build-static-dev": "env NODE_ENV=development webpack --config webpack.config.js",
+    "build-songbook": "node scripts/build-songbook.js",
+    "check-songbook": "node scripts/build-songbook.js --check",
     "check-static": "node scripts/check-static.js",
     "check-runtime": "node scripts/check-runtime.js",
     "check-runtime-negative": "node scripts/check-runtime.js --s3-default --expect-content-type-failure"

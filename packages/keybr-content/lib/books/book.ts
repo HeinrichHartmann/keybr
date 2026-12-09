@@ -1,5 +1,6 @@
 import { Language } from "@keybr/keyboard";
 import { Enum, type EnumItem } from "@keybr/lang";
+import coverImageDeWeihnachtslieder from "../../assets/cover-image-de-weihnachtslieder.jpg";
 import coverImageEnAliceWonderland from "../../assets/cover-image-en-alice-wonderland.jpg";
 import coverImageEnCallWild from "../../assets/cover-image-en-call-wild.jpg";
 import coverImageEnJekyllHyde from "../../assets/cover-image-en-jekyll-hyde.jpg";
@@ -50,6 +51,15 @@ export class Book implements EnumItem {
     /* coverImage= */ coverImageFrAliceWonderland,
   );
 
+  // Fork: see docs/fork.md.
+  static readonly DE_WEIHNACHTSLIEDER = new Book(
+    /* id= */ "de-weihnachtslieder",
+    /* language= */ Language.DE,
+    /* title= */ "Weihnachtslieder",
+    /* author= */ "Joseph Mohr, Johannes Daniel Falk u. a.",
+    /* coverImage= */ coverImageDeWeihnachtslieder,
+  );
+
   static readonly ALL = new Enum<Book>(
     Book.EN_ALICE_WONDERLAND,
     Book.EN_JEKYLL_HYDE,
@@ -57,6 +67,7 @@ export class Book implements EnumItem {
     Book.ES_MARIANELA,
     Book.DE_ALICE_WONDERLAND,
     Book.FR_ALICE_WONDERLAND,
+    Book.DE_WEIHNACHTSLIEDER,
   );
 
   private constructor(
