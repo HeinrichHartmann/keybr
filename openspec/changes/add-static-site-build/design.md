@@ -180,7 +180,7 @@ rendered by upstream components keep using upstream's translations.
 
 ### D9: Build info and source link
 At build time our webpack config defines constants for the source repository
-URL (default `https://github.com/HeinrichHartmann/keybr.com`, overridable by
+URL (default `https://github.com/HeinrichHartmann/keybr`, overridable by
 environment variable) and the current commit (`git rev-parse HEAD`). The
 `NavMenu` footer links "Source code" to `<repo>/tree/<commit>` and shows the
 notice "Modified version of keybr.com · AGPL-3.0".

@@ -18,7 +18,7 @@ warning (and continues) when the working tree has uncommitted changes or the
 current commit is not contained in any branch of the remote that points to the
 fork repository. The app links to `<repository>/tree/<commit>`, so push the
 commit before deploying. The repository URL defaults to
-`https://github.com/HeinrichHartmann/keybr.com` and can be overridden with the
+`https://github.com/HeinrichHartmann/keybr` and can be overridden with the
 `STATIC_SITE_REPOSITORY_URL` environment variable.
 
 ## Checks
