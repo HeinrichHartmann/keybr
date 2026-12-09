@@ -3,9 +3,9 @@ import { names } from "@keybr/lesson-ui";
 import { useSettings } from "@keybr/settings";
 import { Button, Icon, IconButton, useView } from "@keybr/widget";
 import {
-  mdiAspectRatio,
   mdiCog,
   mdiHelpCircleOutline,
+  mdiKeyboardOutline,
   mdiRedo,
   mdiUndo,
 } from "@mdi/js";
@@ -57,7 +57,7 @@ export const Controls = memo(function Controls({
         />
       </Dir>
       <IconButton
-        icon={<Icon shape={mdiAspectRatio} />}
+        icon={<Icon shape={mdiKeyboardOutline} />}
         title={formatMessage({
           id: "practice.widget.switchView.description",
           defaultMessage: "Switch the current interface layout.",

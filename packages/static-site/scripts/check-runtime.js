@@ -17,7 +17,7 @@
 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mdiFormatFont } from "@mdi/js";
+import { mdiFormatFont, mdiKeyboardOutline } from "@mdi/js";
 import { launchChrome } from "./chrome.js";
 import { startServer } from "./static-server.js";
 
@@ -319,6 +319,14 @@ async function run({ mapData }) {
           throw new Error("practice link not found");
         }
         await waitFor("practice page", `${anyLessonExpr}.length >= 30`);
+        // Practice defaults to the keyboard-hidden view. Cycle the layout
+        // control until the keyboard is visible for the language checks.
+        for (let i = 0; i < 3 && !(await evaluate(keyRowExpr)); i++) {
+          await evaluate(
+            `document.querySelector('main button:has(svg path[d="${mdiKeyboardOutline}"])').click()`,
+          );
+          await sleep(100);
+        }
         await waitFor("US layout", `${keyRowExpr} === "QWERTY"`);
         englishLesson = await evaluate(anyLessonExpr);
       }),

@@ -18,7 +18,7 @@ export enum View {
   Bare = 3,
 }
 
-export const propView = enumProp("prefs.practice.view", View, View.Normal);
+export const propView = enumProp("prefs.practice.view", View, View.Compact);
 
 // New texts are kept here instead of upstream's translation files, which the
 // build would otherwise need for every new message.

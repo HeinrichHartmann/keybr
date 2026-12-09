@@ -66,6 +66,9 @@ upstream files.
   static shell supplies the dark palette in `packages/static-site/lib/entry.less`
   and the available height (including the book heading) through
   `PracticeContent.module.less`.
+  The keyboard-hidden compact view is the default; saved view choices are
+  respected. The tour is opened through Help and restores the chosen view
+  when closed. `Controls.tsx` uses a keyboard icon for the layout switch.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
 - `packages/page-practice/lib/practice/PracticeScreen.tsx` restores the book's

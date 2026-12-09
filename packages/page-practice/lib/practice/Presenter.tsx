@@ -58,15 +58,6 @@ export class Presenter extends PureComponent<Props, State> {
     focus: false,
   };
 
-  override componentDidMount() {
-    if (this.props.state.settings.isNew) {
-      this.setState({
-        view: View.Normal,
-        tour: true,
-      });
-    }
-  }
-
   override render() {
     const {
       props: { state, lines, depressedKeys },
@@ -273,7 +264,7 @@ export class Presenter extends PureComponent<Props, State> {
   handleTourClose = () => {
     this.setState(
       {
-        view: View.Normal,
+        view: Preferences.get(propView),
         tour: false,
       },
       () => {
