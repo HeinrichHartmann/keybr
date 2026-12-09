@@ -216,6 +216,51 @@ async function run({ mapData }) {
     );
 
     const titles = {};
+    stepsOk.push(
+      await step(
+        "books: resume the next lesson after switching books",
+        async () => {
+          await clickNav("#/books");
+          const pick = async (author) => {
+            const button = `[...document.querySelectorAll("main button")].find(b => b.textContent.includes(${JSON.stringify(author)}))`;
+            await waitFor(author, `!!${button}`);
+            await evaluate(`${button}.click()`);
+            await waitFor(
+              "book trainer",
+              `document.querySelector("textarea") != null`,
+            );
+          };
+          await pick("Lewis Carroll");
+          const passage = `(document.body.innerText.split("\\n").find(line => /[\\uE000\\uE001]/.test(line) && line.length > 25) ?? "").replace(/[\\uE000\\uE001]/g," ").trim()`;
+          await evaluate(`document.querySelector("textarea").focus()`);
+          await waitFor("book passage", `${passage}.length > 25`);
+          const first = await evaluate(passage);
+          await typeText(first);
+          await waitFor(
+            "next passage",
+            `${passage}.length > 25 && ${passage} !== ${JSON.stringify(first)}`,
+          );
+          const next = await evaluate(passage);
+          const change = () =>
+            evaluate(
+              `document.querySelector('main a[href="#/books/pick"]').click()`,
+            );
+          await change();
+          await pick("Jack London");
+          await change();
+          await pick("Lewis Carroll");
+          await waitFor(
+            "resumed book passage",
+            `${passage} === ${JSON.stringify(next)}`,
+          );
+          await send("Page.reload");
+          await waitFor(
+            "persisted book passage",
+            `${passage} === ${JSON.stringify(next)}`,
+          );
+        },
+      ),
+    );
     for (const [name, hash] of [
       ["help", "#/help"],
       ["typing test", "#/typing-test"],
@@ -270,7 +315,7 @@ async function run({ mapData }) {
     let englishLesson = "";
     stepsOk.push(
       await step("language: practice starts with the US layout", async () => {
-        if (!(await clickNav("#/"))) {
+        if (!(await clickNav("#/guided"))) {
           throw new Error("practice link not found");
         }
         await waitFor("practice page", `${anyLessonExpr}.length >= 30`);

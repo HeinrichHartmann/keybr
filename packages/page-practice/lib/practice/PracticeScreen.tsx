@@ -1,12 +1,13 @@
 import { catchError } from "@keybr/debug";
 import { KeyboardProvider } from "@keybr/keyboard";
 import { schedule } from "@keybr/lang";
-import { type Lesson } from "@keybr/lesson";
+import { BooksLesson, type Lesson } from "@keybr/lesson";
 import { LessonLoader } from "@keybr/lesson-loader";
 import { LoadingProgress } from "@keybr/pages-shared";
 import { type Result, useResults } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
+import { BookmarksContext } from "./bookmarks.ts";
 import { Controller } from "./Controller.tsx";
 import { displayEvent, Progress } from "./state/index.ts";
 
@@ -21,6 +22,7 @@ export function PracticeScreen() {
 }
 
 function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
+  const bookmarks = useContext(BookmarksContext);
   const { results, appendResults } = useResults();
   const [progress, { total, current }] = useProgress(lesson, results);
   if (progress == null) {
@@ -30,6 +32,7 @@ function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
       <Controller
         progress={progress}
         onResult={(result) => {
+          if (lesson instanceof BooksLesson) bookmarks?.save(lesson);
           if (result.validate()) {
             progress.append(result, displayEvent);
             appendResults([result]);
@@ -41,13 +44,16 @@ function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
 }
 
 function useProgress(lesson: Lesson, results: readonly Result[]) {
+  const bookmarks = useContext(BookmarksContext);
   const { settings } = useSettings();
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState({ total: 0, current: 0 });
-  const progress = useMemo(
-    () => new Progress(settings, lesson),
-    [settings, lesson],
-  );
+  const progress = useMemo(() => {
+    if (bookmarks && lesson instanceof BooksLesson) {
+      lesson.wordIndex = bookmarks.restore(lesson);
+    }
+    return new Progress(settings, lesson);
+  }, [settings, lesson, bookmarks]);
   useEffect(() => {
     // Populating the progress object can take a long time, so we do this
     // asynchronously, interleaved with the browser event loop to avoid

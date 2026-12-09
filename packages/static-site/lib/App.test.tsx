@@ -1,4 +1,7 @@
 import { test } from "node:test";
+import { Book } from "@keybr/content";
+import { lessonProps } from "@keybr/lesson";
+import { useSettings } from "@keybr/settings";
 import { render, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { equal, isNotNull } from "rich-assert";
@@ -46,6 +49,42 @@ test("fragment selects the page", async () => {
     <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
   );
   await waitFor(() => isNotNull(r.queryByText("help-page")));
+  r.unmount();
+});
+
+test("sidebar modes, book selection and language-specific resume", async () => {
+  function Trainer() {
+    const { settings } = useSettings();
+    return <output>{settings.get(lessonProps.type).id}</output>;
+  }
+  const r = render(
+    <App
+      pages={{ ...pages, practice: Trainer }}
+      buildInfo={buildInfo}
+      initial={() => "en"}
+    />,
+  );
+  await r.findByText("guided");
+  await userEvent.click(r.getByRole("link", { name: "Common words" }));
+  await r.findByText("wordlist");
+  await userEvent.click(r.getByRole("link", { name: "Books" }));
+  const pick = await r.findByRole("button", { name: /The Call of the Wild/ });
+  equal(r.queryByRole("button", { name: /Wunderland/ }), null);
+  await userEvent.click(pick);
+  await r.findByText("books");
+  await userEvent.click(r.getByRole("link", { name: "Guided lessons" }));
+  await r.findByText("guided");
+  await userEvent.click(r.getByRole("link", { name: "Books" }));
+  await r.findByText(Book.EN_CALL_WILD.title);
+  await userEvent.selectOptions(r.getByLabelText("Language"), "de");
+  await userEvent.click(await r.findByRole("button", { name: /Wunderland/ }));
+  await r.findByText(Book.DE_ALICE_WONDERLAND.title);
+  await userEvent.selectOptions(r.getByLabelText("Sprache"), "en");
+  await r.findByText(Book.EN_CALL_WILD.title);
+  await userEvent.click(
+    r.getByRole("link", { name: "Select a different book" }),
+  );
+  await r.findByRole("button", { name: /Wonderland/ });
   r.unmount();
 });
 

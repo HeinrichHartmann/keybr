@@ -1,6 +1,11 @@
 import { useIntlDisplayNames } from "@keybr/intl";
 import { type PageInfo, Pages, usePageData } from "@keybr/pages-shared";
 import { Icon } from "@keybr/widget";
+import {
+  mdiBookOpenPageVariantOutline,
+  mdiFormatListBulleted,
+  mdiKeyboardOutline,
+} from "@mdi/js";
 import { clsx } from "clsx";
 import { type ReactNode } from "react";
 import { useIntl } from "react-intl";
@@ -21,13 +26,32 @@ export function NavMenu({
 }: {
   readonly buildInfo?: BuildInfo;
 }) {
+  const strings = getShellStrings(usePageData().locale);
   return (
     <div className={extra.rail}>
       <MenuItem>
         <ThemeSwitcher />
       </MenuItem>
       <MenuItem>
-        <MenuItemLink page={Pages.practice} />
+        <RailLink
+          to="/guided"
+          label={strings.guided}
+          icon={mdiKeyboardOutline}
+        />
+      </MenuItem>
+      <MenuItem>
+        <RailLink
+          to="/books"
+          label={strings.books}
+          icon={mdiBookOpenPageVariantOutline}
+        />
+      </MenuItem>
+      <MenuItem>
+        <RailLink
+          to="/words"
+          label={strings.words}
+          icon={mdiFormatListBulleted}
+        />
       </MenuItem>
       <MenuItem>
         <MenuItemLink page={Pages.profile} />
@@ -62,13 +86,34 @@ function MenuItemLink({
 }) {
   const { formatMessage } = useIntl();
   return (
+    <RailLink
+      to={path}
+      label={formatMessage(label)}
+      title={title && formatMessage(title)}
+      icon={icon ?? ""}
+    />
+  );
+}
+
+function RailLink({
+  to,
+  label,
+  title,
+  icon,
+}: {
+  to: string;
+  label: string;
+  title?: string;
+  icon: string;
+}) {
+  return (
     <NavLink
       className={({ isActive }) => clsx(extra.link, isActive && extra.active)}
-      to={path}
-      title={title && formatMessage(title)}
+      to={to}
+      title={title}
     >
-      <Icon className={extra.icon} shape={icon ?? ""} />
-      <span>{formatMessage(label)}</span>
+      <Icon className={extra.icon} shape={icon} />
+      <span>{label}</span>
     </NavLink>
   );
 }

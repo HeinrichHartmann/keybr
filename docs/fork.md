@@ -52,6 +52,10 @@ upstream files.
   shell supplies the dark palette in `packages/static-site/lib/entry.less`.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
+- `packages/page-practice/lib/practice/PracticeScreen.tsx` restores the book's
+  word offset before generating a lesson and saves it on completion through
+  the optional `BookmarksContext` exported by `lib/index.ts`. The static
+  shell provides browser storage; other hosts do not use bookmarks.
 
 `packages/static-site/lib/entry.less` imports upstream's
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)

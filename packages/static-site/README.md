@@ -8,6 +8,12 @@ language quick switch). No upstream file is edited, see `docs/fork.md`.
 
 ## Language setups
 
+The sidebar opens guided lessons, common words, or books directly. Books
+shows titles in the current typing language. Pick a title to start; use
+**Select a different book** above the trainer to return to the list. The
+browser remembers the selection for each language and the next lesson for
+each book. An unfinished lesson is offered again on return.
+
 The language selector in the navigation switches a whole setup at once: UI
 language, typing language, keyboard layout and book (also for the typing
 test). The setups (English, German) are listed in `lib/language-setups.ts`;

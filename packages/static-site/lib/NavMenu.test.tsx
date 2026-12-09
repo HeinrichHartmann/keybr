@@ -57,7 +57,9 @@ function renderMenu(locale: string, available = ["en", "de"]) {
 test("offers the expected entries", () => {
   const r = renderMenu("en");
 
-  isNotNull(r.queryByText("Practice"));
+  isNotNull(r.queryByText("Guided lessons"));
+  isNotNull(r.queryByText("Books"));
+  isNotNull(r.queryByText("Common words"));
   isNotNull(r.queryByText("Profile"));
   isNotNull(r.queryByText("Typing Test"));
   isNotNull(r.queryByText("Help"));
