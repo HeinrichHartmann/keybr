@@ -18,9 +18,9 @@ import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
 import { LibraryBrowser } from "./LibraryBrowser.tsx";
 import {
   applyLocaleAttributes,
-  setupIds,
   createPageData,
   initialLocale,
+  setupIds,
   storeLocale,
 } from "./locale.ts";
 import { LocaleControlContext } from "./LocaleContext.tsx";

@@ -1,5 +1,7 @@
 import { useIntlDisplayNames } from "@keybr/intl";
+import { KeyboardOptions } from "@keybr/keyboard";
 import { type PageInfo, Pages, usePageData } from "@keybr/pages-shared";
+import { type Settings, useSettings } from "@keybr/settings";
 import { Icon } from "@keybr/widget";
 import {
   mdiBookOpenPageVariantOutline,
@@ -15,8 +17,6 @@ import {
   buildInfo as defaultBuildInfo,
   sourceUrl,
 } from "./build-info.ts";
-import { KeyboardOptions } from "@keybr/keyboard";
-import { type Settings, useSettings } from "@keybr/settings";
 import { languageSetups } from "./language-setups.ts";
 import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
