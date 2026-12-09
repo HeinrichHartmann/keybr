@@ -58,6 +58,14 @@ export async function loadContent(book: Book): Promise<Content> {
           { with: { type: "json" } }
         )
       ).default as any;
+    case Book.DE_GOETHE_GEDICHTE:
+      return (
+        await import(
+          /* webpackChunkName: "book-de-goethe-gedichte" */
+          "./data/de-goethe-gedichte.json",
+          { with: { type: "json" } }
+        )
+      ).default as any;
     default:
       throw new Error();
   }

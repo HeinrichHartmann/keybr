@@ -1,9 +1,10 @@
 # Weihnachtslieder (songbook)
 
 Source texts of the book "Weihnachtslieder" in the book picker. Each file is
-one song, shown as one chapter. `node scripts/build-songbook.js` turns the
+one song, shown as one chapter. `node scripts/build-books.js` turns the
 files into `packages/keybr-content-books/lib/data/de-weihnachtslieder.json`
-(commit the result; `--check` verifies it is up to date).
+(commit the result; `--check` verifies it is up to date). The Goethe poems in
+`../goethe/` use the same format and script.
 
 ## File format
 
@@ -36,7 +37,7 @@ recorded in the header of every file.
 
 ## Adding a song
 
-Add a file `NN-name.txt` in the format above and run the build script. A song
+Add a file `NN-name.txt` in the format above and run the build script (`npm run build-books -w @keybr/static-site`). A song
 that is still under copyright (the author died less than 70 years ago, for
 example Maria Ferschl, "Wir sagen euch an den lieben Advent", text 1954, †1982)
 must not be added without permission of the rights holder; this repository and

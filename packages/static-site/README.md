@@ -32,12 +32,13 @@ agreement can be withdrawn in the same menu. `check-runtime` fails if the
 app contacts another origin, which covers this. Google fonts are offered for
 Latin typing languages only.
 
-## Songbook
+## Books
 
-The book "Weihnachtslieder" (public-domain German Christmas songs) is built
-from the text files in `songbook/`, see `songbook/README.md`. After editing a
-song run `npm run build-songbook -w @keybr/static-site` and commit the
-generated data file; `npm run check-songbook` verifies it is up to date.
+The books "Weihnachtslieder" (public-domain German Christmas songs) and
+"Gedichte" by Goethe are built from the text files in `songbook/` and
+`goethe/`, one file per chapter, see `songbook/README.md`. After editing a text
+run `npm run build-books -w @keybr/static-site` and commit the generated data
+files; `npm run check-books` verifies they are up to date.
 
 ## Build
 

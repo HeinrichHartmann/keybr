@@ -1,5 +1,6 @@
 import { Language } from "@keybr/keyboard";
 import { Enum, type EnumItem } from "@keybr/lang";
+import coverImageDeGoetheGedichte from "../../assets/cover-image-de-goethe-gedichte.jpg";
 import coverImageDeWeihnachtslieder from "../../assets/cover-image-de-weihnachtslieder.jpg";
 import coverImageEnAliceWonderland from "../../assets/cover-image-en-alice-wonderland.jpg";
 import coverImageEnCallWild from "../../assets/cover-image-en-call-wild.jpg";
@@ -60,6 +61,14 @@ export class Book implements EnumItem {
     /* coverImage= */ coverImageDeWeihnachtslieder,
   );
 
+  static readonly DE_GOETHE_GEDICHTE = new Book(
+    /* id= */ "de-goethe-gedichte",
+    /* language= */ Language.DE,
+    /* title= */ "Gedichte",
+    /* author= */ "Johann Wolfgang von Goethe",
+    /* coverImage= */ coverImageDeGoetheGedichte,
+  );
+
   static readonly ALL = new Enum<Book>(
     Book.EN_ALICE_WONDERLAND,
     Book.EN_JEKYLL_HYDE,
@@ -68,6 +77,7 @@ export class Book implements EnumItem {
     Book.DE_ALICE_WONDERLAND,
     Book.FR_ALICE_WONDERLAND,
     Book.DE_WEIHNACHTSLIEDER,
+    Book.DE_GOETHE_GEDICHTE,
   );
 
   private constructor(

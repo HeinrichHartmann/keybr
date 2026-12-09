@@ -34,14 +34,16 @@ upstream files.
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
-- `packages/static-site/songbook/` (plain text files, one per song), with
-  `scripts/build-songbook.js` and `scripts/build-songbook-cover.js` (and a
-  test): the source of the book "Weihnachtslieder", public-domain German
-  Christmas songs in modern spelling, one chapter per song. The build script
-  generates `packages/keybr-content-books/lib/data/de-weihnachtslieder.json`;
-  the cover image `packages/keybr-content/assets/cover-image-de-weihnachtslieder.jpg`
-  is an original illustration rendered by the cover script. Both generated
-  files are committed. Songs still under copyright are not bundled, see
+- `packages/static-site/songbook/` and `packages/static-site/goethe/` (plain
+  text files, one per song or poem), with `scripts/build-books.js` and
+  `scripts/build-book-covers.js` (and a test): the sources of two books in the
+  book picker, "Weihnachtslieder" (public-domain German Christmas songs) and
+  "Gedichte" by Goethe, in modern spelling, one chapter per song or poem. The
+  build script generates `packages/keybr-content-books/lib/data/de-weihnachtslieder.json`
+  and `de-goethe-gedichte.json`; the cover images
+  `packages/keybr-content/assets/cover-image-de-*.jpg` are original
+  illustrations rendered by the cover script. All generated files are
+  committed. Only public-domain texts are bundled, see
   `packages/static-site/songbook/README.md`.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
@@ -82,11 +84,11 @@ instead of copying it, so a change there applies to the static app too.
 
 - `packages/keybr-content/lib/books/book.ts` and
   `packages/keybr-content-books/lib/load.ts`: one `Book.DE_WEIHNACHTSLIEDER`
-  entry (also in `Book.ALL`, plus the cover import) and one `case` that loads
-  its data. Upstream's `Book` is a closed enum with a fixed loader `switch`,
+  and one `Book.DE_GOETHE_GEDICHTE` entry (also in `Book.ALL`, plus the cover
+  imports) and one `case` each that loads the data. Upstream's `Book` is a closed enum with a fixed loader `switch`,
   so a new book cannot be added without these lines. New files in the same
-  packages: the data file, the cover image and
-  `lib/de-weihnachtslieder.test.ts`. On a merge conflict, keep both sides'
+  packages: the data files, the cover images and the tests
+  `lib/de-weihnachtslieder.test.ts` and `lib/de-goethe-gedichte.test.ts`. On a merge conflict, keep both sides'
   entries.
 - `eslint.config.js`: one block appended at the end that turns off five
   React Compiler rules of `eslint-plugin-react-hooks` 7.x

@@ -1,25 +1,27 @@
-// Builds the "Weihnachtslieder" book (a list of chapters, one per song) from
-// the plain text files in `songbook/`, and writes it into the data directory of
-// the books package, where `loadContent()` finds it. See songbook/README.md.
+// Builds the books made of the plain text files of this package ("songbook/",
+// "goethe/"): every file is one chapter. The generated JSON is written into the
+// data directory of the books package, where `loadContent()` finds it. See
+// songbook/README.md.
 //
 // Usage:
-//   node scripts/build-songbook.js           # write the JSON file
-//   node scripts/build-songbook.js --check   # fail if the JSON file is outdated
+//   node scripts/build-books.js           # write the JSON files
+//   node scripts/build-books.js --check   # fail if a JSON file is outdated
 
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const songsDir = join(root, "songbook");
-export const outFile = join(
-  root,
-  "..",
-  "keybr-content-books",
-  "lib",
-  "data",
-  "de-weihnachtslieder.json",
-);
+const dataDir = join(root, "..", "keybr-content-books", "lib", "data");
+
+/** The books: the directory of the chapter files and the generated file. */
+export const books = [
+  {
+    dir: join(root, "songbook"),
+    out: join(dataDir, "de-weihnachtslieder.json"),
+  },
+  { dir: join(root, "goethe"), out: join(dataDir, "de-goethe-gedichte.json") },
+];
 
 /**
  * Parses one song file. The header lines (`Titel:`, `Text:`, `Quelle:`)
@@ -57,7 +59,7 @@ export function parseSong(source, name = "song") {
   return [header.get("Titel"), paragraphs];
 }
 
-export function buildContent(dir = songsDir) {
+export function buildContent(dir) {
   return readdirSync(dir)
     .filter((name) => /^\d+-.*\.txt$/.test(name))
     .sort()
@@ -69,23 +71,30 @@ export function render(content) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const text = render(buildContent());
-  if (process.argv.includes("--check")) {
-    let current = null;
-    try {
-      current = readFileSync(outFile, "utf-8");
-    } catch {
-      // Missing.
+  const check = process.argv.includes("--check");
+  let outdated = 0;
+  for (const { dir, out } of books) {
+    const text = render(buildContent(dir));
+    if (check) {
+      let current = null;
+      try {
+        current = readFileSync(out, "utf-8");
+      } catch {
+        // Missing.
+      }
+      if (current !== text) {
+        console.error(`${out} is outdated, run: node scripts/build-books.js`);
+        outdated += 1;
+      }
+    } else {
+      writeFileSync(out, text);
+      console.log(`build-books: wrote ${out}`);
     }
-    if (current !== text) {
-      console.error(
-        "de-weihnachtslieder.json is outdated, run: node scripts/build-songbook.js",
-      );
+  }
+  if (check) {
+    if (outdated > 0) {
       process.exit(1);
     }
-    console.log("build-songbook: OK (up to date)");
-  } else {
-    writeFileSync(outFile, text);
-    console.log(`build-songbook: wrote ${outFile}`);
+    console.log("build-books: OK (up to date)");
   }
 }
