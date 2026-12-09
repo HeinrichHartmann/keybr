@@ -24,6 +24,8 @@ import coverEnWindInTheWillows from "../../assets/cover-image-en-wind-in-the-wil
 import coverEnWizardOfOz from "../../assets/cover-image-en-wizard-of-oz.jpg";
 import coverEsMarianela from "../../assets/cover-image-es-marianela.jpg";
 import coverFrAliceWonderland from "../../assets/cover-image-fr-alice-wonderland.jpg";
+import coverLaCaesarDeBelloGallico from "../../assets/cover-image-la-caesar-de-bello-gallico.jpg";
+import coverLaOvidMetamorphoses from "../../assets/cover-image-la-ovid-metamorphoses.jpg";
 import { type LibraryEntry } from "./library.ts";
 
 export const libraryEntries: readonly LibraryEntry[] = [
@@ -1002,6 +1004,141 @@ export const libraryEntries: readonly LibraryEntry[] = [
         id: "chapter-21",
         title: "Chapter 21",
         paragraphIndex: 390,
+      },
+    ],
+  },
+  {
+    id: "la-caesar-de-bello-gallico",
+    language: "la",
+    title: "De bello Gallico",
+    author: "Gaius Iulius Caesar",
+    collection: "classics",
+    source: "https://www.gutenberg.org/ebooks/218",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 87,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 134,
+      },
+      {
+        id: "liber-iv",
+        title: "Liber IV",
+        paragraphIndex: 175,
+      },
+      {
+        id: "liber-v",
+        title: "Liber V",
+        paragraphIndex: 227,
+      },
+      {
+        id: "liber-vi",
+        title: "Liber VI",
+        paragraphIndex: 286,
+      },
+      {
+        id: "liber-vii",
+        title: "Liber VII",
+        paragraphIndex: 330,
+      },
+      {
+        id: "liber-viii",
+        title: "Liber VIII",
+        paragraphIndex: 420,
+      },
+    ],
+  },
+  {
+    id: "la-ovid-metamorphoses",
+    language: "la",
+    title: "Metamorphoses",
+    author: "Publius Ovidius Naso",
+    collection: "classics",
+    source: "http://www.thelatinlibrary.com/ovid/ovid.met1.shtml",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 111,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 236,
+      },
+      {
+        id: "liber-iv",
+        title: "Liber IV",
+        paragraphIndex: 341,
+      },
+      {
+        id: "liber-v",
+        title: "Liber V",
+        paragraphIndex: 455,
+      },
+      {
+        id: "liber-vi",
+        title: "Liber VI",
+        paragraphIndex: 552,
+      },
+      {
+        id: "liber-vii",
+        title: "Liber VII",
+        paragraphIndex: 654,
+      },
+      {
+        id: "liber-viii",
+        title: "Liber VIII",
+        paragraphIndex: 777,
+      },
+      {
+        id: "liber-ix",
+        title: "Liber IX",
+        paragraphIndex: 900,
+      },
+      {
+        id: "liber-x",
+        title: "Liber X",
+        paragraphIndex: 1014,
+      },
+      {
+        id: "liber-xi",
+        title: "Liber XI",
+        paragraphIndex: 1120,
+      },
+      {
+        id: "liber-xii",
+        title: "Liber XII",
+        paragraphIndex: 1234,
+      },
+      {
+        id: "liber-xiii",
+        title: "Liber XIII",
+        paragraphIndex: 1324,
+      },
+      {
+        id: "liber-xiv",
+        title: "Liber XIV",
+        paragraphIndex: 1462,
+      },
+      {
+        id: "liber-xv",
+        title: "Liber XV",
+        paragraphIndex: 1583,
       },
     ],
   },
@@ -3416,6 +3553,8 @@ export const libraryCovers: Readonly<Record<string, string>> = {
   "en-luke": coverEnLuke,
   "de-john": coverDeJohn,
   "en-john": coverEnJohn,
+  "la-caesar-de-bello-gallico": coverLaCaesarDeBelloGallico,
+  "la-ovid-metamorphoses": coverLaOvidMetamorphoses,
   "de-alice-wonderland": coverEnAliceWonderland,
   "en-alice-wonderland": coverEnAliceWonderland,
   "en-call-wild": coverEnCallWild,

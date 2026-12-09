@@ -159,6 +159,22 @@ instead of copying it, so a change there applies to the static app too.
   from `packages/static-site/scripts/cover-gospels.mjs` (original drawings,
   macOS: needs Chrome and `sips`).
 
+- Latin typing language (`la`, English US layout, selected in Settings ->
+  Language, not part of the quick switch): `Language.LA` in
+  `packages/keybr-keyboard/lib/language.ts` (alphabet without k and z, which
+  have no data), plus a `case` in `packages/keybr-content-words/lib/load.ts`
+  and `packages/keybr-phonetic-model-loader/lib/assets.ts`. New files:
+  `keybr-generators/dictionaries/dictionary-la.csv.gz` (word counts from the
+  two books), generated `keybr-phonetic-model/assets/model-la.data` and
+  `keybr-content-words/lib/data/words-la.json` (`npm run generate-languages` in
+  `keybr-generators`; restore `model-br.data` afterwards with `git checkout`,
+  because the generator rewrites it). Texts: Caesar's De bello Gallico
+  (Gutenberg) and Ovid's Metamorphoses (The Latin Library), public domain,
+  normalized to ASCII (no macrons, j->i, v kept) by
+  `packages/static-site/scripts/books-latin.mjs`; covers from
+  `scripts/cover-latin.mjs`. Marcus Aurelius is not included: no clean Latin
+  edition was found.
+
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
 translation files are untouched.

@@ -122,6 +122,12 @@ export class Language implements EnumItem {
     /* direction= */ "ltr",
     /* alphabet= */ "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぇぉゃゅょっー",
   );
+  static readonly LA = new Language(
+    /* id= */ "la",
+    /* script= */ "latin",
+    /* direction= */ "ltr",
+    /* alphabet= */ "abcdefghilmnopqrstuvxy",
+  );
   static readonly LT = new Language(
     /* id= */ "lt",
     /* script= */ "latin",
@@ -228,6 +234,7 @@ export class Language implements EnumItem {
     Language.HY,
     Language.IT,
     // Language.JA,
+    Language.LA,
     Language.LT,
     Language.LV,
     Language.NB,

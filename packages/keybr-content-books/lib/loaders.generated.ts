@@ -310,6 +310,22 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "la-caesar-de-bello-gallico": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-caesar-de-bello-gallico" */
+        "./data/la-caesar-de-bello-gallico.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-ovid-metamorphoses": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-ovid-metamorphoses" */
+        "./data/la-ovid-metamorphoses.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
 };
 
 async function loadAll(ids: readonly string[]): Promise<Content> {
