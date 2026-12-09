@@ -22,7 +22,7 @@ upstream files.
   texts live in that file, not in the translation files.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
-  fonts and 80 curated Google Fonts in one grouped list. Google fonts
+  fonts and curated Google Fonts in one grouped list. Google fonts
   are requested only after the user agreed once (the request sends the IP
   address to Google); the consent and the chosen font live in `localStorage`
   (`static-site.remoteFonts.*`), not in the settings. The chosen Google font
