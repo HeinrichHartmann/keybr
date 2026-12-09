@@ -15,6 +15,11 @@ upstream files.
 - `.github/workflows/pages.yml` builds the static site and deploys it to
   GitHub Pages (https://heinrichhartmann.github.io/keybr/) on every push
   to `master`. Upstream's `ci.yml` is untouched and also runs on the fork.
+- `packages/page-practice/lib/practice/keyboard-visibility.tsx` (and its
+  `.module.less`): the hover "×" that hides the practice keyboard and the
+  "Show the keyboard" checkbox in the keyboard settings. Hiding switches to
+  upstream's compact layout (`prefs.practice.view`); its English and German
+  texts live in that file, not in the translation files.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
 
@@ -22,6 +27,14 @@ upstream files.
 
 - `package-lock.json` is regenerated because a workspace package was added.
   On a merge conflict, take upstream's version and run `npm install` again.
+
+- `packages/page-practice/lib/practice/Presenter.tsx`: the `View` enum and
+  the `prefs.practice.view` preference moved to `keyboard-visibility.tsx`
+  (imported back), plus a `handleHideKeyboard` handler and the hide button
+  in the normal layout's keyboard container. On a merge conflict, keep
+  upstream's version and re-apply these few lines.
+- `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
+  `<ShowKeyboardProp />` after `<LayoutProp />`.
 
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the

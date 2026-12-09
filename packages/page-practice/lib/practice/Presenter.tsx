@@ -1,7 +1,7 @@
 import { type KeyId } from "@keybr/keyboard";
 import { names } from "@keybr/lesson-ui";
 import { Screen } from "@keybr/pages-shared";
-import { enumProp, Preferences } from "@keybr/settings";
+import { Preferences } from "@keybr/settings";
 import { type LineList } from "@keybr/textinput";
 import {
   type IInputEvent,
@@ -13,6 +13,8 @@ import { type Focusable, Zoomer } from "@keybr/widget";
 import { createRef, PureComponent, type ReactNode } from "react";
 import { Controls } from "./Controls.tsx";
 import { Indicators } from "./Indicators.tsx";
+import * as visibilityStyles from "./keyboard-visibility.module.less";
+import { HideKeyboardButton, propView, View } from "./keyboard-visibility.tsx";
 import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticeTour } from "./PracticeTour.tsx";
 import * as styles from "./Presenter.module.less";
@@ -35,12 +37,6 @@ type State = {
   readonly focus: boolean;
 };
 
-enum View {
-  Normal = 1,
-  Compact = 2,
-  Bare = 3,
-}
-
 function getNextView(view: View): View {
   switch (view) {
     case View.Normal:
@@ -51,8 +47,6 @@ function getNextView(view: View): View {
       return View.Normal;
   }
 }
-
-const propView = enumProp("prefs.practice.view", View, View.Normal);
 
 export class Presenter extends PureComponent<Props, State> {
   readonly focusRef = createRef<Focusable>();
@@ -84,6 +78,7 @@ export class Presenter extends PureComponent<Props, State> {
       handleFocus,
       handleBlur,
       handleChangeView,
+      handleHideKeyboard,
       handleHelp,
       handleTourClose,
     } = this;
@@ -95,6 +90,7 @@ export class Presenter extends PureComponent<Props, State> {
             focus={tour || focus}
             depressedKeys={depressedKeys}
             toggledKeys={ModifierState.modifiers}
+            onHideKeyboard={handleHideKeyboard}
             controls={
               <Controls
                 onChangeView={handleChangeView}
@@ -253,6 +249,19 @@ export class Presenter extends PureComponent<Props, State> {
     );
   };
 
+  handleHideKeyboard = () => {
+    this.setState(
+      () => {
+        Preferences.set(propView, View.Compact);
+        return { view: View.Compact };
+      },
+      () => {
+        this.props.onResetLesson();
+        this.focusRef.current?.focus();
+      },
+    );
+  };
+
   handleHelp = () => {
     this.setState(
       {
@@ -285,6 +294,7 @@ function NormalLayout({
   focus,
   depressedKeys,
   toggledKeys,
+  onHideKeyboard,
   controls,
   textInput,
   tour,
@@ -293,6 +303,7 @@ function NormalLayout({
   readonly focus: boolean;
   readonly depressedKeys: readonly string[];
   readonly toggledKeys: readonly string[];
+  readonly onHideKeyboard: () => void;
   readonly controls: ReactNode;
   readonly textInput: ReactNode;
   readonly tour: ReactNode;
@@ -303,7 +314,11 @@ function NormalLayout({
       <div id={names.textInput} className={styles.textInput_normal}>
         {textInput}
       </div>
-      <div id={names.keyboard} className={styles.keyboard}>
+      <div
+        id={names.keyboard}
+        className={`${styles.keyboard} ${visibilityStyles.keyboardContainer}`}
+      >
+        <HideKeyboardButton onClick={onHideKeyboard} />
         <Zoomer id="Keyboard/Normal">
           <DeferredKeyboardPresenter
             focus={focus}

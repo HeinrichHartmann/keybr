@@ -26,6 +26,7 @@ import {
 } from "@keybr/widget";
 import { memo, type ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
+import { ShowKeyboardProp } from "../practice/keyboard-visibility.tsx";
 
 export function KeyboardSettings(): ReactNode {
   const { formatMessage } = useIntl();
@@ -38,6 +39,7 @@ export function KeyboardSettings(): ReactNode {
         })}
       >
         <LayoutProp />
+        <ShowKeyboardProp />
       </FieldSet>
       <FieldSet
         legend={formatMessage({
