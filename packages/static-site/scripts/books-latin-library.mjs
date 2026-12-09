@@ -41,7 +41,7 @@ function tidy(s) {
     .replace(/[̀-ͯ]/g, "")
     .replace(/[\u00a0\u2000-\u200a\u202f]/g, " ")
     .replace(/[\u00ad\u200b-\u200f\u2028-\u202e\ufeff\u0080-\u009f]/g, "")
-    .replace(/[‘’′`]/g, "'")
+    .replace(/[‘’′ʻʼ`]/g, "'")
     .replace(/[“”„″«»]/g, '"')
     .replace(/[—–]/g, " - ")
     .replace(/æ/g, "ae")
@@ -308,6 +308,30 @@ const texts = [
         `Liber ${roman[i - 1]}`,
         verseParagraphs(page(`horace_carm${i}.shtml`), 260),
       ]),
+  },
+  {
+    id: "la-vulgate-matthaeus",
+    title: "Evangelium secundum Matthaeum",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: `${SITE}/bible/matthew.shtml`,
+    chapters: () => chunk(proseParagraphs(page("bible_matthew.shtml")), "Pars", 6),
+  },
+  {
+    id: "la-vulgate-marcus",
+    title: "Evangelium secundum Marcum",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: `${SITE}/bible/mark.shtml`,
+    chapters: () => chunk(proseParagraphs(page("bible_mark.shtml")), "Pars", 6),
+  },
+  {
+    id: "la-vulgate-lucas",
+    title: "Evangelium secundum Lucam",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: `${SITE}/bible/luke.shtml`,
+    chapters: () => chunk(proseParagraphs(page("bible_luke.shtml")), "Pars", 6),
   },
   {
     id: "la-vulgate-iohannes",

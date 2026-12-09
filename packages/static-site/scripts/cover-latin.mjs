@@ -134,6 +134,42 @@ const covers = {
       return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)} L${(Math.cos(a) * 38).toFixed(1)} ${(Math.sin(a) * 38).toFixed(1)}"/>`;
     }).join("")}</g>`,
   },
+  "la-vulgate-matthaeus": {
+    colors: ["#3d1b1b", "#8a3c3c", "#f0b6b6"],
+    top: "VVLGATA",
+    title: "EVANGELIVM SECVNDVM MATTHAEVM",
+    size: 11,
+    foot: "LIBER GENERATIONIS",
+    // Rays of light around a circle.
+    symbol: `<g stroke-width="1.3"><circle cx="0" cy="0" r="14"/>${Array.from({ length: 12 }, (_, i) => {
+      const a = (i * Math.PI) / 6;
+      return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)} L${(Math.cos(a) * 38).toFixed(1)} ${(Math.sin(a) * 38).toFixed(1)}"/>`;
+    }).join("")}</g>`,
+  },
+  "la-vulgate-marcus": {
+    colors: ["#1b3d2b", "#3c8a5f", "#b6f0cf"],
+    top: "VVLGATA",
+    title: "EVANGELIVM SECVNDVM MARCVM",
+    size: 11,
+    foot: "INITIVM EVANGELII",
+    // Rays of light around a circle.
+    symbol: `<g stroke-width="1.3"><circle cx="0" cy="0" r="14"/>${Array.from({ length: 12 }, (_, i) => {
+      const a = (i * Math.PI) / 6;
+      return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)} L${(Math.cos(a) * 38).toFixed(1)} ${(Math.sin(a) * 38).toFixed(1)}"/>`;
+    }).join("")}</g>`,
+  },
+  "la-vulgate-lucas": {
+    colors: ["#3d331b", "#8a763c", "#f0dfb6"],
+    top: "VVLGATA",
+    title: "EVANGELIVM SECVNDVM LVCAM",
+    size: 11,
+    foot: "QVONIAM QVIDEM MVLTI",
+    // Rays of light around a circle.
+    symbol: `<g stroke-width="1.3"><circle cx="0" cy="0" r="14"/>${Array.from({ length: 12 }, (_, i) => {
+      const a = (i * Math.PI) / 6;
+      return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)} L${(Math.cos(a) * 38).toFixed(1)} ${(Math.sin(a) * 38).toFixed(1)}"/>`;
+    }).join("")}</g>`,
+  },
   "la-newton-principia": {
     colors: ["#101c30", "#26407a", "#7fa6e0"],
     top: "ISAACVS NEWTONVS",

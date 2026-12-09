@@ -414,6 +414,30 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "la-vulgate-lucas": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-vulgate-lucas" */
+        "./data/la-vulgate-lucas.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-vulgate-marcus": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-vulgate-marcus" */
+        "./data/la-vulgate-marcus.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-vulgate-matthaeus": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-vulgate-matthaeus" */
+        "./data/la-vulgate-matthaeus.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
 };
 
 async function loadAll(ids: readonly string[]): Promise<Content> {

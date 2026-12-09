@@ -37,6 +37,9 @@ import coverLaSenecaEpistulaeMorales from "../../assets/cover-image-la-seneca-ep
 import coverLaTacitusGermania from "../../assets/cover-image-la-tacitus-germania.jpg";
 import coverLaVergilAeneis from "../../assets/cover-image-la-vergil-aeneis.jpg";
 import coverLaVulgateIohannes from "../../assets/cover-image-la-vulgate-iohannes.jpg";
+import coverLaVulgateLucas from "../../assets/cover-image-la-vulgate-lucas.jpg";
+import coverLaVulgateMarcus from "../../assets/cover-image-la-vulgate-marcus.jpg";
+import coverLaVulgateMatthaeus from "../../assets/cover-image-la-vulgate-matthaeus.jpg";
 import { type LibraryEntry } from "./library.ts";
 
 export const libraryEntries: readonly LibraryEntry[] = [
@@ -1145,6 +1148,461 @@ export const libraryEntries: readonly LibraryEntry[] = [
         id: "pars-24",
         title: "Pars 24",
         paragraphIndex: 138,
+      },
+    ],
+  },
+  {
+    id: "la-vulgate-lucas",
+    language: "la",
+    title: "Evangelium secundum Lucam",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: "https://www.thelatinlibrary.com/bible/luke.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 6,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 12,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 18,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 30,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 36,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 42,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 54,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 60,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 66,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 78,
+      },
+      {
+        id: "pars-15",
+        title: "Pars 15",
+        paragraphIndex: 84,
+      },
+      {
+        id: "pars-16",
+        title: "Pars 16",
+        paragraphIndex: 90,
+      },
+      {
+        id: "pars-17",
+        title: "Pars 17",
+        paragraphIndex: 96,
+      },
+      {
+        id: "pars-18",
+        title: "Pars 18",
+        paragraphIndex: 102,
+      },
+      {
+        id: "pars-19",
+        title: "Pars 19",
+        paragraphIndex: 108,
+      },
+      {
+        id: "pars-20",
+        title: "Pars 20",
+        paragraphIndex: 114,
+      },
+      {
+        id: "pars-21",
+        title: "Pars 21",
+        paragraphIndex: 120,
+      },
+      {
+        id: "pars-22",
+        title: "Pars 22",
+        paragraphIndex: 126,
+      },
+      {
+        id: "pars-23",
+        title: "Pars 23",
+        paragraphIndex: 132,
+      },
+      {
+        id: "pars-24",
+        title: "Pars 24",
+        paragraphIndex: 138,
+      },
+      {
+        id: "pars-25",
+        title: "Pars 25",
+        paragraphIndex: 144,
+      },
+      {
+        id: "pars-26",
+        title: "Pars 26",
+        paragraphIndex: 150,
+      },
+      {
+        id: "pars-27",
+        title: "Pars 27",
+        paragraphIndex: 156,
+      },
+      {
+        id: "pars-28",
+        title: "Pars 28",
+        paragraphIndex: 162,
+      },
+      {
+        id: "pars-29",
+        title: "Pars 29",
+        paragraphIndex: 168,
+      },
+      {
+        id: "pars-30",
+        title: "Pars 30",
+        paragraphIndex: 174,
+      },
+      {
+        id: "pars-31",
+        title: "Pars 31",
+        paragraphIndex: 180,
+      },
+      {
+        id: "pars-32",
+        title: "Pars 32",
+        paragraphIndex: 186,
+      },
+      {
+        id: "pars-33",
+        title: "Pars 33",
+        paragraphIndex: 192,
+      },
+      {
+        id: "pars-34",
+        title: "Pars 34",
+        paragraphIndex: 198,
+      },
+    ],
+  },
+  {
+    id: "la-vulgate-marcus",
+    language: "la",
+    title: "Evangelium secundum Marcum",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: "https://www.thelatinlibrary.com/bible/mark.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 6,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 12,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 18,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 30,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 36,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 42,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 54,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 60,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 66,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 78,
+      },
+      {
+        id: "pars-15",
+        title: "Pars 15",
+        paragraphIndex: 84,
+      },
+      {
+        id: "pars-16",
+        title: "Pars 16",
+        paragraphIndex: 90,
+      },
+      {
+        id: "pars-17",
+        title: "Pars 17",
+        paragraphIndex: 96,
+      },
+      {
+        id: "pars-18",
+        title: "Pars 18",
+        paragraphIndex: 102,
+      },
+      {
+        id: "pars-19",
+        title: "Pars 19",
+        paragraphIndex: 108,
+      },
+      {
+        id: "pars-20",
+        title: "Pars 20",
+        paragraphIndex: 114,
+      },
+    ],
+  },
+  {
+    id: "la-vulgate-matthaeus",
+    language: "la",
+    title: "Evangelium secundum Matthaeum",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: "https://www.thelatinlibrary.com/bible/matthew.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 7,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 14,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 21,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 28,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 35,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 42,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 49,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 56,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 63,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 70,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 77,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 84,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 91,
+      },
+      {
+        id: "pars-15",
+        title: "Pars 15",
+        paragraphIndex: 98,
+      },
+      {
+        id: "pars-16",
+        title: "Pars 16",
+        paragraphIndex: 105,
+      },
+      {
+        id: "pars-17",
+        title: "Pars 17",
+        paragraphIndex: 112,
+      },
+      {
+        id: "pars-18",
+        title: "Pars 18",
+        paragraphIndex: 119,
+      },
+      {
+        id: "pars-19",
+        title: "Pars 19",
+        paragraphIndex: 126,
+      },
+      {
+        id: "pars-20",
+        title: "Pars 20",
+        paragraphIndex: 133,
+      },
+      {
+        id: "pars-21",
+        title: "Pars 21",
+        paragraphIndex: 140,
+      },
+      {
+        id: "pars-22",
+        title: "Pars 22",
+        paragraphIndex: 147,
+      },
+      {
+        id: "pars-23",
+        title: "Pars 23",
+        paragraphIndex: 154,
+      },
+      {
+        id: "pars-24",
+        title: "Pars 24",
+        paragraphIndex: 161,
+      },
+      {
+        id: "pars-25",
+        title: "Pars 25",
+        paragraphIndex: 168,
+      },
+      {
+        id: "pars-26",
+        title: "Pars 26",
+        paragraphIndex: 175,
+      },
+      {
+        id: "pars-27",
+        title: "Pars 27",
+        paragraphIndex: 182,
+      },
+      {
+        id: "pars-28",
+        title: "Pars 28",
+        paragraphIndex: 189,
+      },
+      {
+        id: "pars-29",
+        title: "Pars 29",
+        paragraphIndex: 196,
+      },
+      {
+        id: "pars-30",
+        title: "Pars 30",
+        paragraphIndex: 203,
+      },
+      {
+        id: "pars-31",
+        title: "Pars 31",
+        paragraphIndex: 210,
       },
     ],
   },
@@ -4205,6 +4663,9 @@ export const libraryCovers: Readonly<Record<string, string>> = {
   "de-john": coverDeJohn,
   "en-john": coverEnJohn,
   "la-vulgate-iohannes": coverLaVulgateIohannes,
+  "la-vulgate-lucas": coverLaVulgateLucas,
+  "la-vulgate-marcus": coverLaVulgateMarcus,
+  "la-vulgate-matthaeus": coverLaVulgateMatthaeus,
   "la-caesar-de-bello-civili": coverLaCaesarDeBelloCivili,
   "la-caesar-de-bello-gallico": coverLaCaesarDeBelloGallico,
   "la-cicero-de-amicitia": coverLaCiceroDeAmicitia,

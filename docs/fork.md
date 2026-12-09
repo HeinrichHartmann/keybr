@@ -176,8 +176,8 @@ instead of copying it, so a change there applies to the static app too.
   edition was found.
   More Latin texts (Cicero De senectute and De amicitia, Seneca De brevitate
   vitae and Epistulae morales I-IV, Sallust Bellum Catilinae, Caesar De bello
-  civili, Tacitus Germania, Vergil Aeneis, Horace Carmina, the Vulgate gospel
-  of John, selections from Newton's Principia) come from The Latin Library
+  civili, Tacitus Germania, Vergil Aeneis, Horace Carmina, the four Vulgate
+  gospels, selections from Newton's Principia) come from The Latin Library
   through `scripts/books-latin-library.mjs` (Markdown sources `texts/la-*.md`;
   numbers, notes and footers removed, ASCII only; the Latin Library spells
   some texts with u for v). Covers: `scripts/cover-latin.mjs`. The Latin word
