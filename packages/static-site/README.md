@@ -1,0 +1,65 @@
+# @keybr/static-site
+
+A server-less, location-independent static build of the app: an `index.html`
+plus an `assets/` directory, with hash routing (`index.html#/help`), an
+anonymous local user (settings in localStorage, results in IndexedDB), and a
+reduced menu (practice, profile, typing test, help, layouts, theme and UI
+language switchers). No upstream file is edited, see `docs/fork.md`.
+
+## Build
+
+```shell
+npm run build-static -w @keybr/static-site       # production, into packages/static-site/build/
+npm run build-static-dev -w @keybr/static-site   # development build
+```
+
+The production build first runs `scripts/source-state.js`, which prints a
+warning (and continues) when the working tree has uncommitted changes or the
+current commit is not contained in any branch of the remote that points to the
+fork repository. The app links to `<repository>/tree/<commit>`, so push the
+commit before deploying. The repository URL defaults to
+`https://github.com/HeinrichHartmann/keybr.com` and can be overridden with the
+`STATIC_SITE_REPOSITORY_URL` environment variable.
+
+## Checks
+
+```shell
+npm test -w @keybr/static-site                    # unit tests
+npm run check-static -w @keybr/static-site        # reference scan of build/
+npm run check-runtime -w @keybr/static-site       # headless Chrome run
+npm run check-runtime-negative -w @keybr/static-site
+```
+
+- `check-static` fails, naming the file, on absolute site paths in HTML/CSS,
+  `"/assets/..."` in scripts, or missing referenced files.
+- `check-runtime` serves `build/` at `/a/b/typing/` on a local server with
+  S3-like content types (`*.data` as `application/octet-stream`, the
+  documented mapping), drives headless Chrome through practice typing, page
+  navigation, a reload of `#/typing-test` and a UI language switch, and fails
+  on failed requests, requests outside the sub-path, `/_/` requests,
+  websockets, uncaught exceptions or wrongly typed model files. It needs a
+  local Chrome: set `CHROME_PATH` if it is not at
+  `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+- `check-runtime-negative` serves `*.data` as `binary/octet-stream`, the S3
+  default, and passes only if the check fails with a content type problem.
+
+## Deployment
+
+Copy the contents of `build/` to the static web space. The language model
+files (`*.data`) must be served as `application/octet-stream`, which S3 does
+not do by default. Use two passes:
+
+```shell
+aws s3 sync packages/static-site/build s3://BUCKET/PATH/ \
+  --exclude "*" --include "*.data" --content-type application/octet-stream
+aws s3 sync packages/static-site/build s3://BUCKET/PATH/ --exclude "*.data"
+```
+
+On other hosts, copy the directory as is and make sure `*.data` files get the
+content type `application/octet-stream` (for example with a MIME type mapping
+for the `.data` extension). The directory can be placed at any URL location,
+nothing needs rebuilding. No rewrite or fallback rules are needed.
+
+Until the branding follow-up, deploy for private family use only: use an
+unlisted URL and do not link or promote it. `index.html` asks search engines
+not to index the page (`noindex`).

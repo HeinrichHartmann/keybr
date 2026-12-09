@@ -1,0 +1,19 @@
+.body {
+  display: grid;
+  grid-template-areas: "main nav";
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr auto;
+  min-block-size: 100vb;
+}
+
+.main {
+  z-index: 1;
+  grid-area: main;
+}
+
+.nav {
+  grid-area: nav;
+  margin: 0;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+}

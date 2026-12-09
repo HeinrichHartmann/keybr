@@ -1,0 +1,90 @@
+# Fork notes
+
+This repository is a family-friendly, special-purpose fork of
+[keybr.com](https://github.com/aradzie/keybr.com), deployed as plain static
+files. This document lists everything that differs from upstream, so that
+merging upstream stays cheap. The principle: add new files, do not edit
+upstream files.
+
+## Fork-specific files
+
+- `packages/static-site/` is a new workspace package (`@keybr/static-site`):
+  the static entry point, app shell, string table, webpack config, HTML
+  generator, source-state warning, and the static and runtime checks. See
+  `packages/static-site/README.md`.
+- `.github/workflows/pages.yml` builds the static site and deploys it to
+  GitHub Pages (https://heinrichhartmann.github.io/keybr.com/) on every push
+  to `master`. Upstream's `ci.yml` is untouched and also runs on the fork.
+- `docs/fork.md` is this file.
+- `openspec/` holds the OpenSpec specs and change proposals of the fork.
+
+## Touched upstream files
+
+- `package-lock.json` is regenerated because a workspace package was added.
+  On a merge conflict, take upstream's version and run `npm install` again.
+
+No other upstream file is edited. In particular `webpack.config.js`,
+`.gitignore` (the `build/` directories are already ignored) and the
+translation files are untouched.
+
+## Copied upstream components
+
+These files in `packages/static-site/lib/upstream/` are copies of files from
+`packages/keybr-pages-browser/lib/`, because that package is an app package
+with no public exports. Each copy has a header naming its source and the
+upstream commit it was copied from.
+
+| Copy | Source |
+| --- | --- |
+| `lib/upstream/IntlLoader.tsx` | `packages/keybr-pages-browser/lib/loader/IntlLoader.tsx` |
+| `lib/upstream/ThemeProvider.tsx` | `packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx` |
+| `lib/upstream/ThemeSwitcher.tsx` | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx` |
+| `lib/upstream/ThemeSwitcher.module.less` | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.module.less` |
+| `lib/upstream/LazyThemeDesigner.tsx` | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx` |
+| `lib/upstream/NavMenu.module.less` | `packages/keybr-pages-browser/lib/NavMenu.module.less` |
+
+After every upstream merge, review upstream changes to the sources, for
+example:
+
+```shell
+git diff <previous-upstream-commit> origin/master -- \
+  packages/keybr-pages-browser/lib/loader/IntlLoader.tsx \
+  packages/keybr-pages-browser/lib/themes \
+  packages/keybr-pages-browser/lib/NavMenu.module.less
+```
+
+and port relevant changes into the copies. Upstream refactors of the page
+packages surface as compile errors in `@keybr/static-site`, not as merge
+conflicts.
+
+## Storage caveat
+
+Upstream stores anonymous settings under the generic localStorage key
+`settings` and results in a fixed IndexedDB database. Two builds, or this app
+and another site, on the same origin share this data. This is acceptable for a
+family deployment on an otherwise static site. The UI language choice is
+stored under `static-site.locale`.
+
+## Deployment policy before branding
+
+Until the branding follow-up removes the keybr name and logos, a deployment is
+for private family use only: unlisted URL, not linked or promoted. The built
+`index.html` carries `noindex` and a neutral title. The app shows a link to the
+source of the exact commit it was built from and a notice that it is a
+modified version of keybr.com under AGPL-3.0. Push the commit before
+deploying, the build warns if it was not pushed.
+
+## Merging upstream
+
+```shell
+git fetch origin
+git merge origin/master
+npm install            # regenerates package-lock.json if it conflicted
+npm run compile
+npm test
+npm run build-static -w @keybr/static-site
+npm run check-static -w @keybr/static-site
+npm run check-runtime -w @keybr/static-site
+```
+
+Then review the copied components as described above.

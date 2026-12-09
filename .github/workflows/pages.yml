@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Fork-only workflow (not in upstream). Publishes the static site to GitHub
-# Pages on every push to master. Currently a hello-world placeholder to debug
-# the Pages setup; it will be replaced by the static site build.
+# Fork-only workflow (not in upstream). Builds the static site
+# (packages/static-site) and publishes it to GitHub Pages on every push to
+# master. GitHub Pages serves *.data as application/octet-stream, so the
+# language model files need no extra content-type handling here.
 
 on:
   push:
@@ -22,28 +23,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Build hello world page
-        run: |
-          mkdir -p _site/assets
-          cat > _site/index.html <<EOF
-          <!doctype html>
-          <html lang="en">
-          <head>
-          <meta charset="utf-8">
-          <meta name="robots" content="noindex">
-          <title>Hello World</title>
-          </head>
-          <body>
-          <h1>Hello World</h1>
-          <p>Commit ${GITHUB_SHA}</p>
-          </body>
-          </html>
-          EOF
-          # Probe file to check the content type GitHub Pages uses for *.data.
-          printf 'probe' > _site/assets/probe.data
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26.x"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build static site
+        run: npm run build-static -w @keybr/static-site -- --no-stats
+        env:
+          STATIC_SITE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: Check static references
+        run: npm run check-static -w @keybr/static-site
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: packages/static-site/build
 
   deploy:
     needs: build
