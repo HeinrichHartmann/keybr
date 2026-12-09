@@ -3,7 +3,7 @@ import { Feedback } from "@keybr/textinput";
 import { useMemo } from "react";
 import { PlaySounds, soundProps, SoundTheme } from "./settings.ts";
 import { Theme } from "./sound.ts";
-import { playKeySound, soundOfKey } from "./synth.ts";
+import { playKeySound, previewSound, soundOfKey } from "./synth.ts";
 import { defaultTheme } from "./themes/default.ts";
 import { mechanical1 } from "./themes/mechanical1.ts";
 import { mechanical2 } from "./themes/mechanical2.ts";
@@ -26,10 +26,14 @@ export function makeSoundPlayer(settings: Settings) {
   // Fork change: the music theme plays a note for the typed character instead
   // of a click, see synth.ts.
   const music = soundTheme === SoundTheme.MUSIC;
+  let previewStep = 0;
   const click = (codePoint?: number) => {
     if (music) {
+      // Without a typed character (the settings preview), play a short run.
       const sound =
-        codePoint != null ? soundOfKey(String.fromCodePoint(codePoint)) : null;
+        codePoint != null
+          ? soundOfKey(String.fromCodePoint(codePoint))
+          : previewSound(previewStep++);
       if (sound != null) {
         playKeySound(sound, soundVolume);
       }

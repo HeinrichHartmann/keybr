@@ -193,13 +193,52 @@ export function playKeySound(
 ): void {
   const context = getAudioContext();
   if (context == null) {
+    warnOnce("no AudioContext available");
     return;
   }
   if (context.state !== "running") {
-    // Do not schedule against a frozen clock, that would play late.
-    context.resume().catch(() => {});
+    // The browser keeps the context suspended until a user gesture. Resume
+    // it and play the note as soon as that worked, instead of dropping it.
+    context.resume().then(
+      () => {
+        if (context.state === "running") {
+          startSound(context, sound, volume, row);
+        } else {
+          warnOnce(`AudioContext stays ${context.state}`);
+        }
+      },
+      (err) => {
+        warnOnce(`AudioContext cannot resume: ${String(err)}`);
+      },
+    );
     return;
   }
+  startSound(context, sound, volume, row);
+}
+
+let warned = false;
+
+function warnOnce(message: string): void {
+  if (!warned) {
+    warned = true;
+    console.warn(`Music sound theme: ${message}`);
+  }
+}
+
+/** A short rising run of notes, used where there is no typed character. */
+export function previewSound(step: number): KeySound {
+  return {
+    kind: "vowel",
+    note: [60, 64, 67, 72, 69, 64][Math.abs(step) % 6],
+  };
+}
+
+function startSound(
+  context: AudioContext,
+  sound: KeySound,
+  volume: number,
+  row: Row,
+): void {
   const now = context.currentTime;
   const out = startVoice(context, row, now, durationOf(sound));
   const level = Math.max(0.0002, volume * 0.25);
