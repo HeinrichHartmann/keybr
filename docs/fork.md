@@ -111,6 +111,17 @@ instead of copying it, so a change there applies to the static app too.
   in the typing settings (Play sounds on, Sound theme "Music"). A wrong key
   plays the error blip, not a note.
 
+- Added books: `packages/keybr-content-books/lib/data/en-dhammapada.json` and
+  `packages/keybr-content/assets/cover-image-en-dhammapada.jpg` (new, an
+  original cover), plus a catalogue entry in
+  `packages/keybr-content/lib/books/book.ts` and a loader case in
+  `packages/keybr-content-books/lib/load.ts` (a few lines each; keep upstream's
+  version on a merge conflict and re-add the entries). The Dhammapada
+  (F. Max Müller's translation, Sacred Books of the East, public domain) comes
+  from Project Gutenberg ebook #2017 through
+  `packages/static-site/scripts/book-dhammapada.mjs`, which documents how the
+  JSON was made. Books appear in the sidebar's Books picker by language.
+
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
 translation files are untouched.
