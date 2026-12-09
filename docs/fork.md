@@ -12,6 +12,9 @@ upstream files.
   the static entry point, app shell, string table, webpack config, HTML
   generator, source-state warning, and the static and runtime checks. See
   `packages/static-site/README.md`.
+- `.github/workflows/pages.yml` builds the static site and deploys it to
+  GitHub Pages (https://heinrichhartmann.github.io/keybr.com/) on every push
+  to `master`. Upstream's `ci.yml` is untouched and also runs on the fork.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
 
