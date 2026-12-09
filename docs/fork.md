@@ -61,6 +61,15 @@ instead of copying it, so a change there applies to the static app too.
   per lesson" slider with the number shown; English and German texts in the
   file). Upstream's `lesson.length` setting is no longer used.
 
+- `eslint.config.js`: one block appended at the end that turns off five
+  React Compiler rules of `eslint-plugin-react-hooks` 7.x
+  (`immutability`, `preserve-manual-memoization`, `refs`,
+  `set-state-in-effect`, `set-state-in-render`). Upstream code does not
+  satisfy them yet (see upstream's `react-compiler` branch), which made the
+  `lint` step of `ci.yml` fail on every run since the fork was created. On a
+  merge conflict, keep upstream's version and re-append the block if lint
+  still fails; delete it once upstream's code passes the rules.
+
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
 translation files are untouched.
