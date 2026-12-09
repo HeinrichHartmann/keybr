@@ -1,5 +1,11 @@
-import { allLocales, getDir, type LocaleId, selectLocale } from "@keybr/intl";
+import {
+  defaultLocale,
+  getDir,
+  type LocaleId,
+  selectLocale,
+} from "@keybr/intl";
 import { type PageData } from "@keybr/pages-shared";
+import { languageSetups } from "./language-setups.ts";
 import { getShellStrings } from "./strings.ts";
 
 export const localeStorageKey = "static-site.locale";
@@ -7,8 +13,10 @@ export const localeStorageKey = "static-site.locale";
 type ReadableStorage = Pick<Storage, "getItem">;
 type WritableStorage = Pick<Storage, "setItem">;
 
-/** All UI languages included in the build. */
-export const availableLocales: readonly LocaleId[] = allLocales;
+/** The UI languages offered by the build: the ids of the language setups. */
+export const availableLocales: readonly LocaleId[] = languageSetups.map(
+  (setup) => setup.id,
+);
 
 /**
  * Picks the initial UI locale: a valid stored choice, else the best match for
@@ -22,7 +30,15 @@ export function initialLocale(
   if (stored != null) {
     return stored;
   }
-  return selectLocale(matchLanguages(languages));
+  const match = matchLanguages(languages);
+  // Consider only the offered languages, so that a browser preferring
+  // `["fr", "de"]` gets German rather than the unavailable French.
+  const selected = selectLocale((...keys) =>
+    match(
+      ...keys.filter((key) => availableLocales.includes(key.split("-")[0])),
+    ),
+  );
+  return availableLocales.includes(selected) ? selected : defaultLocale;
 }
 
 export function readStoredLocale(
@@ -30,7 +46,7 @@ export function readStoredLocale(
 ): LocaleId | null {
   try {
     const value = storage?.getItem(localeStorageKey);
-    if (value != null && allLocales.includes(value)) {
+    if (value != null && availableLocales.includes(value)) {
       return value;
     }
   } catch {

@@ -144,6 +144,13 @@ async function run({ mapData }) {
     const lessonExpr = `(document.body.innerText.split("\\n").find((l) => /^[a-z \\uE000-\\uF8FF]{30,}$/.test(l)) ?? "").replace(/[^a-z ]/g, "")`;
     const lessonLine = () => evaluate(lessonExpr);
 
+    // The lesson line with any letters, including German umlauts.
+    const anyLessonExpr = `(document.body.innerText.split("\\n").find((l) => /^[a-zäöüß \\uE000-\\uF8FF]{30,}$/.test(l)) ?? "").replace(/[^a-zäöüß ]/g, "")`;
+    // The first letters of the top letter row of the on-screen keyboard:
+    // QWERTY for the US layout, QWERTZ for the German layout (which also has
+    // AltGr labels between the letters).
+    const keyRowExpr = `(() => { const t = [...document.querySelectorAll("svg text")].map((x) => x.textContent); const i = t.indexOf("Tab"); return i < 0 ? "" : t.slice(i + 1).filter((x) => /^[A-Z]$/.test(x)).slice(0, 6).join(""); })()`;
+
     const typeText = async (text) => {
       for (const ch of text) {
         const code = ch === " " ? "Space" : `Key${ch.toUpperCase()}`;
@@ -172,6 +179,14 @@ async function run({ mapData }) {
       );
 
     const step = async (name, fn) => {
+      // With the S3 default content type the negative test outcome is already
+      // decided by the first content type problem; skip slow, doomed steps.
+      if (
+        !mapData &&
+        problems.some((p) => p.startsWith("content type problem"))
+      ) {
+        return false;
+      }
       try {
         await fn();
         exercised.push(name);
@@ -251,11 +266,28 @@ async function run({ mapData }) {
         return true;
       })()`);
 
+    let englishLesson = "";
+    stepsOk.push(
+      await step("language: practice starts with the US layout", async () => {
+        if (!(await clickNav("#/"))) {
+          throw new Error("practice link not found");
+        }
+        await waitFor("practice page", `${anyLessonExpr}.length >= 30`);
+        await waitFor("US layout", `${keyRowExpr} === "QWERTY"`);
+        englishLesson = await evaluate(anyLessonExpr);
+      }),
+    );
+
     stepsOk.push(
       await step("language: switch to German", async () => {
         if (!(await selectLanguage("de"))) {
           throw new Error("language selector not found");
         }
+        await waitFor("German layout", `${keyRowExpr} === "QWERTZ"`);
+        await waitFor(
+          "German lesson text",
+          `${anyLessonExpr}.length >= 30 && ${anyLessonExpr} !== ${JSON.stringify(englishLesson)}`,
+        );
         await waitFor(
           "German UI",
           `document.documentElement.lang === "de" && document.body.innerText.includes("Quellcode")`,
@@ -274,6 +306,10 @@ async function run({ mapData }) {
           "German UI after reload",
           `document.documentElement.lang === "de" && document.body.innerText.includes("Quellcode")`,
         );
+        await waitFor(
+          "German layout after reload",
+          `${keyRowExpr} === "QWERTZ"`,
+        );
       }),
     );
 
@@ -286,6 +322,7 @@ async function run({ mapData }) {
           "English UI",
           `document.documentElement.lang === "en" && document.body.innerText.includes("Source code")`,
         );
+        await waitFor("US layout again", `${keyRowExpr} === "QWERTY"`);
       }),
     );
 
@@ -296,6 +333,7 @@ async function run({ mapData }) {
           "English UI after reload",
           `document.documentElement.lang === "en" && document.body.innerText.includes("Source code")`,
         );
+        await waitFor("US layout after reload", `${keyRowExpr} === "QWERTY"`);
         await sleep(300);
       }),
     );

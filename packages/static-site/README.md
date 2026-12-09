@@ -3,8 +3,17 @@
 A server-less, location-independent static build of the app: an `index.html`
 plus an `assets/` directory, with hash routing (`index.html#/help`), an
 anonymous local user (settings in localStorage, results in IndexedDB), and a
-reduced menu (practice, profile, typing test, help, layouts, theme and UI
-language switchers). No upstream file is edited, see `docs/fork.md`.
+reduced menu (practice, profile, typing test, help, layouts, theme switcher and a
+language quick switch). No upstream file is edited, see `docs/fork.md`.
+
+## Language setups
+
+The language selector in the navigation switches a whole setup at once: UI
+language, typing language, keyboard layout and book (also for the typing
+test). The setups (English, German) are listed in `lib/language-setups.ts`;
+add an entry there to offer another language. On a first visit the setup
+matching the browser language is applied. The settings dialog stays available
+for fine-grained changes and is independent of the selector.
 
 ## Build
 
@@ -35,7 +44,7 @@ npm run check-runtime-negative -w @keybr/static-site
 - `check-runtime` serves `build/` at `/a/b/typing/` on a local server with
   S3-like content types (`*.data` as `application/octet-stream`, the
   documented mapping), drives headless Chrome through practice typing, page
-  navigation, a reload of `#/typing-test` and a UI language switch, and fails
+  navigation, a reload of `#/typing-test` and a language switch (UI, practice layout), and fails
   on failed requests, requests outside the sub-path, `/_/` requests,
   websockets, uncaught exceptions or wrongly typed model files. It needs a
   local Chrome: set `CHROME_PATH` if it is not at

@@ -34,14 +34,14 @@ These files in `packages/static-site/lib/upstream/` are copies of files from
 with no public exports. Each copy has a header naming its source and the
 upstream commit it was copied from.
 
-| Copy | Source |
-| --- | --- |
-| `lib/upstream/IntlLoader.tsx` | `packages/keybr-pages-browser/lib/loader/IntlLoader.tsx` |
-| `lib/upstream/ThemeProvider.tsx` | `packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx` |
-| `lib/upstream/ThemeSwitcher.tsx` | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx` |
+| Copy                                     | Source                                                              |
+| ---------------------------------------- | ------------------------------------------------------------------- |
+| `lib/upstream/IntlLoader.tsx`            | `packages/keybr-pages-browser/lib/loader/IntlLoader.tsx`            |
+| `lib/upstream/ThemeProvider.tsx`         | `packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx`         |
+| `lib/upstream/ThemeSwitcher.tsx`         | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx`         |
 | `lib/upstream/ThemeSwitcher.module.less` | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.module.less` |
-| `lib/upstream/LazyThemeDesigner.tsx` | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx` |
-| `lib/upstream/NavMenu.module.less` | `packages/keybr-pages-browser/lib/NavMenu.module.less` |
+| `lib/upstream/LazyThemeDesigner.tsx`     | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx`     |
+| `lib/upstream/NavMenu.module.less`       | `packages/keybr-pages-browser/lib/NavMenu.module.less`              |
 
 After every upstream merge, review upstream changes to the sources, for
 example:
@@ -57,13 +57,29 @@ and port relevant changes into the copies. Upstream refactors of the page
 packages surface as compile errors in `@keybr/static-site`, not as merge
 conflicts.
 
+## Language setups
+
+The language selector of the static app is a quick switch between curated
+language setups (UI language, typing language, keyboard layout, book), defined
+in `packages/static-site/lib/language-setups.ts`; currently English (US layout)
+and German (QWERTZ). Adding a language means adding one entry there. A test
+checks that each setup is consistent. Upstream is reused only through public
+package APIs, so no upstream file is touched.
+
+Coupling to re-check after upstream merges: `@keybr/page-typing-test` does not
+export `typingTestProps`, so `language-setups.ts` defines fork-local props with
+the same keys (`typingTest.textSource.language`, `typingTest.book`,
+`typingTest.book.paragraphIndex`). A unit test reads
+`packages/page-typing-test/lib/settings.ts` and fails if these keys are renamed.
+
 ## Storage caveat
 
 Upstream stores anonymous settings under the generic localStorage key
 `settings` and results in a fixed IndexedDB database. Two builds, or this app
 and another site, on the same origin share this data. This is acceptable for a
-family deployment on an otherwise static site. The UI language choice is
-stored under `static-site.locale`.
+family deployment on an otherwise static site. The language choice is
+stored under `static-site.locale`; the setup's typing settings are stored in the
+regular `settings` entry.
 
 ## Deployment policy before branding
 

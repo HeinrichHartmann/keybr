@@ -13,6 +13,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { type BuildInfo } from "./build-info.ts";
+import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
 import {
   applyLocaleAttributes,
   availableLocales,
@@ -63,6 +64,7 @@ export function App({
               <PageDataContext.Provider value={stablePageData}>
                 <SettingsLoader>
                   <ThemeProvider>
+                    <FirstVisitLanguage />
                     <PageDataContext.Provider value={pageData}>
                       <PageRoutes
                         pages={pages}
