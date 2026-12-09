@@ -1,11 +1,12 @@
 import { test } from "node:test";
-import { Book } from "@keybr/content";
+import { Book, libraryEntries } from "@keybr/content";
 import { lessonProps } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
-import { render, waitFor } from "@testing-library/react";
+import { cleanup, render, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { equal, isNotNull } from "rich-assert";
 import { App } from "./App.tsx";
+import { bookmarks } from "./bookmarks.ts";
 import { localeStorageKey } from "./locale.ts";
 
 const buildInfo = { repositoryUrl: "https://example.com/repo", commit: "abc" };
@@ -29,6 +30,7 @@ test.beforeEach(() => {
 });
 
 test.afterEach(() => {
+  cleanup();
   window.location.hash = "";
 });
 
@@ -67,25 +69,92 @@ test("sidebar modes, book selection and language-specific resume", async () => {
   await r.findByText("guided");
   await userEvent.click(r.getByRole("link", { name: "Common words" }));
   await r.findByText("wordlist");
-  await userEvent.click(r.getByRole("link", { name: "Books" }));
+  await userEvent.click(r.getByRole("link", { name: "Library" }));
   const pick = await r.findByRole("button", { name: /The Call of the Wild/ });
   equal(r.queryByRole("button", { name: /Wunderland/ }), null);
   await userEvent.click(pick);
   await r.findByText("books");
   await userEvent.click(r.getByRole("link", { name: "Guided lessons" }));
   await r.findByText("guided");
-  await userEvent.click(r.getByRole("link", { name: "Books" }));
-  await r.findByText(Book.EN_CALL_WILD.title);
+  await userEvent.click(r.getByRole("link", { name: "Library" }));
+  const resume = await r.findByRole("button", {
+    name: /Continue reading.*The Call of the Wild/,
+  });
+  await userEvent.click(resume);
+  await r.findByText("books");
   await userEvent.selectOptions(r.getByLabelText("Language"), "de");
   await userEvent.click(await r.findByRole("button", { name: /Wunderland/ }));
   await r.findByText(Book.DE_ALICE_WONDERLAND.title);
   await userEvent.selectOptions(r.getByLabelText("Sprache"), "en");
   await r.findByText(Book.EN_CALL_WILD.title);
-  await userEvent.click(
-    r.getByRole("link", { name: "Select a different book" }),
-  );
+  await userEvent.click(r.getByRole("link", { name: "Choose another text" }));
   await r.findByRole("button", { name: /Wonderland/ });
   r.unmount();
+});
+
+test("nested collections and search show texts in the typing language", async () => {
+  window.location.hash = "#/books/pick/poetry/goethe";
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "de"} />,
+  );
+  await r.findByRole("heading", { name: "Goethe", level: 1 });
+  const main = within(r.getByRole("main"));
+  equal(main.getAllByRole("button").length, 8);
+  equal(
+    main.getByRole("link", { name: "Gedichte" }).getAttribute("href"),
+    "#/books/pick/poetry",
+  );
+  const search = main.getByRole("searchbox");
+  await userEvent.type(search, "erlkonig");
+  await main.findByRole("heading", { name: "Suchergebnisse" });
+  equal(main.getAllByRole("button").length, 1);
+  isNotNull(main.queryByRole("button", { name: /Erlkönig/ }));
+  await userEvent.clear(search);
+  await userEvent.type(search, "weihnachtslieder");
+  equal(main.getAllByRole("button").length, 5);
+  await userEvent.clear(search);
+  await userEvent.type(search, "not a title");
+  await main.findByText(/Keine passenden Texte/);
+  equal(main.queryAllByRole("button").length, 0);
+  await userEvent.clear(search);
+  equal(main.getAllByRole("button").length, 8);
+});
+
+test("chapter jumps reach late chapters and restart previously read chapters", async () => {
+  function Trainer() {
+    const { settings } = useSettings();
+    return <output>{settings.get(lessonProps.books.paragraphIndex)}</output>;
+  }
+  window.location.hash = "#/books/pick/all?q=Peter";
+  const r = render(
+    <App
+      pages={{ ...pages, practice: Trainer }}
+      buildInfo={buildInfo}
+      initial={() => "en"}
+    />,
+  );
+  await userEvent.click(await r.findByRole("button", { name: /Peter Pan/ }));
+  const chapter = libraryEntries
+    .find(({ id }) => id === Book.EN_PETER_PAN.id)!
+    .chapters.at(-1)!;
+  const position = {
+    book: Book.EN_PETER_PAN,
+    paragraphIndex: chapter.paragraphIndex,
+    wordIndex: 75,
+    wordList: Array<string>(100).fill("word"),
+  };
+  const select = await r.findByRole("combobox", { name: "Jump to chapter…" });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    bookmarks.save(position);
+    await userEvent.selectOptions(select, chapter.id);
+    await waitFor(() => equal(r.getByRole("status").textContent, "1224"));
+    equal(bookmarks.restore(position), 0);
+    equal((select as HTMLSelectElement).value, "");
+  }
+  equal(
+    r.getByRole("link", { name: "Choose another text" }).getAttribute("href"),
+    "#/books/pick/fiction",
+  );
 });
 
 test("switching the language changes shell texts and applies the setup", async () => {

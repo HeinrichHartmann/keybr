@@ -8,11 +8,9 @@ language quick switch). No upstream file is edited, see `docs/fork.md`.
 
 ## Language setups
 
-The sidebar opens guided lessons, common words, or books directly. Books
-shows titles in the current typing language. Pick a title to start; use
-**Select a different book** above the trainer to return to the list. The
-browser remembers the selection for each language and the next lesson for
-each book. An unfinished lesson is offered again on return.
+The sidebar opens guided lessons, common words, or the Library (see below).
+The browser remembers the selection for each language and the next lesson for
+each text. An unfinished lesson is offered again on return.
 
 The language selector in the navigation switches a whole setup at once: UI
 language, typing language, keyboard layout and book (also for the typing
@@ -20,6 +18,29 @@ test). The setups (English, German) are listed in `lib/language-setups.ts`;
 add an entry there to offer another language. On a first visit the setup
 matching the browser language is applied. The settings dialog stays available
 for fine-grained changes and is independent of the selector.
+
+## Library
+
+The Library (German: Bibliothek) is the sidebar entry for texts, organized in
+collections. `docs/fork.md` tracks the fork's implementation.
+
+- The overview lists the texts of the current typing language, with direct
+  previews of the texts in each collection.
+- Collections are nested and virtual. They come from the `collection` field of
+  each text, not from the file layout. Move through them with the breadcrumbs;
+  every level has its own route, `#/books/pick/<path>`, for example
+  `#/books/pick/poetry/goethe`.
+- A search field finds texts of the current language by title, author, edition
+  or collection, across the whole library.
+- Picking a text starts practice at once. A chapter selector jumps within texts
+  that have chapters, starting the selected chapter from the beginning.
+- Resume: the last text and position of each language are remembered, and an
+  unfinished lesson is offered again.
+
+Collections in use: `fiction`, `poetry/goethe`, `songs/christmas`,
+`bible/new-testament` and `wisdom`. Existing text IDs (for example
+`de-weihnachtslieder` or `en-matthew`) stay unchanged, so saved bookmarks keep
+working. The legacy IDs of the song and Goethe anthologies still resolve.
 
 ## Fonts
 
@@ -32,13 +53,37 @@ agreement can be withdrawn in the same menu. `check-runtime` fails if the
 app contacts another origin, which covers this. Google fonts are offered for
 Latin typing languages only.
 
-## Books
+## Texts
 
-The books "Weihnachtslieder" (public-domain German Christmas songs) and
-"Gedichte" by Goethe are built from the text files in `songbook/` and
-`goethe/`, one file per chapter, see `songbook/README.md`. After editing a text
-run `npm run build-books -w @keybr/static-site` and commit the generated data
-files; `npm run check-books` verifies they are up to date.
+The library texts are in `texts/`, a flat directory with one Markdown file per
+text. The folder layout does not matter; the `collection` field places a text.
+Each file starts with YAML front matter:
+
+```yaml
+---
+id: de-example
+title: Title of the text
+language: de
+author: Name of the author (years)
+edition: optional, the edition or version used
+collection: poetry/goethe
+source: where the text was taken from
+---
+```
+
+A text with chapters has one `#` heading per chapter. A standalone song or poem
+has one `#` heading with its title, followed by its stanzas.
+
+After editing a text run `npm run build-books -w @keybr/static-site`, which
+generates the content and catalog, and commit the generated files.
+`npm run check-books -w @keybr/static-site` verifies that they are up to date.
+
+Only public-domain texts are bundled (authors who died more than 70 years ago).
+The `source` field is the record of where each text comes from and why it may
+be bundled; keep it accurate. A text that is still under copyright, for example
+a song whose author died less than 70 years ago, must not be added without
+permission of the rights holder. This repository and the deployed site are
+public.
 
 ## Build
 

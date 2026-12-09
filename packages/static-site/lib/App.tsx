@@ -15,6 +15,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { type BuildInfo } from "./build-info.ts";
 import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
+import { LibraryBrowser } from "./LibraryBrowser.tsx";
 import {
   applyLocaleAttributes,
   availableLocales,
@@ -24,7 +25,7 @@ import {
 } from "./locale.ts";
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
-import { BookPicker, PracticeContent } from "./PracticeContent.tsx";
+import { PracticeContent } from "./PracticeContent.tsx";
 import { Template } from "./Template.tsx";
 import { Title } from "./Title.tsx";
 import { IntlLoader } from "./upstream/IntlLoader.tsx";
@@ -125,8 +126,8 @@ function PageRoutes({
         <Route path="/words" element={practice(LessonType.WORDLIST)} />
         <Route path="/books" element={practice(LessonType.BOOKS)} />
         <Route
-          path="/books/pick"
-          element={route(Pages.practice, <BookPicker />)}
+          path="/books/pick/*"
+          element={route(Pages.practice, <LibraryBrowser />)}
         />
         <Route
           path={Pages.profile.path}

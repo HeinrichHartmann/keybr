@@ -34,17 +34,20 @@ upstream files.
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
-- `packages/static-site/songbook/` and `packages/static-site/goethe/` (plain
-  text files, one per song or poem), with `scripts/build-books.js` and
-  `scripts/build-book-covers.js` (and a test): the sources of two books in the
-  book picker, "Weihnachtslieder" (public-domain German Christmas songs) and
-  "Gedichte" by Goethe, in modern spelling, one chapter per song or poem. The
-  build script generates `packages/keybr-content-books/lib/data/de-weihnachtslieder.json`
-  and `de-goethe-gedichte.json`; the cover images
-  `packages/keybr-content/assets/cover-image-de-*.jpg` are original
-  illustrations rendered by the cover script. All generated files are
-  committed. Only public-domain texts are bundled, see
-  `packages/static-site/songbook/README.md`.
+- `packages/static-site/texts/`: the flat source of the library texts, one
+  Markdown file per text with YAML front matter (`id`, `title`, `language`,
+  `author`, optional `edition`, `collection`, `source`). The `collection` field
+  is a logical path such as `songs/christmas`; the file layout does not
+  define collections. See `packages/static-site/README.md`.
+  `scripts/build-books.js` generates the content and catalog from it, and
+  `scripts/build-book-covers.js` (with a test) renders the cover images
+  `packages/keybr-content/assets/cover-image-de-*.jpg`, which are original
+  illustrations. The generated files are committed. The former books
+  "Weihnachtslieder" and "Gedichte" by Goethe (public-domain German texts, in
+  modern spelling) are now the collections `songs/christmas` and
+  `poetry/goethe`. Their legacy IDs still resolve. The legacy text directories
+  `packages/static-site/songbook/` and `goethe/` are superseded by `texts/`;
+  their sources are recorded in the `source` fields.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
 
@@ -91,13 +94,16 @@ instead of copying it, so a change there applies to the static app too.
   file). Upstream's `lesson.length` setting is no longer used.
 
 - `packages/keybr-content/lib/books/book.ts` and
-  `packages/keybr-content-books/lib/load.ts`: one `Book.DE_WEIHNACHTSLIEDER`
-  and one `Book.DE_GOETHE_GEDICHTE` entry (also in `Book.ALL`, plus the cover
-  imports) and one `case` each that loads the data. Upstream's `Book` is a closed enum with a fixed loader `switch`,
-  so a new book cannot be added without these lines. New files in the same
-  packages: the data files, the cover images and the tests
-  `lib/de-weihnachtslieder.test.ts` and `lib/de-goethe-gedichte.test.ts`. On a merge conflict, keep both sides'
-  entries.
+  `packages/keybr-content-books/lib/load.ts`: metadata, covers and dynamic
+  loaders now come from the generated library catalog. Existing `Book`
+  constants remain compatible; new texts are added to `Book.ALL` automatically.
+  The old Goethe and Christmas anthology IDs load their standalone members
+  in the original order. On a merge, add any new upstream texts to `texts/`
+  and regenerate the catalog and loaders.
+- `packages/keybr-lesson/lib/settings.ts`: the book paragraph index no longer
+  has a fixed 1,000-paragraph ceiling, allowing the library's chapter action
+  to reach the final chapters of long books. `BooksLesson` bounds the index
+  against the actual content length.
 - `eslint.config.js`: one block appended at the end that turns off five
   React Compiler rules of `eslint-plugin-react-hooks` 7.x
   (`immutability`, `preserve-manual-memoization`, `refs`,
@@ -128,7 +134,7 @@ instead of copying it, so a change there applies to the static app too.
   (F. Max Müller's translation, Sacred Books of the East, public domain) comes
   from Project Gutenberg ebook #2017 through
   `packages/static-site/scripts/book-dhammapada.mjs`, which documents how the
-  JSON was made. Books appear in the sidebar's Books picker by language.
+  JSON was made. Books appear in the sidebar's Library, filtered by language.
   Eight more public-domain English books were added the same way (one
   original cover each, `cover-image-en-<id>.jpg`, drawn as SVG; one
   `Book.EN_*` entry, one `Book.ALL` item, one cover import and one loader
@@ -218,7 +224,9 @@ Upstream stores anonymous settings under the generic localStorage key
 and another site, on the same origin share this data. This is acceptable for a
 family deployment on an otherwise static site. The language choice is
 stored under `static-site.locale`; the setup's typing settings are stored in the
-regular `settings` entry.
+regular `settings` entry. Library selections and saved positions use
+`static-site.library.*` keys (positions are keyed by text ID and paragraph), so
+the names must stay stable for resume and bookmarks to keep working.
 
 ## Deployment policy before branding
 

@@ -220,7 +220,7 @@ async function run({ mapData }) {
       await step(
         "books: resume the next lesson after switching books",
         async () => {
-          await clickNav("#/books");
+          await clickNav("#/books/pick");
           const pick = async (author) => {
             const button = `[...document.querySelectorAll("main button")].find(b => b.textContent.includes(${JSON.stringify(author)}))`;
             await waitFor(author, `!!${button}`);

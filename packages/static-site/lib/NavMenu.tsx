@@ -9,7 +9,7 @@ import {
 import { clsx } from "clsx";
 import { type ReactNode } from "react";
 import { useIntl } from "react-intl";
-import { NavLink } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import {
   type BuildInfo,
   buildInfo as defaultBuildInfo,
@@ -41,7 +41,7 @@ export function NavMenu({
       </MenuItem>
       <MenuItem>
         <RailLink
-          to="/books"
+          to="/books/pick"
           label={strings.books}
           icon={mdiBookOpenPageVariantOutline}
         />
@@ -106,9 +106,16 @@ function RailLink({
   title?: string;
   icon: string;
 }) {
+  const { pathname } = useLocation();
   return (
     <NavLink
-      className={({ isActive }) => clsx(extra.link, isActive && extra.active)}
+      className={({ isActive }) =>
+        clsx(
+          extra.link,
+          (isActive || (to === "/books/pick" && pathname === "/books")) &&
+            extra.active,
+        )
+      }
       to={to}
       title={title}
     >

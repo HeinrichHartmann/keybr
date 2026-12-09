@@ -6,58 +6,47 @@
   min-block-size: 100dvb;
 }
 
-.library,
-.reading {
-  box-sizing: border-box;
-  max-inline-size: 65rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vi, 4rem);
-  padding-block-start: 2rem;
-}
-
 .reading {
   display: flex;
   flex-shrink: 0;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   align-items: baseline;
+  box-sizing: border-box;
   inline-size: 100%;
+  max-inline-size: 65rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vi, 4rem);
+  padding-block-start: 2rem;
 }
 
-.list {
-  display: grid;
-  gap: 0.75rem;
-  list-style: none;
-  max-inline-size: 40rem;
-  padding: 0;
-}
-
-.book {
+.crumbs {
   display: flex;
-  gap: 1rem;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   inline-size: 100%;
-  padding: 0.75rem;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.crumbs > span {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.chapter {
+  max-inline-size: 16rem;
   border: var(--separator-border);
-  border-radius: 0.75rem;
-  color: var(--text-color);
-  background: var(--studio-surface, var(--primary-l1));
+  border-radius: 0.375rem;
+  color: inherit;
+  background: var(--background-color);
   font: inherit;
-  text-align: start;
-  cursor: pointer;
 }
 
-.book:hover {
-  border-color: currentcolor;
-}
-
-.book img {
-  object-fit: cover;
-  inline-size: 3rem;
-  block-size: 4rem;
-}
-
-.book small {
-  display: block;
-  margin-block-start: 0.25rem;
+.change {
+  margin-inline-start: auto;
 }

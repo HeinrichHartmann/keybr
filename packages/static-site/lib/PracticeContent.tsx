@@ -1,46 +1,14 @@
-import { Book } from "@keybr/content";
 import { KeyboardOptions } from "@keybr/keyboard";
 import { lessonProps, LessonType } from "@keybr/lesson";
 import { SettingsContext, useSettings } from "@keybr/settings";
 import { type ReactNode, useMemo } from "react";
 import { useIntl } from "react-intl";
 import { Link, Navigate, useNavigate } from "react-router";
+import { bookmarks } from "./bookmarks.ts";
+import { collectionPath, findEntry } from "./collections.ts";
 import { openBook, selectBook, selectedBook } from "./library.ts";
 import * as styles from "./PracticeContent.module.less";
 import { getShellStrings } from "./strings.ts";
-
-export function BookPicker() {
-  const { settings, updateSettings } = useSettings();
-  const { language } = KeyboardOptions.from(settings);
-  const books = Book.ALL.filter((book) => book.language === language);
-  const strings = getShellStrings(useIntl().locale);
-  const navigate = useNavigate();
-  return (
-    <section className={styles.library}>
-      <h1>{strings.books}</h1>
-      {books.length === 0 && <p>{strings.emptyLibrary}</p>}
-      <ul className={styles.list}>
-        {books.map((book) => (
-          <li key={book.id}>
-            <button
-              className={styles.book}
-              onClick={() => {
-                updateSettings(selectBook(settings, book));
-                navigate("/books", { replace: true });
-              }}
-            >
-              <img alt="" src={book.coverImage} />
-              <span>
-                <strong>{book.title}</strong>
-                <small>{book.author}</small>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 export function PracticeContent({
   mode,
@@ -53,7 +21,6 @@ export function PracticeContent({
   const { language } = KeyboardOptions.from(settings);
   const book = selectedBook(settings, language);
   const navigate = useNavigate();
-  const strings = getShellStrings(useIntl().locale);
   const active = mode ?? settings.get(lessonProps.type);
   const scoped = useMemo(() => {
     const next =
@@ -90,14 +57,78 @@ export function PracticeContent({
       }}
     >
       <div className={styles.practice}>
-        {active === LessonType.BOOKS && (
-          <div className={styles.reading}>
-            <strong>{scoped.get(lessonProps.books.book).title}</strong>
-            <Link to="/books/pick">{strings.changeBook}</Link>
-          </div>
+        {active === LessonType.BOOKS && book && (
+          <ReadingHeader
+            book={book}
+            onChapter={(paragraphIndex) => {
+              bookmarks.reset(book, paragraphIndex);
+              updateSettings(
+                scoped.set(lessonProps.books.paragraphIndex, paragraphIndex),
+              );
+            }}
+          />
         )}
         {children}
       </div>
     </SettingsContext.Provider>
+  );
+}
+
+function ReadingHeader({
+  book,
+  onChapter,
+}: {
+  readonly book: { readonly id: string; readonly title: string };
+  readonly onChapter: (paragraphIndex: number) => void;
+}) {
+  const { locale } = useIntl();
+  const strings = getShellStrings(locale);
+  const entry = findEntry(book.id);
+  const chapters = entry?.chapters ?? [];
+  return (
+    <div className={styles.reading}>
+      <nav className={styles.crumbs} aria-label={strings.libraryLocation}>
+        <Link to="/books/pick">{strings.books}</Link>
+        {collectionPath(entry?.collection ?? "", locale).map(
+          ({ id, title }) => (
+            <span key={id}>
+              <span aria-hidden="true">/</span>
+              <Link to={`/books/pick/${id}`}>{title}</Link>
+            </span>
+          ),
+        )}
+      </nav>
+      <strong>{book.title}</strong>
+      {chapters.length > 1 && (
+        <select
+          className={styles.chapter}
+          aria-label={strings.chapter}
+          value=""
+          onChange={(event) => {
+            const chapter = chapters.find(
+              ({ id }) => id === event.currentTarget.value,
+            );
+            if (chapter != null) {
+              onChapter(chapter.paragraphIndex);
+            }
+          }}
+        >
+          <option value="" disabled={true}>
+            {strings.chapter}
+          </option>
+          {chapters.map(({ id, title }) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </select>
+      )}
+      <Link
+        className={styles.change}
+        to={entry != null ? `/books/pick/${entry.collection}` : "/books/pick"}
+      >
+        {strings.changeBook}
+      </Link>
+    </div>
   );
 }

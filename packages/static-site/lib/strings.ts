@@ -10,6 +10,16 @@ export type ShellStrings = {
   readonly words: string;
   readonly changeBook: string;
   readonly emptyLibrary: string;
+  readonly libraryIntro: string;
+  readonly libraryLocation: string;
+  readonly allTexts: string;
+  readonly searchLibrary: string;
+  readonly searchResults: string;
+  readonly noSearchResults: string;
+  readonly continueReading: string;
+  readonly resume: string;
+  readonly seeAll: string;
+  readonly chapter: string;
   readonly sourceCode: string;
   readonly modification: string;
   readonly language: string;
@@ -18,10 +28,21 @@ export type ShellStrings = {
 
 const en: ShellStrings = {
   guided: "Guided lessons",
-  books: "Books",
+  books: "Library",
   words: "Common words",
-  changeBook: "Select a different book",
-  emptyLibrary: "No books are available for this typing language.",
+  changeBook: "Choose another text",
+  emptyLibrary: "No texts are available here for this typing language.",
+  libraryIntro: "Books, poems and songs. Choose a text and start typing.",
+  libraryLocation: "Library location",
+  allTexts: "All texts",
+  searchLibrary: "Search the library by title, author or collection…",
+  searchResults: "Search results",
+  noSearchResults:
+    "No matching texts. Try another title, author or collection.",
+  continueReading: "Continue reading",
+  resume: "Resume",
+  seeAll: "See all",
+  chapter: "Jump to chapter…",
   sourceCode: "Source code",
   modification: "Modified version of keybr.com · AGPL-3.0",
   language: "Language",
@@ -30,10 +51,21 @@ const en: ShellStrings = {
 
 const de: ShellStrings = {
   guided: "Geführte Lektionen",
-  books: "Bücher",
+  books: "Bibliothek",
   words: "Häufige Wörter",
-  changeBook: "Anderes Buch auswählen",
-  emptyLibrary: "Für diese Schreibsprache sind keine Bücher verfügbar.",
+  changeBook: "Anderen Text auswählen",
+  emptyLibrary: "Hier sind keine Texte für diese Schreibsprache verfügbar.",
+  libraryIntro: "Bücher, Gedichte und Lieder. Text auswählen und losschreiben.",
+  libraryLocation: "Bibliothekspfad",
+  allTexts: "Alle Texte",
+  searchLibrary: "Bibliothek nach Titel, Autor oder Sammlung durchsuchen…",
+  searchResults: "Suchergebnisse",
+  noSearchResults:
+    "Keine passenden Texte. Versuche einen anderen Titel, Autor oder eine Sammlung.",
+  continueReading: "Weiterlesen",
+  resume: "Fortsetzen",
+  seeAll: "Alle anzeigen",
+  chapter: "Zu Kapitel springen…",
   sourceCode: "Quellcode",
   modification: "Geänderte Version von keybr.com · AGPL-3.0",
   language: "Sprache",
