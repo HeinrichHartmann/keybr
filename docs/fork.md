@@ -129,6 +129,29 @@ instead of copying it, so a change there applies to the static app too.
   from Project Gutenberg ebook #2017 through
   `packages/static-site/scripts/book-dhammapada.mjs`, which documents how the
   JSON was made. Books appear in the sidebar's Books picker by language.
+  Eight more public-domain English books were added the same way (one
+  original cover each, `cover-image-en-<id>.jpg`, drawn as SVG; one
+  `Book.EN_*` entry, one `Book.ALL` item, one cover import and one loader
+  `case` each in the same two files, so those have more entries now; on a merge conflict keep all entries). Their data files come
+  from Project Gutenberg through the single script
+  `packages/static-site/scripts/books-gutenberg.mjs` (usage and cleaning rules
+  in its header comment; it fails if a chapter count or size changes):
+  The Wonderful Wizard of Oz (#55, L. Frank Baum), Peter Pan (#16, J. M.
+  Barrie), The Wind in the Willows (#289, Kenneth Grahame), Through the
+  Looking-Glass (#12, Lewis Carroll), Treasure Island (#120, R. L. Stevenson),
+  The Gospel of Buddha (#35895, Paul Carus), Tao Te Ching (#216, translated
+  by James Legge) and Meditations (#2680, Marcus Aurelius; the translation of
+  that ebook is Meric Casaubon's of 1634, not George Long's). The ids are
+  `en-wizard-of-oz`, `en-peter-pan`, `en-wind-in-the-willows`,
+  `en-looking-glass`, `en-treasure-island`, `en-gospel-of-buddha`,
+  `en-tao-te-ching` and `en-meditations`.
+  The four gospels (Matthew, Mark, Luke, John) were added in English (World
+  English Bible) and German (Luther Bible 1912), both public domain, from
+  eBible.org USFM files through `packages/static-site/scripts/books-bible.mjs`
+  (ids `en-matthew` ... `de-john`; German paragraphs are split at verse
+  boundaries because the source has no paragraph markers). Their covers come
+  from `packages/static-site/scripts/cover-gospels.mjs` (original drawings,
+  macOS: needs Chrome and `sips`).
 
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
