@@ -15,6 +15,9 @@ import {
   buildInfo as defaultBuildInfo,
   sourceUrl,
 } from "./build-info.ts";
+import { KeyboardOptions } from "@keybr/keyboard";
+import { type Settings, useSettings } from "@keybr/settings";
+import { languageSetups } from "./language-setups.ts";
 import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
@@ -139,11 +142,20 @@ function Footer({ buildInfo }: { readonly buildInfo: BuildInfo }) {
   );
 }
 
+/** The dropdown choice: the setup of the typing language, else the UI locale. */
+function currentSetupId(settings: Settings, locale: string): string {
+  const { language } = KeyboardOptions.from(settings);
+  return (
+    languageSetups.find((setup) => setup.language === language)?.id ?? locale
+  );
+}
+
 function LanguageSelector() {
   const { locale } = usePageData();
   const { available } = useLocaleControl();
   const switchLanguage = useSwitchLanguage();
   const { formatLocalLanguageName } = useIntlDisplayNames();
+  const { settings } = useSettings();
   if (available.length < 2) {
     return null;
   }
@@ -154,7 +166,7 @@ function LanguageSelector() {
       <select
         className={extra.select}
         aria-label={label}
-        value={locale}
+        value={currentSetupId(settings, locale)}
         onChange={(event) => {
           switchLanguage(event.currentTarget.value);
         }}

@@ -10,7 +10,7 @@ import { useLocaleControl } from "./LocaleContext.tsx";
  * Returns a function that switches to a language setup: the UI language,
  * the typing language, the layout and the books, in one step.
  */
-export function useSwitchLanguage(): (id: LocaleId) => void {
+export function useSwitchLanguage(): (id: string) => void {
   const { settings, updateSettings } = useSettings();
   const { setLocale } = useLocaleControl();
   return useCallback(
@@ -19,7 +19,7 @@ export function useSwitchLanguage(): (id: LocaleId) => void {
       if (setup != null) {
         updateSettings(applySetup(settings, setup));
       }
-      setLocale(id);
+      setLocale(setup?.locale ?? id);
     },
     [settings, updateSettings, setLocale],
   );

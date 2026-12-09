@@ -18,9 +18,9 @@ const de = findSetup("de")!;
 const en = findSetup("en")!;
 
 test("setups are complete and consistent", () => {
-  equal(languageSetups.length, 2);
+  equal(languageSetups.length, 3);
   for (const setup of languageSetups) {
-    isTrue(allLocales.includes(setup.id));
+    isTrue(allLocales.includes(setup.locale ?? setup.id));
     isTrue(Layout.selectableLayouts(setup.language).includes(setup.layout));
     if (setup.book != null) {
       equal(setup.book.language, setup.language);

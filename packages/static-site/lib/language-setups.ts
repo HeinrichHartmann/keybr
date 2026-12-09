@@ -9,8 +9,10 @@ import { openBook, selectedBook } from "./library.ts";
  * See openspec change `unify-language-selector`.
  */
 export type LanguageSetup = {
-  /** The UI locale, also the stored choice. */
-  readonly id: LocaleId;
+  /** The id of the choice in the language dropdown. */
+  readonly id: string;
+  /** The UI locale to switch to, when it differs from the id (Latin has no UI translation). */
+  readonly locale?: LocaleId;
   /** The typing language. */
   readonly language: Language;
   /** The keyboard layout. */
@@ -32,9 +34,17 @@ export const languageSetups: readonly LanguageSetup[] = [
     layout: Layout.DE_DE,
     book: Book.DE_ALICE_WONDERLAND,
   },
+  {
+    id: "la",
+    locale: "en",
+    language: Language.LA,
+    layout: Layout.EN_US,
+    book:
+      Book.ALL.find((book) => book.id === "la-caesar-de-bello-gallico") ?? null,
+  },
 ];
 
-export function findSetup(id: LocaleId): LanguageSetup | null {
+export function findSetup(id: string): LanguageSetup | null {
   return languageSetups.find((setup) => setup.id === id) ?? null;
 }
 

@@ -18,7 +18,7 @@ import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
 import { LibraryBrowser } from "./LibraryBrowser.tsx";
 import {
   applyLocaleAttributes,
-  availableLocales,
+  setupIds,
   createPageData,
   initialLocale,
   storeLocale,
@@ -47,7 +47,7 @@ export function App({
   const [stablePageData] = useState<PageData>(() => createPageData(locale));
   const control = useMemo(
     () => ({
-      available: availableLocales,
+      available: setupIds,
       setLocale: (id: string) => {
         storeLocale(safeLocalStorage(), id);
         setLocale(id);

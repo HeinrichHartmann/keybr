@@ -13,8 +13,13 @@ export const localeStorageKey = "static-site.locale";
 type ReadableStorage = Pick<Storage, "getItem">;
 type WritableStorage = Pick<Storage, "setItem">;
 
-/** The UI languages offered by the build: the ids of the language setups. */
-export const availableLocales: readonly LocaleId[] = languageSetups.map(
+/** The UI languages offered by the build: those of the language setups. */
+export const availableLocales: readonly LocaleId[] = [
+  ...new Set(languageSetups.map((setup) => setup.locale ?? setup.id)),
+];
+
+/** The choices of the language dropdown: the ids of the language setups. */
+export const setupIds: readonly string[] = languageSetups.map(
   (setup) => setup.id,
 );
 
