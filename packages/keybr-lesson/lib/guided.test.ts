@@ -157,16 +157,7 @@ describe("generate text from a broken phonetic model", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ? " +
-        "? ? ? ? ? ? ? ? ? ?",
+      "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
     );
   });
 
@@ -177,16 +168,7 @@ describe("generate text from a broken phonetic model", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x " +
-        "x x x x x x x x x x",
+      "x x x x x x x x x x x x x x x x x x x x",
     );
   });
 });
@@ -200,18 +182,7 @@ test("generate text with pseudo words", () => {
 
   equal(
     lesson.generate(lessonKeys, model.rng),
-    "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno due tre " +
-      "uno",
+    "uno due tre uno due tre uno due tre uno due tre uno due tre uno due tre uno due",
   );
 });
 

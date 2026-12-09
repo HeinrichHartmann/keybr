@@ -1,40 +1,59 @@
-import { lessonProps } from "@keybr/lesson";
+import { wordsPerLessonProp } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
-import { Description, Explainer, Field, FieldList, Range } from "@keybr/widget";
+import {
+  Description,
+  Explainer,
+  Field,
+  FieldList,
+  Range,
+  Value,
+} from "@keybr/widget";
 import { type ReactNode } from "react";
-import { FormattedMessage } from "react-intl";
+import { useIntl } from "react-intl";
+
+// Fork change (not in upstream): "Add words to lessons" (extra characters)
+// became "Words per lesson" (a number of words). The texts are kept here
+// instead of upstream's translation files. See docs/fork.md.
+const strings = {
+  en: {
+    label: "Words per lesson:",
+    description: "The number of words in each lesson.",
+  },
+  de: {
+    label: "Wörter pro Lektion:",
+    description: "Die Anzahl der Wörter in jeder Lektion.",
+  },
+} as const;
 
 export function LessonLengthProp(): ReactNode {
   const { settings, updateSettings } = useSettings();
+  const { locale } = useIntl();
+  const { label, description } = locale.startsWith("de")
+    ? strings.de
+    : strings.en;
+  const { min, max } = wordsPerLessonProp;
   return (
     <>
       <FieldList>
-        <Field>
-          <FormattedMessage
-            id="t_Add_words_to_lessons:"
-            defaultMessage="Add words to lessons:"
-          />
-        </Field>
+        <Field>{label}</Field>
         <Field>
           <Range
             size={16}
-            min={1}
-            max={100}
+            min={min}
+            max={max}
             step={1}
-            value={Math.round(settings.get(lessonProps.length) * 100)}
+            value={settings.get(wordsPerLessonProp)}
             onChange={(value) => {
-              updateSettings(settings.set(lessonProps.length, value / 100));
+              updateSettings(settings.set(wordsPerLessonProp, value));
             }}
           />
         </Field>
+        <Field>
+          <Value value={settings.get(wordsPerLessonProp)} />
+        </Field>
       </FieldList>
       <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.lessonLength.description"
-            defaultMessage="Adjust the number of words in the lesson text. Making lessons longer can improve your learning."
-          />
-        </Description>
+        <Description>{description}</Description>
       </Explainer>
     </>
   );

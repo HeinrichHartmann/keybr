@@ -40,6 +40,16 @@ upstream files.
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)
 instead of copying it, so a change there applies to the static app too.
 
+- Words per lesson: `packages/keybr-lesson/lib/words-per-lesson.ts` (new,
+  setting `lesson.wordsPerLesson`, default 20, 1–100) and
+  `lib/text/fragment-words.test.ts` (new). Edited: `lib/index.ts` (one export),
+  `lib/text/fragment.ts` (the lesson length counts words instead of upstream's
+  `lesson.length` characters), the expected texts in `lib/customtext.test.ts`,
+  `lib/guided.test.ts` and `lib/wordlist.test.ts` (now 20 words), and
+  `packages/page-practice/lib/settings/lesson/LessonLengthProp.tsx` ("Words
+  per lesson" slider with the number shown; English and German texts in the
+  file). Upstream's `lesson.length` setting is no longer used.
+
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
 translation files are untouched.

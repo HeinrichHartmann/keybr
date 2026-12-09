@@ -156,8 +156,7 @@ describe("generate randomized text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "abc def ghi abc def ghi abc def ghi abc def ghi abc def ghi abc def " +
-        "ghi abc def ghi abc def ghi abc def ghi abc def ghi abc def ghi abc",
+      "abc def ghi abc def ghi abc def ghi abc def ghi abc def ghi abc def ghi abc def",
     );
   });
 
@@ -172,8 +171,7 @@ describe("generate randomized text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, " +
-        "Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc,",
+      "Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def, Ghi! Abc, Def,",
     );
   });
 });

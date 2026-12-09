@@ -140,16 +140,7 @@ test("generate text with empty settings", () => {
 
   equal(
     lesson.generate(lessonKeys, model.rng),
-    "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ? " +
-      "? ? ? ? ? ? ? ? ? ?",
+    "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?",
   );
 });
 
@@ -168,8 +159,7 @@ describe("generate text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "abc def abc def abc def abc def abc def abc def abc def abc def abc " +
-        "def abc def abc def abc def abc def abc def abc def abc def abc def",
+      "abc def abc def abc def abc def abc def abc def abc def abc def abc def abc def",
     );
   });
 
@@ -185,8 +175,7 @@ describe("generate text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 " +
-        "Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc!",
+      "Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def?",
     );
   });
 });
@@ -209,8 +198,7 @@ describe("generate randomized text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa " +
-        "bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc",
+      "abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa",
     );
   });
 
@@ -229,8 +217,7 @@ describe("generate randomized text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! " +
-        "AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb",
+      "Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA",
     );
   });
 });
