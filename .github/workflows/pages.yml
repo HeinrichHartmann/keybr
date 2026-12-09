@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+# Fork-only workflow (not in upstream). Publishes the static site to GitHub
+# Pages on every push to master. Currently a hello-world placeholder to debug
+# the Pages setup; it will be replaced by the static site build.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build hello world page
+        run: |
+          mkdir -p _site/assets
+          cat > _site/index.html <<EOF
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="robots" content="noindex">
+          <title>Hello World</title>
+          </head>
+          <body>
+          <h1>Hello World</h1>
+          <p>Commit ${GITHUB_SHA}</p>
+          </body>
+          </html>
+          EOF
+          # Probe file to check the content type GitHub Pages uses for *.data.
+          printf 'probe' > _site/assets/probe.data
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
