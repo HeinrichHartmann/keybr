@@ -297,3 +297,52 @@ directory to static web space with the documented content types (D12), on
 an unlisted URL until the branding follow-up (D14). Rollback: remove the
 files from the web space. Upstream's own build and server keep working
 throughout.
+
+## Implementation notes
+
+Deviations from the plan above, made during implementation:
+
+- **Root element (D5):** `index.html` has an empty `<body>`. The id of the root
+  element is a css-module generated name (`Root.selector`), only known inside
+  the bundle, so the entry creates the `<div>` with that id before rendering.
+- **Page data providers (D6/D7):** `PageDataContext` at the top holds the
+  runtime locale and anonymous user. `SettingsLoader`, `ResultLoader` and the
+  page content below it, however, receive a second, stable page data object
+  (created once with the initial locale), because both loaders memoize their
+  storage on the page data object and would otherwise reload settings and
+  results (remounting the typing page) on every UI language switch. Nothing
+  in the kept pages reads the locale from page data except `IntlLoader`, which
+  sits above and gets the live value. The shell (`Template`, `NavMenu`) reads
+  the live value.
+- **Page components:** the route table takes the page components as an
+  optional prop (`pages`, defaulting to lazily loaded wrappers), so render
+  tests can use stubs instead of the real practice and typing pages.
+- **Shell styling:** a small `lib/NavMenu.module.less` (footer, language
+  select) and `lib/Template.module.less` (two-column grid without ad areas)
+  were added next to the copied `upstream/NavMenu.module.less`. The
+  language selector is a native `<select>`.
+- **Page titles:** a copy-free `Title` component (same behavior as upstream's
+  `Title.tsx`) sets `document.title` from upstream's translated page titles.
+- **Source-state warning (task 4.3):** the "silent on a clean pushed commit"
+  half is verified by unit tests of the decision function with injected git
+  outputs (`scripts/source-state.test.js`), not by a real clean pushed commit,
+  since nothing may be committed during implementation. The warning for a
+  dirty tree and an unpushed commit was observed by running the script.
+- **Runtime check profile (D13):** Chrome uses a fixed profile directory
+  `<tmpdir>/keybr-static-site-check-profile` (no recursive delete is done; each
+  run uses a fresh random server port, hence a fresh origin and empty storage).
+  An extra script `check-runtime-negative` runs the S3-default negative test
+  (the check must fail with a content type problem), and the check also fails
+  on uncaught page exceptions.
+- **Test globs:** the package `test` script additionally runs
+  `scripts/**/*.test.js` (unit tests of the content-type mapping, request
+  classification and source-state decision).
+- **Dependencies:** `react`, `react-dom`, `react-intl`, `react-router` and
+  `@fastr/headers` are declared with the same version ranges as the root
+  `package.json`.
+- **Runtime check robustness (review fix):** `waitFor` in
+  `scripts/check-runtime.js` now retries evaluation errors until its deadline
+  (during navigation the document can briefly have no `body`), and the
+  navigation steps wait for their link before clicking. Before this fix the
+  check failed intermittently (1 of 3 runs in review); after it, 8 of 8 runs
+  passed.

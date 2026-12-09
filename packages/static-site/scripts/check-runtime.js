@@ -1,0 +1,367 @@
+// Runtime location check, design decision D13.2.
+//
+// Serves the build from a nested sub-path on a local static server, loads it
+// in headless Chrome, exercises the app, and fails on failed requests,
+// requests outside the sub-path, application server endpoints, websockets, or
+// wrongly typed model files.
+//
+// Usage:
+//   node scripts/check-runtime.js [--s3-default] [--expect-content-type-failure]
+//
+// --s3-default serves `*.data` as `binary/octet-stream` like S3 does by
+// default, instead of the documented `application/octet-stream`.
+// --expect-content-type-failure inverts the result: the check passes only if
+// it fails with a content type problem (the negative test).
+//
+// Environment: CHROME_PATH selects the Chrome executable.
+
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { launchChrome } from "./chrome.js";
+import { startServer } from "./static-server.js";
+
+const basePath = "/a/b/typing/";
+const buildDir = join(dirname(fileURLToPath(import.meta.url)), "..", "build");
+const stepTimeout = 20_000;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Classifies a request URL against the allowed origin and sub-path.
+ * Returns a problem description, or null if the request is fine.
+ */
+export function classifyRequest(url, origin) {
+  if (/^(data|blob|about):/.test(url)) {
+    return null;
+  }
+  const { origin: reqOrigin, pathname } = new URL(url);
+  if (pathname.startsWith("/_/") || pathname.includes("/_/")) {
+    return `application server endpoint requested: ${url}`;
+  }
+  if (reqOrigin !== origin) {
+    return `request to another origin: ${url}`;
+  }
+  if (!pathname.startsWith(basePath)) {
+    return `request outside ${basePath}: ${url}`;
+  }
+  return null;
+}
+
+async function run({ mapData }) {
+  const problems = [];
+  const exercised = [];
+  const requests = new Map();
+  const server = await startServer({ dir: buildDir, basePath, mapData });
+  const origin = `http://127.0.0.1:${server.port}`;
+  const baseUrl = `${origin}${basePath}`;
+  let chrome = null;
+  try {
+    chrome = await launchChrome();
+    const { send, on } = chrome;
+
+    on("Network.requestWillBeSent", ({ requestId, request }) => {
+      requests.set(requestId, { url: request.url });
+      const problem = classifyRequest(request.url, origin);
+      if (problem != null) {
+        problems.push(problem);
+      }
+    });
+    on("Network.responseReceived", ({ requestId, response }) => {
+      const url = response.url;
+      if (response.status >= 400) {
+        problems.push(`failed request (HTTP ${response.status}): ${url}`);
+      }
+      if (url.split(/[?#]/)[0].endsWith(".data")) {
+        const type = String(
+          response.headers["content-type"] ??
+            response.headers["Content-Type"] ??
+            "",
+        ).toLowerCase();
+        if (type !== "application/octet-stream") {
+          problems.push(
+            `content type problem: model file served as "${type}" instead of "application/octet-stream": ${url}`,
+          );
+        }
+      }
+      requests.set(requestId, { url });
+    });
+    on("Network.loadingFailed", ({ requestId, errorText, canceled }) => {
+      if (!canceled) {
+        const url = requests.get(requestId)?.url ?? requestId;
+        problems.push(`failed request (${errorText}): ${url}`);
+      }
+    });
+    on("Network.webSocketCreated", ({ url }) => {
+      problems.push(`websocket connection opened: ${url}`);
+    });
+    on("Runtime.exceptionThrown", ({ exceptionDetails }) => {
+      problems.push(
+        `uncaught exception: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`,
+      );
+    });
+
+    await send("Page.enable");
+    await send("Runtime.enable");
+    await send("Network.enable");
+
+    const evaluate = async (expression) => {
+      const result = await send("Runtime.evaluate", {
+        expression,
+        returnByValue: true,
+        awaitPromise: true,
+      });
+      if (result.exceptionDetails != null) {
+        throw new Error(
+          `evaluate failed: ${result.exceptionDetails.exception?.description ?? result.exceptionDetails.text}`,
+        );
+      }
+      return result.result.value;
+    };
+
+    const waitFor = async (what, expression) => {
+      const deadline = Date.now() + stepTimeout;
+      let lastError = null;
+      while (Date.now() < deadline) {
+        try {
+          if (await evaluate(expression)) {
+            return;
+          }
+          lastError = null;
+        } catch (err) {
+          // While a navigation or reload is in progress the document may be
+          // incomplete (e.g. no body yet), so evaluation errors are retried.
+          lastError = err;
+        }
+        await sleep(100);
+      }
+      throw new Error(
+        `timeout waiting for ${what}` +
+          (lastError != null ? ` (last error: ${lastError.message})` : ""),
+      );
+    };
+
+    // The lesson line contains private-use characters used as markers.
+    const lessonExpr = `(document.body.innerText.split("\\n").find((l) => /^[a-z \\uE000-\\uF8FF]{30,}$/.test(l)) ?? "").replace(/[^a-z ]/g, "")`;
+    const lessonLine = () => evaluate(lessonExpr);
+
+    const typeText = async (text) => {
+      for (const ch of text) {
+        const code = ch === " " ? "Space" : `Key${ch.toUpperCase()}`;
+        const vk = ch === " " ? 32 : ch.toUpperCase().charCodeAt(0);
+        await send("Input.dispatchKeyEvent", {
+          type: "keyDown",
+          key: ch,
+          text: ch,
+          unmodifiedText: ch,
+          code,
+          windowsVirtualKeyCode: vk,
+        });
+        await send("Input.dispatchKeyEvent", {
+          type: "keyUp",
+          key: ch,
+          code,
+          windowsVirtualKeyCode: vk,
+        });
+        await sleep(25);
+      }
+    };
+
+    const clickNav = (hash) =>
+      evaluate(
+        `(() => { const a = document.querySelector('nav a[href="${hash}"]'); if (a == null) return false; a.click(); return true; })()`,
+      );
+
+    const step = async (name, fn) => {
+      try {
+        await fn();
+        exercised.push(name);
+        return true;
+      } catch (err) {
+        problems.push(`step "${name}" failed: ${err.message}`);
+        return false;
+      }
+    };
+
+    const stepsOk = [];
+
+    stepsOk.push(
+      await step("practice: load and type a lesson", async () => {
+        await send("Page.navigate", { url: baseUrl });
+        await waitFor("practice lesson text", `${lessonExpr}.length >= 30`);
+        const line = await lessonLine();
+        await evaluate(`document.querySelector("textarea").focus()`);
+        await typeText(line);
+        await waitFor(
+          "lesson completion (new lesson text)",
+          `${lessonExpr} !== ${JSON.stringify(line)}`,
+        );
+        await sleep(500); // Let the result be stored.
+      }),
+    );
+
+    const titles = {};
+    for (const [name, hash] of [
+      ["help", "#/help"],
+      ["typing test", "#/typing-test"],
+      ["profile", "#/profile"],
+      ["layouts", "#/layouts"],
+    ]) {
+      stepsOk.push(
+        await step(`navigate: ${name}`, async () => {
+          await waitFor(
+            `navigation link ${hash}`,
+            `document.querySelector('nav a[href="${hash}"]') != null`,
+          );
+          const before = await evaluate("document.title");
+          if (!(await clickNav(hash))) {
+            throw new Error(`navigation link ${hash} not found`);
+          }
+          await waitFor(
+            `${name} page`,
+            `location.hash === "${hash}" && document.title !== ${JSON.stringify(before)}`,
+          );
+          titles[hash] = await evaluate("document.title");
+          const path = await evaluate("location.pathname + location.search");
+          if (path !== basePath) {
+            throw new Error(`URL path changed to ${path}`);
+          }
+        }),
+      );
+    }
+
+    stepsOk.push(
+      await step("reload: #/typing-test", async () => {
+        await send("Page.navigate", { url: `${baseUrl}#/typing-test` });
+        await waitFor("deep link hash", `location.hash === "#/typing-test"`);
+        await send("Page.reload");
+        await waitFor(
+          "typing test page after reload",
+          `location.hash === "#/typing-test" && document.title === ${JSON.stringify(titles["#/typing-test"])}`,
+        );
+      }),
+    );
+
+    const selectLanguage = (id) =>
+      evaluate(`(() => {
+        const select = document.querySelector("nav select");
+        if (select == null) return false;
+        const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        set.call(select, ${JSON.stringify(id)});
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      })()`);
+
+    stepsOk.push(
+      await step("language: switch to German", async () => {
+        if (!(await selectLanguage("de"))) {
+          throw new Error("language selector not found");
+        }
+        await waitFor(
+          "German UI",
+          `document.documentElement.lang === "de" && document.body.innerText.includes("Quellcode")`,
+        );
+        const path = await evaluate("location.pathname + location.search");
+        if (path !== basePath) {
+          throw new Error(`URL path changed to ${path}`);
+        }
+      }),
+    );
+
+    stepsOk.push(
+      await step("language: German is remembered after reload", async () => {
+        await send("Page.reload");
+        await waitFor(
+          "German UI after reload",
+          `document.documentElement.lang === "de" && document.body.innerText.includes("Quellcode")`,
+        );
+      }),
+    );
+
+    stepsOk.push(
+      await step("language: switch back to English", async () => {
+        if (!(await selectLanguage("en"))) {
+          throw new Error("language selector not found");
+        }
+        await waitFor(
+          "English UI",
+          `document.documentElement.lang === "en" && document.body.innerText.includes("Source code")`,
+        );
+      }),
+    );
+
+    stepsOk.push(
+      await step("reload after switching back", async () => {
+        await send("Page.reload");
+        await waitFor(
+          "English UI after reload",
+          `document.documentElement.lang === "en" && document.body.innerText.includes("Source code")`,
+        );
+        await sleep(300);
+      }),
+    );
+  } catch (err) {
+    problems.push(`environment or driver problem: ${err.message}`);
+  } finally {
+    await chrome?.close();
+    await server.close();
+  }
+  return {
+    problems: [...new Set(problems)],
+    exercised,
+    requestCount: requests.size,
+  };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const mapData = !args.includes("--s3-default");
+  const expectContentTypeFailure = args.includes(
+    "--expect-content-type-failure",
+  );
+  console.log(
+    `check-runtime: serving ${buildDir} at ${basePath} (*.data as ${mapData ? "application/octet-stream" : "binary/octet-stream, S3 default"})`,
+  );
+  const { problems, exercised, requestCount } = await run({ mapData });
+  console.log(`check-runtime: ${requestCount} requests observed`);
+  for (const name of exercised) {
+    console.log(`  exercised: ${name}`);
+  }
+  if (expectContentTypeFailure) {
+    const found = problems.filter((p) => p.startsWith("content type problem"));
+    if (found.length > 0) {
+      console.log(
+        `check-runtime: OK, failed as expected with ${found.length} content type problem(s), for example:`,
+      );
+      console.log(`  ${found[0]}`);
+      return 0;
+    }
+    console.error(
+      "check-runtime: FAILED, expected a content type problem but none was reported",
+    );
+    for (const problem of problems) {
+      console.error(`  ${problem}`);
+    }
+    return 1;
+  }
+  if (problems.length > 0) {
+    console.error(`check-runtime: FAILED (${problems.length} problem(s))`);
+    for (const problem of problems) {
+      console.error(`  ${problem}`);
+    }
+    return 1;
+  }
+  console.log("check-runtime: OK");
+  return 0;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().then(
+    (code) => {
+      process.exit(code);
+    },
+    (err) => {
+      console.error(err);
+      process.exit(1);
+    },
+  );
+}
