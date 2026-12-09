@@ -1,16 +1,15 @@
 .frame {
   display: flex;
+  flex: 1;
   flex-direction: column;
   box-sizing: border-box;
-  min-block-size: 100dvb;
-  margin-block: 0;
-  padding-block-start: 2rem;
-}
-
-.screen {
+  inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 65rem;
+  min-block-size: var(--practice-min-block-size, 100dvb);
+  margin-block: 0;
   padding-inline: clamp(1rem, 4vi, 4rem);
+  padding-block-start: 2rem;
 }
 
 .header {
@@ -19,7 +18,6 @@
   gap: 0.75rem;
   align-items: center;
   justify-content: space-between;
-  margin-block-end: 1.25rem;
 }
 
 .header h1 {
@@ -38,27 +36,33 @@
 }
 
 .lesson {
-  padding: clamp(1.5rem, 3.5vi, 3rem);
-  border: var(--separator-border);
-  border-radius: 1.25rem;
-  background: var(--studio-surface, var(--primary-l1));
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+.text {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 52rem;
 }
 
 .keyboard {
-  margin-block: 2rem;
+  flex-shrink: 0;
+  margin-block-end: 1.5rem;
   text-align: center;
 }
 
 .keyboard svg {
   max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 16rem;
 }
 
 .details {
-  position: sticky;
-  inset-block-end: 0;
-  z-index: 1;
-  max-block-size: 40dvb;
-  margin-block-start: auto;
+  flex-shrink: 0;
   padding-block-end: 1rem;
   border-block-start: var(--separator-border);
   overflow: auto;

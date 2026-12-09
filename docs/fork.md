@@ -58,9 +58,14 @@ upstream files.
   (imported back), plus a `handleHideKeyboard` handler and the hide button
   in the normal layout's keyboard container. On a merge conflict, keep
   upstream's version and re-apply the visibility controls and the normal
-  practice layout: heading and controls, typing surface, keyboard, then
-  indicators. Its layout styles live in `Studio.module.less`; the static
-  shell supplies the dark palette in `packages/static-site/lib/entry.less`.
+  practice layout: heading and controls, centered typing surface, keyboard
+  anchored above the bottom indicators. Text and keyboard have no `Zoomer`
+  wrapper: their positions and sizes are managed by the responsive layout.
+  All three views use the same flat, viewport-height layout; long lessons
+  scroll naturally. Its layout styles live in `Studio.module.less`; the
+  static shell supplies the dark palette in `packages/static-site/lib/entry.less`
+  and the available height (including the book heading) through
+  `PracticeContent.module.less`.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
 - `packages/page-practice/lib/practice/PracticeScreen.tsx` restores the book's

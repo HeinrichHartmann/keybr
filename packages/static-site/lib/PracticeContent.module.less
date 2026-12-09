@@ -1,3 +1,11 @@
+.practice {
+  --practice-min-block-size: 0;
+
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvb;
+}
+
 .library,
 .reading {
   box-sizing: border-box;
@@ -9,9 +17,11 @@
 
 .reading {
   display: flex;
+  flex-shrink: 0;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   align-items: baseline;
+  inline-size: 100%;
 }
 
 .list {

@@ -89,13 +89,15 @@ export function PracticeContent({
         },
       }}
     >
-      {active === LessonType.BOOKS && (
-        <div className={styles.reading}>
-          <strong>{scoped.get(lessonProps.books.book).title}</strong>
-          <Link to="/books/pick">{strings.changeBook}</Link>
-        </div>
-      )}
-      {children}
+      <div className={styles.practice}>
+        {active === LessonType.BOOKS && (
+          <div className={styles.reading}>
+            <strong>{scoped.get(lessonProps.books.book).title}</strong>
+            <Link to="/books/pick">{strings.changeBook}</Link>
+          </div>
+        )}
+        {children}
+      </div>
     </SettingsContext.Provider>
   );
 }
