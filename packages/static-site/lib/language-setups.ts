@@ -1,8 +1,8 @@
 import { Book } from "@keybr/content";
 import { type LocaleId } from "@keybr/intl";
 import { KeyboardOptions, Language, Layout } from "@keybr/keyboard";
-import { lessonProps } from "@keybr/lesson";
 import { itemProp, numberProp, type Settings } from "@keybr/settings";
+import { openBook, selectedBook } from "./library.ts";
 
 /**
  * A complete language setup: what a language means for practice.
@@ -70,11 +70,7 @@ export function applySetup(settings: Settings, setup: LanguageSetup): Settings {
   result = result.set(typingTestProps.language, setup.language);
   const { book } = setup;
   if (book != null) {
-    if (result.get(lessonProps.books.book) !== book) {
-      result = result
-        .set(lessonProps.books.book, book)
-        .set(lessonProps.books.paragraphIndex, 0);
-    }
+    result = openBook(result, selectedBook(result, setup.language) ?? book);
     if (result.get(typingTestProps.book) !== book) {
       result = result
         .set(typingTestProps.book, book)

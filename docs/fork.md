@@ -55,9 +55,16 @@ upstream files.
   the `prefs.practice.view` preference moved to `keyboard-visibility.tsx`
   (imported back), plus a `handleHideKeyboard` handler and the hide button
   in the normal layout's keyboard container. On a merge conflict, keep
-  upstream's version and re-apply these few lines.
+  upstream's version and re-apply the visibility controls and the normal
+  practice layout: heading and controls, typing surface, keyboard, then
+  indicators. Its layout styles live in `Studio.module.less`; the static
+  shell supplies the dark palette in `packages/static-site/lib/entry.less`.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
+- `packages/page-practice/lib/practice/PracticeScreen.tsx` restores the book's
+  word offset before generating a lesson and saves it on completion through
+  the optional `BookmarksContext` exported by `lib/index.ts`. The static
+  shell provides browser storage; other hosts do not use bookmarks.
 
 `packages/static-site/lib/entry.less` imports upstream's
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)
@@ -89,6 +96,18 @@ instead of copying it, so a change there applies to the static app too.
   `lint` step of `ci.yml` fail on every run since the fork was created. On a
   merge conflict, keep upstream's version and re-append the block if lint
   still fails; delete it once upstream's code passes the rules.
+
+- "Music" sound theme: new `packages/keybr-textinput-sounds/lib/synth.ts`
+  (Web Audio synthesizer, an orchestra by sound group: vowels brass,
+  fricatives strings, nasals clarinet, liquids flute, stops marimba, space
+  snare, all on one pentatonic scale) and `synth.test.ts`. Edited:
+  `lib/settings.ts` (one theme entry), `lib/player.ts` (the sound player takes
+  the typed character; the music theme plays its note instead of the click,
+  errors still play the blip), `package.json` (a `test` script), and one
+  argument at each call site, `page-practice/lib/practice/Controller.tsx` and
+  `page-typing-test/lib/components/TestScreen.tsx`. Off by default: choose it
+  in the typing settings (Play sounds on, Sound theme "Music"). A wrong key
+  plays the error blip, not a note.
 
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the

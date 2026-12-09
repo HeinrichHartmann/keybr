@@ -3,3 +3,42 @@
 // shell upstream, which the static app does not use. Import them from there
 // so they stay in sync with upstream.
 @import "../../keybr-pages-server/lib/Shell.module.less";
+
+.studio-dark() {
+  --background-color: #14191e;
+  --studio-surface: #1c232a;
+  --text-color: #d5dfe5;
+  --separator-color: #35414b;
+  --Name-color: #aebcc5;
+  --Value-color: #d5dfe5;
+  --Value--more__color: #85cbb7;
+  --Value--less__color: #de9493;
+  --textinput__color: #eef3f5;
+  --textinput--special__color: #71818b;
+  --textinput--hit__color: #8a9ba5;
+  --textinput--miss__color: #ff9f9a;
+  --textinput-cursor__background-color: #7ce3c6;
+  --KeyboardKey-pointer__color: #7ce3c6;
+  --Keyboard-frame__color: #252e36;
+  --KeyboardKey-button__color: #34404a;
+  --KeyboardKey-symbol__color: #dae4e8;
+  --pinky-zone-color: #344c45;
+  --ring-zone-color: #494b36;
+  --middle-zone-color: #564936;
+  --left-index-zone-color: #354952;
+  --right-index-zone-color: #51414d;
+  --thumb-zone-color: #564440;
+  --DailyGoal-bar__color: #73bba8;
+  --DailyGoal-frame__color: #46535b;
+  color-scheme: dark;
+}
+
+html[data-color="dark"] {
+  .studio-dark();
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-color="system"] {
+    .studio-dark();
+  }
+}

@@ -11,6 +11,7 @@ import {
 import { TextArea } from "@keybr/textinput-ui";
 import { type Focusable, Zoomer } from "@keybr/widget";
 import { createRef, PureComponent, type ReactNode } from "react";
+import { FormattedMessage } from "react-intl";
 import { Controls } from "./Controls.tsx";
 import { Indicators } from "./Indicators.tsx";
 import * as visibilityStyles from "./keyboard-visibility.module.less";
@@ -19,6 +20,7 @@ import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticeTour } from "./PracticeTour.tsx";
 import * as styles from "./Presenter.module.less";
 import { type LessonState } from "./state/index.ts";
+import * as studio from "./Studio.module.less";
 
 type Props = {
   readonly state: LessonState;
@@ -309,14 +311,19 @@ function NormalLayout({
   readonly tour: ReactNode;
 }) {
   return (
-    <Screen>
-      <Indicators state={state} />
-      <div id={names.textInput} className={styles.textInput_normal}>
+    <Screen className={`${studio.frame} ${studio.screen}`}>
+      <header className={studio.header}>
+        <h1>
+          <FormattedMessage id="t_Practice" defaultMessage="Practice" />
+        </h1>
+        <div className={studio.tools}>{controls}</div>
+      </header>
+      <div id={names.textInput} className={studio.lesson}>
         {textInput}
       </div>
       <div
         id={names.keyboard}
-        className={`${styles.keyboard} ${visibilityStyles.keyboardContainer}`}
+        className={`${studio.keyboard} ${visibilityStyles.keyboardContainer}`}
       >
         <HideKeyboardButton onClick={onHideKeyboard} />
         <Zoomer id="Keyboard/Normal">
@@ -329,7 +336,9 @@ function NormalLayout({
           />
         </Zoomer>
       </div>
-      {controls}
+      <div className={studio.details}>
+        <Indicators state={state} />
+      </div>
       {tour}
     </Screen>
   );
@@ -347,12 +356,14 @@ function CompactLayout({
   readonly textInput: ReactNode;
 }) {
   return (
-    <Screen>
-      <Indicators state={state} />
+    <Screen className={studio.frame}>
       <div id={names.textInput} className={styles.textInput_compact}>
         {textInput}
       </div>
       {controls}
+      <div className={studio.details}>
+        <Indicators state={state} />
+      </div>
     </Screen>
   );
 }

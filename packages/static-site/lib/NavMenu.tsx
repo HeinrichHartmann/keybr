@@ -1,6 +1,11 @@
 import { useIntlDisplayNames } from "@keybr/intl";
 import { type PageInfo, Pages, usePageData } from "@keybr/pages-shared";
 import { Icon } from "@keybr/widget";
+import {
+  mdiBookOpenPageVariantOutline,
+  mdiFormatListBulleted,
+  mdiKeyboardOutline,
+} from "@mdi/js";
 import { clsx } from "clsx";
 import { type ReactNode } from "react";
 import { useIntl } from "react-intl";
@@ -14,7 +19,6 @@ import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
 import { getShellStrings } from "./strings.ts";
-import * as styles from "./upstream/NavMenu.module.less";
 import { ThemeSwitcher } from "./upstream/ThemeSwitcher.tsx";
 
 export function NavMenu({
@@ -22,13 +26,32 @@ export function NavMenu({
 }: {
   readonly buildInfo?: BuildInfo;
 }) {
+  const strings = getShellStrings(usePageData().locale);
   return (
-    <div className={styles.root}>
+    <div className={extra.rail}>
       <MenuItem>
         <ThemeSwitcher />
       </MenuItem>
       <MenuItem>
-        <MenuItemLink page={Pages.practice} />
+        <RailLink
+          to="/guided"
+          label={strings.guided}
+          icon={mdiKeyboardOutline}
+        />
+      </MenuItem>
+      <MenuItem>
+        <RailLink
+          to="/books"
+          label={strings.books}
+          icon={mdiBookOpenPageVariantOutline}
+        />
+      </MenuItem>
+      <MenuItem>
+        <RailLink
+          to="/words"
+          label={strings.words}
+          icon={mdiFormatListBulleted}
+        />
       </MenuItem>
       <MenuItem>
         <MenuItemLink page={Pages.profile} />
@@ -50,7 +73,7 @@ export function NavMenu({
 }
 
 function MenuItem({ children }: { readonly children: ReactNode }) {
-  return <div className={styles.item}>{children}</div>;
+  return <div>{children}</div>;
 }
 
 function MenuItemLink({
@@ -63,15 +86,34 @@ function MenuItemLink({
 }) {
   const { formatMessage } = useIntl();
   return (
-    <NavLink
-      className={({ isActive }) =>
-        clsx(styles.link, isActive && styles.isActive)
-      }
+    <RailLink
       to={path}
+      label={formatMessage(label)}
       title={title && formatMessage(title)}
+      icon={icon ?? ""}
+    />
+  );
+}
+
+function RailLink({
+  to,
+  label,
+  title,
+  icon,
+}: {
+  to: string;
+  label: string;
+  title?: string;
+  icon: string;
+}) {
+  return (
+    <NavLink
+      className={({ isActive }) => clsx(extra.link, isActive && extra.active)}
+      to={to}
+      title={title}
     >
-      <Icon className={styles.icon} shape={icon ?? ""} />
-      <span className={styles.label}>{formatMessage(label)}</span>
+      <Icon className={extra.icon} shape={icon} />
+      <span>{label}</span>
     </NavLink>
   );
 }

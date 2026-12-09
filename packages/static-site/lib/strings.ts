@@ -5,6 +5,11 @@ import { type LocaleId } from "@keybr/intl";
  * messages, see design decision D8.
  */
 export type ShellStrings = {
+  readonly guided: string;
+  readonly books: string;
+  readonly words: string;
+  readonly changeBook: string;
+  readonly emptyLibrary: string;
   readonly sourceCode: string;
   readonly modification: string;
   readonly language: string;
@@ -12,6 +17,11 @@ export type ShellStrings = {
 };
 
 const en: ShellStrings = {
+  guided: "Guided lessons",
+  books: "Books",
+  words: "Common words",
+  changeBook: "Select a different book",
+  emptyLibrary: "No books are available for this typing language.",
   sourceCode: "Source code",
   modification: "Modified version of keybr.com · AGPL-3.0",
   language: "Language",
@@ -19,6 +29,11 @@ const en: ShellStrings = {
 };
 
 const de: ShellStrings = {
+  guided: "Geführte Lektionen",
+  books: "Bücher",
+  words: "Häufige Wörter",
+  changeBook: "Anderes Buch auswählen",
+  emptyLibrary: "Für diese Schreibsprache sind keine Bücher verfügbar.",
   sourceCode: "Quellcode",
   modification: "Geänderte Version von keybr.com · AGPL-3.0",
   language: "Sprache",

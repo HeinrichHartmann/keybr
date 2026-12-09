@@ -1,5 +1,6 @@
 import { ErrorHandler } from "@keybr/debug";
 import { PreferredLocaleContext } from "@keybr/intl";
+import { LessonType } from "@keybr/lesson";
 import {
   LoadingProgress,
   type PageData,
@@ -9,7 +10,7 @@ import {
   Root,
 } from "@keybr/pages-shared";
 import { SettingsLoader } from "@keybr/settings-loader";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { type BuildInfo } from "./build-info.ts";
@@ -23,6 +24,7 @@ import {
 } from "./locale.ts";
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
+import { BookPicker, PracticeContent } from "./PracticeContent.tsx";
 import { Template } from "./Template.tsx";
 import { Title } from "./Title.tsx";
 import { IntlLoader } from "./upstream/IntlLoader.tsx";
@@ -100,39 +102,47 @@ function PageRoutes({
   readonly buildInfo?: BuildInfo;
   readonly stablePageData: PageData;
 }) {
-  const route = (
-    page: PageInfo,
-    Component: PageComponents[keyof PageComponents],
-  ) => (
+  const route = (page: PageInfo, content: ReactNode) => (
     <Template buildInfo={buildInfo}>
       <Title page={page} />
       <PageDataContext.Provider value={stablePageData}>
-        <Suspense fallback={<LoadingProgress />}>
-          <Component />
-        </Suspense>
+        <Suspense fallback={<LoadingProgress />}>{content}</Suspense>
       </PageDataContext.Provider>
     </Template>
   );
+  const practice = (mode?: LessonType) =>
+    route(
+      Pages.practice,
+      <PracticeContent mode={mode}>
+        <pages.practice key={mode?.id} />
+      </PracticeContent>,
+    );
   return (
     <HashRouter>
       <Routes>
+        <Route index={true} path={Pages.practice.path} element={practice()} />
+        <Route path="/guided" element={practice(LessonType.GUIDED)} />
+        <Route path="/words" element={practice(LessonType.WORDLIST)} />
+        <Route path="/books" element={practice(LessonType.BOOKS)} />
         <Route
-          index={true}
-          path={Pages.practice.path}
-          element={route(Pages.practice, pages.practice)}
+          path="/books/pick"
+          element={route(Pages.practice, <BookPicker />)}
         />
         <Route
           path={Pages.profile.path}
-          element={route(Pages.profile, pages.profile)}
+          element={route(Pages.profile, <pages.profile />)}
         />
         <Route
           path={Pages.typingTest.path}
-          element={route(Pages.typingTest, pages.typingTest)}
+          element={route(Pages.typingTest, <pages.typingTest />)}
         />
-        <Route path={Pages.help.path} element={route(Pages.help, pages.help)} />
+        <Route
+          path={Pages.help.path}
+          element={route(Pages.help, <pages.help />)}
+        />
         <Route
           path={Pages.layouts.path}
-          element={route(Pages.layouts, pages.layouts)}
+          element={route(Pages.layouts, <pages.layouts />)}
         />
         <Route
           path="*"
