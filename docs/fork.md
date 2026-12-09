@@ -36,6 +36,10 @@ upstream files.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
 
+`packages/static-site/lib/entry.less` imports upstream's
+`packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)
+instead of copying it, so a change there applies to the static app too.
+
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the
 translation files are untouched.

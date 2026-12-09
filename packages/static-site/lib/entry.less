@@ -1,1 +1,5 @@
 @import "@keybr/themes/lib/index.less";
+// The page body styles (theme background and text colors) live in the server
+// shell upstream, which the static app does not use. Import them from there
+// so they stay in sync with upstream.
+@import "../../keybr-pages-server/lib/Shell.module.less";
