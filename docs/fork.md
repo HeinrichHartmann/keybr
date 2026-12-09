@@ -43,7 +43,10 @@ upstream files.
   the `prefs.practice.view` preference moved to `keyboard-visibility.tsx`
   (imported back), plus a `handleHideKeyboard` handler and the hide button
   in the normal layout's keyboard container. On a merge conflict, keep
-  upstream's version and re-apply these few lines.
+  upstream's version and re-apply the visibility controls and the normal
+  practice layout: heading and controls, typing surface, keyboard, then
+  indicators. Its layout styles live in `Studio.module.less`; the static
+  shell supplies the dark palette in `packages/static-site/lib/entry.less`.
 - `packages/page-practice/lib/settings/KeyboardSettings.tsx`: one import and
   `<ShowKeyboardProp />` after `<LayoutProp />`.
 

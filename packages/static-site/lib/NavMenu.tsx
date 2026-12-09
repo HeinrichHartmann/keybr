@@ -14,7 +14,6 @@ import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
 import { getShellStrings } from "./strings.ts";
-import * as styles from "./upstream/NavMenu.module.less";
 import { ThemeSwitcher } from "./upstream/ThemeSwitcher.tsx";
 
 export function NavMenu({
@@ -23,7 +22,7 @@ export function NavMenu({
   readonly buildInfo?: BuildInfo;
 }) {
   return (
-    <div className={styles.root}>
+    <div className={extra.rail}>
       <MenuItem>
         <ThemeSwitcher />
       </MenuItem>
@@ -50,7 +49,7 @@ export function NavMenu({
 }
 
 function MenuItem({ children }: { readonly children: ReactNode }) {
-  return <div className={styles.item}>{children}</div>;
+  return <div>{children}</div>;
 }
 
 function MenuItemLink({
@@ -64,14 +63,12 @@ function MenuItemLink({
   const { formatMessage } = useIntl();
   return (
     <NavLink
-      className={({ isActive }) =>
-        clsx(styles.link, isActive && styles.isActive)
-      }
+      className={({ isActive }) => clsx(extra.link, isActive && extra.active)}
       to={path}
       title={title && formatMessage(title)}
     >
-      <Icon className={styles.icon} shape={icon ?? ""} />
-      <span className={styles.label}>{formatMessage(label)}</span>
+      <Icon className={extra.icon} shape={icon ?? ""} />
+      <span>{formatMessage(label)}</span>
     </NavLink>
   );
 }
