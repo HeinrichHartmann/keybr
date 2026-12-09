@@ -118,3 +118,30 @@ without requiring a server to render them into the page.
 #### Scenario: Theme survives reload
 - **WHEN** the user switches to a dark theme and reloads the page
 - **THEN** the page is shown with the dark theme
+
+### Requirement: Typing fonts from Google Fonts only with consent
+The static app SHALL offer a curated list of Google Fonts for the typing
+text, next to the built-in fonts, grouped by style. The app SHALL NOT make any
+request to a Google domain, and SHALL NOT offer or apply a Google font, until
+the user has agreed once, because loading Google Fonts sends the visitor's IP
+address to Google. The built-in fonts are bundled and need no consent. The
+agreement and the chosen font are kept only in the browser and can be
+withdrawn in the same menu.
+
+#### Scenario: No consent, no request
+- **WHEN** the user opens the app and the font menu without having agreed
+- **THEN** only built-in fonts are listed, together with a notice that Google Fonts send the IP address to Google
+- **AND** the browser makes no request to another origin
+
+#### Scenario: Agreeing offers the Google fonts
+- **WHEN** the user agrees to load more fonts
+- **THEN** the Google fonts are listed in their own typeface, in the same groups as the built-in fonts
+- **AND** choosing one shows the typing text in that font, also after a reload
+
+#### Scenario: Withdrawing
+- **WHEN** the user withdraws the agreement
+- **THEN** the chosen Google font and the agreement are forgotten and nothing is requested from Google on the next load
+
+#### Scenario: Non-Latin typing language
+- **WHEN** the typing language does not use the Latin script
+- **THEN** no Google font is offered or applied

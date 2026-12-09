@@ -1,9 +1,7 @@
 // Copied from packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx at upstream commit a5b1c67a.
 // Import paths were adjusted, and the font menu selects the font of the typing
-// text instead of the interface font (fork change). See docs/fork.md.
-import { KeyboardOptions } from "@keybr/keyboard";
-import { useSettings } from "@keybr/settings";
-import { Font, textDisplayProps } from "@keybr/textinput";
+// text instead of the interface font (fork change). The font menu itself lives
+// in ../FontMenu.tsx. See docs/fork.md.
 import { COLORS, useTheme } from "@keybr/themes";
 import {
   Dialog,
@@ -22,15 +20,14 @@ import {
 import { clsx } from "clsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { defineMessage, useIntl } from "react-intl";
+import { FontMenu, useTypingFont } from "../FontMenu.tsx";
 import * as styles from "./ThemeSwitcher.module.less";
 
 const LazyThemeDesigner = lazy(() => import("./LazyThemeDesigner.tsx"));
 
 export function ThemeSwitcher() {
   const { color, switchColor } = useTheme();
-  const { settings, updateSettings } = useSettings();
-  const fonts = Font.select(KeyboardOptions.from(settings).language);
-  const font = Font.find(fonts, settings.get(textDisplayProps.font));
+  const typingFont = useTypingFont();
   const [open, setOpen] = useState(null as "color" | "font" | null);
   const [design, setDesign] = useState(false);
   return (
@@ -82,11 +79,9 @@ export function ThemeSwitcher() {
         offset={10}
       >
         <FontMenu
-          fonts={fonts}
-          selectedId={font.id}
-          onSelect={(id) => {
+          state={typingFont}
+          onClose={() => {
             setOpen(null);
-            updateSettings(settings.set(textDisplayProps.font, fonts.get(id)));
           }}
         />
       </Popover>
@@ -142,29 +137,6 @@ function ColorMenu({
   readonly onSelect: (id: string) => void;
 }) {
   const options = [...COLORS].map(({ id, name }) => ({ value: id, name }));
-  const selected = options.find(({ value }) => value === selectedId);
-  return (
-    <Menu
-      options={options}
-      selectedOption={selected ?? options[0]}
-      onSelect={({ value }) => {
-        onSelect(value);
-      }}
-    />
-  );
-}
-
-/** The fonts of the typing text that support the current typing language. */
-function FontMenu({
-  fonts,
-  selectedId,
-  onSelect,
-}: {
-  readonly fonts: Iterable<Font>;
-  readonly selectedId: string;
-  readonly onSelect: (id: string) => void;
-}) {
-  const options = [...fonts].map(({ id, name }) => ({ value: id, name }));
   const selected = options.find(({ value }) => value === selectedId);
   return (
     <Menu

@@ -20,6 +20,17 @@ upstream files.
   "Show the keyboard" checkbox in the keyboard settings. Hiding switches to
   upstream's compact layout (`prefs.practice.view`); its English and German
   texts live in that file, not in the translation files.
+- `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
+  `fonts.ts` (with tests): the typing text font menu. It lists the built-in
+  fonts and a curated list of Google Fonts in one grouped list. Google fonts
+  are requested only after the user agreed once (the request sends the IP
+  address to Google); the consent and the chosen font live in `localStorage`
+  (`static-site.remoteFonts.*`), not in the settings. The chosen Google font
+  is applied to the typing text by a `<style>` rule that overrides the font
+  of upstream's `TextLines` root class, so no upstream file changes. It
+  applies only while the typing font setting is still the one it was chosen
+  on, and only for Latin typing languages. To offer another font, add it to
+  `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
 
@@ -73,8 +84,9 @@ upstream commit it was copied from.
 Two copies are deliberately changed (marked in their header comments):
 
 - `ThemeSwitcher.tsx`: the font menu selects the font of the typing text
-  (the `textDisplay.font` setting, fonts supporting the typing language)
-  instead of the interface font.
+  instead of the interface font. The menu itself is `lib/FontMenu.tsx`
+  (built-in fonts supporting the typing language via the `textDisplay.font`
+  setting, plus the consent-gated Google fonts).
 - `ThemeProvider.tsx` (with `lib/theme.ts`): the interface font is always the
   default (Open Sans); a stored interface font is ignored.
 

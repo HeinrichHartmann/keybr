@@ -15,6 +15,17 @@ add an entry there to offer another language. On a first visit the setup
 matching the browser language is applied. The settings dialog stays available
 for fine-grained changes and is independent of the selector.
 
+## Fonts
+
+The font button in the navigation selects the font of the typing text. It
+lists the built-in fonts that support the typing language and, after the user
+agreed once, a curated list of Google Fonts (`remoteFonts` in `lib/fonts.ts`),
+grouped by style. Nothing is requested from Google before the agreement,
+because loading Google Fonts sends the visitor's IP address to Google; the
+agreement can be withdrawn in the same menu. `check-runtime` fails if the
+app contacts another origin, which covers this. Google fonts are offered for
+Latin typing languages only.
+
 ## Build
 
 ```shell

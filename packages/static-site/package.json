@@ -20,6 +20,7 @@
     "@keybr/settings": "*",
     "@keybr/settings-loader": "*",
     "@keybr/textinput": "*",
+    "@keybr/textinput-ui": "*",
     "@keybr/theme-designer": "*",
     "@keybr/themes": "*",
     "@keybr/widget": "*",

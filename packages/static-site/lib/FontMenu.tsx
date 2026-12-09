@@ -1,10 +1,17 @@
 import { KeyboardOptions } from "@keybr/keyboard";
 import { useSettings } from "@keybr/settings";
 import { Font, textDisplayProps } from "@keybr/textinput";
+import * as textLinesStyles from "@keybr/textinput-ui/lib/TextLines.module.less";
+import { ensureVisible } from "@keybr/widget";
 import { clsx } from "clsx";
-import { type ReactNode, useEffect, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useIntl } from "react-intl";
-import * as textLinesStyles from "../../keybr-textinput-ui/lib/TextLines.module.less";
 import * as styles from "./FontMenu.module.less";
 import {
   activeRemoteFont,
@@ -74,13 +81,17 @@ const previewLinkId = "static-site-font-preview-css";
  */
 export function useTypingFont() {
   const { settings, updateSettings } = useSettings();
-  const fonts = Font.select(KeyboardOptions.from(settings).language);
+  const { language } = KeyboardOptions.from(settings);
+  const fonts = Font.select(language);
   const font = Font.find(fonts, settings.get(textDisplayProps.font));
   const [consent, setConsent] = useState(() => readConsent(safeLocalStorage()));
   const [selection, setSelection] = useState(() =>
     readSelection(safeLocalStorage()),
   );
-  const remote = activeRemoteFont(consent, selection, font.id);
+  const remoteAvailable = language.script === "latin";
+  const remote = remoteAvailable
+    ? activeRemoteFont(consent, selection, font.id)
+    : null;
   useEffect(() => {
     if (remote != null) {
       setStylesheet(overrideLinkId, stylesheetUrl([remote.family]));
@@ -95,6 +106,8 @@ export function useTypingFont() {
   }, [remote]);
   return {
     fonts,
+    // The offered Google fonts are Latin fonts.
+    remoteAvailable,
     selectedId: remote != null ? `remote:${remote.family}` : font.id,
     consent,
     selectBuiltin: (id: string) => {
@@ -123,7 +136,7 @@ export function useTypingFont() {
 type Item = {
   readonly id: string;
   readonly name: string;
-  readonly style: React.CSSProperties;
+  readonly style: CSSProperties;
   readonly onSelect: () => void;
 };
 
@@ -143,16 +156,22 @@ export function FontMenu({
     fonts,
     selectedId,
     consent,
+    remoteAvailable,
     selectBuiltin,
     selectRemote,
     allow,
     withdraw,
   } = state;
+  const list = useRef(null);
+  const selected = useRef(null);
   useEffect(() => {
-    if (consent) {
+    if (consent && remoteAvailable) {
       setStylesheet(previewLinkId, previewUrl());
     }
-  }, [consent]);
+  }, [consent, remoteAvailable]);
+  useEffect(() => {
+    ensureVisible(list.current, selected.current);
+  });
   const groups = new Map<FontGroup, Item[]>(fontGroups.map((g) => [g, []]));
   for (const font of fonts) {
     const group = builtinGroup(font);
@@ -168,7 +187,7 @@ export function FontMenu({
       });
     }
   }
-  if (consent) {
+  if (consent && remoteAvailable) {
     for (const { family, group } of remoteFonts) {
       groups.get(group)!.push({
         id: `remote:${family}`,
@@ -183,7 +202,7 @@ export function FontMenu({
   }
   return (
     <div className={styles.root}>
-      {!consent && (
+      {!consent && remoteAvailable && (
         <div className={styles.consent}>
           <p>{s.consent}</p>
           <button type="button" className={styles.allow} onClick={allow}>
@@ -191,7 +210,7 @@ export function FontMenu({
           </button>
         </div>
       )}
-      <ul role="menu" className={styles.menu}>
+      <ul ref={list} role="menu" className={styles.menu}>
         {[...groups].map(
           ([group, items]) =>
             items.length > 0 && (
@@ -203,6 +222,7 @@ export function FontMenu({
                     .map((item) => (
                       <li
                         key={item.id}
+                        ref={item.id === selectedId ? selected : null}
                         role="menuitem"
                         className={clsx(
                           styles.item,
@@ -222,7 +242,7 @@ export function FontMenu({
             ),
         )}
       </ul>
-      {consent && (
+      {consent && remoteAvailable && (
         <button type="button" className={styles.withdraw} onClick={withdraw}>
           {s.withdraw}
         </button>

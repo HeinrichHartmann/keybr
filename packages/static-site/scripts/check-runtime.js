@@ -17,6 +17,7 @@
 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { mdiFormatFont } from "@mdi/js";
 import { launchChrome } from "./chrome.js";
 import { startServer } from "./static-server.js";
 
@@ -336,6 +337,34 @@ async function run({ mapData }) {
         await waitFor("US layout after reload", `${keyRowExpr} === "QWERTY"`);
         await sleep(300);
       }),
+    );
+
+    // Google Fonts are loaded only after the user agreed. Any request to
+    // another origin is reported by the request hook above, so this step fails
+    // if opening the menu loads a remote font without consent.
+    stepsOk.push(
+      await step(
+        "fonts: the menu asks for consent and loads nothing",
+        async () => {
+          const opened = await evaluate(
+            `(() => { const b = [...document.querySelectorAll("button")].find((b) => b.querySelector('svg path[d="${mdiFormatFont}"]')); if (b == null) return false; b.click(); return true; })()`,
+          );
+          if (!opened) {
+            throw new Error("font menu button not found");
+          }
+          await waitFor(
+            "consent notice",
+            `document.body.innerText.includes("Load more fonts") && document.body.innerText.includes("Ubuntu Mono")`,
+          );
+          const remote = await evaluate(
+            `document.body.innerText.includes("Caveat") || document.querySelector('link[href*="fonts.googleapis.com"]') != null`,
+          );
+          if (remote) {
+            throw new Error("remote fonts are offered before the consent");
+          }
+          await sleep(300);
+        },
+      ),
     );
   } catch (err) {
     problems.push(`environment or driver problem: ${err.message}`);
