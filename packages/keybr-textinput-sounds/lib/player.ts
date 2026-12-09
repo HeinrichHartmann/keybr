@@ -3,6 +3,7 @@ import { Feedback } from "@keybr/textinput";
 import { useMemo } from "react";
 import { PlaySounds, soundProps, SoundTheme } from "./settings.ts";
 import { Theme } from "./sound.ts";
+import { playKeySound, soundOfKey } from "./synth.ts";
 import { defaultTheme } from "./themes/default.ts";
 import { mechanical1 } from "./themes/mechanical1.ts";
 import { mechanical2 } from "./themes/mechanical2.ts";
@@ -22,12 +23,26 @@ export function makeSoundPlayer(settings: Settings) {
     return () => {};
   }
   const theme = loadTheme(soundTheme);
-  return (feedback: Feedback) => {
+  // Fork change: the music theme plays a note for the typed character instead
+  // of a click, see synth.ts.
+  const music = soundTheme === SoundTheme.MUSIC;
+  const click = (codePoint?: number) => {
+    if (music) {
+      const sound =
+        codePoint != null ? soundOfKey(String.fromCodePoint(codePoint)) : null;
+      if (sound != null) {
+        playKeySound(sound, soundVolume);
+      }
+    } else {
+      theme.play("click", soundVolume);
+    }
+  };
+  return (feedback: Feedback, codePoint?: number) => {
     if (playSounds === PlaySounds.All) {
       switch (feedback) {
         case Feedback.Succeeded:
         case Feedback.Recovered:
-          theme.play("click", soundVolume);
+          click(codePoint);
           break;
         case Feedback.Failed:
           theme.play("blip", soundVolume);
@@ -45,7 +60,7 @@ export function makeSoundPlayer(settings: Settings) {
       switch (feedback) {
         case Feedback.Succeeded:
         case Feedback.Recovered:
-          theme.play("click", soundVolume);
+          click(codePoint);
           break;
       }
     }
@@ -72,6 +87,7 @@ function loadTheme0(id: SoundTheme) {
       return new Theme(typewriter1);
     case SoundTheme.TYPEWRITER2:
       return new Theme(typewriter2);
+    // The music theme only uses the default theme's error blip.
     default:
       return new Theme(defaultTheme);
   }

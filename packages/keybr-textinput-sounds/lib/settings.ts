@@ -15,12 +15,15 @@ export class SoundTheme implements EnumItem {
   static readonly TYPEWRITER1 = new SoundTheme("typewriter1", "Typewriter 1");
   static readonly TYPEWRITER2 = new SoundTheme("typewriter2", "Typewriter 2");
 
+  static readonly MUSIC = new SoundTheme("music", "Music");
+
   static readonly ALL = new Enum<SoundTheme>(
     SoundTheme.DEFAULT,
     SoundTheme.MECHANICAL1,
     SoundTheme.MECHANICAL2,
     SoundTheme.TYPEWRITER1,
     SoundTheme.TYPEWRITER2,
+    SoundTheme.MUSIC,
   );
 
   private constructor(
