@@ -107,7 +107,12 @@ test("selecting a google font applies it to the typing text", async () => {
   );
   const style = document.getElementById("static-site-typing-font");
   isNotNull(style);
-  isTrue(style.textContent?.includes(`"Caveat", cursive !important`));
+  // The built-in font follows the remote font, it has the whitespace glyphs.
+  isTrue(
+    style.textContent?.includes(
+      `font-family: "Caveat", ${currentFontFamily()} !important`,
+    ),
+  );
   isNotNull(document.getElementById("static-site-typing-font-css"));
   // The typing font setting itself is untouched.
   equal(
@@ -151,6 +156,15 @@ test("withdrawing the consent removes everything again", async () => {
   r.unmount();
 });
 
+function currentFontFamily() {
+  const settings = new Settings();
+  const fonts = Font.select(KeyboardOptions.from(settings).language);
+  return String(
+    Font.find(fonts, settings.get(textDisplayProps.font)).cssProperties
+      .fontFamily,
+  );
+}
+
 function currentFontId() {
   const settings = new Settings();
   const fonts = Font.select(KeyboardOptions.from(settings).language);
@@ -169,7 +183,9 @@ test("a stored consent and selection apply on load", () => {
   isTrue(
     document
       .getElementById("static-site-typing-font")
-      ?.textContent?.includes(`"Lexend", sans-serif !important`),
+      ?.textContent?.includes(
+        `font-family: "Lexend", ${currentFontFamily()} !important`,
+      ),
   );
   isNotNull(document.getElementById("static-site-typing-font-css"));
 

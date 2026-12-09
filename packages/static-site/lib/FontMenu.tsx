@@ -89,6 +89,8 @@ export function useTypingFont() {
     readSelection(safeLocalStorage()),
   );
   const remoteAvailable = language.script === "latin";
+  // The built-in font supplies the glyphs of the whitespace markers.
+  const builtinFamily = String(font.cssProperties.fontFamily);
   const remote = remoteAvailable
     ? activeRemoteFont(consent, selection, font.id)
     : null;
@@ -97,13 +99,13 @@ export function useTypingFont() {
       setStylesheet(overrideLinkId, stylesheetUrl([remote.family]));
       setStyle(
         overrideStyleId,
-        overrideCss(`.${textLinesStyles.root}`, remote),
+        overrideCss(`.${textLinesStyles.root}`, remote, builtinFamily),
       );
     } else {
       setStylesheet(overrideLinkId, null);
       setStyle(overrideStyleId, null);
     }
-  }, [remote]);
+  }, [remote, builtinFamily]);
   return {
     fonts,
     // The offered Google fonts are Latin fonts.

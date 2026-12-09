@@ -22,12 +22,15 @@ upstream files.
   texts live in that file, not in the translation files.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
-  fonts and a curated list of Google Fonts in one grouped list. Google fonts
+  fonts and 80 curated Google Fonts in one grouped list. Google fonts
   are requested only after the user agreed once (the request sends the IP
   address to Google); the consent and the chosen font live in `localStorage`
   (`static-site.remoteFonts.*`), not in the settings. The chosen Google font
   is applied to the typing text by a `<style>` rule that overrides the font
-  of upstream's `TextLines` root class, so no upstream file changes. It
+  of upstream's `TextLines` root class, so no upstream file changes. The
+  built-in font of the typing text stays second in that rule's font list: the
+  typing text draws spaces and line breaks as private use characters
+  (U+E000..U+E003) that only the built-in fonts have glyphs for. It
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
