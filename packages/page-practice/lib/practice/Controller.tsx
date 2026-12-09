@@ -110,7 +110,7 @@ function useLessonState(
           state.lastLesson = null;
           const feedback = state.onInput(event);
           setLines(state.lines);
-          playSounds(feedback);
+          playSounds(feedback, event.codePoint);
           timeout.schedule(handleResetLesson, 10000);
         },
       },

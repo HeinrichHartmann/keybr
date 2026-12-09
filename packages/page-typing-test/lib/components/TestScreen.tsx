@@ -77,7 +77,7 @@ function Controller({
                 session.handleInput(event);
               setLines(session.getLines());
               setProgress(progress);
-              player(feedback);
+              player(feedback, event.codePoint);
               if (completed) {
                 setView("report", { result: makeResult(session) });
               }
