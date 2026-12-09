@@ -1,49 +1,347 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { books, buildContent, parseSong, render } from "./build-books.js";
+import { generate, staleFiles } from "./build-books.js";
+import {
+  buildLibrary,
+  chapterIds,
+  loadTexts,
+  parseText,
+  renderJson,
+  renderText,
+  slugify,
+  textsDir,
+} from "./texts.js";
 
-const song = `Titel: Ein Lied
-Text: Jemand (1800–1850), 1820
-Quelle: https://example.com/
-
-Erste Zeile,
-zweite Zeile.
-
-Dritte Zeile.
+const front = `---
+id: de-test
+title: "Ein Test: mit Doppelpunkt"
+language: de
+author: Jemand
+collection: poetry/test
+---
 `;
 
-test("a song becomes a chapter, a stanza one paragraph", () => {
-  assert.deepEqual(parseSong(song), [
-    "Ein Lied",
-    ["Erste Zeile, zweite Zeile.", "Dritte Zeile."],
+test("a text has front matter, chapters and paragraphs", () => {
+  const { meta, chapters } = parseText(
+    `${front}
+# Erstes
+
+Eins,
+zwei.
+
+Drei.
+# Zweites {#zwei}
+
+Vier.
+`,
+  );
+  assert.equal(meta.title, "Ein Test: mit Doppelpunkt");
+  assert.deepEqual(chapters, [
+    { title: "Erstes", id: null, paragraphs: ["Eins, zwei.", "Drei."] },
+    { title: "Zweites", id: "zwei", paragraphs: ["Vier."] },
   ]);
 });
 
-test("a song needs its header", () => {
-  assert.throws(
-    () => parseSong("Titel: A\nQuelle: x\n\nZeile"),
-    /missing header "Text:"/,
+test("the front matter is real YAML", () => {
+  const { meta } = parseText(
+    `---
+id: de-yaml
+title: >-
+  Folded
+  title
+language: de
+author: 'Quote''s'
+collection: a/b
+hidden: true
+includes: [de-a, de-b]
+---
+`,
   );
-  assert.throws(() => parseSong("Titel: A\nFoo: x\n\nZeile"), /unexpected/);
+  assert.equal(meta.title, "Folded title");
+  assert.equal(meta.author, "Quote's");
+  assert.equal(meta.hidden, true);
+  assert.deepEqual(meta.includes, ["de-a", "de-b"]);
 });
 
-test("a song needs stanzas", () => {
-  assert.throws(() => parseSong("Titel: A\nText: B\nQuelle: C"), /no stanzas/);
+test("a malformed text is rejected", () => {
+  const body = "\n# A\n\nText.\n";
+  assert.throws(() => parseText("# A\n\nText.\n"), /missing YAML front matter/);
+  assert.throws(
+    () => parseText(`---\nid: [\n---\n${body}`),
+    /invalid front matter/,
+  );
+  assert.throws(
+    () => parseText(front.replace("author: Jemand\n", "") + body),
+    /missing front matter key "author"/,
+  );
+  assert.throws(
+    () => parseText(front.replace("---\n", "---\nfoo: 1\n") + body),
+    /unknown front matter key "foo"/,
+  );
+  assert.throws(
+    () => parseText(front.replace("de-test", "en-test") + body),
+    /must start with "de-"/,
+  );
+  assert.throws(
+    () => parseText(front.replace("poetry/test", "Poetry//Test") + body),
+    /invalid collection/,
+  );
+  assert.throws(() => parseText(front + "\nText.\n"), /before the first/);
+  assert.throws(() => parseText(front), /no chapters/);
+  assert.throws(() => parseText(front + "\n# A\n"), /chapter "A" is empty/);
+  assert.throws(
+    () => parseText(front + "\n## A\n\nText.\n"),
+    /invalid heading/,
+  );
+  assert.throws(() => parseText(front + "\n#A\n\nText.\n"), /invalid heading/);
 });
 
-test("the committed data files are up to date with the text files", () => {
-  for (const { dir, out } of books) {
-    assert.equal(
-      readFileSync(out, "utf-8"),
-      render(buildContent(dir)),
-      `run: node scripts/build-books.js (${out})`,
+test("a paragraph that starts with # is escaped", () => {
+  const chapters = [
+    {
+      title: "A",
+      id: null,
+      paragraphs: ["#hash", "\\backslash", ["Eins", "zwei"]],
+    },
+  ];
+  const source = renderText(parseText(front + "\n# A\n\nx\n").meta, chapters);
+  assert.match(source, /\n\\#hash\n/);
+  assert.deepEqual(parseText(source).chapters[0].paragraphs, [
+    "#hash",
+    "\\backslash",
+    "Eins zwei",
+  ]);
+});
+
+test("unrenderable text is refused", () => {
+  const { meta } = parseText(front + "\n# A\n\nx\n");
+  for (const paragraph of [" a", "a\nb", ""]) {
+    assert.throws(
+      () => renderText(meta, [{ title: "A", paragraphs: [paragraph] }]),
+      /cannot render/,
     );
   }
 });
 
-test("the books have their chapters", () => {
-  const [songbook, goethe] = books.map(({ dir }) => buildContent(dir));
-  assert.equal(songbook.length, 5);
-  assert.equal(goethe.length, 8);
+test("chapter ids are stable slugs of the titles", () => {
+  assert.equal(slugify("Der Thränenpfuhl"), "der-thranenpfuhl");
+  assert.equal(slugify("Über allen Gipfeln"), "uber-allen-gipfeln");
+  assert.equal(slugify("Straße"), "strasse");
+  assert.equal(slugify("上"), "");
+  const chapter = (title, id = null) => ({ title, id });
+  assert.deepEqual(
+    chapterIds([
+      chapter("Eins"),
+      chapter("Eins"),
+      chapter("Eins", "eins-2"),
+      chapter("上"),
+      chapter("Zwei", "frei"),
+      chapter("Eins"),
+    ]),
+    ["eins", "eins-3", "eins-2", "chapter-4", "frei", "eins-4"],
+  );
+  assert.throws(
+    () => chapterIds([chapter("A", "x"), chapter("B", "x")]),
+    /duplicate explicit/,
+  );
+});
+
+function withTexts(files, fn) {
+  const dir = mkdtempSync(join(tmpdir(), "texts-"));
+  for (const [name, content] of Object.entries(files)) {
+    if (name.endsWith("/")) {
+      mkdirSync(join(dir, name));
+    } else {
+      writeFileSync(join(dir, name), content);
+    }
+  }
+  return fn(dir);
+}
+
+const fixture = (
+  id,
+  collection,
+  text = "# A\n\nEins.\n\nZwei.\n\n# B\n\nDrei.\n",
+) =>
+  front.replace("de-test", id).replace("poetry/test", collection) + `\n${text}`;
+
+test("the texts directory is flat and consistent", () => {
+  assert.throws(() => withTexts({ "sub/": "" }, loadTexts), /must be flat/);
+  assert.throws(
+    () => withTexts({ "de-a.txt": "x" }, loadTexts),
+    /only .md files/,
+  );
+  assert.throws(
+    () => withTexts({ "x.md": fixture("de-a", "c") }, loadTexts),
+    /file name must be "de-a.md"/,
+  );
+  assert.throws(
+    () =>
+      withTexts(
+        {
+          "de-a.md": fixture("de-a", "c"),
+          "de-all.md": `---\nid: de-all\ntitle: T\nlanguage: de\nauthor: A\ncollection: c\nincludes: [de-a, de-b]\n---\n`,
+        },
+        loadTexts,
+      ),
+    /invalid id "de-b"/,
+  );
+  const texts = withTexts({ "de-a.md": fixture("de-a", "c") }, loadTexts);
+  assert.equal(texts.length, 1);
+});
+
+function withAssets(ids, fn) {
+  const dir = mkdtempSync(join(tmpdir(), "assets-"));
+  for (const id of ids) {
+    writeFileSync(join(dir, `cover-image-${id}.jpg`), "");
+  }
+  return fn(dir);
+}
+
+test("the library entries have chapters with paragraph offsets", () => {
+  const texts = withTexts(
+    {
+      "de-a.md": fixture("de-a", "x/y"),
+      "de-b.md": fixture("de-b", "x/y", "# C\n\nVier.\n\n# D\n\nFünf.\n"),
+      "de-ab.md": `---\nid: de-ab\ntitle: Alles\nlanguage: de\nauthor: A\ncollection: x/y\nhidden: true\nincludes: [de-a, de-b]\n---\n`,
+    },
+    loadTexts,
+  );
+  const { entries, contents, covers, aggregates } = withAssets(
+    ["de-a", "de-b", "de-ab"],
+    (assets) => buildLibrary(texts, { assets }),
+  );
+  assert.deepEqual(
+    entries.map(({ id }) => id),
+    ["de-a", "de-ab", "de-b"],
+  );
+  const ab = entries.find(({ id }) => id === "de-ab");
+  assert.equal(ab.hidden, true);
+  assert.deepEqual(ab.chapters, [
+    { id: "a", title: "A", paragraphIndex: 0 },
+    { id: "b", title: "B", paragraphIndex: 2 },
+    { id: "c", title: "C", paragraphIndex: 3 },
+    { id: "d", title: "D", paragraphIndex: 4 },
+  ]);
+  assert.equal(entries.find(({ id }) => id === "de-a").hidden, undefined);
+  assert.deepEqual(contents.get("de-ab"), [
+    ...contents.get("de-a"),
+    ...contents.get("de-b"),
+  ]);
+  assert.deepEqual(aggregates.get("de-ab"), ["de-a", "de-b"]);
+  assert.equal(covers.get("de-a"), "de-a");
+});
+
+test("a book needs a cover of its own or of another book", () => {
+  const texts = withTexts({ "de-a.md": fixture("de-a", "c") }, loadTexts);
+  assert.throws(
+    () => withAssets([], (assets) => buildLibrary(texts, { assets })),
+    /missing .*cover-image-de-a\.jpg/,
+  );
+  const shared = withTexts(
+    {
+      "de-a.md": fixture("de-a", "c"),
+      "de-b.md": fixture("de-b", "c").replace(
+        "---\n\n",
+        "cover: de-a\n---\n\n",
+      ),
+    },
+    loadTexts,
+  );
+  const { covers } = withAssets(["de-a"], (assets) =>
+    buildLibrary(shared, { assets }),
+  );
+  assert.equal(covers.get("de-b"), "de-a");
+});
+
+test("sources survive rendering and parsing", () => {
+  for (const { meta, chapters } of loadTexts()) {
+    const again = parseText(renderText(meta, chapters));
+    assert.deepEqual(again.meta, meta, meta.id);
+    assert.deepEqual(again.chapters, chapters, meta.id);
+  }
+});
+
+test("the corpus is consistent", () => {
+  const texts = loadTexts();
+  const { entries, contents, aggregates } = buildLibrary(texts);
+  const collections = new Set(entries.map(({ collection }) => collection));
+  for (const collection of [
+    "fiction",
+    "poetry/goethe",
+    "songs/christmas",
+    "bible/new-testament",
+    "wisdom",
+  ]) {
+    assert.ok(collections.has(collection), collection);
+  }
+  for (const entry of entries) {
+    const content = contents.get(entry.id);
+    assert.equal(entry.chapters.length, content.length, entry.id);
+    assert.equal(
+      new Set(entry.chapters.map(({ id }) => id)).size,
+      entry.chapters.length,
+      entry.id,
+    );
+    let offset = 0;
+    for (const [index, [title, paragraphs]] of content.entries()) {
+      assert.deepEqual(
+        entry.chapters[index],
+        {
+          id: entry.chapters[index].id,
+          title,
+          paragraphIndex: offset,
+        },
+        entry.id,
+      );
+      assert.match(entry.chapters[index].id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+      assert.ok(paragraphs.length > 0, entry.id);
+      offset += paragraphs.length;
+    }
+    // Only the anthologies kept for old ids are hidden.
+    assert.equal(entry.hidden === true, aggregates.has(entry.id), entry.id);
+  }
+});
+
+test("the standalone songs and poems are the legacy anthologies", () => {
+  const { entries, contents, aggregates } = buildLibrary(loadTexts());
+  for (const [id, count, collection] of [
+    ["de-weihnachtslieder", 5, "songs/christmas"],
+    ["de-goethe-gedichte", 8, "poetry/goethe"],
+  ]) {
+    const members = aggregates.get(id);
+    assert.equal(members.length, count);
+    for (const member of members) {
+      const entry = entries.find((entry) => entry.id === member);
+      assert.equal(entry.collection, collection);
+      assert.equal(entry.chapters.length, 1);
+      assert.equal(entry.hidden, undefined);
+    }
+    assert.deepEqual(
+      contents.get(id),
+      members.flatMap((member) => contents.get(member)),
+    );
+  }
+});
+
+test("the committed generated files are up to date with the texts", async () => {
+  const { files } = await generate();
+  for (const [path, text] of files) {
+    assert.equal(
+      readFileSync(path, "utf-8"),
+      text,
+      `run: npm run build-books -w @keybr/static-site (${path})`,
+    );
+  }
+  assert.deepEqual(staleFiles(files), []);
+});
+
+test("data files are the pretty printed contents", () => {
+  assert.equal(
+    renderJson([["A", ["x"]]]),
+    '[\n  [\n    "A",\n    [\n      "x"\n    ]\n  ]\n]',
+  );
 });
