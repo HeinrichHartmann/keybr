@@ -310,6 +310,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "la-caesar-de-bello-civili": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-caesar-de-bello-civili" */
+        "./data/la-caesar-de-bello-civili.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "la-caesar-de-bello-gallico": async () =>
     (
       await import(
@@ -318,11 +326,91 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "la-cicero-de-amicitia": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-cicero-de-amicitia" */
+        "./data/la-cicero-de-amicitia.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-cicero-de-senectute": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-cicero-de-senectute" */
+        "./data/la-cicero-de-senectute.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-horace-carmina": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-horace-carmina" */
+        "./data/la-horace-carmina.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-newton-principia": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-newton-principia" */
+        "./data/la-newton-principia.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "la-ovid-metamorphoses": async () =>
     (
       await import(
         /* webpackChunkName: "book-la-ovid-metamorphoses" */
         "./data/la-ovid-metamorphoses.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-sallust-bellum-catilinae": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-sallust-bellum-catilinae" */
+        "./data/la-sallust-bellum-catilinae.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-seneca-de-brevitate-vitae": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-seneca-de-brevitate-vitae" */
+        "./data/la-seneca-de-brevitate-vitae.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-seneca-epistulae-morales": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-seneca-epistulae-morales" */
+        "./data/la-seneca-epistulae-morales.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-tacitus-germania": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-tacitus-germania" */
+        "./data/la-tacitus-germania.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-vergil-aeneis": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-vergil-aeneis" */
+        "./data/la-vergil-aeneis.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-vulgate-iohannes": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-vulgate-iohannes" */
+        "./data/la-vulgate-iohannes.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,

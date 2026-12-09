@@ -24,8 +24,19 @@ import coverEnWindInTheWillows from "../../assets/cover-image-en-wind-in-the-wil
 import coverEnWizardOfOz from "../../assets/cover-image-en-wizard-of-oz.jpg";
 import coverEsMarianela from "../../assets/cover-image-es-marianela.jpg";
 import coverFrAliceWonderland from "../../assets/cover-image-fr-alice-wonderland.jpg";
+import coverLaCaesarDeBelloCivili from "../../assets/cover-image-la-caesar-de-bello-civili.jpg";
 import coverLaCaesarDeBelloGallico from "../../assets/cover-image-la-caesar-de-bello-gallico.jpg";
+import coverLaCiceroDeAmicitia from "../../assets/cover-image-la-cicero-de-amicitia.jpg";
+import coverLaCiceroDeSenectute from "../../assets/cover-image-la-cicero-de-senectute.jpg";
+import coverLaHoraceCarmina from "../../assets/cover-image-la-horace-carmina.jpg";
+import coverLaNewtonPrincipia from "../../assets/cover-image-la-newton-principia.jpg";
 import coverLaOvidMetamorphoses from "../../assets/cover-image-la-ovid-metamorphoses.jpg";
+import coverLaSallustBellumCatilinae from "../../assets/cover-image-la-sallust-bellum-catilinae.jpg";
+import coverLaSenecaDeBrevitateVitae from "../../assets/cover-image-la-seneca-de-brevitate-vitae.jpg";
+import coverLaSenecaEpistulaeMorales from "../../assets/cover-image-la-seneca-epistulae-morales.jpg";
+import coverLaTacitusGermania from "../../assets/cover-image-la-tacitus-germania.jpg";
+import coverLaVergilAeneis from "../../assets/cover-image-la-vergil-aeneis.jpg";
+import coverLaVulgateIohannes from "../../assets/cover-image-la-vulgate-iohannes.jpg";
 import { type LibraryEntry } from "./library.ts";
 
 export const libraryEntries: readonly LibraryEntry[] = [
@@ -1008,6 +1019,161 @@ export const libraryEntries: readonly LibraryEntry[] = [
     ],
   },
   {
+    id: "la-vulgate-iohannes",
+    language: "la",
+    title: "Evangelium secundum Iohannem",
+    author: "Vulgata (Hieronymus)",
+    collection: "bible/new-testament",
+    source: "https://www.thelatinlibrary.com/bible/john.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 6,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 12,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 18,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 30,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 36,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 42,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 54,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 60,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 66,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 78,
+      },
+      {
+        id: "pars-15",
+        title: "Pars 15",
+        paragraphIndex: 84,
+      },
+      {
+        id: "pars-16",
+        title: "Pars 16",
+        paragraphIndex: 90,
+      },
+      {
+        id: "pars-17",
+        title: "Pars 17",
+        paragraphIndex: 96,
+      },
+      {
+        id: "pars-18",
+        title: "Pars 18",
+        paragraphIndex: 102,
+      },
+      {
+        id: "pars-19",
+        title: "Pars 19",
+        paragraphIndex: 108,
+      },
+      {
+        id: "pars-20",
+        title: "Pars 20",
+        paragraphIndex: 114,
+      },
+      {
+        id: "pars-21",
+        title: "Pars 21",
+        paragraphIndex: 120,
+      },
+      {
+        id: "pars-22",
+        title: "Pars 22",
+        paragraphIndex: 126,
+      },
+      {
+        id: "pars-23",
+        title: "Pars 23",
+        paragraphIndex: 132,
+      },
+      {
+        id: "pars-24",
+        title: "Pars 24",
+        paragraphIndex: 138,
+      },
+    ],
+  },
+  {
+    id: "la-caesar-de-bello-civili",
+    language: "la",
+    title: "De bello civili",
+    author: "Gaius Iulius Caesar",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/caesar/civil.html",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 107,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 167,
+      },
+    ],
+  },
+  {
     id: "la-caesar-de-bello-gallico",
     language: "la",
     title: "De bello Gallico",
@@ -1054,6 +1220,201 @@ export const libraryEntries: readonly LibraryEntry[] = [
         id: "liber-viii",
         title: "Liber VIII",
         paragraphIndex: 420,
+      },
+    ],
+  },
+  {
+    id: "la-cicero-de-amicitia",
+    language: "la",
+    title: "De amicitia",
+    author: "Marcus Tullius Cicero",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/cicero/amic.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 8,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 16,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 32,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 40,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 56,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 64,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 80,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 88,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 96,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 104,
+      },
+      {
+        id: "pars-15",
+        title: "Pars 15",
+        paragraphIndex: 112,
+      },
+      {
+        id: "pars-16",
+        title: "Pars 16",
+        paragraphIndex: 120,
+      },
+    ],
+  },
+  {
+    id: "la-cicero-de-senectute",
+    language: "la",
+    title: "De senectute",
+    author: "Marcus Tullius Cicero",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/cicero/senectute.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 8,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 16,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 32,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 40,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 56,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 64,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 80,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 88,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 96,
+      },
+    ],
+  },
+  {
+    id: "la-horace-carmina",
+    language: "la",
+    title: "Carmina (Odes)",
+    author: "Quintus Horatius Flaccus",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/horace/carm1.shtml",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 97,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 157,
+      },
+      {
+        id: "liber-iv",
+        title: "Liber IV",
+        paragraphIndex: 265,
       },
     ],
   },
@@ -1139,6 +1500,271 @@ export const libraryEntries: readonly LibraryEntry[] = [
         id: "liber-xv",
         title: "Liber XV",
         paragraphIndex: 1583,
+      },
+    ],
+  },
+  {
+    id: "la-sallust-bellum-catilinae",
+    language: "la",
+    title: "Bellum Catilinae",
+    author: "Gaius Sallustius Crispus",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/sall.1.html",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 8,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 16,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 32,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 40,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 48,
+      },
+      {
+        id: "pars-8",
+        title: "Pars 8",
+        paragraphIndex: 56,
+      },
+      {
+        id: "pars-9",
+        title: "Pars 9",
+        paragraphIndex: 64,
+      },
+      {
+        id: "pars-10",
+        title: "Pars 10",
+        paragraphIndex: 72,
+      },
+      {
+        id: "pars-11",
+        title: "Pars 11",
+        paragraphIndex: 80,
+      },
+      {
+        id: "pars-12",
+        title: "Pars 12",
+        paragraphIndex: 88,
+      },
+      {
+        id: "pars-13",
+        title: "Pars 13",
+        paragraphIndex: 96,
+      },
+      {
+        id: "pars-14",
+        title: "Pars 14",
+        paragraphIndex: 104,
+      },
+    ],
+  },
+  {
+    id: "la-seneca-de-brevitate-vitae",
+    language: "la",
+    title: "De brevitate vitae",
+    author: "Lucius Annaeus Seneca",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/sen/sen.brevita.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 8,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 16,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 24,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 32,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 40,
+      },
+    ],
+  },
+  {
+    id: "la-seneca-epistulae-morales",
+    language: "la",
+    title: "Epistulae morales (Books I-IV)",
+    author: "Lucius Annaeus Seneca",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/sen.html",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 49,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 100,
+      },
+      {
+        id: "liber-iv",
+        title: "Liber IV",
+        paragraphIndex: 144,
+      },
+    ],
+  },
+  {
+    id: "la-tacitus-germania",
+    language: "la",
+    title: "Germania",
+    author: "Publius Cornelius Tacitus",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/tacitus/tac.ger.shtml",
+    chapters: [
+      {
+        id: "pars-1",
+        title: "Pars 1",
+        paragraphIndex: 0,
+      },
+      {
+        id: "pars-2",
+        title: "Pars 2",
+        paragraphIndex: 9,
+      },
+      {
+        id: "pars-3",
+        title: "Pars 3",
+        paragraphIndex: 18,
+      },
+      {
+        id: "pars-4",
+        title: "Pars 4",
+        paragraphIndex: 27,
+      },
+      {
+        id: "pars-5",
+        title: "Pars 5",
+        paragraphIndex: 36,
+      },
+      {
+        id: "pars-6",
+        title: "Pars 6",
+        paragraphIndex: 45,
+      },
+      {
+        id: "pars-7",
+        title: "Pars 7",
+        paragraphIndex: 54,
+      },
+    ],
+  },
+  {
+    id: "la-vergil-aeneis",
+    language: "la",
+    title: "Aeneis",
+    author: "Publius Vergilius Maro",
+    collection: "classics",
+    source: "https://www.thelatinlibrary.com/verg.html",
+    chapters: [
+      {
+        id: "liber-i",
+        title: "Liber I",
+        paragraphIndex: 0,
+      },
+      {
+        id: "liber-ii",
+        title: "Liber II",
+        paragraphIndex: 96,
+      },
+      {
+        id: "liber-iii",
+        title: "Liber III",
+        paragraphIndex: 194,
+      },
+      {
+        id: "liber-iv",
+        title: "Liber IV",
+        paragraphIndex: 285,
+      },
+      {
+        id: "liber-v",
+        title: "Liber V",
+        paragraphIndex: 372,
+      },
+      {
+        id: "liber-vi",
+        title: "Liber VI",
+        paragraphIndex: 480,
+      },
+      {
+        id: "liber-vii",
+        title: "Liber VII",
+        paragraphIndex: 594,
+      },
+      {
+        id: "liber-viii",
+        title: "Liber VIII",
+        paragraphIndex: 697,
+      },
+      {
+        id: "liber-ix",
+        title: "Liber IX",
+        paragraphIndex: 787,
+      },
+      {
+        id: "liber-x",
+        title: "Liber X",
+        paragraphIndex: 888,
+      },
+      {
+        id: "liber-xi",
+        title: "Liber XI",
+        paragraphIndex: 1003,
+      },
+      {
+        id: "liber-xii",
+        title: "Liber XII",
+        paragraphIndex: 1117,
       },
     ],
   },
@@ -2293,6 +2919,31 @@ export const libraryEntries: readonly LibraryEntry[] = [
       },
     ],
     hidden: true,
+  },
+  {
+    id: "la-newton-principia",
+    language: "la",
+    title: "Principia mathematica (selections)",
+    author: "Isaac Newton",
+    collection: "science",
+    source: "https://www.thelatinlibrary.com/newton.html",
+    chapters: [
+      {
+        id: "leges-motus",
+        title: "Leges motus",
+        paragraphIndex: 0,
+      },
+      {
+        id: "regulae-philosophandi",
+        title: "Regulae philosophandi",
+        paragraphIndex: 3,
+      },
+      {
+        id: "scholium-generale",
+        title: "Scholium generale",
+        paragraphIndex: 13,
+      },
+    ],
   },
   {
     id: "de-song-o-du-froehliche",
@@ -3553,8 +4204,18 @@ export const libraryCovers: Readonly<Record<string, string>> = {
   "en-luke": coverEnLuke,
   "de-john": coverDeJohn,
   "en-john": coverEnJohn,
+  "la-vulgate-iohannes": coverLaVulgateIohannes,
+  "la-caesar-de-bello-civili": coverLaCaesarDeBelloCivili,
   "la-caesar-de-bello-gallico": coverLaCaesarDeBelloGallico,
+  "la-cicero-de-amicitia": coverLaCiceroDeAmicitia,
+  "la-cicero-de-senectute": coverLaCiceroDeSenectute,
+  "la-horace-carmina": coverLaHoraceCarmina,
   "la-ovid-metamorphoses": coverLaOvidMetamorphoses,
+  "la-sallust-bellum-catilinae": coverLaSallustBellumCatilinae,
+  "la-seneca-de-brevitate-vitae": coverLaSenecaDeBrevitateVitae,
+  "la-seneca-epistulae-morales": coverLaSenecaEpistulaeMorales,
+  "la-tacitus-germania": coverLaTacitusGermania,
+  "la-vergil-aeneis": coverLaVergilAeneis,
   "de-alice-wonderland": coverEnAliceWonderland,
   "en-alice-wonderland": coverEnAliceWonderland,
   "en-call-wild": coverEnCallWild,
@@ -3575,6 +4236,7 @@ export const libraryCovers: Readonly<Record<string, string>> = {
   "de-goethe-erlkoenig": coverDeGoetheGedichte,
   "de-goethe-der-zauberlehrling": coverDeGoetheGedichte,
   "de-goethe-gedichte": coverDeGoetheGedichte,
+  "la-newton-principia": coverLaNewtonPrincipia,
   "de-song-o-du-froehliche": coverDeWeihnachtslieder,
   "de-song-stille-nacht": coverDeWeihnachtslieder,
   "de-song-morgen-kinder": coverDeWeihnachtslieder,

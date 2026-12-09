@@ -38,6 +38,111 @@ const covers = {
       <path d="M-20 -2 q-4 -6 2 -9 M26 -14 q2 -8 9 -7 M-18 -28 q-5 -4 -1 -9 M20 -32 q4 -6 10 -3"/>
       <path d="M-36 40 q9 -10 18 0 t18 0 t18 0 t18 0" /><path d="M-36 48 q9 -10 18 0 t18 0 t18 0 t18 0" opacity=".6"/></g>`,
   },
+  "la-cicero-de-senectute": {
+    colors: ["#3b2a14", "#9a6a2a", "#e3b866"],
+    top: "M. TVLLIVS CICERO",
+    title: "DE SENECTUTE",
+    size: 19,
+    foot: "CATO MAIOR",
+    // A setting sun over the horizon.
+    symbol: `<g stroke-width="1.3"><path d="M-36 20 H36"/><path d="M-22 20 A22 22 0 0 1 22 20"/>
+      <path d="M0 -12 V-22 M-20 -6 L-27 -13 M20 -6 L27 -13 M-30 6 H-40 M30 6 H40"/><path d="M-28 30 H28 M-18 38 H18" opacity=".6"/></g>`,
+  },
+  "la-cicero-de-amicitia": {
+    colors: ["#3d1b3b", "#8a3d7e", "#d98bb4"],
+    top: "M. TVLLIVS CICERO",
+    title: "DE AMICITIA",
+    size: 19,
+    foot: "LAELIVS",
+    // Two interlocked rings.
+    symbol: `<g stroke-width="1.6"><circle cx="-12" cy="0" r="22"/><circle cx="12" cy="0" r="22"/></g>`,
+  },
+  "la-seneca-de-brevitate-vitae": {
+    colors: ["#1b2a3d", "#3c5f8a", "#9bb8d9"],
+    top: "L. ANNAEVS SENECA",
+    title: "DE BREVITATE VITAE",
+    size: 14,
+    foot: "AD PAVLINVM",
+    // An hourglass.
+    symbol: `<g stroke-width="1.4"><path d="M-22 -38 H22 M-22 38 H22"/><path d="M-18 -38 C-18 -8 -2 -6 -2 0 C-2 6 -18 8 -18 38 M18 -38 C18 -8 2 -6 2 0 C2 6 18 8 18 38"/><path d="M-10 32 H10 M-6 22 H6 M0 0 V20" opacity=".7"/></g>`,
+  },
+  "la-seneca-epistulae-morales": {
+    colors: ["#2b3d1b", "#5f8a3c", "#bcd98b"],
+    top: "L. ANNAEVS SENECA",
+    title: "EPISTVLAE MORALES",
+    size: 14,
+    foot: "AD LVCILIVM",
+    // A rolled letter with a seal.
+    symbol: `<g stroke-width="1.3"><rect x="-30" y="-24" width="60" height="48" rx="3"/><path d="M-30 -24 L0 4 L30 -24"/><circle cx="0" cy="4" r="6"/><path d="M-30 24 L-8 2 M30 24 L8 2" opacity=".7"/></g>`,
+  },
+  "la-sallust-bellum-catilinae": {
+    colors: ["#3d1414", "#7a1f1f", "#d96b5a"],
+    top: "C. SALLVSTIVS CRISPVS",
+    title: "BELLVM CATILINAE",
+    size: 16,
+    foot: "CONIVRATIO",
+    // A dagger.
+    symbol: `<g stroke-width="1.4"><path d="M0 -40 L8 -6 H-8Z"/><path d="M-16 -6 H16 M-4 -6 V20 M4 -6 V20"/><path d="M-6 20 H6 V34 H-6Z"/></g>`,
+  },
+  "la-caesar-de-bello-civili": {
+    colors: ["#40281a", "#8a4a22", "#e0a066"],
+    top: "C. IVLIVS CAESAR",
+    title: "DE BELLO CIVILI",
+    size: 17,
+    foot: "RVBICO",
+    // Two opposing arrows over a river.
+    symbol: `<g stroke-width="1.4"><path d="M-40 -14 H-4 M-12 -22 L-4 -14 L-12 -6"/><path d="M40 6 H4 M12 -2 L4 6 L12 14"/>
+      <path d="M-40 30 q9 -8 18 0 t18 0 t18 0 t18 0" opacity=".7"/></g>`,
+  },
+  "la-tacitus-germania": {
+    colors: ["#14301f", "#2f6b46", "#8ccfa1"],
+    top: "P. CORNELIVS TACITVS",
+    title: "GERMANIA",
+    size: 21,
+    foot: "DE ORIGINE ET SITV",
+    // Three fir trees.
+    symbol: `<g stroke-width="1.3"><path d="M0 -36 L-16 -6 H-7 L-20 18 H20 L7 -6 H16Z"/><path d="M0 18 V34"/>
+      <path d="M-34 -2 L-44 18 H-24Z M34 -2 L24 18 H44Z" opacity=".7"/></g>`,
+  },
+  "la-vergil-aeneis": {
+    colors: ["#401a2e", "#8a2a55", "#e07a9a"],
+    top: "P. VERGILIVS MARO",
+    title: "AENEIS",
+    size: 24,
+    foot: "LIBRI XII",
+    // A ship under sail.
+    symbol: `<g stroke-width="1.4"><path d="M-30 10 H30 L22 26 H-22Z"/><path d="M0 10 V-36"/><path d="M0 -34 C22 -26 22 -4 0 4Z"/><path d="M-36 34 q9 -8 18 0 t18 0 t18 0 t18 0" opacity=".7"/></g>`,
+  },
+  "la-horace-carmina": {
+    colors: ["#2b2b14", "#7a7a1f", "#d9d96b"],
+    top: "Q. HORATIVS FLACCVS",
+    title: "CARMINA",
+    size: 24,
+    foot: "LIBRI IV",
+    // A lyre.
+    symbol: `<g stroke-width="1.4"><path d="M-22 -30 C-30 -4 -22 24 0 26 C22 24 30 -4 22 -30"/><path d="M-22 -30 H22"/><path d="M-10 -30 V22 M0 -30 V26 M10 -30 V22" opacity=".8"/><path d="M-14 34 H14"/></g>`,
+  },
+  "la-vulgate-iohannes": {
+    colors: ["#1b1b3d", "#3c3c8a", "#c8b6f0"],
+    top: "VVLGATA",
+    title: "EVANGELIVM SECVNDVM IOHANNEM",
+    size: 11,
+    foot: "IN PRINCIPIO ERAT VERBVM",
+    // Rays of light around a circle.
+    symbol: `<g stroke-width="1.3"><circle cx="0" cy="0" r="14"/>${Array.from({ length: 12 }, (_, i) => {
+      const a = (i * Math.PI) / 6;
+      return `<path d="M${(Math.cos(a) * 22).toFixed(1)} ${(Math.sin(a) * 22).toFixed(1)} L${(Math.cos(a) * 38).toFixed(1)} ${(Math.sin(a) * 38).toFixed(1)}"/>`;
+    }).join("")}</g>`,
+  },
+  "la-newton-principia": {
+    colors: ["#101c30", "#26407a", "#7fa6e0"],
+    top: "ISAACVS NEWTONVS",
+    title: "PRINCIPIA",
+    size: 21,
+    foot: "PHILOSOPHIAE NATVRALIS",
+    // An ellipse orbit around a sun with a planet.
+    symbol: `<g stroke-width="1.3"><ellipse cx="0" cy="0" rx="40" ry="22" transform="rotate(-20)"/><circle cx="-10" cy="4" r="5"/><circle cx="31" cy="-24" r="3.5"/></g>`,
+  },
 };
 
 for (const [id, c] of Object.entries(covers)) {

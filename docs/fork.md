@@ -174,6 +174,14 @@ instead of copying it, so a change there applies to the static app too.
   `packages/static-site/scripts/books-latin.mjs`; covers from
   `scripts/cover-latin.mjs`. Marcus Aurelius is not included: no clean Latin
   edition was found.
+  More Latin texts (Cicero De senectute and De amicitia, Seneca De brevitate
+  vitae and Epistulae morales I-IV, Sallust Bellum Catilinae, Caesar De bello
+  civili, Tacitus Germania, Vergil Aeneis, Horace Carmina, the Vulgate gospel
+  of John, selections from Newton's Principia) come from The Latin Library
+  through `scripts/books-latin-library.mjs` (Markdown sources `texts/la-*.md`;
+  numbers, notes and footers removed, ASCII only; the Latin Library spells
+  some texts with u for v). Covers: `scripts/cover-latin.mjs`. The Latin word
+  list and phonetic model are still built only from Caesar and Ovid.
 
 No other upstream file is edited. In particular `webpack.config.js`,
 `.gitignore` (the `build/` directories are already ignored) and the

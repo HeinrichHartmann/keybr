@@ -257,7 +257,7 @@ sideraque alta trahit celerique volumine torquet. nitor in adversum, nec me, qui
 
 esse: per insidias iter est formasque ferarum! utque viam teneas nulloque errore traharis, per tamen adversi gradieris cornua tauri Haemoniosque arcus violentique ora Leonis saevaque circuitu curvantem bracchia longo Scorpion atque aliter curvantem bracchia Cancrum. nec tibi quadripedes animosos ignibus illis,
 
-quos in pectore habent, quos ore et naribus efflant, in promptu regere est: vix me patiuntur, ubi acres incaluere animi cervixque repugnat habenis.&#151; at tu, funesti ne sim tibi muneris auctor, nate, cave, dum resque sinit tua corrige vota! scilicet ut nostro genitum te sanguine credas, pignora certa petis: do pignora certa timendo
+quos in pectore habent, quos ore et naribus efflant, in promptu regere est: vix me patiuntur, ubi acres incaluere animi cervixque repugnat habenis. -  at tu, funesti ne sim tibi muneris auctor, nate, cave, dum resque sinit tua corrige vota! scilicet ut nostro genitum te sanguine credas, pignora certa petis: do pignora certa timendo
 
 et patrio pater esse metu probor. adspice vultus ecce meos; utinamque oculos in pectora posses inserere et patrias intus deprendere curas! denique quidquid habet dives, circumspice, mundus eque tot ac tantis caeli terraeque marisque posce bonis aliquid; nullam patiere repulsam. deprecor hoc unum, quod vero nomine poena,
 
@@ -269,7 +269,7 @@ purpureas Aurora fores et plena rosarum atria: diffugiunt stellae, quarum agmina
 
 ambrosiae suco saturos, praesepibus altis quadripedes ducunt adduntque sonantia frena. tum pater ora sui sacro medicamine nati contigit et rapidae fecit patientia flammae inposuitque comae radios praesagaque luctus pectore sollicito repetens suspiria dixit: 'si potes his saltem monitis parere parentis
 
-parce, puer, stimulis et fortius utere loris! sponte sua properant, labor est inhibere volentes. nec tibi derectos placeat via quinque per arcus! sectus in obliquum est lato curvamine limes, zonarumque trium contentus fine polumque effugit australem iunctamque aquilonibus arcton: hac sit iter&#151;manifesta rotae vestigia cernes&#151;
+parce, puer, stimulis et fortius utere loris! sponte sua properant, labor est inhibere volentes. nec tibi derectos placeat via quinque per arcus! sectus in obliquum est lato curvamine limes, zonarumque trium contentus fine polumque effugit australem iunctamque aquilonibus arcton: hac sit iter - manifesta rotae vestigia cernes - 
 
 utque ferant aequos et caelum et terra calores, nec preme nec summum molire per aethera currum! altius egressus caelestia tecta cremabis, inferius terras; medio tutissimus ibis. neu te dexterior tortum declinet ad Anguem, neve sinisterior pressam rota ducat ad Aram, inter utrumque tene! Fortunae cetera mando,
 
@@ -335,7 +335,7 @@ illae more suo (nam morem fecerat usus) plangorem dederant: e quis Phaethusa, so
 
 illa dolet fieri longos sua bracchia ramos, dumque ea mirantur, conplectitur inguina cortex perque gradus uterum pectusque umerosque manusque ambit, et exstabant tantum ora vocantia matrem. quid faciat mater, nisi, quo trahat inpetus illam, huc eat atque illuc et, dum licet, oscula iungat? non satis est: truncis avellere corpora temptat
 
-et teneros manibus ramos abrumpit, at inde sanguineae manant tamquam de vulnere guttae. 'parce, precor, mater,' quaecumque est saucia, clamat, 'parce, precor: nostrum laceratur in arbore corpus iamque vale'&#151;cortex in verba novissima venit. inde fluunt lacrimae, stillataque sole rigescunt de ramis electra novis, quae lucidus amnis
+et teneros manibus ramos abrumpit, at inde sanguineae manant tamquam de vulnere guttae. 'parce, precor, mater,' quaecumque est saucia, clamat, 'parce, precor: nostrum laceratur in arbore corpus iamque vale' - cortex in verba novissima venit. inde fluunt lacrimae, stillataque sole rigescunt de ramis electra novis, quae lucidus amnis
 
 excipit et nuribus mittit gestanda Latinis. Adfuit huic monstro proles Stheneleia Cycnus, qui tibi materno quamvis a sanguine iunctus, mente tamen, Phaethon, propior fuit. ille relicto (nam Ligurum populos et magnas rexerat urbes) imperio ripas virides amnemque querellis Eridanum inplerat silvamque sororibus auctam,
 
@@ -393,7 +393,7 @@ consequitur pennis, scitetur ut omnia, cornix auditaque viae causa 'non utile ca
 
 virginibusque tribus gemino de Cecrope natis et legem dederat, sua ne secreta viderent. abdita fronde levi densa speculabar ab ulmo, quid facerent: commissa duae sine fraude tuentur, Pandrosos atque Herse; timidas vocat una sorores Aglauros nodosque manu diducit, et intus infantemque vident adporrectumque draconem.
 
-acta deae refero. pro quo mihi gratia talis redditur, ut dicar tutela pulsa Minervae et ponar post noctis avem! mea poena volucres admonuisse potest, ne voce pericula quaerant. at, puto, non ultro nequiquam tale rogantem me petiit!&#151;ipsa licet hoc a Pallade quaeras: quamvis irata est, non hoc irata negabit.
+acta deae refero. pro quo mihi gratia talis redditur, ut dicar tutela pulsa Minervae et ponar post noctis avem! mea poena volucres admonuisse potest, ne voce pericula quaerant. at, puto, non ultro nequiquam tale rogantem me petiit! - ipsa licet hoc a Pallade quaeras: quamvis irata est, non hoc irata negabit.
 
 nam me Phocaica clarus tellure Coroneus (nota loquor) genuit, fueramque ego regia virgo divitibusque procis (ne me contemne) petebar: forma mihi nocuit. nam cum per litora lentis passibus, ut soleo, summa spatiarer harena, vidit et incaluit pelagi deus, utque precando tempora cum blandis absumpsit inania verbis,
 
@@ -1179,7 +1179,7 @@ Latonam praeferre mihi, cui maxima quondam exiguam sedem pariturae terra negavit
 
 sum felix (quis enim neget hoc?) felixque manebo (hoc quoque quis dubitet?): tutam me copia fecit. maior sum quam cui possit Fortuna nocere, multaque ut eripiat, multo mihi plura relinquet. excessere metum mea iam bona. fingite demi huic aliquid populo natorum posse meorum: non tamen ad numerum redigar spoliata duorum,
 
-Latonae turbam, qua quantum distat ab orba? ite&#151;satis pro re sacri&#151;laurumque capillis ponite!' deponunt et sacra infecta relinquunt, quodque licet, tacito venerantur murmure numen. Indignata dea est summoque in vertice Cynthi talibus est dictis gemina cum prole locuta: 'en ego vestra parens, vobis animosa creatis,
+Latonae turbam, qua quantum distat ab orba? ite - satis pro re sacri - laurumque capillis ponite!' deponunt et sacra infecta relinquunt, quodque licet, tacito venerantur murmure numen. Indignata dea est summoque in vertice Cynthi talibus est dictis gemina cum prole locuta: 'en ego vestra parens, vobis animosa creatis,
 
 et nisi Iunoni nulli cessura dearum, an dea sim, dubitor perque omnia saecula cultis arceor, o nati, nisi vos succurritis, aris. nec dolor hic solus; diro convicia facto Tantalis adiecit vosque est postponere natis ausa suis et me, quod in ipsam reccidat, orbam dixit et exhibuit linguam scelerata paternam.'
 
@@ -1339,7 +1339,7 @@ ureris et thalamos alieni concipis orbis? haec quoque terra potest, quod ames, d
 
 at nisi opem tulero, taurorum adflabitur ore concurretque suae segeti, tellure creatis hostibus, aut avido dabitur fera praeda draconi. hoc ego si patiar, tum me de tigride natam, tum ferrum et scopulos gestare in corde fatebor! cur non et specto pereuntem oculosque videndo conscelero? cur non tauros exhortor in illum
 
-terrigenasque feros insopitumque draconem? di meliora velint! quamquam non ista precanda, sed facienda mihi.&#151;prodamne ego regna parentis, atque ope nescio quis servabitur advena nostra, ut per me sospes sine me det lintea ventis virque sit alterius, poenae Medea relinquar? si facere hoc aliamve potest praeponere nobis,
+terrigenasque feros insopitumque draconem? di meliora velint! quamquam non ista precanda, sed facienda mihi. - prodamne ego regna parentis, atque ope nescio quis servabitur advena nostra, ut per me sospes sine me det lintea ventis virque sit alterius, poenae Medea relinquar? si facere hoc aliamve potest praeponere nobis,
 
 occidat ingratus! sed non is vultus in illo, non ea nobilitas animo est, ea gratia formae, ut timeam fraudem meritique oblivia nostri. et dabit ante fidem, cogamque in foedera testes esse deos. quid tuta times? accingere et omnem pelle moram: tibi se semper debebit Iason, te face sollemni iunget sibi perque Pelasgas
 
@@ -1347,7 +1347,7 @@ servatrix urbes matrum celebrabere turba. ergo ego germanam fratremque patremque
 
 notitiamque soli melioris et oppida, quorum hic quoque fama viget, cultusque artesque locorum, quemque ego cum rebus, quas totus possidet orbis, Aesoniden mutasse velim, quo coniuge felix et dis cara ferar et vertice sidera tangam. quid, quod nescio qui mediis concurrere in undis dicuntur montes ratibusque inimica Charybdis
 
-nunc sorbere fretum, nunc reddere, cinctaque saevis Scylla rapax canibus Siculo latrare profundo? nempe tenens, quod amo, gremioque in Iasonis haerens per freta longa ferar; nihil illum amplexa verebor aut, siquid metuam, metuam de coniuge solo.&#151; coniugiumne putas speciosaque nomina culpae inponis, Medea, tuae?&#151;quin adspice, quantum
+nunc sorbere fretum, nunc reddere, cinctaque saevis Scylla rapax canibus Siculo latrare profundo? nempe tenens, quod amo, gremioque in Iasonis haerens per freta longa ferar; nihil illum amplexa verebor aut, siquid metuam, metuam de coniuge solo. -  coniugiumne putas speciosaque nomina culpae inponis, Medea, tuae? - quin adspice, quantum
 
 adgrediare nefas, et, dum licet, effuge crimen!' dixit, et ante oculos rectum pietasque pudorque constiterant, et victa dabat iam terga Cupido. Ibat ad antiquas Hecates Perseidos aras, quas nemus umbrosum secretaque silva tegebat, et iam fortis erat, pulsusque recesserat ardor, cum videt Aesoniden exstinctaque flamma reluxit.
 
@@ -1591,7 +1591,7 @@ impetus est illi, liceat modo, ferre per agmen virgineos hostile gradus, est imp
 
 in dubio est; doleo, quod Minos hostis amanti est. sed nisi bella forent, numquam mihi cognitus esset! me tamen accepta poterat deponere bellum obside: me comitem, me pacis pignus haberet. si quae te peperit, talis, pulcherrime regum, qualis es ipse, fuit, merito deus arsit in illa. o ego ter felix, si pennis lapsa per auras
 
-Cnosiaci possem castris insistere regis fassaque me flammasque meas, qua dote, rogarem, vellet emi, tantum patrias ne posceret arces! nam pereant potius sperata cubilia, quam sim proditione potens!&#151;quamvis saepe utile vinci victoris placidi fecit clementia multis. iusta gerit certe pro nato bella perempto:
+Cnosiaci possem castris insistere regis fassaque me flammasque meas, qua dote, rogarem, vellet emi, tantum patrias ne posceret arces! nam pereant potius sperata cubilia, quam sim proditione potens! - quamvis saepe utile vinci victoris placidi fecit clementia multis. iusta gerit certe pro nato bella perempto:
 
 et causaque valet causamque tuentibus armis. at, puto, vincemur; qui si manet exitus urbem, cur suus haec illi reseret mea moenia Mavors et non noster amor? melius sine caede moraque inpensaque sui poterit superare cruoris. non metuam certe, ne quis tua pectora, Minos, vulneret inprudens: quis enim tam durus, ut in te
 
@@ -1819,9 +1819,9 @@ litore in hoc steterat (nam stantem in litore vidi), dic, ubi sit: neque enim ve
 
 adiuvet, ut nemo iamdudum litore in isto, me tamen excepto, nec femina constitit ulla." credidit et verso dominus pede pressit harenam elususque abiit: illi sua reddita forma est. ast ubi habere suam transformia corpora sensit, saepe pater dominis Triopeida tradit, at illa nunc equa, nunc ales, modo bos, modo cervus abibat
 
-praebebatque avido non iusta alimenta parenti. vis tamen illa mali postquam consumpserat omnem materiam derantque gravi nova pabula morbo, ipse suos artus lacerans divellere morsu coepit et infelix minuendo corpus alebat.&#151; 'Quid moror externis? etiam mihi nempe novandi est corporis, o iuvenis, numero finita, potestas.
+praebebatque avido non iusta alimenta parenti. vis tamen illa mali postquam consumpserat omnem materiam derantque gravi nova pabula morbo, ipse suos artus lacerans divellere morsu coepit et infelix minuendo corpus alebat. -  'Quid moror externis? etiam mihi nempe novandi est corporis, o iuvenis, numero finita, potestas.
 
-nam modo, qui nunc sum, videor, modo flector in anguem, armenti modo dux vires in cornua sumo,&#151; cornua, dum potui. nunc pars caret altera telo frontis, ut ipse vides.' gemitus sunt verba secuti.
+nam modo, qui nunc sum, videor, modo flector in anguem, armenti modo dux vires in cornua sumo, -  cornua, dum potui. nunc pars caret altera telo frontis, ut ipse vides.' gemitus sunt verba secuti.
 
 # Liber IX
 
@@ -1829,7 +1829,7 @@ Quae gemitus truncaeque deo Neptunius heros causa rogat frontis; cui sic Calydon
 
 nomine siqua suo fando pervenit ad aures Deianira tuas, quondam pulcherrima virgo multorumque fuit spes invidiosa procorum. cum quibus ut soceri domus est intrata petiti, "accipe me generum," dixi "Parthaone nate": dixit et Alcides. alii cessere duobus. ille Iovem socerum dare se, famamque laborum, et superata suae referebat iussa novercae.
 
-contra ego "turpe deum mortali cedere" dixi&#151; nondum erat ille deus&#151;"dominum me cernis aquarum cursibus obliquis inter tua regna fluentum. nec gener externis hospes tibi missus ab oris, sed popularis ero et rerum pars una tuarum. tantum ne noceat, quod me nec regia Iuno odit, et omnis abest iussorum poena laborum.
+contra ego "turpe deum mortali cedere" dixi -  nondum erat ille deus - "dominum me cernis aquarum cursibus obliquis inter tua regna fluentum. nec gener externis hospes tibi missus ab oris, sed popularis ero et rerum pars una tuarum. tantum ne noceat, quod me nec regia Iuno odit, et omnis abest iussorum poena laborum.
 
 nam, quo te iactas, Alcmena nate, creatum, Iuppiter aut falsus pater est, aut crimine verus. matris adulterio patrem petis. elige, fictum esse Iovem malis, an te per dedecus ortum." talia dicentem iamdudum lumine torvo spectat, et accensae non fortiter imperat irae, verbaque tot reddit: "melior mihi dextera lingua.
 
@@ -1839,7 +1839,7 @@ et modo cervicem, modo crura, modo ilia captat, aut captare putes, omnique a par
 
 cum pede pes iunctus, totoque ego pectore pronus et digitos digitis et frontem fronte premebam. non aliter vidi fortes concurrere tauros, cum, pretium pugnae, toto nitidissima saltu expetitur coniunx: spectant armenta paventque nescia, quem maneat tanti victoria regni. ter sine profectu voluit nitentia contra
 
-reicere Alcides a se mea pectora; quarto excutit amplexus, adductaque bracchia solvit, inpulsumque manu&#151;certum est mihi vera fateri&#151; protinus avertit, tergoque onerosus inhaesit. siqua fides,&#151;neque enim ficta mihi gloria voce quaeritur&#151;inposito pressus mihi monte videbar. vix tamen inserui sudore fluentia multo
+reicere Alcides a se mea pectora; quarto excutit amplexus, adductaque bracchia solvit, inpulsumque manu - certum est mihi vera fateri -  protinus avertit, tergoque onerosus inhaesit. siqua fides, - neque enim ficta mihi gloria voce quaeritur - inposito pressus mihi monte videbar. vix tamen inserui sudore fluentia multo
 
 bracchia, vix solvi duros a corpore nexus. instat anhelanti, prohibetque resumere vires, et cervice mea potitur. tum denique tellus pressa genu nostro est, et harenas ore momordi. inferior virtute, meas devertor ad artes, elaborque viro longum formatus in anguem. qui postquam flexos sinuavi corpus in orbes,
 
@@ -1855,9 +1855,9 @@ lux subit; et primo feriente cacumina sole discedunt iuvenes, neque enim dum flu
 
 aut superinposita celatur harundine damnum. at te, Nesse ferox, eiusdem virginis ardor perdiderat volucri traiectum terga sagitta. namque nova repetens patrios cum coniuge muros venerat Eueni rapidas Iove natus ad undas. uberior solito, nimbis hiemalibus auctus, verticibusque frequens erat atque inpervius amnis.
 
-intrepidum pro se, curam de coniuge agentem Nessus adit, membrisque valens scitusque vadorum, 'officio' que 'meo ripa sistetur in illa haec,' ait 'Alcide. tu viribus utere nando!' pallentemque metu, fluviumque ipsumque timentem tradidit Aonius pavidam Calydonida Nesso. mox, ut erat, pharetraque gravis spolioque leonis&#151;
+intrepidum pro se, curam de coniuge agentem Nessus adit, membrisque valens scitusque vadorum, 'officio' que 'meo ripa sistetur in illa haec,' ait 'Alcide. tu viribus utere nando!' pallentemque metu, fluviumque ipsumque timentem tradidit Aonius pavidam Calydonida Nesso. mox, ut erat, pharetraque gravis spolioque leonis - 
 
-nam clavam et curvos trans ripam miserat arcus&#151; 'quandoquidem coepi, superentur flumina' dixit, nec dubitat nec, qua sit clementissimus amnis, quaerit, et obsequio deferri spernit aquarum. iamque tenens ripam, missos cum tolleret arcus, coniugis agnovit vocem Nessoque paranti fallere depositum 'quo te fiducia' clamat
+nam clavam et curvos trans ripam miserat arcus -  'quandoquidem coepi, superentur flumina' dixit, nec dubitat nec, qua sit clementissimus amnis, quaerit, et obsequio deferri spernit aquarum. iamque tenens ripam, missos cum tolleret arcus, coniugis agnovit vocem Nessoque paranti fallere depositum 'quo te fiducia' clamat
 
 'vana pedum, violente, rapit? tibi, Nesse biformis, dicimus. exaudi, nec res intercipe nostras. si te nulla mei reverentia movit, at orbes concubitus vetitos poterant inhibere paterni. haud tamen effugies, quamvis ope fidis equina; vulnere, non pedibus te consequar.' ultima dicta re probat, et missa fugientia terga sagitta
 
@@ -1917,11 +1917,11 @@ saepe fores, divam residentem vidit in ara bracchiaque in genibus digitis conexa
 
 ridentem prensamque ipsis dea saeva capillis traxit, et e terra corpus relevare volentem arcuit, inque pedes mutavit bracchia primos. strenuitas antiqua manet; nec terga colorem amisere suum: forma est diversa priori. quae quia mendaci parientem iuverat ore, ore parit nostrasque domos, ut et ante, frequentat.'
 
-Dixit, et admonitu veteris commota ministrae ingemuit. quam sic nurus est affata dolentem: 'te tamen, o genetrix, alienae sanguine nostro rapta movet facies. quid si tibi mira sororis fata meae referam? quamquam lacrimaeque dolorque impediunt, prohibentque loqui. fuit unica matri&#151; me pater ex alia genuit&#151;notissima forma
+Dixit, et admonitu veteris commota ministrae ingemuit. quam sic nurus est affata dolentem: 'te tamen, o genetrix, alienae sanguine nostro rapta movet facies. quid si tibi mira sororis fata meae referam? quamquam lacrimaeque dolorque impediunt, prohibentque loqui. fuit unica matri -  me pater ex alia genuit - notissima forma
 
 Oechalidum, Dryope. quam virginitate carentem vimque dei passam Delphos Delonque tenentis excipit Andraemon, et habetur coniuge felix. est lacus, adclivis devexo margine formam litoris efficiens, summum myrteta coronant. venerat huc Dryope fatorum nescia, quoque indignere magis, nymphis latura coronas,
 
-inque sinu puerum, qui nondum impleverat annum, dulce ferebat onus tepidique ope lactis alebat. haut procul a stagno Tyrios imitata colores in spem bacarum florebat aquatica lotos. carpserat hinc Dryope, quos oblectamina nato porrigeret, flores, et idem factura videbar&#151; namque aderam&#151;vidi guttas e flore cruentas
+inque sinu puerum, qui nondum impleverat annum, dulce ferebat onus tepidique ope lactis alebat. haut procul a stagno Tyrios imitata colores in spem bacarum florebat aquatica lotos. carpserat hinc Dryope, quos oblectamina nato porrigeret, flores, et idem factura videbar -  namque aderam - vidi guttas e flore cruentas
 
 decidere et tremulo ramos horrore moveri. scilicet, ut referunt tardi nunc denique agrestes, Lotis in hanc nymphe, fugiens obscena Priapi, contulerat versos, servato nomine, vultus. 'Nescierat soror hoc. quae cum perterrita retro ire et adoratis vellet discedere nymphis, haeserunt radice pedes. convellere pugnat,
 
@@ -2017,7 +2017,7 @@ sole remollescit quae frigore constitit unda; sic lacrimis consumpta suis Phoebe
 
 proxima Cnosiaco nam quondam Phaestia regno progenuit tellus ignotum nomine Ligdum, ingenua de plebe virum, nec census in illo nobilitate sua maior, sed vita fidesque inculpata fuit. gravidae qui coniugis aures vocibus his monuit, cum iam prope partus adesset. 'quae voveam, duo sunt: minimo ut relevere dolore,
 
-utque marem parias. onerosior altera sors est, et vires fortuna negat. quod abominor, ergo edita forte tuo fuerit si femina partu,&#151; invitus mando; pietas, ignosce!&#151;necetur.' dixerat, et lacrimis vultum lavere profusis, tam qui mandabat, quam cui mandata dabantur. sed tamen usque suum vanis Telethusa maritum
+utque marem parias. onerosior altera sors est, et vires fortuna negat. quod abominor, ergo edita forte tuo fuerit si femina partu, -  invitus mando; pietas, ignosce! - necetur.' dixerat, et lacrimis vultum lavere profusis, tam qui mandabat, quam cui mandata dabantur. sed tamen usque suum vanis Telethusa maritum
 
 sollicitat precibus, ne spem sibi ponat in arto. certa sua est Ligdo sententia. iamque ferendo vix erat illa gravem maturo pondere ventrem, cum medio noctis spatio sub imagine somni Inachis ante torum, pompa comitata sacrorum, aut stetit aut visa est. inerant lunaria fronti cornua cum spicis nitido flaventibus auro
 
@@ -2041,7 +2041,7 @@ consiliique inopes et stultos excutis ignes? quid sis nata, vide, nisi te quoque
 
 nec tamen est potiunda tibi, nec, ut omnia fiant, esse potes felix, ut dique hominesque laborent. nunc quoque votorum nulla est pars vana meorum, dique mihi faciles, quicquid valuere, dederunt; quodque ego, vult genitor, vult ipsa, socerque futurus. at non vult natura, potentior omnibus istis, quae mihi sola nocet. venit ecce optabile tempus,
 
-luxque iugalis adest, et iam mea fiet Ianthe&#151; nec mihi continget: mediis sitiemus in undis. pronuba quid Iuno, quid ad haec, Hymenaee, venitis sacra, quibus qui ducat abest, ubi nubimus ambae?' pressit ab his vocem. nec lenius altera virgo aestuat, utque celer venias, Hymenaee, precatur. quae petit, haec Telethusa timens modo tempora differt,
+luxque iugalis adest, et iam mea fiet Ianthe -  nec mihi continget: mediis sitiemus in undis. pronuba quid Iuno, quid ad haec, Hymenaee, venitis sacra, quibus qui ducat abest, ubi nubimus ambae?' pressit ab his vocem. nec lenius altera virgo aestuat, utque celer venias, Hymenaee, precatur. quae petit, haec Telethusa timens modo tempora differt,
 
 nunc ficto languore moram trahit, omina saepe visaque causatur. sed iam consumpserat omnem materiam ficti, dilataque tempora taedae institerant, unusque dies restabat. at illa crinalem capiti vittam nataeque sibique detrahit, et passis aram complexa capillis 'Isi, Paraetonium Mareoticaque arva Pharonque
 
@@ -2143,19 +2143,19 @@ cornibus in plenum noviens lunaribus orbem illa Paphon genuit, de qua tenet insu
 
 vel, si credetis, facti quoque credite poenam. si tamen admissum sinit hoc natura videri, gentibus Ismariis et nostro gratulor orbi, gratulor huic terrae, quod abest regionibus illis, quae tantum genuere nefas: sit dives amomo cinnamaque costumque suum sudataque ligno tura ferat floresque alios Panchaia tellus,
 
-dum ferat et murram: tanti nova non fuit arbor. ipse negat nocuisse tibi sua tela Cupido, Myrrha, facesque suas a crimine vindicat isto; stipite te Stygio tumidisque adflavit echidnis e tribus una soror: scelus est odisse parentem, hic amor est odio maius scelus.&#151;undique lecti te cupiunt proceres, totoque Oriente iuventus
+dum ferat et murram: tanti nova non fuit arbor. ipse negat nocuisse tibi sua tela Cupido, Myrrha, facesque suas a crimine vindicat isto; stipite te Stygio tumidisque adflavit echidnis e tribus una soror: scelus est odisse parentem, hic amor est odio maius scelus. - undique lecti te cupiunt proceres, totoque Oriente iuventus
 
 ad thalami certamen adest: ex omnibus unum elige, Myrrha, virum, dum ne sit in omnibus unus. illa quidem sentit foedoque repugnat amori et secum "quo mente feror? quid molior?" inquit "di, precor, et pietas sacrataque iura parentum, hoc prohibete nefas scelerique resistite nostro, si tamen hoc scelus est. sed enim damnare negatur
 
 hanc Venerem pietas: coeunt animalia nullo cetera dilectu, nec habetur turpe iuvencae ferre patrem tergo, fit equo sua filia coniunx, quasque creavit init pecudes caper, ipsaque, cuius semine concepta est, ex illo concipit ales. felices, quibus ista licent! humana malignas cura dedit leges, et quod natura remittit,
 
-invida iura negant. gentes tamen esse feruntur, in quibus et nato genetrix et nata parenti iungitur, et pietas geminato crescit amore. me miseram, quod non nasci mihi contigit illic, fortunaque loci laedor!&#151;quid in ista revolvor? spes interdictae, discedite! dignus amari ille, sed ut pater, est.&#151;ergo, si filia magni
+invida iura negant. gentes tamen esse feruntur, in quibus et nato genetrix et nata parenti iungitur, et pietas geminato crescit amore. me miseram, quod non nasci mihi contigit illic, fortunaque loci laedor! - quid in ista revolvor? spes interdictae, discedite! dignus amari ille, sed ut pater, est. - ergo, si filia magni
 
 non essem Cinyrae, Cinyrae concumbere possem: nunc, quia iam meus est, non est meus, ipsaque damno est mihi proximitas: aliena potentior essem. ire libet procul hinc patriaeque relinquere fines, dum scelus effugiam; retinet malus ardor euntem, ut praesens spectem Cinyran tangamque loquarque osculaque admoveam, si nil conceditur ultra.
 
 ultra autem spectare aliquid potes, inpia virgo? et quot confundas et iura et nomina, sentis? tune eris et matris paelex et adultera patris? tune soror nati genetrixque vocabere fratris? nec metues atro crinitas angue sorores, quas facibus saevis oculos atque ora petentes noxia corda vident? at tu, dum corpore non es
 
-passa nefas, animo ne concipe neve potentis concubitu vetito naturae pollue foedus! velle puta: res ipsa vetat; pius ille memorque est moris&#151;et o vellem similis furor esset in illo!" 'Dixerat, at Cinyras, quem copia digna procorum, quid faciat, dubitare facit, scitatur ab ipsa, nominibus dictis, cuius velit esse mariti;
+passa nefas, animo ne concipe neve potentis concubitu vetito naturae pollue foedus! velle puta: res ipsa vetat; pius ille memorque est moris - et o vellem similis furor esset in illo!" 'Dixerat, at Cinyras, quem copia digna procorum, quid faciat, dubitare facit, scitatur ab ipsa, nominibus dictis, cuius velit esse mariti;
 
 illa silet primo patriisque in vultibus haerens aestuat et tepido suffundit lumina rore. virginei Cinyras haec credens esse timoris, flere vetat siccatque genas atque oscula iungit; Myrrha datis nimium gaudet consultaque, qualem optet habere virum, "similem tibi" dixit; at ille non intellectam vocem conlaudat et "esto
 
@@ -2177,7 +2177,7 @@ tendit et ante pedes supplex procumbit alumnae et modo blanditur, modo, si non c
 
 texit et "o" dixit "felicem coniuge matrem!" hactenus, et gemuit. gelidus nutricis in artus ossaque (sensit enim) penetrat tremor, albaque toto vertice canities rigidis stetit hirta capillis, multaque, ut excuteret diros, si posset, amores, addidit. at virgo scit se non falsa moneri; certa mori tamen est, si non potiatur amore.
 
-"vive," ait haec, "potiere tuo"&#151;et, non ausa "parente" dicere, conticuit promissaque numine firmat. 'Festa piae Cereris celebrabant annua matres illa, quibus nivea velatae corpora veste primitias frugum dant spicea serta suarum perque novem noctes venerem tactusque viriles in vetitis numerant: turba Cenchreis in illa
+"vive," ait haec, "potiere tuo" - et, non ausa "parente" dicere, conticuit promissaque numine firmat. 'Festa piae Cereris celebrabant annua matres illa, quibus nivea velatae corpora veste primitias frugum dant spicea serta suarum perque novem noctes venerem tactusque viriles in vetitis numerant: turba Cenchreis in illa
 
 regis adest coniunx arcanaque sacra frequentat. ergo legitima vacuus dum coniuge lectus, nacta gravem vino Cinyran male sedula nutrix, nomine mentito veros exponit amores et faciem laudat; quaesitis virginis annis "par" ait "est Myrrhae." quam postquam adducere iussa est utque domum rediit, "gaude, mea" dixit "alumna:
 
@@ -2231,9 +2231,9 @@ fecerit, a tanto non indignabere vinci: namque mihi genitor Megareus Onchestius,
 
 atque ita 'quis deus hunc formosis' inquit 'iniquus perdere vult caraeque iubet discrimine vitae coniugium petere hoc? non sum, me iudice, tanti. nec forma tangor, (poteram tamen hac quoque tangi) sed quod adhuc puer est; non me movet ipse, sed aetas. quid, quod inest virtus et mens interrita leti? quid, quod ab aequorea numeratur origine quartus?
 
-quid, quod amat tantique putat conubia nostra, ut pereat, si me fors illi dura negarit? dum licet, hospes, abi thalamosque relinque cruentos. coniugium crudele meum est, tibi nubere nulla nolet, et optari potes a sapiente puella.&#151; cur tamen est mihi cura tui tot iam ante peremptis? viderit! intereat, quoniam tot caede procorum
+quid, quod amat tantique putat conubia nostra, ut pereat, si me fors illi dura negarit? dum licet, hospes, abi thalamosque relinque cruentos. coniugium crudele meum est, tibi nubere nulla nolet, et optari potes a sapiente puella. -  cur tamen est mihi cura tui tot iam ante peremptis? viderit! intereat, quoniam tot caede procorum
 
-admonitus non est agiturque in taedia vitae.&#151; occidet hic igitur, voluit quia vivere mecum, indignamque necem pretium patietur amoris? non erit invidiae victoria nostra ferendae. sed non culpa mea est! utinam desistere velles, aut, quoniam es demens, utinam velocior esses! at quam virgineus puerili vultus in ore est!
+admonitus non est agiturque in taedia vitae. -  occidet hic igitur, voluit quia vivere mecum, indignamque necem pretium patietur amoris? non erit invidiae victoria nostra ferendae. sed non culpa mea est! utinam desistere velles, aut, quoniam es demens, utinam velocior esses! at quam virgineus puerili vultus in ore est!
 
 a! miser Hippomene, nollem tibi visa fuissem! vivere dignus eras. quodsi felicior essem, nec mihi coniugium fata inportuna negarent, unus eras, cum quo sociare cubilia vellem.' dixerat, utque rudis primoque cupidine tacta, quod facit, ignorans amat et non sentit amorem. '"Iam solitos poscunt cursus populusque paterque,
 
@@ -2351,7 +2351,7 @@ quosque greges pecorum, quae secum armenta trahebat, haut procul a muris sub opa
 
 talibus adloquitur: 'mediae quoque commoda plebi nostra patent, Peleu, nec inhospita regna tenemus; adicis huic animo momenta potentia, clarum nomen avumque Iovem; ne tempora perde precando! quod petis, omne feres tuaque haec pro parte vocato, qualiacumque vides! utinam meliora videres!' et flebat: moveat tantos quae causa dolores,
 
-Peleusque comitesque rogant; quibus ille profatur: 'forsitan hanc volucrem, rapto quae vivit et omnes terret aves, semper pennas habuisse putetis: vir fuit (et&#151;tanta est animi constantia&#151;iam tum acer erat belloque ferox ad vimque paratus) nomine Daedalion. illo genitore creatis, qui vocat Auroram caeloque novissimus exit,
+Peleusque comitesque rogant; quibus ille profatur: 'forsitan hanc volucrem, rapto quae vivit et omnes terret aves, semper pennas habuisse putetis: vir fuit (et - tanta est animi constantia - iam tum acer erat belloque ferox ad vimque paratus) nomine Daedalion. illo genitore creatis, qui vocat Auroram caeloque novissimus exit,
 
 culta mihi pax est, pacis mihi cura tenendae coniugiique fuit, fratri fera bella placebant: illius virtus reges gentesque subegit, quae nunc Thisbaeas agitat mutata columbas. nata erat huic Chione, quae dotatissima forma mille procos habuit, bis septem nubilis annis. forte revertentes Phoebus Maiaque creatus,
 
@@ -2457,7 +2457,7 @@ eligit et rursus molli languore solutus deposuitque caput stratoque recondidit a
 
 coniugis ante torum miserae stetit: uda videtur barba viri, madidisque gravis fluere unda capillis. tum lecto incumbens fletu super ora profuso haec ait: 'agnoscis Ceyca, miserrima coniunx, an mea mutata est facies nece? respice: nosces inveniesque tuo pro coniuge coniugis umbram! nil opis, Alcyone, nobis tua vota tulerunt!
 
-occidimus! falso tibi me promittere noli! nubilus Aegaeo deprendit in aequore navem auster et ingenti iactatam flamine solvit, oraque nostra tuum frustra clamantia nomen inplerunt fluctus.&#151;non haec tibi nuntiat auctor ambiguus, non ista vagis rumoribus audis: ipse ego fata tibi praesens mea naufragus edo.
+occidimus! falso tibi me promittere noli! nubilus Aegaeo deprendit in aequore navem auster et ingenti iactatam flamine solvit, oraque nostra tuum frustra clamantia nomen inplerunt fluctus. - non haec tibi nuntiat auctor ambiguus, non ista vagis rumoribus audis: ipse ego fata tibi praesens mea naufragus edo.
 
 surge, age, da lacrimas lugubriaque indue nec me indeploratum sub inania Tartara mitte!' adicit his vocem Morpheus, quam coniugis illa crederet esse sui (fletus quoque fundere veros visus erat), gestumque manus Ceycis habebat. ingemit Alcyone lacrimans, motatque lacertos per somnum corpusque petens amplectitur auras
 
@@ -2771,7 +2771,7 @@ cum tanto commune viro: deprensus Ulixis ingenio tamen ille, at non Aiacis Ulixe
 
 tamque patens valuit, nec vos audistis in illo crimina: vidistis, pretioque obiecta patebant. 'Nec, Poeantiaden quod habet Vulcania Lemnos, esse reus merui (factum defendite vestrum! consensistis enim), nec me suasisse negabo, ut se subtraheret bellique viaeque labori temptaretque feros requie lenire dolores.
 
-paruit&#151;et vivit! non haec sententia tantum fida, sed et felix, cum sit satis esse fidelem. quem quoniam vates delenda ad Pergama poscunt, ne mandate mihi! melius Telamonius ibit eloquioque virum morbis iraque furentem molliet aut aliqua producet callidus arte! ante retro Simois fluet et sine frondibus Ide
+paruit - et vivit! non haec sententia tantum fida, sed et felix, cum sit satis esse fidelem. quem quoniam vates delenda ad Pergama poscunt, ne mandate mihi! melius Telamonius ibit eloquioque virum morbis iraque furentem molliet aut aliqua producet callidus arte! ante retro Simois fluet et sine frondibus Ide
 
 stabit, et auxilium promittet Achaia Troiae, quam, cessante meo pro vestris pectore rebus, Aiacis stolidi Danais sollertia prosit. sis licet infestus sociis regique mihique dure Philoctete, licet exsecrere meumque devoveas sine fine caput cupiasque dolenti me tibi forte dari nostrumque haurire cruorem,
 
@@ -2799,7 +2799,7 @@ quae postquam ad Graios domino comitante revexit, inposita est sero tandem manus
 
 exiguumque senis Priami Iovis ara cruorem conbiberat, tractata comis antistita Phoebi non profecturas tendebat ad aethera palmas; Dardanidas matres patriorum signa deorum, dum licet, amplexas succensaque templa tenentes invidiosa trahunt victores praemia Grai; mittitur Astyanax illis de turribus, unde
 
-pugnantem pro se proavitaque regna tuentem saepe videre patrem monstratum a matre solebat. iamque viam suadet Boreas, flatuque secundo carbasa mota sonant: iubet uti navita ventis; 'Troia, vale! rapimur' clamant, dant oscula terrae Troades et patriae fumantia tecta relinquunt. ultima conscendit classem&#151;miserabile visu!&#151;
+pugnantem pro se proavitaque regna tuentem saepe videre patrem monstratum a matre solebat. iamque viam suadet Boreas, flatuque secundo carbasa mota sonant: iubet uti navita ventis; 'Troia, vale! rapimur' clamant, dant oscula terrae Troades et patriae fumantia tecta relinquunt. ultima conscendit classem - miserabile visu! - 
 
 in mediis Hecabe natorum inventa sepulcris: prensantem tumulos atque ossibus oscula dantem Dulichiae traxere manus, tamen unius hausit inque sinu cineres secum tulit Hectoris haustos; Hectoris in tumulo canum de vertice crinem, inferias inopes, crinem lacrimasque reliquit, Est, ubi Troia fuit, Phrygiae contraria tellus
 
@@ -2821,7 +2821,7 @@ tunc quoque cura fuit partes velare tegendas, cum caderet, castique decus servar
 
 esse suam nollet, nisi quod tamen Hectora partu edideras: dominum matri vix repperit Hector! quae corpus conplexa animae tam fortis inane, quas totiens patriae dederat natisque viroque, huic quoque dat lacrimas; lacrimas in vulnera fundit osculaque ore tegit consuetaque pectora plangit canitiemque suam concretam sanguine vellens
 
-plura quidem, sed et haec laniato pectore, dixit: 'nata, tuae&#151;quid enim superest?&#151;dolor ultime matris, nata, iaces, videoque tuum, mea vulnera, vulnus: en, ne perdiderim quemquam sine caede meorum, tu quoque vulnus habes; at te, quia femina, rebar a ferro tutam: cecidisti et femina ferro, totque tuos idem fratres, te perdidit idem,
+plura quidem, sed et haec laniato pectore, dixit: 'nata, tuae - quid enim superest? - dolor ultime matris, nata, iaces, videoque tuum, mea vulnera, vulnus: en, ne perdiderim quemquam sine caede meorum, tu quoque vulnus habes; at te, quia femina, rebar a ferro tutam: cecidisti et femina ferro, totque tuos idem fratres, te perdidit idem,
 
 exitium Troiae nostrique orbator, Achilles; at postquam cecidit Paridis Phoebique sagittis, nunc certe, dixi, non est metuendus Achilles: nunc quoque mi metuendus erat; cinis ipse sepulti in genus hoc saevit, tumulo quoque sensimus hostem: Aeacidae fecunda fui! iacet Ilion ingens, eventuque gravi finita est publica clades,
 
@@ -3173,7 +3173,7 @@ accipit illa sinu conplexaque frigida nati membra sui postquam miserorum verba p
 
 venit Anaxaretes, quam iam deus ultor agebat. mota tamen "videamus" ait "miserabile funus" et patulis iniit tectum sublime fenestris vixque bene inpositum lecto prospexerat Iphin: deriguere oculi, calidusque e corpore sanguis inducto pallore fugit, conataque retro ferre pedes haesit, conata avertere vultus
 
-hoc quoque non potuit, paulatimque occupat artus, quod fuit in duro iam pridem pectore, saxum. neve ea ficta putes, dominae sub imagine signum servat adhuc Salamis, Veneris quoque nomine templum Prospicientis habet.&#151;quorum memor, o mea, lentos pone, precor, fastus et amanti iungere, nymphe: sic tibi nec vernum nascentia frigus adurat
+hoc quoque non potuit, paulatimque occupat artus, quod fuit in duro iam pridem pectore, saxum. neve ea ficta putes, dominae sub imagine signum servat adhuc Salamis, Veneris quoque nomine templum Prospicientis habet. - quorum memor, o mea, lentos pone, precor, fastus et amanti iungere, nymphe: sic tibi nec vernum nascentia frigus adurat
 
 poma, nec excutiant rapidi florentia venti!' Haec ubi nequiquam formae deus aptus anili edidit, in iuvenem rediit et anilia demit instrumenta sibi talisque apparuit illi, qualis ubi oppositas nitidissima solis imago evicit nubes nullaque obstante reluxit, vimque parat: sed vi non est opus, inque figura
 
