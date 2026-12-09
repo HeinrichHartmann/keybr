@@ -1,0 +1,88 @@
+@import "@keybr/widget/lib/index.less";
+
+.root {
+  display: flex;
+  flex-direction: column;
+  inline-size: 22rem;
+  color: var(--MenuItem__color);
+  background-color: var(--MenuItem__background-color);
+  box-shadow: var(--Popup__box-shadow);
+}
+
+.consent {
+  padding: 1rem 1.5rem;
+  border-block-end: 1px solid var(--separator-color, currentcolor);
+  font-size: 0.9em;
+}
+
+.consent p {
+  margin: 0 0 0.75rem;
+}
+
+.allow {
+  padding: 0.25rem 1rem;
+  cursor: pointer;
+}
+
+.menu {
+  list-style: none;
+  max-block-size: 28rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: pointer;
+}
+
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.heading {
+  padding-inline: 1.5rem;
+  padding-block: 0.75rem 0.25rem;
+  opacity: 0.6;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+.item {
+  .text-truncate();
+  display: block;
+  block-size: @field-height;
+  margin: 0;
+  padding: 0;
+  padding-inline: 1.5rem;
+  padding-block: 0;
+  font-size: 1.2em;
+  line-height: @field-height;
+}
+
+.item:hover {
+  color: var(--MenuItem--hover__color);
+  background-color: var(--MenuItem--hover__background-color);
+}
+
+.item_selected {
+  color: var(--MenuItem--selected__color);
+  background-color: var(--MenuItem--selected__background-color);
+}
+
+.item_selected:hover {
+  color: var(--MenuItem--selected__color);
+  background-color: var(--MenuItem--selected__background-color);
+}
+
+.withdraw {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  background: none;
+  opacity: 0.6;
+  font-size: 0.8em;
+  text-align: start;
+  cursor: pointer;
+}
