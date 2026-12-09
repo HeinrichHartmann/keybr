@@ -1,5 +1,13 @@
-.screen {
+.frame {
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
+  min-block-size: 100dvb;
+  margin-block: 0;
+  padding-block-start: 2rem;
+}
+
+.screen {
   min-inline-size: 0;
   max-inline-size: 65rem;
   padding-inline: clamp(1rem, 4vi, 4rem);
@@ -46,6 +54,14 @@
 }
 
 .details {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  max-block-size: 40dvb;
+  margin-block-start: auto;
+  padding-block-end: 1rem;
   border-block-start: var(--separator-border);
+  overflow: auto;
+  background-color: var(--background-color);
   font-size: 0.9rem;
 }

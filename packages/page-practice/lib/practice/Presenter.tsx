@@ -311,7 +311,7 @@ function NormalLayout({
   readonly tour: ReactNode;
 }) {
   return (
-    <Screen className={studio.screen}>
+    <Screen className={`${studio.frame} ${studio.screen}`}>
       <header className={studio.header}>
         <h1>
           <FormattedMessage id="t_Practice" defaultMessage="Practice" />
@@ -356,12 +356,14 @@ function CompactLayout({
   readonly textInput: ReactNode;
 }) {
   return (
-    <Screen>
-      <Indicators state={state} />
+    <Screen className={studio.frame}>
       <div id={names.textInput} className={styles.textInput_compact}>
         {textInput}
       </div>
       {controls}
+      <div className={studio.details}>
+        <Indicators state={state} />
+      </div>
     </Screen>
   );
 }
