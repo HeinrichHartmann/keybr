@@ -2,14 +2,14 @@ import { test } from "node:test";
 import { equal } from "rich-assert";
 import { applyThemeAttributes } from "./theme.ts";
 
-test("apply attributes from cookie", () => {
+test("apply color from cookie, interface font is always the default", () => {
   const element = document.createElement("html");
   applyThemeAttributes(
     element,
     "prefs=%7B%22color%22%3A%22dark%22%2C%22font%22%3A%22spectral%22%7D",
   );
   equal(element.getAttribute("data-color"), "dark");
-  equal(element.getAttribute("data-font"), "spectral");
+  equal(element.getAttribute("data-font"), "open-sans");
 });
 
 test("defaults for missing or invalid cookie", () => {

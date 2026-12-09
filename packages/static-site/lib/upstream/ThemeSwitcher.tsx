@@ -1,6 +1,10 @@
 // Copied from packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx at upstream commit a5b1c67a.
-// Only import paths were adjusted. See docs/fork.md.
-import { COLORS, FONTS, useTheme } from "@keybr/themes";
+// Import paths were adjusted, and the font menu selects the font of the typing
+// text instead of the interface font (fork change). See docs/fork.md.
+import { KeyboardOptions } from "@keybr/keyboard";
+import { useSettings } from "@keybr/settings";
+import { Font, textDisplayProps } from "@keybr/textinput";
+import { COLORS, useTheme } from "@keybr/themes";
 import {
   Dialog,
   ensureVisible,
@@ -23,7 +27,10 @@ import * as styles from "./ThemeSwitcher.module.less";
 const LazyThemeDesigner = lazy(() => import("./LazyThemeDesigner.tsx"));
 
 export function ThemeSwitcher() {
-  const { color, font, switchColor, switchFont } = useTheme();
+  const { color, switchColor } = useTheme();
+  const { settings, updateSettings } = useSettings();
+  const fonts = Font.select(KeyboardOptions.from(settings).language);
+  const font = Font.find(fonts, settings.get(textDisplayProps.font));
   const [open, setOpen] = useState(null as "color" | "font" | null);
   const [design, setDesign] = useState(false);
   return (
@@ -75,10 +82,11 @@ export function ThemeSwitcher() {
         offset={10}
       >
         <FontMenu
-          selectedId={font}
+          fonts={fonts}
+          selectedId={font.id}
           onSelect={(id) => {
             setOpen(null);
-            switchFont(id);
+            updateSettings(settings.set(textDisplayProps.font, fonts.get(id)));
           }}
         />
       </Popover>
@@ -146,14 +154,17 @@ function ColorMenu({
   );
 }
 
+/** The fonts of the typing text that support the current typing language. */
 function FontMenu({
+  fonts,
   selectedId,
   onSelect,
 }: {
+  readonly fonts: Iterable<Font>;
   readonly selectedId: string;
   readonly onSelect: (id: string) => void;
 }) {
-  const options = [...FONTS].map(({ id, name }) => ({ value: id, name }));
+  const options = [...fonts].map(({ id, name }) => ({ value: id, name }));
   const selected = options.find(({ value }) => value === selectedId);
   return (
     <Menu

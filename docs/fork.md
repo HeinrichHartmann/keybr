@@ -60,6 +60,14 @@ upstream commit it was copied from.
 | `lib/upstream/LazyThemeDesigner.tsx`     | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx`     |
 | `lib/upstream/NavMenu.module.less`       | `packages/keybr-pages-browser/lib/NavMenu.module.less`              |
 
+Two copies are deliberately changed (marked in their header comments):
+
+- `ThemeSwitcher.tsx`: the font menu selects the font of the typing text
+  (the `textDisplay.font` setting, fonts supporting the typing language)
+  instead of the interface font.
+- `ThemeProvider.tsx` (with `lib/theme.ts`): the interface font is always the
+  default (Open Sans); a stored interface font is ignored.
+
 After every upstream merge, review upstream changes to the sources, for
 example:
 

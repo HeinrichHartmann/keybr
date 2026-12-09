@@ -19,6 +19,7 @@
     "@keybr/result-loader": "*",
     "@keybr/settings": "*",
     "@keybr/settings-loader": "*",
+    "@keybr/textinput": "*",
     "@keybr/theme-designer": "*",
     "@keybr/themes": "*",
     "@keybr/widget": "*",

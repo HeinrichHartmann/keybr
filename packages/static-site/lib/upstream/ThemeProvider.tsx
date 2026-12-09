@@ -1,5 +1,6 @@
 // Copied from packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx at upstream commit a5b1c67a.
-// Only import paths were adjusted. See docs/fork.md.
+// Import paths were adjusted, and the interface font is always the default
+// (fork change, see withDefaultFont). See docs/fork.md.
 import { Cookie, SetCookie } from "@fastr/headers";
 import {
   applyTheme,
@@ -11,6 +12,7 @@ import {
 } from "@keybr/themes";
 import { useFullscreen } from "@keybr/widget";
 import { type ReactNode, useEffect, useState } from "react";
+import { withDefaultFont } from "../theme.ts";
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
   const fullscreenTarget =
@@ -77,8 +79,10 @@ function switchTheme(prefs: ThemePrefs) {
 }
 
 function readPrefs() {
-  return ThemePrefs.deserialize(
-    Cookie.parse(document.cookie).get(ThemePrefs.cookieKey),
+  return withDefaultFont(
+    ThemePrefs.deserialize(
+      Cookie.parse(document.cookie).get(ThemePrefs.cookieKey),
+    ),
   );
 }
 
