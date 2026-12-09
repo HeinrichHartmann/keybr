@@ -1,9 +1,17 @@
 import { test } from "node:test";
 import { FakeIntlProvider } from "@keybr/intl";
+import { keyboardProps, Language, Layout } from "@keybr/keyboard";
 import { PageDataContext } from "@keybr/pages-shared";
+import {
+  FakeSettingsContext,
+  type Settings,
+  useSettings,
+} from "@keybr/settings";
 import { render } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { equal, isNotNull, isNull } from "rich-assert";
+import { typingTestProps } from "./language-setups.ts";
 import { createPageData } from "./locale.ts";
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { NavMenu } from "./NavMenu.tsx";
@@ -13,14 +21,33 @@ const buildInfo = {
   commit: "abc123",
 };
 
-function renderMenu(locale: string, available = ["en", "de", "pl"]) {
+let currentSettings: Settings;
+let chosenLocales: string[];
+
+function SettingsProbe() {
+  currentSettings = useSettings().settings;
+  return null;
+}
+
+function renderMenu(locale: string, available = ["en", "de"]) {
+  chosenLocales = [];
   return render(
     <PageDataContext.Provider value={createPageData(locale)}>
-      <LocaleControlContext.Provider value={{ available, setLocale: () => {} }}>
+      <LocaleControlContext.Provider
+        value={{
+          available,
+          setLocale: (id) => {
+            chosenLocales.push(id);
+          },
+        }}
+      >
         <FakeIntlProvider>
-          <MemoryRouter>
-            <NavMenu buildInfo={buildInfo} />
-          </MemoryRouter>
+          <FakeSettingsContext>
+            <SettingsProbe />
+            <MemoryRouter>
+              <NavMenu buildInfo={buildInfo} />
+            </MemoryRouter>
+          </FakeSettingsContext>
         </FakeIntlProvider>
       </LocaleControlContext.Provider>
     </PageDataContext.Provider>,
@@ -72,13 +99,26 @@ test("german shell texts", () => {
   r.unmount();
 });
 
-test("language selector lists all languages", () => {
+test("language selector offers exactly english and german", () => {
   const r = renderMenu("en");
 
   const select = r.getByLabelText("Language") as HTMLSelectElement;
-  equal(select.options.length, 3);
-  isNotNull(r.queryByText("Deutsch"));
-  isNotNull(r.queryByText("Polski"));
+  equal(select.options.length, 2);
+  equal(select.options[0].textContent, "English");
+  equal(select.options[1].textContent, "Deutsch");
+
+  r.unmount();
+});
+
+test("selecting german switches settings and locale", async () => {
+  const r = renderMenu("en");
+
+  await userEvent.selectOptions(r.getByLabelText("Language"), "de");
+
+  equal(currentSettings.get(keyboardProps.language), Language.DE);
+  equal(currentSettings.get(keyboardProps.layout), Layout.DE_DE);
+  equal(currentSettings.get(typingTestProps.language), Language.DE);
+  equal(chosenLocales.join(), "de");
 
   r.unmount();
 });

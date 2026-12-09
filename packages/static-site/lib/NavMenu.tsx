@@ -10,6 +10,7 @@ import {
   buildInfo as defaultBuildInfo,
   sourceUrl,
 } from "./build-info.ts";
+import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
 import { getShellStrings } from "./strings.ts";
@@ -91,7 +92,8 @@ function Footer({ buildInfo }: { readonly buildInfo: BuildInfo }) {
 
 function LanguageSelector() {
   const { locale } = usePageData();
-  const { available, setLocale } = useLocaleControl();
+  const { available } = useLocaleControl();
+  const switchLanguage = useSwitchLanguage();
   const { formatLocalLanguageName } = useIntlDisplayNames();
   if (available.length < 2) {
     return null;
@@ -105,7 +107,7 @@ function LanguageSelector() {
         aria-label={label}
         value={locale}
         onChange={(event) => {
-          setLocale(event.currentTarget.value);
+          switchLanguage(event.currentTarget.value);
         }}
       >
         {available.map((id) => (

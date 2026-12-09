@@ -22,24 +22,27 @@ function fakeStorage(value: string | null) {
 }
 
 test("stored locale wins", () => {
-  equal(initialLocale(fakeStorage("pl"), ["de-DE"]), "pl");
+  equal(initialLocale(fakeStorage("en"), ["de-DE"]), "en");
 });
 
 test("browser language is matched", () => {
   equal(initialLocale(fakeStorage(null), ["de-DE", "en"]), "de");
   equal(initialLocale(fakeStorage(null), ["de-AT"]), "de");
-  equal(initialLocale(fakeStorage(null), ["xx", "fr"]), "fr");
+  equal(initialLocale(fakeStorage(null), ["xx", "fr", "de"]), "de");
 });
 
 test("unsupported browser language falls back to english", () => {
   equal(initialLocale(fakeStorage(null), ["xx-YY"]), "en");
   equal(initialLocale(fakeStorage(null), []), "en");
   equal(initialLocale(null, ["???"]), "en");
+  equal(initialLocale(fakeStorage(null), ["fr", "pl"]), "en");
 });
 
 test("invalid stored value is ignored", () => {
   equal(initialLocale(fakeStorage("xx"), ["de"]), "de");
   equal(initialLocale(fakeStorage(""), []), "en");
+  equal(initialLocale(fakeStorage("ko"), ["de"]), "de");
+  equal(initialLocale(fakeStorage("ko"), ["fr"]), "en");
 });
 
 test("store locale", () => {

@@ -49,22 +49,58 @@ test("fragment selects the page", async () => {
   r.unmount();
 });
 
-test("switching the locale changes shell texts and keeps settings", async () => {
+test("switching the language changes shell texts and applies the setup", async () => {
   window.location.hash = "#/";
   localStorage.setItem("settings", '{"marker":1}');
+  localStorage.setItem(localeStorageKey, "en");
   const r = render(
     <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
   );
   await waitFor(() => isNotNull(r.queryByText("Source code")));
-  const settingsBefore = localStorage.getItem("settings");
 
   await userEvent.selectOptions(r.getByLabelText("Language"), "de");
 
   await waitFor(() => isNotNull(r.queryByText("Quellcode")));
   equal(localStorage.getItem(localeStorageKey), "de");
-  equal(localStorage.getItem("settings"), settingsBefore);
+  await waitFor(() => {
+    const settings = JSON.parse(localStorage.getItem("settings") ?? "{}");
+    equal(settings.marker, 1);
+    equal(settings["keyboard.layout"], "de-de");
+  });
   equal(document.documentElement.getAttribute("lang"), "de");
   isNotNull(r.queryByText("practice-page"));
+
+  r.unmount();
+});
+
+test("first visit applies the setup of the browser language", async () => {
+  window.location.hash = "#/";
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "de"} />,
+  );
+
+  await waitFor(() => equal(localStorage.getItem(localeStorageKey), "de"));
+  await waitFor(() => {
+    const settings = JSON.parse(localStorage.getItem("settings") ?? "{}");
+    equal(settings["keyboard.language"], "de");
+    equal(settings["keyboard.layout"], "de-de");
+    equal(settings["typingTest.textSource.language"], "de");
+  });
+
+  r.unmount();
+});
+
+test("a stored choice leaves the settings unchanged", async () => {
+  window.location.hash = "#/";
+  localStorage.setItem("settings", '{"marker":1}');
+  localStorage.setItem(localeStorageKey, "de");
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "de"} />,
+  );
+
+  await waitFor(() => isNotNull(r.queryByText("Quellcode")));
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  equal(localStorage.getItem("settings"), '{"marker":1}');
 
   r.unmount();
 });
