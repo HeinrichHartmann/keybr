@@ -20,10 +20,17 @@ const buildInfo = { repositoryUrl: "https://example.com/repo", commit: "abc" };
 
 /** A practice page mock that renders the frame regions supplied by the host. */
 function inFrame(Content: ComponentType) {
-  return function Page({ title, context, toolbar, status }: PracticeFrame) {
+  return function Page({
+    title,
+    titleActions,
+    context,
+    toolbar,
+    status,
+  }: PracticeFrame) {
     return (
       <ScreenFrame
         title={title ?? "Practice"}
+        titleActions={titleActions}
         context={context}
         toolbar={toolbar}
         bottomBar={status}
@@ -124,7 +131,15 @@ test("Custom Text starts practice on paste and remembers the text", async () => 
   equal(readHistory(localStorage).length, 1);
   equal(readHistory(localStorage)[0].title, "hello world");
 
-  await userEvent.click(r.getByRole("button", { name: "Paste another text" }));
+  const titleRow = within(
+    r.getByRole("heading", { name: "hello world" }).parentElement!
+      .parentElement!,
+  );
+  isNotNull(titleRow.getByRole("checkbox", { name: "Convert to lowercase" }));
+  isNotNull(titleRow.getByRole("checkbox", { name: "Remove punctuation" }));
+  await userEvent.click(
+    titleRow.getByRole("button", { name: "Paste another text" }),
+  );
   isNotNull(r.queryByRole("button", { name: "Remove" }));
   await userEvent.click(r.getByRole("button", { name: "Remove" }));
   equal(readHistory(localStorage).length, 0);

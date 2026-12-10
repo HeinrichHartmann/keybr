@@ -1,0 +1,7 @@
+The textures bg-paper.png and bg-typescript-paper.png are adapted from the
+color maps of Paper 001 and Paper 006 by ambientCG (Lennart Demes).
+They have been resized and converted to low-contrast alpha masks.
+
+https://ambientcg.com/view?id=Paper001
+https://ambientcg.com/view?id=Paper006
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/

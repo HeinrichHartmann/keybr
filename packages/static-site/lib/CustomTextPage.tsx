@@ -182,7 +182,7 @@ function Content({
       setSource(null);
     };
     const chapters = passages.at(-1)?.chapter ?? 0;
-    const toolbar = (
+    const titleActions = (
       <>
         <button type="button" onClick={back}>
           {strings.pasteAnother}
@@ -207,7 +207,7 @@ function Content({
         <ScreenFrame
           title={titleOf(source)}
           context={strings.customText}
-          toolbar={toolbar}
+          titleActions={titleActions}
           bottomBar={status}
         >
           <p role="status">{strings.textDone}</p>
@@ -270,7 +270,7 @@ function Content({
             }}
             title={titleOf(source)}
             context={strings.customText}
-            toolbar={toolbar}
+            titleActions={titleActions}
             status={status}
           />
         </div>
@@ -281,7 +281,7 @@ function Content({
   return (
     <ScreenFrame
       title={strings.customText}
-      toolbar={
+      titleActions={
         <>
           <button
             type="button"

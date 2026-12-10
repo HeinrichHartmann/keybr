@@ -219,6 +219,7 @@ function PracticeLayout({
         )
       }
       context={frame.context}
+      titleActions={frame.titleActions}
       toolbar={controls}
       includesAppearanceTool={true}
       bottomBar={

@@ -18,6 +18,7 @@ export const AppearanceToolContext = createContext<{
 export function ScreenFrame({
   className,
   title,
+  titleActions,
   context,
   toolbar,
   includesAppearanceTool = false,
@@ -26,6 +27,7 @@ export function ScreenFrame({
 }: {
   readonly className?: string;
   readonly title: ReactNode;
+  readonly titleActions?: ReactNode;
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly includesAppearanceTool?: boolean;
@@ -34,15 +36,25 @@ export function ScreenFrame({
 }): ReactNode {
   const tool = useContext(AppearanceToolContext);
   const appearance = includesAppearanceTool ? null : tool;
+  const heading = (
+    <div className={styles.heading}>
+      {present(context) && <div className={styles.context}>{context}</div>}
+      <h1 className={styles.title}>{title}</h1>
+    </div>
+  );
   // Every region keeps its position among the children, so that adding or
   // removing an optional region never remounts the content.
   return (
     <section className={[styles.frame, className].filter(Boolean).join(" ")}>
       <header className={styles.header}>
-        <div className={styles.heading}>
-          {present(context) && <div className={styles.context}>{context}</div>}
-          <h1 className={styles.title}>{title}</h1>
-        </div>
+        {present(titleActions) ? (
+          <div className={styles.titleRow}>
+            {heading}
+            <div className={styles.titleActions}>{titleActions}</div>
+          </div>
+        ) : (
+          heading
+        )}
         {(present(toolbar) || appearance != null) && (
           <div className={styles.toolbar}>
             {toolbar}

@@ -9,6 +9,7 @@ import { createContext, type ReactNode } from "react";
  */
 export type PracticeFrame = {
   readonly title?: ReactNode;
+  readonly titleActions?: ReactNode;
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly fontPicker?: ReactNode;
