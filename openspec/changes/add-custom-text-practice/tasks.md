@@ -1,6 +1,6 @@
 ## 1. Paste and practice
 
-- [ ] Add the localized sidebar link, empty paste view, and hash route.
+- [x] Add the localized sidebar link, empty paste view, and hash route.
 - [ ] Implement and test normalization, independent cleanup settings, and chapter boundaries.
 - [ ] Connect ordered passages to the trainer, including focus, transitions, and completion.
 

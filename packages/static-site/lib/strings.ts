@@ -5,6 +5,10 @@ import { type LocaleId } from "@keybr/intl";
  * messages, see design decision D8.
  */
 export type ShellStrings = {
+  readonly customText: string;
+  readonly pasteText: string;
+  readonly pastTexts: string;
+  readonly noPastTexts: string;
   readonly guided: string;
   readonly books: string;
   readonly words: string;
@@ -27,6 +31,10 @@ export type ShellStrings = {
 };
 
 const en: ShellStrings = {
+  customText: "Custom Text",
+  pasteText: "Paste your text here",
+  pastTexts: "Past texts",
+  noPastTexts: "No past texts yet.",
   guided: "Guided lessons",
   books: "Library",
   words: "Common words",
@@ -50,6 +58,10 @@ const en: ShellStrings = {
 };
 
 const de: ShellStrings = {
+  customText: "Eigener Text",
+  pasteText: "Text hier einfügen",
+  pastTexts: "Frühere Texte",
+  noPastTexts: "Noch keine früheren Texte.",
   guided: "Geführte Lektionen",
   books: "Bibliothek",
   words: "Häufige Wörter",

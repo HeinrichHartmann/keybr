@@ -1,0 +1,26 @@
+.page {
+  box-sizing: border-box;
+  max-inline-size: 65rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vi, 4rem);
+  padding-block: 2rem;
+}
+
+.paste {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 12rem;
+  padding: clamp(1rem, 3vi, 2rem);
+  border: var(--separator-border);
+  border-radius: 1rem;
+  color: var(--text-color);
+  background: var(--studio-surface, var(--primary-l1));
+  font: inherit;
+  resize: block;
+}
+
+.history {
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: var(--separator-border);
+}

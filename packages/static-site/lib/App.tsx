@@ -14,6 +14,7 @@ import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { type BuildInfo } from "./build-info.ts";
+import { CustomTextPage } from "./CustomTextPage.tsx";
 import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
 import { LibraryBrowser } from "./LibraryBrowser.tsx";
 import {
@@ -124,6 +125,16 @@ function PageRoutes({
         <Route index={true} path={Pages.practice.path} element={practice()} />
         <Route path="/guided" element={practice(LessonType.GUIDED)} />
         <Route path="/words" element={practice(LessonType.WORDLIST)} />
+        <Route
+          path="/custom"
+          element={route(
+            {
+              ...Pages.practice,
+              title: { id: "t_Custom_text", defaultMessage: "Custom text" },
+            },
+            <CustomTextPage />,
+          )}
+        />
         <Route path="/books" element={practice(LessonType.BOOKS)} />
         <Route
           path="/books/pick/*"

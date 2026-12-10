@@ -54,6 +54,17 @@ test("fragment selects the page", async () => {
   r.unmount();
 });
 
+test("Custom Text opens a focused paste area and its own history section", async () => {
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
+  );
+  await userEvent.click(await r.findByRole("link", { name: "Custom Text" }));
+  const input = await r.findByRole("textbox", { name: "Paste your text here" });
+  equal(document.activeElement, input);
+  isNotNull(r.queryByRole("heading", { name: "Past texts" }));
+  equal(window.location.hash, "#/custom");
+});
+
 test("sidebar modes, book selection and language-specific resume", async () => {
   function Trainer() {
     const { settings } = useSettings();
