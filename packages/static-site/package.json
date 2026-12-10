@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@fastr/headers": "^0.1.4",
+    "@fontsource/special-elite": "^5.3.1",
     "@keybr/color": "*",
     "@keybr/content": "*",
     "@keybr/debug": "*",

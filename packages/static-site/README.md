@@ -6,6 +6,13 @@ anonymous local user (settings in localStorage, results in IndexedDB), and a
 reduced menu (practice, profile, typing test, help, layouts, theme switcher and a
 language quick switch). No upstream file is edited, see `docs/fork.md`.
 
+## Paper strike experiment
+
+Open `#/paper-strike` in a WebGL 2 browser. Type a few words across the sheet.
+Each letter dries independently. Text wraps automatically, scrolling one row
+when the sheet fills. Backspace removes one character. Reduced-motion mode shows
+settled impressions immediately.
+
 ## Language setups
 
 The sidebar opens guided lessons, common words, or the Library (see below).

@@ -19,7 +19,7 @@ import {
   useState,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Navigate, Route, Routes } from "react-router";
+import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
 import { AppShell } from "./AppShell.tsx";
 import { type BuildInfo } from "./build-info.ts";
 import { CustomTextPage } from "./CustomTextPage.tsx";
@@ -40,6 +40,7 @@ import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
 
 const PreferencesPage = lazy(() => import("./PreferencesPage.tsx"));
+const PaperStrike = lazy(() => import("./paper-strike/PaperStrike.tsx"));
 
 export function App({
   pages = lazyPages,
@@ -128,8 +129,22 @@ function PageRoutes({
     );
   return (
     <HashRouter>
-      <AppShell buildInfo={buildInfo}>
-        <Routes>
+      <Routes>
+        <Route
+          path="/paper-strike"
+          element={
+            <Suspense fallback={null}>
+              <PaperStrike />
+            </Suspense>
+          }
+        />
+        <Route
+          element={
+            <AppShell buildInfo={buildInfo}>
+              <Outlet />
+            </AppShell>
+          }
+        >
           <Route
             path="/preferences"
             element={
@@ -176,8 +191,8 @@ function PageRoutes({
             path="*"
             element={<Navigate to={Pages.practice.path} replace={true} />}
           />
-        </Routes>
-      </AppShell>
+        </Route>
+      </Routes>
     </HashRouter>
   );
 }
