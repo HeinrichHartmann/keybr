@@ -118,6 +118,7 @@ export const CURSIVE_BI = new FontFace("cursive", "700", "italic", ["whitespace"
 
 export const FONTS_FACES: readonly FontFace[] = [
   new FontFace("Courier Prime", "400", "normal", ["whitespace", "monospace"], ["latin"]),
+  new FontFace("Gloria Hallelujah", "400", "normal", ["whitespace", "cursive"], ["latin"]),
   new FontFace("Merriweather", "400", "normal", ["whitespace", "serif"], ["latin"]),
   ARAD,
   ARAD_B,

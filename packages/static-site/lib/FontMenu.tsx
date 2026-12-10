@@ -3,8 +3,8 @@ import { ToolbarPicker } from "@keybr/pages-shared";
 import { type Settings, useSettings } from "@keybr/settings";
 import { Font, textDisplayProps } from "@keybr/textinput";
 import * as textLinesStyles from "@keybr/textinput-ui/lib/TextLines.module.less";
-import { ensureVisible } from "@keybr/widget";
-import { mdiFormatFont } from "@mdi/js";
+import { ensureVisible, Icon, IconButton } from "@keybr/widget";
+import { mdiFormatBold, mdiFormatFont } from "@mdi/js";
 import { clsx } from "clsx";
 import {
   createContext,
@@ -204,17 +204,33 @@ export const TypingFontContext = createContext<ReturnType<
 export function FontPicker() {
   const state = useTypingFontContext();
   const { locale } = useIntl();
+  const { settings, updateSettings } = useSettings();
+  const bold = settings.get(textDisplayProps.boldInk);
+  const boldLabel = locale.startsWith("de")
+    ? "Übungstext fett"
+    : "Bold passage text";
   const name = state.selectedId.startsWith("remote:")
     ? state.selectedId.slice(7)
     : state.fonts.get(state.selectedId).name;
   return (
-    <ToolbarPicker
-      label={locale.startsWith("de") ? "Schriftart" : "Font"}
-      value={name}
-      icon={mdiFormatFont}
-    >
-      {(close) => <FontMenu state={state} onClose={close} />}
-    </ToolbarPicker>
+    <>
+      <ToolbarPicker
+        label={locale.startsWith("de") ? "Schriftart" : "Font"}
+        value={name}
+        icon={mdiFormatFont}
+      >
+        {(close) => <FontMenu state={state} onClose={close} />}
+      </ToolbarPicker>
+      <IconButton
+        title={boldLabel}
+        aria-label={boldLabel}
+        aria-pressed={bold}
+        icon={<Icon shape={mdiFormatBold} />}
+        onClick={() =>
+          updateSettings(settings.set(textDisplayProps.boldInk, !bold))
+        }
+      />
+    </>
   );
 }
 

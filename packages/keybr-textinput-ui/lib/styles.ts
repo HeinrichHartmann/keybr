@@ -37,8 +37,9 @@ const textStyles = {
     color: "var(--textinput--miss__color)",
   } satisfies CSSProperties,
   garbage: {
-    color: "var(--textinput__color)",
-    backgroundColor: "var(--textinput--miss__color)",
+    color: "var(--typing-extra-color, var(--textinput__color))",
+    backgroundColor:
+      "var(--typing-extra-background, var(--textinput--miss__color))",
   } satisfies CSSProperties,
 } as const;
 

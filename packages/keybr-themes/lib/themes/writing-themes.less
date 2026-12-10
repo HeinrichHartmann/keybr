@@ -4,26 +4,40 @@ html[data-color="music"] {
   --textinput-cursor__background-color: #65577e;
 }
 
-html[data-color="typewriter"] {
-  .light-theme-props(#f3ead4; #332f2a; #704839; #92493e);
+:root {
+  --typing-impression: url(../../assets/typewriter-impression.svg#impression);
+}
+
+.writing-ink() {
   --background-image: url(../../assets/bg-typescript-paper.png);
+  --typing-ink-coverage: url(../../assets/typewriter-ink-coverage.png);
   --textinput__color: #797773;
   --textinput--special__color: var(--textinput__color);
-  --textinput--hit__color: #172536;
-  --typing-impression: 0 0.65px 0 #fffcf2b8;
+  --textinput--hit__color: #14253ad6;
+  --textinput--miss__color: #82382fd6;
+  --typing-extra-color: var(--textinput--miss__color);
+  --typing-extra-background: transparent;
+  --typing-ink-blend: multiply;
+}
+
+html[data-color="typewriter"] {
+  .light-theme-props(#f3ead4; #332f2a; #704839; #92493e);
+  .writing-ink();
   --textinput-cursor__background-color: #8e493e;
 }
 
 html[data-color="handwriting"] {
   .light-theme-props();
-  --primary: #f7f2e6;
+  .writing-ink();
+  --primary: #f3ead4;
   --primary-l1: #fcf8ee;
   --primary-d1: #d9d3c4;
   --secondary: #304763;
   --accent: #495d70;
-  --textinput__color: #304763;
+  --textinput__color: #656565b8;
+  --textinput--hit__color: #121417f2;
+  --textinput--miss__color: #674640d6;
   --textinput-cursor__background-color: #375b84;
-  --background-image: url(../../assets/bg-paper.png);
 }
 
 html:is([data-color="typewriter"], [data-color="handwriting"])
@@ -33,20 +47,20 @@ html:is([data-color="typewriter"], [data-color="handwriting"])
 }
 
 html[data-color="modern-classic"] {
-  --primary: #202121;
-  --primary-l1: #252626;
-  --primary-l2: #181919;
-  --primary-d1: #45443b;
+  .dark-theme-props();
+  --primary: #211c2a;
+  --primary-l1: #2a2434;
+  --primary-l2: #1b1723;
+  --primary-d1: #494050;
   --secondary: #eee9dc;
   --accent: #eaca69;
   --accent-l1: #dfc26d;
   --accent-l2: #f7db86;
   --textinput__color: #eee9dc;
-  --textinput--hit__color: #a49f90;
+  --textinput--hit__color: #e8c35d;
   --textinput--special__color: #898677;
   --textinput-cursor__background-color: #f0ce64;
   --KeyboardKey-pointer__color: #f0ce64;
   --LessonKey--focused__outline-color: #f0ce64;
-  .dark-theme-props();
   color-scheme: dark;
 }

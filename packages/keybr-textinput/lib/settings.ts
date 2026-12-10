@@ -52,11 +52,20 @@ export function toTextInputSettings(settings: Settings): TextInputSettings {
 
 export type TextDisplaySettings = {
   readonly font: Font;
+  readonly boldInk: boolean;
+  readonly outlineGuides: boolean;
+  readonly impression: Impression;
   readonly caretShapeStyle: CaretShapeStyle;
   readonly caretMovementStyle: CaretMovementStyle;
   readonly whitespaceStyle: WhitespaceStyle;
   readonly language: Language;
 };
+
+export enum Impression {
+  Off,
+  Subtle,
+  Strong,
+}
 
 export enum CaretShapeStyle {
   Block = 1,
@@ -78,6 +87,9 @@ export enum WhitespaceStyle {
 
 export const textDisplaySettings = {
   font: Font.default,
+  boldInk: false,
+  outlineGuides: false,
+  impression: Impression.Off,
   caretShapeStyle: CaretShapeStyle.Underline,
   caretMovementStyle: CaretMovementStyle.Smooth,
   whitespaceStyle: WhitespaceStyle.Bullet,
@@ -86,6 +98,9 @@ export const textDisplaySettings = {
 
 export const textDisplayProps = {
   font: itemProp("textDisplay.font", Font.ALL, Font.default),
+  boldInk: booleanProp("textDisplay.boldInk", false),
+  outlineGuides: booleanProp("textDisplay.outlineGuides", false),
+  impression: enumProp("textDisplay.impression", Impression, Impression.Off),
   caretShapeStyle: enumProp(
     "textDisplay.caretShapeStyle",
     CaretShapeStyle,
@@ -112,6 +127,9 @@ export function toTextDisplaySettings(settings: Settings): TextDisplaySettings {
   const font = Font.find(fonts, settings.get(textDisplayProps.font));
   return {
     font,
+    boldInk: settings.get(textDisplayProps.boldInk),
+    outlineGuides: settings.get(textDisplayProps.outlineGuides),
+    impression: settings.get(textDisplayProps.impression),
     caretShapeStyle,
     caretMovementStyle,
     whitespaceStyle,

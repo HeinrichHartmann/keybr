@@ -3,6 +3,10 @@ import { Attr, textDisplaySettings } from "@keybr/textinput";
 import { deepEqual } from "rich-assert";
 import { renderChars } from "./chars.tsx";
 
+const hitStyle = {
+  color: "var(--textinput--hit__color)",
+};
+
 test("render empty chars", () => {
   deepEqual(renderChars(textDisplaySettings, []), []);
 });
@@ -19,32 +23,20 @@ test("render simple chars", () => {
       { codePoint: /* "z" */ 0x007a, attrs: Attr.Normal },
     ]),
     [
-      <span
-        key={0}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={0} className="ink" style={hitStyle}>
         a
       </span>,
       <span
         key={1}
-        className={undefined}
+        className="ink"
         style={{ color: "var(--textinput--miss__color)" }}
       >
         b
       </span>,
-      <span
-        key={2}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={2} className="ink" style={hitStyle}>
         c
       </span>,
-      <span
-        key={3}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={3} className="ink" style={hitStyle}>
         {"\uE000"}
       </span>,
       <span
@@ -56,7 +48,7 @@ test("render simple chars", () => {
       </span>,
       <span
         key={5}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--textinput__color)" }}
       >
         yz
@@ -77,32 +69,20 @@ test("render styled chars", () => {
       { codePoint: /* "z" */ 0x007a, attrs: Attr.Normal, cls: "keyword" },
     ]),
     [
-      <span
-        key={0}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={0} className="ink" style={hitStyle}>
         a
       </span>,
       <span
         key={1}
-        className={undefined}
+        className="ink"
         style={{ color: "var(--textinput--miss__color)" }}
       >
         b
       </span>,
-      <span
-        key={2}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={2} className="ink" style={hitStyle}>
         c
       </span>,
-      <span
-        key={3}
-        className={undefined}
-        style={{ color: "var(--textinput--hit__color)" }}
-      >
+      <span key={3} className="ink" style={hitStyle}>
         {"\uE000"}
       </span>,
       <span
@@ -114,7 +94,7 @@ test("render styled chars", () => {
       </span>,
       <span
         key={5}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--syntax-keyword)" }}
       >
         yz
@@ -134,28 +114,28 @@ test("render special chars", () => {
     [
       <span
         key={0}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--textinput--special__color)" }}
       >
         U+0000
       </span>,
       <span
         key={1}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--textinput--special__color)" }}
       >
         {"\uE002"}
       </span>,
       <span
         key={2}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--textinput--special__color)" }}
       >
         {"\uE003"}
       </span>,
       <span
         key={3}
-        className={undefined}
+        className="guide"
         style={{ color: "var(--textinput--special__color)" }}
       >
         {"\uE000"}

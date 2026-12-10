@@ -3,6 +3,7 @@ import { type AnyProp, Settings } from "@keybr/settings";
 import {
   CaretShapeStyle,
   Font,
+  Impression,
   textDisplayProps,
   WhitespaceStyle,
 } from "@keybr/textinput";
@@ -18,7 +19,7 @@ const designs: Record<string, [string, SoundTheme]> = {
   "garden": ["Shantell Sans", SoundTheme.DEFAULT],
   "coffee": ["Spectral", SoundTheme.TYPEWRITER1],
   "typewriter": ["Courier Prime", SoundTheme.TYPEWRITER2],
-  "handwriting": ["Shantell Sans", SoundTheme.DEFAULT],
+  "handwriting": ["Gloria Hallelujah", SoundTheme.DEFAULT],
   "modern-classic": ["Merriweather", SoundTheme.MECHANICAL2],
   "music": ["Nunito", SoundTheme.MUSIC],
   "chocolate": ["Newsreader", SoundTheme.TYPEWRITER2],
@@ -34,6 +35,14 @@ export function preset(id: string) {
   const [family, sound] = designs[id];
   return new Settings()
     .set(textDisplayProps.font, Font.ALL.get(`${family}-400-normal`))
+    .set(textDisplayProps.boldInk, id === "typewriter")
+    .set(textDisplayProps.outlineGuides, id === "typewriter")
+    .set(
+      textDisplayProps.impression,
+      id === "typewriter" || id === "handwriting"
+        ? Impression.Subtle
+        : Impression.Off,
+    )
     .set(
       textDisplayProps.whitespaceStyle,
       id === "handwriting" || id === "typewriter"

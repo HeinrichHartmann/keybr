@@ -1,3 +1,23 @@
+.outline :is(.guide, .cursor) {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.45px color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.ink {
+  mask-image: var(--typing-ink-coverage, none);
+  mask-mode: luminance;
+  mask-size: 32rem auto;
+  mix-blend-mode: var(--typing-ink-blend, normal);
+}
+
+.subtle .ink {
+  filter: var(--typing-impression);
+}
+
+.strong .ink {
+  filter: var(--typing-impression) var(--typing-impression);
+}
+
 .cursor {
   /* Marks a character under cursor. */
 }

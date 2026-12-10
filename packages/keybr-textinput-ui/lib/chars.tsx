@@ -75,7 +75,13 @@ function specialChar(whitespaceStyle: WhitespaceStyle, codePoint: CodePoint) {
 }
 
 function getClassName({ attrs }: { readonly attrs: Attr }) {
-  return attrs === Attr.Cursor ? styles.cursor : undefined;
+  if (attrs === Attr.Hit || attrs === Attr.Miss || attrs === Attr.Garbage) {
+    return styles.ink;
+  }
+  if (attrs === Attr.Cursor) {
+    return styles.cursor;
+  }
+  return attrs === Attr.Normal ? styles.guide : undefined;
 }
 
 const cursorSelector = `.${styles.cursor}`;

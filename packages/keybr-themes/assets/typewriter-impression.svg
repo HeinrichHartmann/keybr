@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="impression" color-interpolation-filters="sRGB">
+    <!-- A recessed stroke shades its upper-right wall and lights its lower-left wall. -->
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="softEdge"/>
+    <feOffset in="softEdge" dx="-1.6" dy="1.6" result="awayFromLight"/>
+    <feComposite in="SourceAlpha" in2="awayFromLight" operator="out" result="shadedWall"/>
+    <feFlood flood-color="#03060b" flood-opacity="0.3"/>
+    <feComposite in2="shadedWall" operator="in" result="shade"/>
+    <feOffset in="softEdge" dx="1" dy="-1" result="towardLight"/>
+    <feComposite in="SourceAlpha" in2="towardLight" operator="out" result="litWall"/>
+    <feFlood flood-color="#dad0ba" flood-opacity="0.15"/>
+    <feComposite in2="litWall" operator="in" result="light"/>
+    <feComposite in="shade" in2="SourceGraphic" operator="atop" result="shadedInk"/>
+    <feComposite in="light" in2="shadedInk" operator="atop"/>
+  </filter>
+</svg>

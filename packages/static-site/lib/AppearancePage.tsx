@@ -7,6 +7,7 @@ import { ScreenFrame } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import {
   Font,
+  Impression,
   textDisplayProps,
   TextInput,
   toTextDisplaySettings,
@@ -80,6 +81,7 @@ export default function AppearancePage({
                   </div>
                 }
               />
+              <InkControls />
               <h3>{de ? "Tastatur" : "Keyboard"}</h3>
               <KeyboardAppearanceSettings />
               <h3>{de ? "Klang" : "Sound"}</h3>
@@ -96,6 +98,54 @@ export default function AppearancePage({
           )}
         </KeyboardProvider>
       </ScreenFrame>
+    </div>
+  );
+}
+
+function InkControls() {
+  const de = useIntl().locale.startsWith("de");
+  const { settings, updateSettings } = useSettings();
+  return (
+    <div className={styles.font}>
+      <label>
+        {de ? "Ungetippte Zeichen" : "Untyped letters"}{" "}
+        <select
+          value={
+            settings.get(textDisplayProps.outlineGuides) ? "outline" : "filled"
+          }
+          onChange={(e) =>
+            updateSettings(
+              settings.set(
+                textDisplayProps.outlineGuides,
+                e.currentTarget.value === "outline",
+              ),
+            )
+          }
+        >
+          <option value="filled">{de ? "Gefüllt" : "Filled"}</option>
+          <option value="outline">
+            {de ? "Haarlinie" : "Hairline outline"}
+          </option>
+        </select>
+      </label>
+      <label>
+        {de ? "Prägung" : "Impression"}{" "}
+        <select
+          value={settings.get(textDisplayProps.impression)}
+          onChange={(e) =>
+            updateSettings(
+              settings.set(
+                textDisplayProps.impression,
+                Number(e.currentTarget.value),
+              ),
+            )
+          }
+        >
+          <option value={Impression.Off}>{de ? "Aus" : "Off"}</option>
+          <option value={Impression.Subtle}>{de ? "Dezent" : "Subtle"}</option>
+          <option value={Impression.Strong}>{de ? "Stark" : "Strong"}</option>
+        </select>
+      </label>
     </div>
   );
 }

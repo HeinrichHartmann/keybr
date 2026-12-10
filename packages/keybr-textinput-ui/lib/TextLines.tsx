@@ -1,6 +1,7 @@
 import {
   type Char,
   charArraysAreEqual,
+  Impression,
   type Line,
   type LineList,
   type TextDisplaySettings,
@@ -13,6 +14,7 @@ import {
   memo,
   type ReactNode,
 } from "react";
+import * as charsStyles from "./chars.module.less";
 import { renderChars } from "./chars.tsx";
 import { Cursor } from "./Cursor.tsx";
 import { textItemStyle } from "./styles.ts";
@@ -39,6 +41,10 @@ export const TextLines = memo(function TextLines({
 }): ReactNode {
   const className = clsx(
     styles.root,
+    settings.boldInk && styles.boldInk,
+    settings.outlineGuides && charsStyles.outline,
+    settings.impression === Impression.Subtle && charsStyles.subtle,
+    settings.impression === Impression.Strong && charsStyles.strong,
     wrap ? styles.wrap : styles.nowrap,
     focus ? styles.focus : styles.blur,
     size === "X0" && styles.size_X0,
