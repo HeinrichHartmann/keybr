@@ -110,3 +110,29 @@ export function titleOf(source: string): string {
   }
   return "";
 }
+
+/**
+ * Cleans a text for display, keeping its lines. Lines without anything
+ * typeable are dropped.
+ */
+export function cleanText(text: string, options: CleanupOptions): string {
+  return text
+    .split(/\r\n?|\n|\u2028|\u2029/)
+    .map((line) => cleanWords(line, options).join(" "))
+    .filter((line) => line !== "")
+    .join("\n");
+}
+
+/** Cuts the whole text into passages of at most `size` words. */
+export function passagesOf(
+  text: string,
+  options: CleanupOptions,
+  size: number,
+): Passage[] {
+  const words = cleanWords(text, options);
+  const passages: Passage[] = [];
+  for (let i = 0; i < words.length; i += size) {
+    passages.push({ chapter: 0, words: words.slice(i, i + size) });
+  }
+  return passages;
+}

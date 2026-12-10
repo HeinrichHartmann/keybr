@@ -90,7 +90,9 @@ upstream files.
   optional `LessonCompletedContext` (new file `practice/completed.ts`,
   exported by `lib/index.ts`) when a lesson is finished, before the result is
   validated, so a too short passage still counts as completed. Custom Text
-  uses it to move on to the next passage.
+  uses it to move on to the next passage. `LessonSkippedContext` (same file),
+  called from `Controller.tsx`, does the same for the forward button and
+  Ctrl+Right.
 
 `packages/static-site/lib/entry.less` imports upstream's
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)

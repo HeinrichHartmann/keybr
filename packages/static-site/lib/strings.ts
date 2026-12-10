@@ -12,6 +12,7 @@ export type ShellStrings = {
   readonly nothingTypeable: string;
   readonly notSaved: string;
   readonly practiceText: string;
+  readonly startTyping: string;
   readonly removeText: string;
   readonly pasteAnother: string;
   readonly practiceAgain: string;
@@ -49,6 +50,7 @@ const en: ShellStrings = {
     "Nothing to type in this text. Check that it has letters your keyboard can type, then paste again.",
   notSaved: "This text could not be saved in this browser.",
   practiceText: "Practice",
+  startTyping: "Start typing",
   removeText: "Remove",
   pasteAnother: "Paste another text",
   practiceAgain: "Practice again",
@@ -87,6 +89,7 @@ const de: ShellStrings = {
     "In diesem Text gibt es nichts zu schreiben. Prüfe, ob er Buchstaben enthält, die deine Tastatur kennt, und füge ihn erneut ein.",
   notSaved: "Dieser Text konnte in diesem Browser nicht gespeichert werden.",
   practiceText: "Üben",
+  startTyping: "Losschreiben",
   removeText: "Entfernen",
   pasteAnother: "Anderen Text einfügen",
   practiceAgain: "Nochmal üben",

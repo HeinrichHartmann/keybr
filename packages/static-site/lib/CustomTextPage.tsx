@@ -16,7 +16,7 @@ import {
 } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
-import { buildPassages } from "./custom-text.ts";
+import { cleanText, passagesOf } from "./custom-text.ts";
 import {
   addToHistory,
   readHistory,
@@ -58,6 +58,7 @@ function Content({
   const { settings, updateSettings } = useSettings();
   const keyboard = useKeyboard();
   const [source, setSource] = useState<string | null>(null);
+  const [draft, setDraft] = useState("");
   const [index, setIndex] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const [history, setHistory] = useState(() => readHistory(safeLocalStorage()));
@@ -101,7 +102,7 @@ function Content({
     [keyboard, language, lettersOnly, lowercase],
   );
   const passages = useMemo(
-    () => (source != null ? buildPassages(source, options, size) : []),
+    () => (source != null ? passagesOf(source, options, size) : []),
     [source, options, size],
   );
 
@@ -114,10 +115,28 @@ function Content({
     setIndex(0);
   };
 
+  // A paste is cleaned and shown for editing, practice starts on submit.
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     event.preventDefault();
-    const text = event.clipboardData.getData("text/plain");
-    if (buildPassages(text, options, size).length === 0) {
+    const pasted = cleanText(
+      event.clipboardData.getData("text/plain"),
+      options,
+    );
+    if (pasted === "") {
+      setNotice(strings.nothingTypeable);
+      return;
+    }
+    const { selectionStart, selectionEnd } = event.currentTarget;
+    setNotice(null);
+    setDraft(
+      draft.substring(0, selectionStart) +
+        pasted +
+        draft.substring(selectionEnd),
+    );
+  };
+
+  const start = (text: string) => {
+    if (passagesOf(text, options, size).length === 0) {
       setNotice(strings.nothingTypeable);
       return;
     }
@@ -126,6 +145,35 @@ function Content({
     setNotice(saved ? null : strings.notSaved);
     open(text);
   };
+
+  const cleanupOptions = (
+    <>
+      <label>
+        <input
+          type="checkbox"
+          checked={lowercase}
+          onChange={(event) => {
+            updateSettings(
+              settings.set(custom.lowercase, event.target.checked),
+            );
+          }}
+        />
+        {strings.lowercaseOption}
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={lettersOnly}
+          onChange={(event) => {
+            updateSettings(
+              settings.set(custom.lettersOnly, event.target.checked),
+            );
+          }}
+        />
+        {strings.lettersOnlyOption}
+      </label>
+    </>
+  );
 
   const passage = passages[Math.min(index, passages.length)];
   if (source != null) {
@@ -138,30 +186,7 @@ function Content({
         <button type="button" onClick={back}>
           {strings.pasteAnother}
         </button>
-        <label>
-          <input
-            type="checkbox"
-            checked={lowercase}
-            onChange={(event) => {
-              updateSettings(
-                settings.set(custom.lowercase, event.target.checked),
-              );
-            }}
-          />
-          {strings.lowercaseOption}
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={lettersOnly}
-            onChange={(event) => {
-              updateSettings(
-                settings.set(custom.lettersOnly, event.target.checked),
-              );
-            }}
-          />
-          {strings.lettersOnlyOption}
-        </label>
+        {cleanupOptions}
         {passage != null && (
           <span role="status">
             {strings.passage} {Math.min(index, passages.length - 1) + 1}/
@@ -241,10 +266,24 @@ function Content({
         className={styles.paste}
         aria-label={strings.pasteText}
         placeholder={strings.pasteText}
-        value=""
-        onChange={() => {}}
+        value={draft}
+        onChange={(event) => {
+          setDraft(event.target.value);
+        }}
         onPaste={onPaste}
       />
+      <div className={styles.header}>
+        <button
+          type="button"
+          disabled={draft.trim() === ""}
+          onClick={() => {
+            start(draft);
+          }}
+        >
+          {strings.startTyping}
+        </button>
+        {cleanupOptions}
+      </div>
       {notice != null && <p role="alert">{notice}</p>}
       <section className={styles.history}>
         <h2>{strings.pastTexts}</h2>

@@ -9,7 +9,15 @@ import {
   useTimeout,
   useWindowEvent,
 } from "@keybr/widget";
-import { memo, type ReactNode, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  type ReactNode,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { LessonSkippedContext } from "./completed.ts";
 import { Presenter } from "./Presenter.tsx";
 import {
   type LastLesson,
@@ -33,9 +41,14 @@ export const Controller = memo(function Controller({
     handleKeyUp,
     handleInput,
   } = useLessonState(progress, onResult);
+  const onSkipped = useContext(LessonSkippedContext);
+  const skipLesson = () => {
+    handleSkipLesson();
+    onSkipped?.();
+  };
   useHotkeys({
     ["Ctrl+ArrowLeft"]: handleResetLesson,
-    ["Ctrl+ArrowRight"]: handleSkipLesson,
+    ["Ctrl+ArrowRight"]: skipLesson,
     ["Escape"]: handleResetLesson,
   });
   useWindowEvent("focus", handleResetLesson);
@@ -47,7 +60,7 @@ export const Controller = memo(function Controller({
       lines={state.lines}
       depressedKeys={state.depressedKeys}
       onResetLesson={handleResetLesson}
-      onSkipLesson={handleSkipLesson}
+      onSkipLesson={skipLesson}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       onInput={handleInput}

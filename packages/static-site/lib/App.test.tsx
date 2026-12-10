@@ -4,7 +4,7 @@ import { lessonProps } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
 import { cleanup, render, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { equal, isNotNull } from "rich-assert";
+import { equal, isNotNull, isNull } from "rich-assert";
 import { App } from "./App.tsx";
 import { bookmarks } from "./bookmarks.ts";
 import { historyKey, readHistory } from "./custom-text-history.ts";
@@ -78,16 +78,20 @@ test("Custom Text starts practice on paste and remembers the text", async () => 
   isNotNull(await r.findByText(/Nothing to type/));
   equal(localStorage.getItem(historyKey), null);
 
-  await userEvent.paste("# Title\nhello world");
+  await userEvent.paste("\u201cHello\u201d \u{1F33B} world");
+  equal((input as HTMLTextAreaElement).value, "hello world");
+  isNull(r.queryByText("custom-practice-page"));
+  equal(localStorage.getItem(historyKey), null);
+
+  await userEvent.click(r.getByRole("button", { name: "Start typing" }));
   await waitFor(() => isNotNull(r.queryByText("custom-practice-page")));
   equal(readHistory(localStorage).length, 1);
-  equal(readHistory(localStorage)[0].title, "Title");
+  equal(readHistory(localStorage)[0].title, "hello world");
 
   await userEvent.click(r.getByRole("button", { name: "Paste another text" }));
   isNotNull(r.queryByRole("button", { name: "Remove" }));
   await userEvent.click(r.getByRole("button", { name: "Remove" }));
   equal(readHistory(localStorage).length, 0);
-  isNotNull(input);
 });
 
 test("sidebar modes, book selection and language-specific resume", async () => {

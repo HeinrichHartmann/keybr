@@ -9,3 +9,6 @@ import { createContext } from "react";
 export const LessonCompletedContext = createContext<
   ((result: Result) => void) | null
 >(null);
+
+/** Called when the learner skips a lesson with the forward button or hotkey. */
+export const LessonSkippedContext = createContext<(() => void) | null>(null);
