@@ -18,6 +18,7 @@ import * as styles from "./Controls.module.less";
 import { PracticeFrameContext } from "./frame.ts";
 import { View } from "./keyboard-visibility.tsx";
 import { FontSize } from "./toolbar-settings.ts";
+import { WordCountDial } from "./WordCountDial.tsx";
 
 const labels = {
   en: {
@@ -115,6 +116,7 @@ export function Controls({
           )}
         </select>
       </div>
+      <WordCountDial />
       <ToolbarPicker
         label={s.sound}
         icon={mode === PlaySounds.None ? mdiVolumeOff : mdiVolumeHigh}

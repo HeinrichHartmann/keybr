@@ -12,6 +12,10 @@ export type PracticeFrame = {
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly fontPicker?: ReactNode;
+  readonly wordCount?: {
+    readonly value: number;
+    readonly onChange: (count: number) => void;
+  };
   readonly status?: ReactNode;
 };
 

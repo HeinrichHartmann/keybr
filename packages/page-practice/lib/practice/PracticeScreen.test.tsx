@@ -7,7 +7,7 @@ import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
 import { FakeResultContext, ResultFaker } from "@keybr/result";
 import { FakeSettingsContext, Settings } from "@keybr/settings";
 import { PortalContainer } from "@keybr/widget";
-import { render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { equal, includes, isNotNull } from "rich-assert";
 import { PracticeFrameContext } from "./frame.ts";
@@ -34,6 +34,12 @@ test("render", async () => {
 
   isNotNull(await r.findByTitle("Change lesson settings", { exact: false }));
   includes(r.container.textContent!, "abcdefghij");
+  fireEvent.change(r.getByRole("slider", { name: "Words per lesson" }), {
+    target: { value: "3" },
+  });
+  await waitFor(() =>
+    equal(r.container.textContent?.match(/abcdefghij/g)?.length, 3),
+  );
 
   r.unmount();
 });

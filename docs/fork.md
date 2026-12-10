@@ -138,7 +138,9 @@ instead of copying it, so a change there applies to the static app too.
   `lib/guided.test.ts` and `lib/wordlist.test.ts` (now 20 words), and
   `packages/page-practice/lib/settings/lesson/LessonLengthProp.tsx` ("Words
   per lesson" slider with the number shown; English and German texts in the
-  file). Upstream's `lesson.length` setting is no longer used.
+  file). The practice toolbar's `WordCountDial.tsx` adjusts the same setting.
+  Custom Text shows the configured size even when its last passage is shorter.
+  Upstream's `lesson.length` setting is no longer used.
 
 - `packages/keybr-content/lib/books/book.ts` and
   `packages/keybr-content-books/lib/load.ts`: metadata, covers and dynamic

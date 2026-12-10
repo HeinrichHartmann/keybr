@@ -260,6 +260,14 @@ function Content({
         <div ref={trainer}>
           <Practice
             onPracticed={onPracticed}
+            wordCount={{
+              value: size,
+              onChange: (count) => {
+                // Keep the first word of the current passage in view after rechunking.
+                setIndex(Math.floor((index * size) / count));
+                updateSettings(settings.set(wordsPerLessonProp, count));
+              },
+            }}
             title={titleOf(source)}
             context={strings.customText}
             toolbar={toolbar}
