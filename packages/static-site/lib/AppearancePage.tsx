@@ -2,19 +2,29 @@ import { KeyboardProvider } from "@keybr/keyboard";
 import { KeyboardAppearanceSettings } from "@keybr/page-practice";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
-import { CaretShapeStyle, Font, textDisplayProps } from "@keybr/textinput";
+import {
+  Attr,
+  Font,
+  splitStyledText,
+  textDisplayProps,
+  toTextDisplaySettings,
+} from "@keybr/textinput";
 import {
   FontSizePicker,
   SoundSettings,
+  StaticText,
   TextAppearanceSettings,
+  useTextSize,
 } from "@keybr/textinput-ui";
-import { COLORS, SPECTRAL, useTheme } from "@keybr/themes";
+import { COLORS, useTheme } from "@keybr/themes";
 import { Button, DialogContext } from "@keybr/widget";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useIntl } from "react-intl";
 import { type Section } from "./AppearanceNav.tsx";
 import * as styles from "./AppearancePage.module.less";
+import { useAppearance } from "./AppearanceWorkspace.tsx";
 import { FontPicker, useTypingFontContext } from "./FontMenu.tsx";
+import { preset } from "./theme-presets.ts";
 
 const ThemeDesigner = lazy(() => import("./upstream/LazyThemeDesigner.tsx"));
 
@@ -31,6 +41,10 @@ export default function AppearancePage({
 }) {
   const de = useIntl().locale.startsWith("de");
   const heading = useRef<HTMLSpanElement>(null);
+  const { workspace, select } = useAppearance();
+  useEffect(() => {
+    if (section === "custom" && !workspace.custom) select("custom");
+  }, [section, workspace.custom, select]);
   useEffect(() => {
     heading.current?.focus();
   }, []);
@@ -45,30 +59,39 @@ export default function AppearancePage({
         toolbar={<Button label={de ? "Fertig" : "Done"} onClick={close} />}
       >
         <KeyboardProvider>
-          {section === "custom" && (
-            <DialogContext.Provider
-              value={{ closeDialog: () => show("themes") }}
-            >
-              <Suspense>
-                <ThemeDesigner />
-              </Suspense>
-            </DialogContext.Provider>
-          )}
           {section === "themes" && (
             <ThemeGallery onDesign={() => show("custom")} />
           )}
-          {section === "text" && (
-            <TextAppearanceSettings
-              fontPicker={
-                <div className={styles.font}>
-                  <FontPicker />
-                  <FontSizePicker />
-                </div>
-              }
-            />
+          {section === "custom" && workspace.custom && (
+            <>
+              <h2>
+                {de ? "Eigenes Design" : "Custom"} ·{" "}
+                {de ? "Vorlage" : "Based on"}{" "}
+                {COLORS.find(workspace.draft!.base).name}
+              </h2>
+              <PassagePreview />
+              <TextAppearanceSettings
+                fontPicker={
+                  <div className={styles.font}>
+                    <FontPicker />
+                    <FontSizePicker />
+                  </div>
+                }
+              />
+              <h3>{de ? "Tastatur" : "Keyboard"}</h3>
+              <KeyboardAppearanceSettings />
+              <h3>{de ? "Klang" : "Sound"}</h3>
+              <SoundSettings />
+              <h3>{de ? "Farben" : "Colors"}</h3>
+              <DialogContext.Provider
+                value={{ closeDialog: () => show("themes") }}
+              >
+                <Suspense>
+                  <ThemeDesigner />
+                </Suspense>
+              </DialogContext.Provider>
+            </>
           )}
-          {section === "keyboard" && <KeyboardAppearanceSettings />}
-          {section === "sound" && <SoundSettings />}
         </KeyboardProvider>
       </ScreenFrame>
     </div>
@@ -77,77 +100,93 @@ export default function AppearancePage({
 
 function ThemeGallery({ onDesign }: { onDesign: () => void }) {
   const de = useIntl().locale.startsWith("de");
-  const { color, switchColor } = useTheme();
+  const { color } = useTheme();
   const fonts = useTypingFontContext();
-  const { settings } = useSettings();
-  function preset(id: string) {
-    const coffee = id === "coffee";
-    return {
-      font: Font.find(
-        fonts.fonts,
-        coffee
-          ? Font.ALL.get(
-              `${SPECTRAL.family}-${SPECTRAL.weight}-${SPECTRAL.style}`,
-            )
-          : Font.default,
-      ),
-      caret: coffee ? CaretShapeStyle.Line : CaretShapeStyle.Underline,
-    };
-  }
-  function apply(id: string) {
-    switchColor(id);
-    if (id === "custom") {
-      onDesign();
-    } else {
-      const { font, caret } = preset(id);
-      fonts.selectBuiltin(
-        font.id,
-        settings.set(textDisplayProps.caretShapeStyle, caret),
-      );
-    }
-  }
-  const { font, caret } = preset(color);
-  const modified =
-    color !== "custom" &&
-    (fonts.selectedId !== font.id ||
-      settings.get(textDisplayProps.caretShapeStyle) !== caret);
+  const { workspace, select, customize } = useAppearance();
+  const active = workspace.custom ? "custom" : color;
   return (
     <>
       <p aria-live="polite">
-        <strong>{COLORS.find(color).name}</strong>
-        {modified && (
-          <>
-            {" "}
-            · {de ? "Angepasst" : "Customized"}{" "}
-            <button type="button" onClick={() => apply(color)}>
-              {de ? "Design wiederherstellen" : "Restore preset"}
-            </button>
-          </>
-        )}
+        <strong>
+          {workspace.custom
+            ? `Custom · ${de ? "Vorlage" : "Based on"} ${COLORS.find(workspace.draft!.base).name}`
+            : COLORS.find(color).name}
+        </strong>
       </p>
       <div className={styles.gallery}>
-        {[...COLORS].map(({ id, name }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === color}
-            aria-label={name}
-            className={styles.card}
-            onClick={() => apply(id)}
-          >
-            <span
-              className={styles.sample}
-              data-preview={id}
-              style={preset(id).font.cssProperties}
-              aria-hidden="true"
+        {[...COLORS]
+          .filter(({ id }) => id !== "custom")
+          .map(({ id, name }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={id === active}
+              aria-label={name}
+              className={styles.card}
+              onClick={() => select(id)}
             >
-              {de ? "Wort für Wort" : "Word by word"}
-              <i />
-            </span>
-            <strong>{name}</strong>
-          </button>
-        ))}
+              <span
+                className={styles.sample}
+                data-preview={id}
+                style={
+                  Font.find(fonts.fonts, preset(id).get(textDisplayProps.font))
+                    .cssProperties
+                }
+                aria-hidden="true"
+              >
+                {de ? "Wort für Wort" : "Word by word"}
+                <i />
+              </span>
+              <strong>{name}</strong>
+            </button>
+          ))}
       </div>
+      <PassagePreview />
+      <button
+        type="button"
+        onClick={() => {
+          customize();
+          onDesign();
+        }}
+      >
+        {workspace.custom
+          ? de
+            ? "Eigenes Design bearbeiten"
+            : "Edit Custom"
+          : de
+            ? "Design anpassen"
+            : "Customize preset"}
+      </button>
     </>
+  );
+}
+
+function PassagePreview() {
+  const de = useIntl().locale.startsWith("de");
+  const { settings } = useSettings();
+  const display = toTextDisplaySettings(settings);
+  const text =
+    (de
+      ? "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern. "
+      : "The quick brown fox jumps over the lazy dog. ") +
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
+  const font = useTypingFontContext();
+  return (
+    <figure className={styles.specimen}>
+      <figcaption>
+        {de ? "Schriftprobe" : "Typing preview"} ·{" "}
+        {font.selectedId.startsWith("remote:")
+          ? font.selectedId.slice(7)
+          : display.font.name}
+      </figcaption>
+      <StaticText
+        settings={display}
+        size={useTextSize() ?? "X1"}
+        lines={{
+          text,
+          lines: [{ text, chars: splitStyledText(text, Attr.Normal) }],
+        }}
+      />
+    </figure>
   );
 }

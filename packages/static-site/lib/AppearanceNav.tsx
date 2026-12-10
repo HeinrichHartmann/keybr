@@ -1,25 +1,16 @@
 import { Icon } from "@keybr/widget";
-import {
-  mdiFormatFont,
-  mdiKeyboardOutline,
-  mdiPaletteOutline,
-  mdiVolumeHigh,
-} from "@mdi/js";
+import { mdiPaletteOutline, mdiTune } from "@mdi/js";
 import { clsx } from "clsx";
 import { useIntl } from "react-intl";
 import * as styles from "./NavMenu.module.less";
 
 const items = [
   { id: "themes", en: "Themes", de: "Designs", icon: mdiPaletteOutline },
-  { id: "text", en: "Text", de: "Text", icon: mdiFormatFont },
-  { id: "keyboard", en: "Keyboard", de: "Tastatur", icon: mdiKeyboardOutline },
-  { id: "sound", en: "Sound", de: "Klänge", icon: mdiVolumeHigh },
+  { id: "custom", en: "Custom", de: "Eigenes Design", icon: mdiTune },
 ] as const;
-export type Section = (typeof items)[number]["id"] | "custom";
+export type Section = (typeof items)[number]["id"];
 export function appearanceSection(value: unknown): Section | undefined {
-  return value === "custom"
-    ? value
-    : items.find((item) => item.id === value)?.id;
+  return items.find((item) => item.id === value)?.id;
 }
 export function AppearanceNav({
   section,
@@ -32,8 +23,7 @@ export function AppearanceNav({
   return (
     <div className={styles.rail}>
       {items.map(({ id, en, de: german, icon }) => {
-        const active =
-          section === id || (section === "custom" && id === "themes");
+        const active = section === id;
         return (
           <button
             type="button"

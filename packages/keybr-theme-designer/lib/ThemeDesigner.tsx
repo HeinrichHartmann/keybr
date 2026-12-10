@@ -1,14 +1,26 @@
 import { readTheme, storeTheme } from "@keybr/themes";
 import { ErrorAlert, useDebounced } from "@keybr/widget";
 import { useEffect, useState } from "react";
-import { CustomThemeContext } from "./design/context.ts";
+import { CustomThemeContext, type CustomThemeValue } from "./design/context.ts";
 import { DesignPane } from "./design/DesignPane.tsx";
+import { ExpandedGroupsContext } from "./design/Group.tsx";
 import { customTheme } from "./themes/themes.ts";
 
 export function ThemeDesigner({ expanded = false }: { expanded?: boolean }) {
+  return <ThemeEditor value={usePersistentCustomTheme()} expanded={expanded} />;
+}
+export function ThemeEditor({
+  value,
+  expanded,
+}: {
+  value: CustomThemeValue;
+  expanded: boolean;
+}) {
   return (
-    <CustomThemeContext.Provider value={usePersistentCustomTheme()}>
-      <DesignPane expanded={expanded} />
+    <CustomThemeContext.Provider value={value}>
+      <ExpandedGroupsContext.Provider value={expanded}>
+        <DesignPane expanded={expanded} />
+      </ExpandedGroupsContext.Provider>
     </CustomThemeContext.Provider>
   );
 }

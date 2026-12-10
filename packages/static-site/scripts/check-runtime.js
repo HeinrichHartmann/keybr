@@ -203,6 +203,20 @@ async function run({ mapData }) {
       await step("practice: load and type a lesson", async () => {
         await send("Page.navigate", { url: baseUrl });
         await waitFor("practice lesson text", `${lessonExpr}.length >= 30`);
+        await send("Emulation.setDeviceMetricsOverride", {
+          width: 1440,
+          height: 1000,
+          deviceScaleFactor: 1,
+          mobile: false,
+        });
+        try {
+          await waitFor(
+            "passage centered vertically on screen",
+            `(() => { const rect=document.querySelector("main textarea").closest("[id]").firstElementChild.getBoundingClientRect();return Math.abs(rect.top+rect.height/2-innerHeight/2)<2; })()`,
+          );
+        } finally {
+          await send("Emulation.clearDeviceMetricsOverride");
+        }
         const line = await lessonLine();
         await evaluate(`document.querySelector("textarea").focus()`);
         await typeText(line);
@@ -453,25 +467,31 @@ async function run({ mapData }) {
           await evaluate(`${mono}.click()`);
           await evaluate(`${appearance}.click()`);
           await waitFor(
-            "customization marker",
-            `!!${action("Restore preset")}`,
+            "toolbar edit created Custom from Coffee",
+            `document.querySelector("[data-appearance]").innerText.includes("Based on Coffee") && document.querySelector("figcaption").innerText.includes("Ubuntu Mono")`,
           );
-          await evaluate(`${action("Restore preset")}.click()`);
+          await evaluate(`${picked("Coffee")}.click()`);
           await waitFor(
             "restored preset",
-            `!${action("Restore preset")} && ${picked("Coffee")}.getAttribute("aria-pressed") === "true"`,
+            `${picked("Coffee")}.getAttribute("aria-pressed") === "true" && document.querySelector("figcaption").innerText.includes("Spectral")`,
           );
           const section = (name) =>
             `[...document.querySelectorAll("nav button")].find(b => b.textContent.trim() === "${name}")`;
-          await evaluate(`${section("Keyboard")}.click()`);
+          await evaluate(`${section("Custom")}.click()`);
           await waitFor(
             "keyboard section",
-            `document.querySelector("[data-appearance]").innerText.includes("Colored keys")`,
+            `document.querySelector("[data-appearance]").innerText.includes("Colored keys") && document.querySelector("figcaption").innerText.includes("Ubuntu Mono")`,
           );
-          await evaluate(`${section("Themes")}.click()`);
-          await waitFor("return to gallery", `!!${picked("Custom...")}`);
-          await evaluate(`${picked("Custom...")}.click()`);
           await waitFor("custom editor", `!!${action("Export")}`);
+          await send("Page.reload");
+          await waitFor(
+            "saved Custom restored after reload",
+            `!!${action("Export")} && document.querySelector("figcaption").innerText.includes("Ubuntu Mono") && document.documentElement.dataset.color === "coffee"`,
+          );
+          await waitFor(
+            "expanded color sections",
+            `document.querySelectorAll("[data-appearance] legend button[aria-expanded=true]").length >= 10`,
+          );
           await send("Emulation.setDeviceMetricsOverride", {
             width: 390,
             height: 844,
@@ -488,8 +508,8 @@ async function run({ mapData }) {
           }
           await evaluate("history.back()");
           await waitFor(
-            "Back returns to the passage",
-            `!document.querySelector("[data-appearance]") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
+            "Back returns to practice after reload",
+            `!document.querySelector("[data-appearance]") && ${anyLessonExpr}.length >= 30`,
           );
         },
       ),

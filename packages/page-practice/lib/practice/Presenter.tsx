@@ -10,7 +10,14 @@ import {
 } from "@keybr/textinput-events";
 import { TextArea } from "@keybr/textinput-ui";
 import { type Focusable } from "@keybr/widget";
-import { createRef, PureComponent, type ReactNode, useContext } from "react";
+import {
+  createRef,
+  PureComponent,
+  type ReactNode,
+  useContext,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { FormattedMessage } from "react-intl";
 import { Controls } from "./Controls.tsx";
 import { PracticeFrameContext } from "./frame.ts";
@@ -220,6 +227,37 @@ function PracticeLayout({
   readonly tour: ReactNode;
 }) {
   const frame = useContext(PracticeFrameContext);
+  const lessonRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const lesson = lessonRef.current!;
+    const passage = lesson.firstElementChild!;
+    // Measure the slot, not the translated passage. Clamp to keep long
+    // passages clear of a wrapped toolbar or the on-screen keyboard.
+    const align = () => {
+      const slot = lesson.getBoundingClientRect();
+      if (!slot.height) return;
+      const center = slot.top + window.scrollY + slot.height / 2;
+      const space = Math.max(
+        0,
+        (slot.height - passage.getBoundingClientRect().height) / 2,
+      );
+      const offset = Math.max(
+        -space,
+        Math.min(space, window.innerHeight / 2 - center),
+      );
+      lesson.style.setProperty("--passage-offset", `${offset}px`);
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(lesson);
+    observer.observe(passage);
+    observer.observe(document.body);
+    window.addEventListener("resize", align);
+    align();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", align);
+    };
+  }, []);
   return (
     <ScreenFrame
       title={
@@ -241,7 +279,7 @@ function PracticeLayout({
         )
       }
     >
-      <div id={names.textInput} className={studio.lesson}>
+      <div ref={lessonRef} id={names.textInput} className={studio.lesson}>
         <div className={studio.text}>{textInput}</div>
       </div>
       {view === View.Normal && (

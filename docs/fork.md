@@ -255,9 +255,11 @@ Settings and theme integration points:
 - The sidebar links to `PreferencesPage.tsx` for lesson generation, typing-test
   content, and input rules. The Appearance tool in `ScreenFrame` switches the
   shell's docked sidebar to section navigation and fills the main panel. The
-  underlying screen stays mounted until the user returns. The gallery changes the palette,
-  built-in passage font and caret shape only. `FontMenu.tsx` owns remote-font
-  consent. Passage size, playback, and lesson length are independent.
+  underlying screen stays mounted until the user returns. Presets own the palette,
+  passage typeface, caret, whitespace, keyboard highlights and sound profile.
+  `AppearanceWorkspace.tsx` owns the editable Custom copy and preserves it when
+  switching presets. Font size, playback mode, volume, remote-font consent and
+  lesson length are independent of the theme.
 - `page-practice/lib/practice/Controls.tsx` groups view, font, size, sound,
   settings, tour, restart and skip in the practice frame's toolbar.
   `PracticeScreen.tsx` separates appearance and playback options from the lesson

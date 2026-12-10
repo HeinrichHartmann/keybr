@@ -16,9 +16,9 @@ import {
   appearanceSection,
   type Section,
 } from "./AppearanceNav.tsx";
+import { AppearanceWorkspace } from "./AppearanceWorkspace.tsx";
 import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
-import { TypingFontProvider } from "./FontMenu.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
@@ -71,7 +71,7 @@ export function AppShell({
         )}
       </nav>
       <main className={styles.main}>
-        <TypingFontProvider>
+        <AppearanceWorkspace>
           <div hidden={section != null}>
             <HotkeysEnabledContext.Provider value={!section}>
               <AppearanceToolContext.Provider
@@ -99,7 +99,7 @@ export function AppShell({
               />
             </Suspense>
           )}
-        </TypingFontProvider>
+        </AppearanceWorkspace>
       </main>
       <div className={styles.overlays}>
         <PortalContainer />

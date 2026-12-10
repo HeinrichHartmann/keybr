@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@fastr/headers": "^0.1.4",
+    "@keybr/color": "*",
     "@keybr/content": "*",
     "@keybr/debug": "*",
     "@keybr/intl": "*",
@@ -20,6 +21,7 @@
     "@keybr/settings": "*",
     "@keybr/settings-loader": "*",
     "@keybr/textinput": "*",
+    "@keybr/textinput-sounds": "*",
     "@keybr/textinput-ui": "*",
     "@keybr/theme-designer": "*",
     "@keybr/themes": "*",

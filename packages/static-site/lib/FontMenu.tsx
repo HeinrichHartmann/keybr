@@ -112,6 +112,10 @@ export function useTypingFont() {
   }, [remote, builtinFamily]);
   return {
     fonts,
+    replaceSelection: (value: typeof selection) => {
+      setSelection(value);
+      storeSelection(safeLocalStorage(), value);
+    },
     // The offered Google fonts are Latin fonts.
     remoteAvailable,
     selectedId: remote != null ? `remote:${remote.family}` : font.id,
@@ -146,18 +150,9 @@ type Item = {
   readonly onSelect: () => void;
 };
 
-const TypingFontContext = createContext<ReturnType<
+export const TypingFontContext = createContext<ReturnType<
   typeof useTypingFont
 > | null>(null);
-
-export function TypingFontProvider({ children }: { children: ReactNode }) {
-  const state = useTypingFont();
-  return (
-    <TypingFontContext.Provider value={state}>
-      {children}
-    </TypingFontContext.Provider>
-  );
-}
 
 export function FontPicker() {
   const state = useTypingFontContext();
@@ -178,7 +173,7 @@ export function FontPicker() {
 
 export function useTypingFontContext() {
   const state = useContext(TypingFontContext);
-  if (!state) throw new Error("Missing TypingFontProvider");
+  if (!state) throw new Error("Missing typing font context");
   return state;
 }
 
