@@ -11,7 +11,7 @@ import { ExampleLink } from "./ExampleLink.tsx";
 import { KeySetIllustration } from "./figures.tsx";
 import * as styles from "./HelpApp.module.less";
 
-export function HelpPage() {
+export function HelpPage({ framed = false }: { framed?: boolean }) {
   const keyboard = loadKeyboard(Layout.EN_US);
   const { settings } = useSettings();
   const textDisplaySettings = toTextDisplaySettings(settings);
@@ -20,6 +20,7 @@ export function HelpPage() {
     <Article>
       <FormattedMessage
         id="help.section1"
+        values={framed ? { h1: () => null } : undefined}
         defaultMessage={
           "<h1>Learn to type faster</h1>" +
           "<h2>Touch typing</h2>" +

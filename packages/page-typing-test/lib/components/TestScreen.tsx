@@ -1,8 +1,8 @@
-import { Screen } from "@keybr/pages-shared";
+import { ScreenFrame } from "@keybr/pages-shared";
 import { type LineList, makeStats } from "@keybr/textinput";
 import { useSoundPlayer } from "@keybr/textinput-sounds";
 import { TextArea } from "@keybr/textinput-ui";
-import { Box, type Focusable, Spacer, useView } from "@keybr/widget";
+import { Box, type Focusable, useView } from "@keybr/widget";
 import { useEffect, useRef, useState } from "react";
 import {
   type TextGenerator,
@@ -14,6 +14,7 @@ import { views } from "../views.tsx";
 import { LineTemplate } from "./LineTemplate.tsx";
 import { TestProgress } from "./TestProgress.tsx";
 import * as styles from "./TestScreen.module.less";
+import { typingTestTitle } from "./title.tsx";
 import { Toolbar } from "./Toolbar.tsx";
 
 export function TestScreen() {
@@ -47,16 +48,19 @@ function Controller({
     setLines(session.getLines());
   }, [settings, generator, mark]);
   return (
-    <Screen>
-      <Toolbar
-        onConfigure={() => {
-          setView("settings");
-        }}
-        onChange={() => {
-          focusRef.current?.focus();
-        }}
-      />
-      <Spacer size={10} />
+    <ScreenFrame
+      title={typingTestTitle}
+      toolbar={
+        <Toolbar
+          onConfigure={() => {
+            setView("settings");
+          }}
+          onChange={() => {
+            focusRef.current?.focus();
+          }}
+        />
+      }
+    >
       <Box alignItems="center" justifyContent="center">
         <div className={styles.text}>
           <TextArea
@@ -87,7 +91,7 @@ function Controller({
           <TestProgress progress={progress} />
         </div>
       </Box>
-    </Screen>
+    </ScreenFrame>
   );
 }
 

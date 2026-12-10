@@ -1,6 +1,6 @@
 import { type KeyId } from "@keybr/keyboard";
 import { names } from "@keybr/lesson-ui";
-import { Screen } from "@keybr/pages-shared";
+import { ScreenFrame } from "@keybr/pages-shared";
 import { Preferences } from "@keybr/settings";
 import { type LineList } from "@keybr/textinput";
 import {
@@ -10,9 +10,10 @@ import {
 } from "@keybr/textinput-events";
 import { TextArea } from "@keybr/textinput-ui";
 import { type Focusable } from "@keybr/widget";
-import { createRef, PureComponent, type ReactNode } from "react";
+import { createRef, PureComponent, type ReactNode, useContext } from "react";
 import { FormattedMessage } from "react-intl";
 import { Controls } from "./Controls.tsx";
+import { PracticeFrameContext } from "./frame.ts";
 import { Indicators } from "./Indicators.tsx";
 import * as visibilityStyles from "./keyboard-visibility.module.less";
 import { HideKeyboardButton, propView, View } from "./keyboard-visibility.tsx";
@@ -27,6 +28,7 @@ type Props = {
   readonly depressedKeys: readonly KeyId[];
   readonly onResetLesson: () => void;
   readonly onSkipLesson: () => void;
+  readonly onLeaveInput: () => void;
   readonly onKeyDown: (ev: IKeyboardEvent) => void;
   readonly onKeyUp: (ev: IKeyboardEvent) => void;
   readonly onInput: (ev: IInputEvent) => void;
@@ -74,101 +76,41 @@ export class Presenter extends PureComponent<Props, State> {
       handleHelp,
       handleTourClose,
     } = this;
-    switch (view) {
-      case View.Normal:
-        return (
-          <NormalLayout
-            state={state}
-            focus={tour || focus}
-            depressedKeys={depressedKeys}
-            toggledKeys={ModifierState.modifiers}
-            onHideKeyboard={handleHideKeyboard}
-            controls={
-              <Controls
-                onChangeView={handleChangeView}
-                onResetLesson={handleResetLesson}
-                onSkipLesson={handleSkipLesson}
-                onHelp={handleHelp}
-              />
-            }
-            textInput={
-              <TextArea
-                focusRef={this.focusRef}
-                settings={state.textDisplaySettings}
-                lines={lines}
-                size="X0"
-                demo={tour}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                onKeyDown={handleKeyDown}
-                onKeyUp={handleKeyUp}
-                onInput={handleInput}
-              />
-            }
-            tour={tour && <PracticeTour onClose={handleTourClose} />}
+    // One layout for every view: a view only adds or removes the keyboard
+    // and the indicators, so the text input is never remounted.
+    return (
+      <PracticeLayout
+        state={state}
+        view={view}
+        focus={tour || focus}
+        depressedKeys={depressedKeys}
+        toggledKeys={ModifierState.modifiers}
+        onHideKeyboard={handleHideKeyboard}
+        controls={
+          <Controls
+            onChangeView={handleChangeView}
+            onResetLesson={handleResetLesson}
+            onSkipLesson={handleSkipLesson}
+            onHelp={handleHelp}
           />
-        );
-      case View.Compact:
-        return (
-          <CompactLayout
-            state={state}
-            focus={tour || focus}
-            depressedKeys={depressedKeys}
-            controls={
-              <Controls
-                onChangeView={handleChangeView}
-                onResetLesson={handleResetLesson}
-                onSkipLesson={handleSkipLesson}
-                onHelp={handleHelp}
-              />
-            }
-            textInput={
-              <TextArea
-                focusRef={this.focusRef}
-                settings={state.textDisplaySettings}
-                lines={lines}
-                size="X1"
-                demo={tour}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                onKeyDown={handleKeyDown}
-                onKeyUp={handleKeyUp}
-                onInput={handleInput}
-              />
-            }
+        }
+        textInput={
+          <TextArea
+            focusRef={this.focusRef}
+            settings={state.textDisplaySettings}
+            lines={lines}
+            size={textSize(view)}
+            demo={tour}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
+            onKeyUp={handleKeyUp}
+            onInput={handleInput}
           />
-        );
-      case View.Bare:
-        return (
-          <BareLayout
-            state={state}
-            focus={tour || focus}
-            depressedKeys={depressedKeys}
-            controls={
-              <Controls
-                onChangeView={handleChangeView}
-                onResetLesson={handleResetLesson}
-                onSkipLesson={handleSkipLesson}
-                onHelp={handleHelp}
-              />
-            }
-            textInput={
-              <TextArea
-                focusRef={this.focusRef}
-                settings={state.textDisplaySettings}
-                lines={lines}
-                size="X2"
-                demo={tour}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                onKeyDown={handleKeyDown}
-                onKeyUp={handleKeyUp}
-                onInput={handleInput}
-              />
-            }
-          />
-        );
-    }
+        }
+        tour={tour && <PracticeTour onClose={handleTourClose} />}
+      />
+    );
   }
 
   handleResetLesson = () => {
@@ -200,25 +142,12 @@ export class Presenter extends PureComponent<Props, State> {
   };
 
   handleFocus = () => {
-    this.setState(
-      {
-        focus: true,
-      },
-      () => {
-        this.props.onResetLesson();
-      },
-    );
+    this.setState({ focus: true });
   };
 
   handleBlur = () => {
-    this.setState(
-      {
-        focus: false,
-      },
-      () => {
-        this.props.onResetLesson();
-      },
-    );
+    this.setState({ focus: false });
+    this.props.onLeaveInput();
   };
 
   handleChangeView = () => {
@@ -229,7 +158,6 @@ export class Presenter extends PureComponent<Props, State> {
         return { view: nextView };
       },
       () => {
-        this.props.onResetLesson();
         this.focusRef.current?.focus();
       },
     );
@@ -242,7 +170,6 @@ export class Presenter extends PureComponent<Props, State> {
         return { view: View.Compact };
       },
       () => {
-        this.props.onResetLesson();
         this.focusRef.current?.focus();
       },
     );
@@ -275,8 +202,20 @@ export class Presenter extends PureComponent<Props, State> {
   };
 }
 
-function NormalLayout({
+function textSize(view: View) {
+  switch (view) {
+    case View.Normal:
+      return "X0";
+    case View.Compact:
+      return "X1";
+    case View.Bare:
+      return "X2";
+  }
+}
+
+function PracticeLayout({
   state,
+  view,
   focus,
   depressedKeys,
   toggledKeys,
@@ -286,6 +225,7 @@ function NormalLayout({
   tour,
 }: {
   readonly state: LessonState;
+  readonly view: View;
   readonly focus: boolean;
   readonly depressedKeys: readonly string[];
   readonly toggledKeys: readonly string[];
@@ -294,85 +234,51 @@ function NormalLayout({
   readonly textInput: ReactNode;
   readonly tour: ReactNode;
 }) {
+  const frame = useContext(PracticeFrameContext);
   return (
-    <Screen className={studio.frame}>
-      <PracticeHeader>{controls}</PracticeHeader>
+    <ScreenFrame
+      title={
+        frame.title ?? (
+          <FormattedMessage id="t_Practice" defaultMessage="Practice" />
+        )
+      }
+      context={frame.context}
+      toolbar={
+        <>
+          {frame.toolbar}
+          <div className={studio.tools}>{controls}</div>
+        </>
+      }
+      bottomBar={
+        view === View.Bare ? (
+          frame.status
+        ) : (
+          <>
+            {frame.status}
+            <Indicators state={state} />
+          </>
+        )
+      }
+    >
       <div id={names.textInput} className={studio.lesson}>
         <div className={studio.text}>{textInput}</div>
       </div>
-      <div
-        id={names.keyboard}
-        className={`${studio.keyboard} ${visibilityStyles.keyboardContainer}`}
-      >
-        <HideKeyboardButton onClick={onHideKeyboard} />
-        <DeferredKeyboardPresenter
-          focus={focus}
-          depressedKeys={depressedKeys}
-          toggledKeys={toggledKeys}
-          suffix={state.suffix}
-          lastLesson={state.lastLesson}
-        />
-      </div>
-      <div className={studio.details}>
-        <Indicators state={state} />
-      </div>
+      {view === View.Normal && (
+        <div
+          id={names.keyboard}
+          className={`${studio.keyboard} ${visibilityStyles.keyboardContainer}`}
+        >
+          <HideKeyboardButton onClick={onHideKeyboard} />
+          <DeferredKeyboardPresenter
+            focus={focus}
+            depressedKeys={depressedKeys}
+            toggledKeys={toggledKeys}
+            suffix={state.suffix}
+            lastLesson={state.lastLesson}
+          />
+        </div>
+      )}
       {tour}
-    </Screen>
-  );
-}
-
-function CompactLayout({
-  state,
-  controls,
-  textInput,
-}: {
-  readonly state: LessonState;
-  readonly focus: boolean;
-  readonly depressedKeys: readonly string[];
-  readonly controls: ReactNode;
-  readonly textInput: ReactNode;
-}) {
-  return (
-    <Screen className={studio.frame}>
-      <PracticeHeader>{controls}</PracticeHeader>
-      <div id={names.textInput} className={studio.lesson}>
-        <div className={studio.text}>{textInput}</div>
-      </div>
-      <div className={studio.details}>
-        <Indicators state={state} />
-      </div>
-    </Screen>
-  );
-}
-
-function BareLayout({
-  state,
-  controls,
-  textInput,
-}: {
-  readonly state: LessonState;
-  readonly focus: boolean;
-  readonly depressedKeys: readonly string[];
-  readonly controls: ReactNode;
-  readonly textInput: ReactNode;
-}) {
-  return (
-    <Screen className={studio.frame}>
-      <PracticeHeader>{controls}</PracticeHeader>
-      <div id={names.textInput} className={studio.lesson}>
-        <div className={studio.text}>{textInput}</div>
-      </div>
-    </Screen>
-  );
-}
-
-function PracticeHeader({ children }: { readonly children: ReactNode }) {
-  return (
-    <header className={studio.header}>
-      <h1>
-        <FormattedMessage id="t_Practice" defaultMessage="Practice" />
-      </h1>
-      <div className={studio.tools}>{children}</div>
-    </header>
+    </ScreenFrame>
   );
 }

@@ -67,16 +67,17 @@ upstream files.
 - `packages/page-practice/lib/practice/Presenter.tsx`: the `View` enum and
   the `prefs.practice.view` preference moved to `keyboard-visibility.tsx`
   (imported back), plus a `handleHideKeyboard` handler and the hide button
-  in the normal layout's keyboard container. On a merge conflict, keep
-  upstream's version and re-apply the visibility controls and the normal
-  practice layout: heading and controls, centered typing surface, keyboard
-  anchored above the bottom indicators. Text and keyboard have no `Zoomer`
-  wrapper: their positions and sizes are managed by the responsive layout.
-  All three views use the same flat, viewport-height layout; long lessons
-  scroll naturally. Its layout styles live in `Studio.module.less`; the
-  static shell supplies the dark palette in `packages/static-site/lib/entry.less`
-  and the available height (including the book heading) through
-  `PracticeContent.module.less`.
+  in the keyboard container. The three views share one `PracticeLayout` in a
+  `ScreenFrame` (see "Screen frames" below): the practice controls are the
+  toolbar, the passage is the content, the keyboard follows it in the normal
+  view, and the indicators are the bottom bar (not in the bare view). A view
+  switch only adds or removes the keyboard and the indicators, so the text
+  input is never remounted (tested in `PracticeScreen.test.tsx`). On a merge
+  conflict, keep upstream's version and re-apply the visibility controls and
+  this single layout. Text and keyboard
+  have no `Zoomer` wrapper. Its remaining styles live in `Studio.module.less`.
+  The static shell supplies the dark palette in
+  `packages/static-site/lib/entry.less`.
   The keyboard-hidden compact view is the default; saved view choices are
   respected. The tour is opened through Help and restores the chosen view
   when closed. `Controls.tsx` uses a keyboard icon for the layout switch.
@@ -97,6 +98,33 @@ upstream files.
 `packages/static-site/lib/entry.less` imports upstream's
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)
 instead of copying it, so a change there applies to the static app too.
+
+- Screen frames (see `docs/screen-architecture.md`): new
+  `packages/keybr-pages-shared/lib/ScreenFrame.tsx` (with
+  `ScreenFrame.module.less`, one export in `lib/index.ts`) lays out a
+  screen's title, optional title context, optional toolbar, content and
+  optional bottom bar. The static app mounts `lib/AppShell.tsx` (navigation,
+  main landmark, portal and toast hosts) once around its routes. Edited to
+  compose a `ScreenFrame` instead of upstream's `Screen` and in-page toolbars:
+  `page-practice/lib/settings/SettingsScreen.tsx` (Reset and Done in the
+  toolbar, section headings at level 2, its `.module.less` removed),
+  `page-typing-test/lib/components/TestScreen.tsx`, `ReportScreen.tsx` and
+  `SettingsScreen.tsx` (new `title.tsx`; duration and settings, Next test and
+  Done in the toolbar; `Toolbar.tsx` without centering fillers; the test text
+  no longer has a 60rem minimum width), and `page-profile/lib/ProfilePage.tsx`.
+  Help and Layouts are framed by the static page modules. `HelpPage.tsx` and
+  `LayoutsPage.tsx` omit their localized article title when framed and keep it
+  when rendered standalone. In practice, `Controller.tsx` clears held keys and
+  cancels the idle timer on input blur; `Presenter.tsx` preserves the passage
+  when focus moves to a control or the learner switches views.
+  The host of the practice page supplies the title, title context,
+  extra toolbar elements and status through `PracticeFrameContext` (new
+  `page-practice/lib/practice/frame.ts`, exported by `lib/index.ts`): Books
+  show the book title with its library location, the chapter jump and "Choose
+  another text"; Custom Text shows the text with its actions and passage
+  status. Without a provider the title is "Practice". The upstream app uses
+  the same frames; upstream's `Screen` is no longer used by these pages. On a
+  merge conflict, keep upstream's version and re-apply the frame composition.
 
 - Words per lesson: `packages/keybr-lesson/lib/words-per-lesson.ts` (new,
   setting `lesson.wordsPerLesson`, default 20, 1–100) and

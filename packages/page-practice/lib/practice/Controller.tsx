@@ -37,6 +37,7 @@ export const Controller = memo(function Controller({
     state,
     handleResetLesson,
     handleSkipLesson,
+    handleLeaveInput,
     handleKeyDown,
     handleKeyUp,
     handleInput,
@@ -61,6 +62,7 @@ export const Controller = memo(function Controller({
       depressedKeys={state.depressedKeys}
       onResetLesson={handleResetLesson}
       onSkipLesson={skipLesson}
+      onLeaveInput={handleLeaveInput}
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       onInput={handleInput}
@@ -92,17 +94,19 @@ function useLessonState(
     state.lastLesson = lastLessonRef.current;
     setLines(state.lines);
     setDepressedKeys(state.depressedKeys);
+    const handleLeaveInput = () => {
+      setDepressedKeys((state.depressedKeys = []));
+      timeout.cancel();
+    };
     const handleResetLesson = () => {
       state.resetLesson();
       setLines(state.lines);
-      setDepressedKeys((state.depressedKeys = []));
-      timeout.cancel();
+      handleLeaveInput();
     };
     const handleSkipLesson = () => {
       state.skipLesson();
       setLines(state.lines);
-      setDepressedKeys((state.depressedKeys = []));
-      timeout.cancel();
+      handleLeaveInput();
     };
     const playSounds = makeSoundPlayer(state.settings);
     const { onKeyDown, onKeyUp, onInput } = emulateLayout(
@@ -132,6 +136,7 @@ function useLessonState(
       state,
       handleResetLesson,
       handleSkipLesson,
+      handleLeaveInput,
       handleKeyDown: onKeyDown,
       handleKeyUp: onKeyUp,
       handleInput: onInput,

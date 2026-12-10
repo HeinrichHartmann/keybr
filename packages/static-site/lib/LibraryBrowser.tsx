@@ -1,5 +1,6 @@
 import { type Book } from "@keybr/content";
 import { KeyboardOptions } from "@keybr/keyboard";
+import { ScreenFrame } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { Icon } from "@keybr/widget";
 import { mdiArrowRight, mdiFolderOutline, mdiMagnify } from "@mdi/js";
@@ -64,97 +65,102 @@ export function LibraryBrowser() {
       ? texts
       : direct;
   return (
-    <section className={styles.library}>
-      {collection && <LibraryBreadcrumbs collection={all ? "" : collection} />}
-      <header className={styles.heading}>
-        <div>
-          <h1>
-            {searching
-              ? strings.searchResults
-              : all
-                ? strings.allTexts
-                : collection
-                  ? collectionTitle(collection, locale)
-                  : strings.books}
-          </h1>
-          <p>{strings.libraryIntro}</p>
-        </div>
-        {!all && (
-          <Link to={collectionHref("all")}>
-            {strings.allTexts} <span aria-hidden="true">↗</span>
-          </Link>
+    <ScreenFrame
+      title={
+        searching
+          ? strings.searchResults
+          : all
+            ? strings.allTexts
+            : collection
+              ? collectionTitle(collection, locale)
+              : strings.books
+      }
+      context={
+        collection && <LibraryBreadcrumbs collection={all ? "" : collection} />
+      }
+      toolbar={
+        <>
+          <label className={styles.search}>
+            <Icon shape={mdiMagnify} />
+            <input
+              type="search"
+              aria-label={strings.searchLibrary}
+              placeholder={strings.searchLibrary}
+              value={query}
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                setParams(value ? { q: value } : {}, { replace: true });
+              }}
+            />
+          </label>
+          {!all && (
+            <Link className={styles.link} to={collectionHref("all")}>
+              {strings.allTexts} <span aria-hidden="true">↗</span>
+            </Link>
+          )}
+        </>
+      }
+    >
+      <div className={styles.library}>
+        <p className={styles.intro}>{strings.libraryIntro}</p>
+        {!collection && !searching && resume && (
+          <button className={styles.resume} onClick={() => open(resume)}>
+            <img src={resume.coverImage} alt="" />
+            <span className={styles.resumeDescription}>
+              <small>{strings.continueReading}</small>
+              <strong>{resume.title}</strong>
+              <span>{resume.author}</span>
+            </span>
+            <span className={styles.resumeAction}>
+              {strings.resume}
+              <Icon shape={mdiArrowRight} />
+            </span>
+          </button>
         )}
-      </header>
-      <label className={styles.search}>
-        <Icon shape={mdiMagnify} />
-        <input
-          type="search"
-          aria-label={strings.searchLibrary}
-          placeholder={strings.searchLibrary}
-          value={query}
-          onChange={(event) => {
-            const value = event.currentTarget.value;
-            setParams(value ? { q: value } : {}, { replace: true });
-          }}
-        />
-      </label>
-      {!collection && !searching && resume && (
-        <button className={styles.resume} onClick={() => open(resume)}>
-          <img src={resume.coverImage} alt="" />
-          <span className={styles.resumeDescription}>
-            <small>{strings.continueReading}</small>
-            <strong>{resume.title}</strong>
-            <span>{resume.author}</span>
-          </span>
-          <span className={styles.resumeAction}>
-            {strings.resume}
-            <Icon shape={mdiArrowRight} />
-          </span>
-        </button>
-      )}
-      {results.length > 0 && (
-        <TextList texts={results} onOpen={open} showPath={searching || all} />
-      )}
-      {!searching &&
-        !all &&
-        groups.map((id) => {
-          const members = texts.filter((text) => inCollection(text, id));
-          return (
-            <section className={styles.collection} key={id}>
-              <header className={styles.collectionHeading}>
-                <h2>
-                  <Icon shape={mdiFolderOutline} />
-                  <Link to={collectionHref(id)}>
-                    {collectionTitle(id, locale)}
-                  </Link>
-                  <span className={styles.collectionCount}>
-                    {members.length}
-                  </span>
-                </h2>
-                {members.length > 4 && (
-                  <Link to={collectionHref(id)}>
-                    {strings.seeAll} <span aria-hidden="true">→</span>
-                  </Link>
-                )}
-              </header>
-              <TextList
-                texts={members.slice(0, 4)}
-                onOpen={open}
-                showPath={false}
-              />
-            </section>
-          );
-        })}
-      {(searching
-        ? results.length === 0
-        : all
-          ? texts.length === 0
-          : results.length === 0 && groups.length === 0) && (
-        <p className={styles.empty}>
-          {searching ? strings.noSearchResults : strings.emptyLibrary}
-        </p>
-      )}
-    </section>
+        {results.length > 0 && (
+          <TextList texts={results} onOpen={open} showPath={searching || all} />
+        )}
+        {!searching &&
+          !all &&
+          groups.map((id) => {
+            const members = texts.filter((text) => inCollection(text, id));
+            return (
+              <section className={styles.collection} key={id}>
+                <header className={styles.collectionHeading}>
+                  <h2>
+                    <Icon shape={mdiFolderOutline} />
+                    <Link to={collectionHref(id)}>
+                      {collectionTitle(id, locale)}
+                    </Link>
+                    <span className={styles.collectionCount}>
+                      {members.length}
+                    </span>
+                  </h2>
+                  {members.length > 4 && (
+                    <Link to={collectionHref(id)}>
+                      {strings.seeAll} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </header>
+                <TextList
+                  texts={members.slice(0, 4)}
+                  onOpen={open}
+                  showPath={false}
+                />
+              </section>
+            );
+          })}
+        {(searching
+          ? results.length === 0
+          : all
+            ? texts.length === 0
+            : results.length === 0 && groups.length === 0) && (
+          <p className={styles.empty}>
+            {searching ? strings.noSearchResults : strings.emptyLibrary}
+          </p>
+        )}
+      </div>
+    </ScreenFrame>
   );
 }
 

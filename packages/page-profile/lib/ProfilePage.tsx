@@ -1,10 +1,11 @@
-import { type NamedUser, Screen, usePageData } from "@keybr/pages-shared";
+import { type NamedUser, ScreenFrame, usePageData } from "@keybr/pages-shared";
 import {
   DailyStatsMap,
   type KeyStatsMap,
   makeSummaryStats,
 } from "@keybr/result";
 import { ExplainerBoundary } from "@keybr/widget";
+import { FormattedMessage } from "react-intl";
 import { AccuracyStreaksSection } from "./profile/AccuracyStreaksSection.tsx";
 import { CalendarSection } from "./profile/CalendarSection.tsx";
 import { DataScript } from "./profile/DataScript.tsx";
@@ -23,14 +24,16 @@ import { AllTimeSummary, TodaySummary } from "./profile/Summary.tsx";
 
 export function ProfilePage() {
   return (
-    <Screen>
+    <ScreenFrame
+      title={<FormattedMessage id="t_Profile" defaultMessage="Profile" />}
+    >
       <ExplainerBoundary>
         <ExplainProfile />
         <ResultGrouper>
           {(keyStatsMap) => <Content keyStatsMap={keyStatsMap} />}
         </ResultGrouper>
       </ExplainerBoundary>
-    </Screen>
+    </ScreenFrame>
   );
 }
 

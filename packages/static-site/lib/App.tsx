@@ -13,6 +13,7 @@ import { SettingsLoader } from "@keybr/settings-loader";
 import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
+import { AppShell } from "./AppShell.tsx";
 import { type BuildInfo } from "./build-info.ts";
 import { CustomTextPage } from "./CustomTextPage.tsx";
 import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
@@ -27,7 +28,6 @@ import {
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
 import { PracticeContent } from "./PracticeContent.tsx";
-import { Template } from "./Template.tsx";
 import { Title } from "./Title.tsx";
 import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
@@ -105,62 +105,62 @@ function PageRoutes({
   readonly stablePageData: PageData;
 }) {
   const route = (page: PageInfo, content: ReactNode) => (
-    <Template buildInfo={buildInfo}>
+    <>
       <Title page={page} />
       <PageDataContext.Provider value={stablePageData}>
         <Suspense fallback={<LoadingProgress />}>{content}</Suspense>
       </PageDataContext.Provider>
-    </Template>
+    </>
   );
   const practice = (mode?: LessonType) =>
     route(
       Pages.practice,
-      <PracticeContent mode={mode}>
-        <pages.practice key={mode?.id} />
-      </PracticeContent>,
+      <PracticeContent mode={mode} practice={pages.practice} />,
     );
   return (
     <HashRouter>
-      <Routes>
-        <Route index={true} path={Pages.practice.path} element={practice()} />
-        <Route path="/guided" element={practice(LessonType.GUIDED)} />
-        <Route path="/words" element={practice(LessonType.WORDLIST)} />
-        <Route
-          path="/custom"
-          element={route(
-            {
-              ...Pages.practice,
-              title: { id: "t_Custom_text", defaultMessage: "Custom text" },
-            },
-            <CustomTextPage practice={pages.customPractice} />,
-          )}
-        />
-        <Route path="/books" element={practice(LessonType.BOOKS)} />
-        <Route
-          path="/books/pick/*"
-          element={route(Pages.practice, <LibraryBrowser />)}
-        />
-        <Route
-          path={Pages.profile.path}
-          element={route(Pages.profile, <pages.profile />)}
-        />
-        <Route
-          path={Pages.typingTest.path}
-          element={route(Pages.typingTest, <pages.typingTest />)}
-        />
-        <Route
-          path={Pages.help.path}
-          element={route(Pages.help, <pages.help />)}
-        />
-        <Route
-          path={Pages.layouts.path}
-          element={route(Pages.layouts, <pages.layouts />)}
-        />
-        <Route
-          path="*"
-          element={<Navigate to={Pages.practice.path} replace={true} />}
-        />
-      </Routes>
+      <AppShell buildInfo={buildInfo}>
+        <Routes>
+          <Route index={true} path={Pages.practice.path} element={practice()} />
+          <Route path="/guided" element={practice(LessonType.GUIDED)} />
+          <Route path="/words" element={practice(LessonType.WORDLIST)} />
+          <Route
+            path="/custom"
+            element={route(
+              {
+                ...Pages.practice,
+                title: { id: "t_Custom_text", defaultMessage: "Custom text" },
+              },
+              <CustomTextPage practice={pages.customPractice} />,
+            )}
+          />
+          <Route path="/books" element={practice(LessonType.BOOKS)} />
+          <Route
+            path="/books/pick/*"
+            element={route(Pages.practice, <LibraryBrowser />)}
+          />
+          <Route
+            path={Pages.profile.path}
+            element={route(Pages.profile, <pages.profile />)}
+          />
+          <Route
+            path={Pages.typingTest.path}
+            element={route(Pages.typingTest, <pages.typingTest />)}
+          />
+          <Route
+            path={Pages.help.path}
+            element={route(Pages.help, <pages.help />)}
+          />
+          <Route
+            path={Pages.layouts.path}
+            element={route(Pages.layouts, <pages.layouts />)}
+          />
+          <Route
+            path="*"
+            element={<Navigate to={Pages.practice.path} replace={true} />}
+          />
+        </Routes>
+      </AppShell>
     </HashRouter>
   );
 }

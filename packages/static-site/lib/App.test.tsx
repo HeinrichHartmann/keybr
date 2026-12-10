@@ -1,20 +1,42 @@
 import { test } from "node:test";
 import { Book, libraryEntries } from "@keybr/content";
 import { lessonProps } from "@keybr/lesson";
+import { type PracticeFrame } from "@keybr/page-practice";
+import { ScreenFrame } from "@keybr/pages-shared";
+import { FakePhoneticModel } from "@keybr/phonetic-model";
+import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
 import { useSettings } from "@keybr/settings";
 import { cleanup, render, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { type ComponentType } from "react";
 import { equal, isNotNull, isNull } from "rich-assert";
 import { App } from "./App.tsx";
 import { bookmarks } from "./bookmarks.ts";
 import { historyKey, readHistory } from "./custom-text-history.ts";
 import { localeStorageKey } from "./locale.ts";
+import { lazyPages } from "./pages/index.ts";
 
 const buildInfo = { repositoryUrl: "https://example.com/repo", commit: "abc" };
 
+/** A practice page mock that renders the frame regions supplied by the host. */
+function inFrame(Content: ComponentType) {
+  return function Page({ title, context, toolbar, status }: PracticeFrame) {
+    return (
+      <ScreenFrame
+        title={title ?? "Practice"}
+        context={context}
+        toolbar={toolbar}
+        bottomBar={status}
+      >
+        <Content />
+      </ScreenFrame>
+    );
+  };
+}
+
 const pages = {
-  practice: () => <div>practice-page</div>,
-  customPractice: () => <div>custom-practice-page</div>,
+  practice: inFrame(() => <div>practice-page</div>),
+  customPractice: inFrame(() => <div>custom-practice-page</div>),
   profile: () => <div>profile-page</div>,
   typingTest: () => <div>typing-test-page</div>,
   help: () => <div>help-page</div>,
@@ -101,7 +123,7 @@ test("sidebar modes, book selection and language-specific resume", async () => {
   }
   const r = render(
     <App
-      pages={{ ...pages, practice: Trainer }}
+      pages={{ ...pages, practice: inFrame(Trainer) }}
       buildInfo={buildInfo}
       initial={() => "en"}
     />,
@@ -170,7 +192,7 @@ test("chapter jumps reach late chapters and restart previously read chapters", a
   window.location.hash = "#/books/pick/all?q=Peter";
   const r = render(
     <App
-      pages={{ ...pages, practice: Trainer }}
+      pages={{ ...pages, practice: inFrame(Trainer) }}
       buildInfo={buildInfo}
       initial={() => "en"}
     />,
@@ -252,5 +274,34 @@ test("a stored choice leaves the settings unchanged", async () => {
   await new Promise((resolve) => setTimeout(resolve, 100));
   equal(localStorage.getItem("settings"), '{"marker":1}');
 
+  r.unmount();
+});
+
+test("the shell stays mounted across routes and each screen has one title", async (t) => {
+  t.mock.method(PhoneticModelLoader, "loader", FakePhoneticModel.loader);
+  window.location.hash = "#/books/pick";
+  const r = render(
+    <App
+      pages={{ ...pages, help: lazyPages.help, layouts: lazyPages.layouts }}
+      buildInfo={buildInfo}
+      initial={() => "en"}
+    />,
+  );
+  await r.findByRole("heading", { name: "Library", level: 1 });
+  const main = r.getByRole("main");
+  const sidebarLink = r.getByRole("link", { name: "Help" });
+  for (const [link, title] of [
+    ["Custom Text", "Custom Text"],
+    ["Common words", "Common words"],
+    ["Guided lessons", "Guided lessons"],
+    ["Help", "Help"],
+    ["Layouts", "Layouts"],
+  ]) {
+    await userEvent.click(r.getByRole("link", { name: link }));
+    await within(main).findByRole("heading", { name: title, level: 1 });
+    equal(within(main).getAllByRole("heading", { level: 1 }).length, 1);
+    equal(r.getByRole("main"), main);
+    equal(r.getByRole("link", { name: "Help" }), sidebarLink);
+  }
   r.unmount();
 });

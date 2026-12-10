@@ -1,10 +1,14 @@
 import { PortalContainer, Toaster } from "@keybr/widget";
 import { type ReactNode } from "react";
+import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
 import { NavMenu } from "./NavMenu.tsx";
-import * as styles from "./Template.module.less";
 
-export function Template({
+/**
+ * Mounted once around the routes: the persistent navigation, the main
+ * landmark that holds the active screen, and the shared overlay hosts.
+ */
+export function AppShell({
   children,
   buildInfo,
 }: {
@@ -13,14 +17,14 @@ export function Template({
 }) {
   return (
     <div className={styles.body}>
-      <main className={styles.main}>
-        {children}
-        <PortalContainer />
-        <Toaster />
-      </main>
       <nav className={styles.nav}>
         <NavMenu buildInfo={buildInfo} />
       </nav>
+      <main className={styles.main}>{children}</main>
+      <div className={styles.overlays}>
+        <PortalContainer />
+        <Toaster />
+      </div>
     </div>
   );
 }

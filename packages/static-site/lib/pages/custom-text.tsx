@@ -1,21 +1,25 @@
 import {
   LessonCompletedContext,
   LessonSkippedContext,
+  type PracticeFrame,
+  PracticeFrameContext,
   PracticePage,
 } from "@keybr/page-practice";
 import { ResultLoader } from "@keybr/result-loader";
 
-export type CustomPracticeProps = {
+export type CustomPracticeProps = PracticeFrame & {
   /** Called whenever a lesson is finished, even a too short one to be recorded, or skipped. */
   readonly onPracticed: () => void;
 };
 
-export default function Page({ onPracticed }: CustomPracticeProps) {
+export default function Page({ onPracticed, ...frame }: CustomPracticeProps) {
   return (
     <ResultLoader>
       <LessonCompletedContext.Provider value={onPracticed}>
         <LessonSkippedContext.Provider value={onPracticed}>
-          <PracticePage />
+          <PracticeFrameContext.Provider value={frame}>
+            <PracticePage />
+          </PracticeFrameContext.Provider>
         </LessonSkippedContext.Provider>
       </LessonCompletedContext.Provider>
     </ResultLoader>

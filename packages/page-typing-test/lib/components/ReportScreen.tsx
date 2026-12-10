@@ -8,7 +8,7 @@ import {
 } from "@keybr/chart";
 import { useIntlNumbers } from "@keybr/intl";
 import { useFormatter } from "@keybr/lesson-ui";
-import { Screen } from "@keybr/pages-shared";
+import { ScreenFrame } from "@keybr/pages-shared";
 import {
   Box,
   Button,
@@ -31,6 +31,7 @@ import { type TestResult } from "../session/index.ts";
 import { views } from "../views.tsx";
 import { Replay } from "./Replay.tsx";
 import * as styles from "./ReportScreen.module.less";
+import { typingTestTitle } from "./title.tsx";
 
 export function ReportScreen({ result }: { result: TestResult }) {
   const { setView } = useView(views);
@@ -51,7 +52,16 @@ export function ReportScreen({ result }: { result: TestResult }) {
   const pAccuracy = dAccuracy.cdf(dAccuracy.scale(accuracy));
 
   return (
-    <Screen>
+    <ScreenFrame
+      title={typingTestTitle}
+      toolbar={
+        <Button
+          label="Next test"
+          icon={<Icon shape={mdiSkipNext} />}
+          onClick={handleNext}
+        />
+      }
+    >
       <Box alignItems="center" justifyContent="center">
         <Indicator
           name="Speed"
@@ -145,22 +155,10 @@ export function ReportScreen({ result }: { result: TestResult }) {
 
       <Spacer size={3} />
 
-      <FieldList>
-        <Field.Filler />
-        <Field>
-          <Button
-            label="Next test"
-            icon={<Icon shape={mdiSkipNext} />}
-            onClick={handleNext}
-          />
-        </Field>
-        <Field.Filler />
-      </FieldList>
-
       <Para align="center">
         Press <Kbd>Enter</Kbd> to start a new test.
       </Para>
-    </Screen>
+    </ScreenFrame>
   );
 }
 

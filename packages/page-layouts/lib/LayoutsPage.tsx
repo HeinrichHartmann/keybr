@@ -12,7 +12,7 @@ import { FormattedMessage } from "react-intl";
 import { CustomLayoutDesignerToggler } from "./custom/CustomLayoutDesignerToggler.tsx";
 import { KeyFrequencyHeatmap } from "./KeyFrequencyHeatmap.tsx";
 
-export function LayoutsPage() {
+export function LayoutsPage({ framed = false }: { framed?: boolean }) {
   const { formatLanguageName } = useFormattedNames();
   const [language, setLanguage] = useState(Language.EN);
   const keyboards = Layout.ALL.filter(
@@ -23,6 +23,7 @@ export function LayoutsPage() {
       <CustomLayoutDesignerToggler />
       <FormattedMessage
         id="page.layouts.content"
+        values={framed ? { h1: () => null } : undefined}
         defaultMessage={
           "<h1>Keyboard Layouts</h1>" +
           "<p>These charts visualize the efficiency of different keyboard layouts. An efficiency is a measure of how easy it is to type on a keyboard.</p>" +

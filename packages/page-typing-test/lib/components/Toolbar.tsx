@@ -16,14 +16,12 @@ export const Toolbar = memo(function Toolbar({
 }) {
   return (
     <FieldList>
-      <Field.Filler />
       <Field>
         <DurationSwitcher onChange={onChange} />
       </Field>
       <Field>
         <IconButton icon={<Icon shape={mdiCog} />} onClick={onConfigure} />
       </Field>
-      <Field.Filler />
     </FieldList>
   );
 });

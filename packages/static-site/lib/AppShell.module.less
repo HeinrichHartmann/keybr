@@ -1,14 +1,15 @@
 .body {
   display: grid;
-  grid-template-areas: "main nav";
+  grid-template-areas: "nav main";
   grid-template-rows: 1fr;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   min-block-size: 100vb;
 }
 
 .main {
   z-index: 1;
   grid-area: main;
+  min-inline-size: 0;
 }
 
 .nav {
@@ -20,7 +21,7 @@
 
 @media (max-width: 60rem) {
   .body {
-    grid-template-areas: "main" "nav";
+    grid-template-areas: "nav" "main";
     grid-template-rows: auto auto;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -28,6 +29,13 @@
 
   .nav > div {
     position: static;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
     inline-size: auto;
   }
+}
+
+.overlays {
+  z-index: 2;
+  grid-area: main;
+  align-self: start;
 }

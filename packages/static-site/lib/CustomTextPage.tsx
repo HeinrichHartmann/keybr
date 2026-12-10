@@ -4,6 +4,7 @@ import {
   useKeyboard,
 } from "@keybr/keyboard";
 import { lessonProps, LessonType, wordsPerLessonProp } from "@keybr/lesson";
+import { ScreenFrame } from "@keybr/pages-shared";
 import { SettingsContext, useSettings } from "@keybr/settings";
 import {
   type ClipboardEvent,
@@ -16,7 +17,7 @@ import {
 } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
-import { cleanText, passagesOf } from "./custom-text.ts";
+import { cleanText, passagesOf, titleOf } from "./custom-text.ts";
 import {
   addToHistory,
   readHistory,
@@ -181,12 +182,16 @@ function Content({
       setSource(null);
     };
     const chapters = passages.at(-1)?.chapter ?? 0;
-    const header = (
-      <div className={styles.header}>
+    const toolbar = (
+      <>
         <button type="button" onClick={back}>
           {strings.pasteAnother}
         </button>
         {cleanupOptions}
+      </>
+    );
+    const status = (passage != null || notice != null) && (
+      <div className={styles.status}>
         {passage != null && (
           <span role="status">
             {strings.passage} {Math.min(index, passages.length - 1) + 1}/
@@ -199,18 +204,24 @@ function Content({
     );
     if (passage == null || index >= passages.length) {
       return (
-        <section className={styles.page}>
-          {header}
+        <ScreenFrame
+          title={titleOf(source)}
+          context={strings.customText}
+          toolbar={toolbar}
+          bottomBar={status}
+        >
           <p role="status">{strings.textDone}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setIndex(0);
-            }}
-          >
-            {strings.practiceAgain}
-          </button>
-        </section>
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                setIndex(0);
+              }}
+            >
+              {strings.practiceAgain}
+            </button>
+          </div>
+        </ScreenFrame>
       );
     }
     // The trainer sees one passage at a time as a custom lesson. The overridden
@@ -223,44 +234,61 @@ function Content({
       .set(custom.lowercase, false)
       .set(wordsPerLessonProp, passage.words.length);
     return (
-      <>
-        {header}
-        <SettingsContext.Provider
-          value={{
-            settings: scoped,
-            updateSettings: (next) => {
-              let persisted = next;
-              const keep = <T,>(
-                prop: Parameters<typeof settings.get<T>>[0],
-              ) => {
-                if (next.get(prop) === scoped.get(prop)) {
-                  persisted = persisted.set(prop, settings.get(prop));
-                }
-              };
-              keep(lessonProps.type);
-              keep(custom.content);
-              keep(custom.randomize);
-              keep(custom.lettersOnly);
-              keep(custom.lowercase);
-              keep(wordsPerLessonProp);
-              updateSettings(persisted);
-              if (next.get(lessonProps.type) !== LessonType.CUSTOM) {
-                navigate("/");
+      <SettingsContext.Provider
+        value={{
+          settings: scoped,
+          updateSettings: (next) => {
+            let persisted = next;
+            const keep = <T,>(prop: Parameters<typeof settings.get<T>>[0]) => {
+              if (next.get(prop) === scoped.get(prop)) {
+                persisted = persisted.set(prop, settings.get(prop));
               }
-            },
-          }}
-        >
-          <div ref={trainer}>
-            <Practice onPracticed={onPracticed} />
-          </div>
-        </SettingsContext.Provider>
-      </>
+            };
+            keep(lessonProps.type);
+            keep(custom.content);
+            keep(custom.randomize);
+            keep(custom.lettersOnly);
+            keep(custom.lowercase);
+            keep(wordsPerLessonProp);
+            updateSettings(persisted);
+            if (next.get(lessonProps.type) !== LessonType.CUSTOM) {
+              navigate("/");
+            }
+          },
+        }}
+      >
+        <div ref={trainer}>
+          <Practice
+            onPracticed={onPracticed}
+            title={titleOf(source)}
+            context={strings.customText}
+            toolbar={toolbar}
+            status={status}
+          />
+        </div>
+      </SettingsContext.Provider>
     );
   }
 
   return (
-    <section className={styles.page}>
-      <h1>{strings.customText}</h1>
+    <ScreenFrame
+      title={strings.customText}
+      toolbar={
+        <>
+          <button
+            type="button"
+            disabled={draft.trim() === ""}
+            onClick={() => {
+              start(draft);
+            }}
+          >
+            {strings.startTyping}
+          </button>
+          {cleanupOptions}
+        </>
+      }
+      bottomBar={notice != null && <span role="alert">{notice}</span>}
+    >
       <textarea
         ref={input}
         className={styles.paste}
@@ -272,19 +300,6 @@ function Content({
         }}
         onPaste={onPaste}
       />
-      <div className={styles.header}>
-        <button
-          type="button"
-          disabled={draft.trim() === ""}
-          onClick={() => {
-            start(draft);
-          }}
-        >
-          {strings.startTyping}
-        </button>
-        {cleanupOptions}
-      </div>
-      {notice != null && <p role="alert">{notice}</p>}
       <section className={styles.history}>
         <h2>{strings.pastTexts}</h2>
         {history.length === 0 ? (
@@ -316,6 +331,6 @@ function Content({
           </ul>
         )}
       </section>
-    </section>
+    </ScreenFrame>
   );
 }
