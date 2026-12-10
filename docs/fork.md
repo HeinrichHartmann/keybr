@@ -20,6 +20,14 @@ upstream files.
   "Show the keyboard" checkbox in the keyboard settings. Hiding switches to
   upstream's compact layout (`prefs.practice.view`); its English and German
   texts live in that file, not in the translation files.
+- `packages/static-site/lib/CustomTextPage.tsx`, `custom-text.ts`,
+  `custom-text-history.ts` and `pages/custom-text.tsx` (with tests): the
+  Custom Text page. A paste is split into chapters (Markdown headings and two
+  or more blank lines), cleaned with the existing custom-lesson settings
+  (lowercase, remove punctuation) and cut into passages of "words per lesson".
+  Each passage runs in the normal trainer as a scoped custom lesson; the
+  overridden settings are never persisted. Texts are remembered only in
+  `localStorage` (`static-site.customText.history`), never in Books.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
   fonts and curated Google Fonts in one grouped list. Google fonts
@@ -78,6 +86,11 @@ upstream files.
   word offset before generating a lesson and saves it on completion through
   the optional `BookmarksContext` exported by `lib/index.ts`. The static
   shell provides browser storage; other hosts do not use bookmarks.
+- `packages/page-practice/lib/practice/PracticeScreen.tsx` also calls the
+  optional `LessonCompletedContext` (new file `practice/completed.ts`,
+  exported by `lib/index.ts`) when a lesson is finished, before the result is
+  validated, so a too short passage still counts as completed. Custom Text
+  uses it to move on to the next passage.
 
 `packages/static-site/lib/entry.less` imports upstream's
 `packages/keybr-pages-server/lib/Shell.module.less` (page body theme colors)

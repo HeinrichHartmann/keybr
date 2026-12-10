@@ -7,12 +7,14 @@ import { userEvent } from "@testing-library/user-event";
 import { equal, isNotNull } from "rich-assert";
 import { App } from "./App.tsx";
 import { bookmarks } from "./bookmarks.ts";
+import { historyKey, readHistory } from "./custom-text-history.ts";
 import { localeStorageKey } from "./locale.ts";
 
 const buildInfo = { repositoryUrl: "https://example.com/repo", commit: "abc" };
 
 const pages = {
   practice: () => <div>practice-page</div>,
+  customPractice: () => <div>custom-practice-page</div>,
   profile: () => <div>profile-page</div>,
   typingTest: () => <div>typing-test-page</div>,
   help: () => <div>help-page</div>,
@@ -63,6 +65,29 @@ test("Custom Text opens a focused paste area and its own history section", async
   equal(document.activeElement, input);
   isNotNull(r.queryByRole("heading", { name: "Past texts" }));
   equal(window.location.hash, "#/custom");
+});
+
+test("Custom Text starts practice on paste and remembers the text", async () => {
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
+  );
+  await userEvent.click(await r.findByRole("link", { name: "Custom Text" }));
+  const input = await r.findByRole("textbox", { name: "Paste your text here" });
+
+  await userEvent.paste("\u{1F33B}");
+  isNotNull(await r.findByText(/Nothing to type/));
+  equal(localStorage.getItem(historyKey), null);
+
+  await userEvent.paste("# Title\nhello world");
+  await waitFor(() => isNotNull(r.queryByText("custom-practice-page")));
+  equal(readHistory(localStorage).length, 1);
+  equal(readHistory(localStorage)[0].title, "Title");
+
+  await userEvent.click(r.getByRole("button", { name: "Paste another text" }));
+  isNotNull(r.queryByRole("button", { name: "Remove" }));
+  await userEvent.click(r.getByRole("button", { name: "Remove" }));
+  equal(readHistory(localStorage).length, 0);
+  isNotNull(input);
 });
 
 test("sidebar modes, book selection and language-specific resume", async () => {

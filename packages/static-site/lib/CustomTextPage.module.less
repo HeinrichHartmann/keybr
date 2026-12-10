@@ -24,3 +24,36 @@
   padding-block-start: 1rem;
   border-block-start: var(--separator-border);
 }
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 65rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vi, 4rem);
+  padding-block-start: 2rem;
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entries li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.4rem;
+}
+
+.entries li > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

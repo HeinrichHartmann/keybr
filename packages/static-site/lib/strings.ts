@@ -9,6 +9,16 @@ export type ShellStrings = {
   readonly pasteText: string;
   readonly pastTexts: string;
   readonly noPastTexts: string;
+  readonly nothingTypeable: string;
+  readonly notSaved: string;
+  readonly practiceText: string;
+  readonly removeText: string;
+  readonly pasteAnother: string;
+  readonly practiceAgain: string;
+  readonly textDone: string;
+  readonly passage: string;
+  readonly lowercaseOption: string;
+  readonly lettersOnlyOption: string;
   readonly guided: string;
   readonly books: string;
   readonly words: string;
@@ -35,6 +45,17 @@ const en: ShellStrings = {
   pasteText: "Paste your text here",
   pastTexts: "Past texts",
   noPastTexts: "No past texts yet.",
+  nothingTypeable:
+    "Nothing to type in this text. Check that it has letters your keyboard can type, then paste again.",
+  notSaved: "This text could not be saved in this browser.",
+  practiceText: "Practice",
+  removeText: "Remove",
+  pasteAnother: "Paste another text",
+  practiceAgain: "Practice again",
+  textDone: "You have typed the whole text.",
+  passage: "Passage",
+  lowercaseOption: "Convert to lowercase",
+  lettersOnlyOption: "Remove punctuation",
   guided: "Guided lessons",
   books: "Library",
   words: "Common words",
@@ -62,6 +83,17 @@ const de: ShellStrings = {
   pasteText: "Text hier einfügen",
   pastTexts: "Frühere Texte",
   noPastTexts: "Noch keine früheren Texte.",
+  nothingTypeable:
+    "In diesem Text gibt es nichts zu schreiben. Prüfe, ob er Buchstaben enthält, die deine Tastatur kennt, und füge ihn erneut ein.",
+  notSaved: "Dieser Text konnte in diesem Browser nicht gespeichert werden.",
+  practiceText: "Üben",
+  removeText: "Entfernen",
+  pasteAnother: "Anderen Text einfügen",
+  practiceAgain: "Nochmal üben",
+  textDone: "Du hast den ganzen Text geschrieben.",
+  passage: "Abschnitt",
+  lowercaseOption: "In Kleinbuchstaben umwandeln",
+  lettersOnlyOption: "Satzzeichen entfernen",
   guided: "Geführte Lektionen",
   books: "Bibliothek",
   words: "Häufige Wörter",

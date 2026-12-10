@@ -132,7 +132,7 @@ function PageRoutes({
               ...Pages.practice,
               title: { id: "t_Custom_text", defaultMessage: "Custom text" },
             },
-            <CustomTextPage />,
+            <CustomTextPage practice={pages.customPractice} />,
           )}
         />
         <Route path="/books" element={practice(LessonType.BOOKS)} />

@@ -8,6 +8,7 @@ import { type Result, useResults } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { BookmarksContext } from "./bookmarks.ts";
+import { LessonCompletedContext } from "./completed.ts";
 import { Controller } from "./Controller.tsx";
 import { displayEvent, Progress } from "./state/index.ts";
 
@@ -23,6 +24,7 @@ export function PracticeScreen() {
 
 function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
   const bookmarks = useContext(BookmarksContext);
+  const onCompleted = useContext(LessonCompletedContext);
   const { results, appendResults } = useResults();
   const [progress, { total, current }] = useProgress(lesson, results);
   if (progress == null) {
@@ -32,6 +34,7 @@ function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
       <Controller
         progress={progress}
         onResult={(result) => {
+          onCompleted?.(result);
           if (lesson instanceof BooksLesson) bookmarks?.save(lesson);
           if (result.validate()) {
             progress.append(result, displayEvent);
