@@ -6,6 +6,7 @@ import {
   PracticePage,
 } from "@keybr/page-practice";
 import { ResultLoader } from "@keybr/result-loader";
+import { FontPicker } from "../FontMenu.tsx";
 
 export type CustomPracticeProps = PracticeFrame & {
   /** Called whenever a lesson is finished, even a too short one to be recorded, or skipped. */
@@ -17,7 +18,9 @@ export default function Page({ onPracticed, ...frame }: CustomPracticeProps) {
     <ResultLoader>
       <LessonCompletedContext.Provider value={onPracticed}>
         <LessonSkippedContext.Provider value={onPracticed}>
-          <PracticeFrameContext.Provider value={frame}>
+          <PracticeFrameContext.Provider
+            value={{ ...frame, fontPicker: <FontPicker /> }}
+          >
             <PracticePage />
           </PracticeFrameContext.Provider>
         </LessonSkippedContext.Provider>

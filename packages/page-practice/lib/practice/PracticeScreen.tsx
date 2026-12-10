@@ -5,7 +5,14 @@ import { BooksLesson, type Lesson } from "@keybr/lesson";
 import { LessonLoader } from "@keybr/lesson-loader";
 import { LoadingProgress } from "@keybr/pages-shared";
 import { type Result, useResults } from "@keybr/result";
-import { useSettings } from "@keybr/settings";
+import {
+  Settings,
+  SettingsContext,
+  type SettingsContextProps,
+  useSettings,
+} from "@keybr/settings";
+import { textDisplayProps } from "@keybr/textinput";
+import { soundProps } from "@keybr/textinput-sounds";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { BookmarksContext } from "./bookmarks.ts";
 import { LessonCompletedContext } from "./completed.ts";
@@ -13,16 +20,38 @@ import { Controller } from "./Controller.tsx";
 import { displayEvent, Progress } from "./state/index.ts";
 
 export function PracticeScreen() {
+  const live = useSettings();
+  // The loaders key a lesson by Settings identity. Keep presentation-only
+  // changes out of that identity, but give the controls the live settings.
+  const lessonKey = useMemo(() => {
+    const json = live.settings.toJSON();
+    for (const prop of [textDisplayProps.font, ...Object.values(soundProps)]) {
+      delete json[prop.key];
+    }
+    return JSON.stringify(json);
+  }, [live.settings]);
+  const settings = useMemo(
+    () => new Settings(JSON.parse(lessonKey)),
+    [lessonKey],
+  );
   return (
-    <KeyboardProvider>
-      <LessonLoader>
-        {(lesson) => <ProgressUpdater lesson={lesson} />}
-      </LessonLoader>
-    </KeyboardProvider>
+    <SettingsContext.Provider value={{ ...live, settings }}>
+      <KeyboardProvider>
+        <LessonLoader>
+          {(lesson) => <ProgressUpdater lesson={lesson} live={live} />}
+        </LessonLoader>
+      </KeyboardProvider>
+    </SettingsContext.Provider>
   );
 }
 
-function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
+function ProgressUpdater({
+  lesson,
+  live,
+}: {
+  readonly lesson: Lesson;
+  readonly live: SettingsContextProps;
+}) {
   const bookmarks = useContext(BookmarksContext);
   const onCompleted = useContext(LessonCompletedContext);
   const { results, appendResults } = useResults();
@@ -31,17 +60,19 @@ function ProgressUpdater({ lesson }: { readonly lesson: Lesson }) {
     return <LoadingProgress total={total} current={current} />;
   } else {
     return (
-      <Controller
-        progress={progress}
-        onResult={(result) => {
-          onCompleted?.(result);
-          if (lesson instanceof BooksLesson) bookmarks?.save(lesson);
-          if (result.validate()) {
-            progress.append(result, displayEvent);
-            appendResults([result]);
-          }
-        }}
-      />
+      <SettingsContext.Provider value={live}>
+        <Controller
+          progress={progress}
+          onResult={(result) => {
+            onCompleted?.(result);
+            if (lesson instanceof BooksLesson) bookmarks?.save(lesson);
+            if (result.validate()) {
+              progress.append(result, displayEvent);
+              appendResults([result]);
+            }
+          }}
+        />
+      </SettingsContext.Provider>
     );
   }
 }

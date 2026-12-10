@@ -11,6 +11,7 @@ export type PracticeFrame = {
   readonly title?: ReactNode;
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
+  readonly fontPicker?: ReactNode;
   readonly status?: ReactNode;
 };
 

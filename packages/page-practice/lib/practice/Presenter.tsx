@@ -2,7 +2,7 @@ import { type KeyId } from "@keybr/keyboard";
 import { names } from "@keybr/lesson-ui";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { Preferences } from "@keybr/settings";
-import { type LineList } from "@keybr/textinput";
+import { type LineList, type TextDisplaySettings } from "@keybr/textinput";
 import {
   type IInputEvent,
   type IKeyboardEvent,
@@ -21,8 +21,10 @@ import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticeTour } from "./PracticeTour.tsx";
 import { type LessonState } from "./state/index.ts";
 import * as studio from "./Studio.module.less";
+import { FontSize, fontSizeProp } from "./toolbar-settings.ts";
 
 type Props = {
+  readonly display: TextDisplaySettings;
   readonly state: LessonState;
   readonly lines: LineList;
   readonly depressedKeys: readonly KeyId[];
@@ -35,26 +37,17 @@ type Props = {
 };
 
 type State = {
+  readonly fontSize: FontSize;
   readonly view: View;
   readonly tour: boolean;
   readonly focus: boolean;
 };
 
-function getNextView(view: View): View {
-  switch (view) {
-    case View.Normal:
-      return View.Compact;
-    case View.Compact:
-      return View.Bare;
-    case View.Bare:
-      return View.Normal;
-  }
-}
-
 export class Presenter extends PureComponent<Props, State> {
   readonly focusRef = createRef<Focusable>();
 
   override state: State = {
+    fontSize: Preferences.get(fontSizeProp),
     view: Preferences.get(propView),
     tour: false,
     focus: false,
@@ -88,6 +81,12 @@ export class Presenter extends PureComponent<Props, State> {
         onHideKeyboard={handleHideKeyboard}
         controls={
           <Controls
+            view={view}
+            fontSize={this.state.fontSize}
+            onSize={(fontSize) => {
+              Preferences.set(fontSizeProp, fontSize);
+              this.setState({ fontSize });
+            }}
             onChangeView={handleChangeView}
             onResetLesson={handleResetLesson}
             onSkipLesson={handleSkipLesson}
@@ -97,9 +96,13 @@ export class Presenter extends PureComponent<Props, State> {
         textInput={
           <TextArea
             focusRef={this.focusRef}
-            settings={state.textDisplaySettings}
+            settings={this.props.display}
             lines={lines}
-            size={textSize(view)}
+            size={
+              this.state.fontSize === FontSize.Auto
+                ? textSize(view)
+                : sizes[this.state.fontSize]
+            }
             demo={tour}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -150,17 +153,11 @@ export class Presenter extends PureComponent<Props, State> {
     this.props.onLeaveInput();
   };
 
-  handleChangeView = () => {
-    this.setState(
-      ({ view }) => {
-        const nextView = getNextView(view);
-        Preferences.set(propView, nextView);
-        return { view: nextView };
-      },
-      () => {
-        this.focusRef.current?.focus();
-      },
-    );
+  handleChangeView = (view: View) => {
+    Preferences.set(propView, view);
+    this.setState({ view }, () => {
+      this.focusRef.current?.focus();
+    });
   };
 
   handleHideKeyboard = () => {
@@ -213,6 +210,12 @@ function textSize(view: View) {
   }
 }
 
+const sizes = {
+  [FontSize.S]: "X0",
+  [FontSize.M]: "X1",
+  [FontSize.L]: "X2",
+  [FontSize.XL]: "X3",
+} as const;
 function PracticeLayout({
   state,
   view,
@@ -243,12 +246,7 @@ function PracticeLayout({
         )
       }
       context={frame.context}
-      toolbar={
-        <>
-          {frame.toolbar}
-          <div className={studio.tools}>{controls}</div>
-        </>
-      }
+      toolbar={controls}
       bottomBar={
         view === View.Bare ? (
           frame.status

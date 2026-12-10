@@ -68,8 +68,7 @@ function Content({
   useEffect(() => {
     input.current?.focus();
   }, [source]);
-  // The trainer is replaced for every passage and loads asynchronously, so keep
-  // moving the focus into its input for a moment after each change.
+  // Focus the asynchronously loaded passage once, not while a toolbar is open.
   useEffect(() => {
     if (source == null) {
       return;
@@ -77,8 +76,9 @@ function Content({
     let attempts = 0;
     const timer = setInterval(() => {
       const target = trainer.current?.querySelector("textarea");
-      if (target != null && document.activeElement !== target) {
-        target.focus();
+      if (target != null) {
+        if (document.activeElement !== target) target.focus();
+        clearInterval(timer);
       }
       if (++attempts >= 30) {
         clearInterval(timer);

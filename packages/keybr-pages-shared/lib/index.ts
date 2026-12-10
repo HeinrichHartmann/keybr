@@ -5,5 +5,6 @@ export * from "./pages.ts";
 export * from "./Root.tsx";
 export * from "./Screen.tsx";
 export * from "./ScreenFrame.tsx";
+export * from "./ToolbarPicker.tsx";
 export * from "./types.ts";
 export * from "./UserName.tsx";

@@ -248,10 +248,15 @@ upstream commit it was copied from.
 
 Two copies are deliberately changed (marked in their header comments):
 
-- `ThemeSwitcher.tsx`: the font menu selects the font of the typing text
-  instead of the interface font. The menu itself is `lib/FontMenu.tsx`
+- `ThemeSwitcher.tsx`: the sidebar handles theme and full screen only. The
+  practice toolbar owns the typing font picker (`lib/FontMenu.tsx`)
   (built-in fonts supporting the typing language via the `textDisplay.font`
   setting, plus the consent-gated Google fonts).
+- `page-practice/lib/practice/Controls.tsx` groups view, font, size, sound,
+  settings, tour, restart and skip in the practice frame's toolbar.
+  `PracticeScreen.tsx` separates font and playback options from the lesson
+  loader's settings; `Controller.tsx` supplies live rendering and audio options
+  rather than capturing them in `state/lesson-state.ts`.
 - `ThemeProvider.tsx` (with `lib/theme.ts`): the interface font is always the
   default (Open Sans); a stored interface font is ignored.
 

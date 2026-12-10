@@ -1,7 +1,5 @@
 // Copied from packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx at upstream commit a5b1c67a.
-// Import paths were adjusted, and the font menu selects the font of the typing
-// text instead of the interface font (fork change). The font menu itself lives
-// in ../FontMenu.tsx. See docs/fork.md.
+// Typing fonts are selected from the practice toolbar.
 import { COLORS, useTheme } from "@keybr/themes";
 import {
   Dialog,
@@ -14,21 +12,18 @@ import {
 import {
   mdiArrowCollapseAll,
   mdiArrowExpandAll,
-  mdiFormatFont,
   mdiThemeLightDark,
 } from "@mdi/js";
 import { clsx } from "clsx";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { defineMessage, useIntl } from "react-intl";
-import { FontMenu, useTypingFont } from "../FontMenu.tsx";
 import * as styles from "./ThemeSwitcher.module.less";
 
 const LazyThemeDesigner = lazy(() => import("./LazyThemeDesigner.tsx"));
 
 export function ThemeSwitcher() {
   const { color, switchColor } = useTheme();
-  const typingFont = useTypingFont();
-  const [open, setOpen] = useState(null as "color" | "font" | null);
+  const [open, setOpen] = useState(false);
   const [design, setDesign] = useState(false);
   return (
     <div className={styles.root}>
@@ -44,12 +39,12 @@ export function ThemeSwitcher() {
         </Dialog>
       )}
       <Popover
-        open={open === "color"}
+        open={open}
         anchor={
           <IconButton
             icon={<Icon shape={mdiThemeLightDark} />}
             onClick={() => {
-              setOpen(open === "color" ? null : "color");
+              setOpen(!open);
             }}
           />
         }
@@ -58,30 +53,11 @@ export function ThemeSwitcher() {
         <ColorMenu
           selectedId={color}
           onSelect={(id) => {
-            setOpen(null);
+            setOpen(false);
             switchColor(id);
             if (id === "custom") {
               setDesign(true);
             }
-          }}
-        />
-      </Popover>
-      <Popover
-        open={open === "font"}
-        anchor={
-          <IconButton
-            icon={<Icon shape={mdiFormatFont} />}
-            onClick={() => {
-              setOpen(open === "font" ? null : "font");
-            }}
-          />
-        }
-        offset={10}
-      >
-        <FontMenu
-          state={typingFont}
-          onClose={() => {
-            setOpen(null);
           }}
         />
       </Popover>

@@ -1,12 +1,16 @@
 import { KeyboardOptions } from "@keybr/keyboard";
+import { ToolbarPicker } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { Font, textDisplayProps } from "@keybr/textinput";
 import * as textLinesStyles from "@keybr/textinput-ui/lib/TextLines.module.less";
 import { ensureVisible } from "@keybr/widget";
+import { mdiFormatFont } from "@mdi/js";
 import { clsx } from "clsx";
 import {
+  createContext,
   type CSSProperties,
   type ReactNode,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -142,6 +146,37 @@ type Item = {
   readonly onSelect: () => void;
 };
 
+const TypingFontContext = createContext<ReturnType<
+  typeof useTypingFont
+> | null>(null);
+
+export function TypingFontProvider({ children }: { children: ReactNode }) {
+  const state = useTypingFont();
+  return (
+    <TypingFontContext.Provider value={state}>
+      {children}
+    </TypingFontContext.Provider>
+  );
+}
+
+export function FontPicker() {
+  const state = useContext(TypingFontContext);
+  const { locale } = useIntl();
+  if (!state) throw new Error("Missing TypingFontProvider");
+  const name = state.selectedId.startsWith("remote:")
+    ? state.selectedId.slice(7)
+    : state.fonts.get(state.selectedId).name;
+  return (
+    <ToolbarPicker
+      label={locale.startsWith("de") ? "Schriftart" : "Font"}
+      value={name}
+      icon={mdiFormatFont}
+    >
+      {(close) => <FontMenu state={state} onClose={close} />}
+    </ToolbarPicker>
+  );
+}
+
 /**
  * One list of typing text fonts, grouped by style, without telling where a
  * font comes from. Asks for consent before any remote font is loaded.
@@ -212,7 +247,7 @@ export function FontMenu({
           </button>
         </div>
       )}
-      <ul ref={list} role="menu" className={styles.menu}>
+      <ul ref={list} className={styles.menu}>
         {[...groups].map(
           ([group, items]) =>
             items.length > 0 && (
@@ -225,18 +260,22 @@ export function FontMenu({
                       <li
                         key={item.id}
                         ref={item.id === selectedId ? selected : null}
-                        role="menuitem"
-                        className={clsx(
-                          styles.item,
-                          item.id === selectedId && styles.item_selected,
-                        )}
-                        style={item.style}
-                        onClick={(event) => {
-                          event.preventDefault();
-                          item.onSelect();
-                        }}
                       >
-                        {item.name}
+                        <button
+                          type="button"
+                          aria-pressed={item.id === selectedId}
+                          className={clsx(
+                            styles.item,
+                            item.id === selectedId && styles.item_selected,
+                          )}
+                          style={item.style}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            item.onSelect();
+                          }}
+                        >
+                          {item.name}
+                        </button>
                       </li>
                     ))}
                 </ul>

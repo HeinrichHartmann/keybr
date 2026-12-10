@@ -3,7 +3,9 @@
 .root {
   display: flex;
   flex-direction: column;
-  inline-size: 22rem;
+  inline-size: min(22rem, calc(100vi - 1rem));
+  max-block-size: min(75dvb, 36rem);
+  overflow: auto;
   color: var(--MenuItem__color);
   background-color: var(--MenuItem__background-color);
   box-shadow: var(--Popup__box-shadow);
@@ -53,13 +55,19 @@
 .item {
   .text-truncate();
   display: block;
+  inline-size: 100%;
   block-size: @field-height;
   margin: 0;
   padding: 0;
   padding-inline: 1.5rem;
   padding-block: 0;
+  border: none;
+  color: inherit;
+  background: none;
   font-size: 1.2em;
   line-height: @field-height;
+  text-align: start;
+  cursor: pointer;
 }
 
 .item:hover {

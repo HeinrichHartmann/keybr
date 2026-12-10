@@ -48,6 +48,11 @@
   margin-inline-start: auto;
 }
 
+.toolbar:has(> [role="toolbar"]) {
+  flex-basis: 100%;
+  min-inline-size: 0;
+}
+
 .content {
   display: flex;
   flex: 1 0 auto;

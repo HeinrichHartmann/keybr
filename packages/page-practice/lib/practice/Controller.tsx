@@ -1,8 +1,9 @@
 import { type KeyId, useKeyboard } from "@keybr/keyboard";
 import { type Result } from "@keybr/result";
-import { type LineList } from "@keybr/textinput";
+import { useSettings } from "@keybr/settings";
+import { type LineList, toTextDisplaySettings } from "@keybr/textinput";
 import { addKey, deleteKey, emulateLayout } from "@keybr/textinput-events";
-import { makeSoundPlayer } from "@keybr/textinput-sounds";
+import { useSoundPlayer } from "@keybr/textinput-sounds";
 import {
   useDocumentEvent,
   useHotkeys,
@@ -33,6 +34,8 @@ export const Controller = memo(function Controller({
   readonly progress: Progress;
   readonly onResult: (result: Result) => void;
 }): ReactNode {
+  const { settings } = useSettings();
+  const display = useMemo(() => toTextDisplaySettings(settings), [settings]);
   const {
     state,
     handleResetLesson,
@@ -57,6 +60,7 @@ export const Controller = memo(function Controller({
   useDocumentEvent("visibilitychange", handleResetLesson);
   return (
     <Presenter
+      display={display}
       state={state}
       lines={state.lines}
       depressedKeys={state.depressedKeys}
@@ -76,6 +80,9 @@ function useLessonState(
 ) {
   const keyboard = useKeyboard();
   const timeout = useTimeout();
+  const playSounds = useSoundPlayer();
+  const player = useRef(playSounds);
+  player.current = playSounds;
   const [key, setKey] = useState(0); // Creates new LessonState instances.
   const [, setLines] = useState<LineList>({ text: "", lines: [] }); // Forces UI update.
   const [, setDepressedKeys] = useState<readonly KeyId[]>([]); // Forces UI update.
@@ -108,7 +115,6 @@ function useLessonState(
       setLines(state.lines);
       handleLeaveInput();
     };
-    const playSounds = makeSoundPlayer(state.settings);
     const { onKeyDown, onKeyUp, onInput } = emulateLayout(
       state.settings,
       keyboard,
@@ -127,7 +133,7 @@ function useLessonState(
           state.lastLesson = null;
           const feedback = state.onInput(event);
           setLines(state.lines);
-          playSounds(feedback, event.codePoint);
+          player.current(feedback, event.codePoint);
           timeout.schedule(handleResetLesson, 10000);
         },
       },

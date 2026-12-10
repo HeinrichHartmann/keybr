@@ -17,10 +17,8 @@ import {
   type LineList,
   makeStats,
   type StyledText,
-  type TextDisplaySettings,
   TextInput,
   type TextInputSettings,
-  toTextDisplaySettings,
   toTextInputSettings,
 } from "@keybr/textinput";
 import { type IInputEvent } from "@keybr/textinput-events";
@@ -33,7 +31,6 @@ export class LessonState {
   readonly settings: Settings;
   readonly lesson: Lesson;
   readonly textInputSettings: TextInputSettings;
-  readonly textDisplaySettings: TextDisplaySettings;
   readonly keyStatsMap: KeyStatsMap;
   readonly summaryStats: SummaryStats;
   readonly streakList: StreakList;
@@ -55,7 +52,6 @@ export class LessonState {
     this.settings = progress.settings;
     this.lesson = progress.lesson;
     this.textInputSettings = toTextInputSettings(this.settings);
-    this.textDisplaySettings = toTextDisplaySettings(this.settings);
     this.keyStatsMap = progress.keyStatsMap.copy();
     this.summaryStats = progress.summaryStats.copy();
     this.streakList = progress.streakList.copy();

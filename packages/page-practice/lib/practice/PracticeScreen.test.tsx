@@ -1,10 +1,12 @@
 import { test } from "node:test";
+import { FakeHttpResponse, useAdapter } from "@fastr/fetch";
 import { FakeIntlProvider } from "@keybr/intl";
 import { lessonProps, LessonType } from "@keybr/lesson";
 import { FakePhoneticModel } from "@keybr/phonetic-model";
 import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
 import { FakeResultContext, ResultFaker } from "@keybr/result";
 import { FakeSettingsContext, Settings } from "@keybr/settings";
+import { PortalContainer } from "@keybr/widget";
 import { render } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { equal, includes, isNotNull } from "rich-assert";
@@ -36,7 +38,15 @@ test("render", async () => {
   r.unmount();
 });
 
-test("switching the view keeps the typing surface and the host frame", async () => {
+test("view, font size and sound changes preserve the current passage", async (t) => {
+  const previous = useAdapter(
+    FakeHttpResponse.of(new Blob([], { type: "audio/mpeg" }), {
+      headers: { "Content-Type": "audio/mpeg" },
+    }),
+  );
+  t.after(() => {
+    useAdapter(previous);
+  });
   PhoneticModelLoader.loader = FakePhoneticModel.loader;
 
   const r = render(
@@ -52,6 +62,7 @@ test("switching the view keeps the typing surface and the host frame", async () 
           >
             <PracticeScreen />
           </PracticeFrameContext.Provider>
+          <PortalContainer />
         </FakeResultContext>
       </FakeSettingsContext>
     </FakeIntlProvider>,
@@ -61,14 +72,29 @@ test("switching the view keeps the typing surface and the host frame", async () 
   isNotNull(r.queryByRole("button", { name: "host-tool" }));
   const input = r.container.querySelector("textarea");
   isNotNull(input);
-  const switchView = r.getByTitle("Switch the current interface layout.");
+  const switchView = r.getByRole("combobox", { name: "View" });
   await userEvent.type(input!, "abc");
-  for (let i = 0; i < 3; i++) {
-    await userEvent.click(switchView);
+  for (const name of ["Text only", "Keyboard", "Metrics"]) {
+    await userEvent.selectOptions(switchView, r.getByRole("option", { name }));
     equal(r.container.querySelector("textarea"), input);
     equal(document.activeElement, input);
     isNotNull(r.queryByText("abc", { selector: "span" }));
   }
+  await userEvent.selectOptions(
+    r.getByLabelText("Font size"),
+    r.getByRole("option", { name: "L" }),
+  );
+  const speaker = r.getByRole("button", { name: "Keyboard sounds" });
+  await userEvent.click(speaker);
+  equal((r.getByLabelText("Sound theme") as HTMLSelectElement).disabled, true);
+  await userEvent.selectOptions(
+    r.getByLabelText("Playback"),
+    r.getByRole("option", { name: "Errors" }),
+  );
+  await userEvent.selectOptions(r.getByLabelText("Sound theme"), "music");
+  await userEvent.keyboard("{Escape}");
+  equal(document.activeElement, speaker);
+  await userEvent.click(input!);
   await userEvent.keyboard("d");
   isNotNull(r.queryByText("abcd", { selector: "span" }));
 

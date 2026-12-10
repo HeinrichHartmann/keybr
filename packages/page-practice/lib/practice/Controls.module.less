@@ -1,5 +1,59 @@
 .controls {
-  position: absolute;
-  inset-inline-end: 0;
-  inset-block-start: 0;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 0.4rem;
+  border: var(--separator-border);
+  border-radius: 0.55rem;
+  background: var(--studio-surface, var(--primary-l1));
+}
+
+.group,
+.actions {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.group button[aria-expanded] {
+  min-inline-size: 0;
+  max-inline-size: 10rem;
+  padding-inline: 0.6rem;
+  text-transform: none;
+}
+
+.actions {
+  margin-inline-start: auto;
+  padding-inline-start: 0.5rem;
+  border-inline-start: var(--separator-border);
+}
+
+.controls select,
+.panel select {
+  padding: 0.25rem;
+  border: var(--separator-border);
+  border-radius: 0.3rem;
+  color: var(--text-color);
+  background: var(--background-color);
+  font: inherit;
+}
+
+.panel {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: var(--separator-border);
+  border-radius: 0.45rem;
+  background: var(--background-color);
+  box-shadow: var(--Popup__box-shadow);
+}
+
+.panel label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
 }

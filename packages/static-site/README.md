@@ -44,7 +44,9 @@ working. The legacy IDs of the song and Goethe anthologies still resolve.
 
 ## Fonts
 
-The font button in the navigation selects the font of the typing text. It
+The font button in the practice toolbar selects the font of the typing text.
+The adjacent size selector overrides the current view's size; Auto restores it.
+The speaker opens playback mode and keyboard sound theme settings. The font menu
 lists the built-in fonts that support the typing language and, after the user
 agreed once, a curated list of Google Fonts (`remoteFonts` in `lib/fonts.ts`),
 grouped by style. Nothing is requested from Google before the agreement,

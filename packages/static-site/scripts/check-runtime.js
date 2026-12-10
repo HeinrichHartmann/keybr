@@ -17,7 +17,6 @@
 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mdiFormatFont, mdiKeyboardOutline } from "@mdi/js";
 import { launchChrome } from "./chrome.js";
 import { startServer } from "./static-server.js";
 
@@ -319,14 +318,11 @@ async function run({ mapData }) {
           throw new Error("practice link not found");
         }
         await waitFor("practice page", `${anyLessonExpr}.length >= 30`);
-        // Practice defaults to the keyboard-hidden view. Cycle the layout
-        // control until the keyboard is visible for the language checks.
-        for (let i = 0; i < 3 && !(await evaluate(keyRowExpr)); i++) {
-          await evaluate(
-            `document.querySelector('main button:has(svg path[d="${mdiKeyboardOutline}"])').click()`,
-          );
-          await sleep(100);
-        }
+        await evaluate(`(() => {
+          const view = document.querySelector('[role="toolbar"] select[aria-label="View"]');
+          view.value = [...view.options].find(option => option.text === "Keyboard").value;
+          view.dispatchEvent(new Event("change", { bubbles: true }));
+        })()`);
         await waitFor("US layout", `${keyRowExpr} === "QWERTY"`);
         englishLesson = await evaluate(anyLessonExpr);
       }),
@@ -400,7 +396,7 @@ async function run({ mapData }) {
         "fonts: the menu asks for consent and loads nothing",
         async () => {
           const opened = await evaluate(
-            `(() => { const b = [...document.querySelectorAll("button")].find((b) => b.querySelector('svg path[d="${mdiFormatFont}"]')); if (b == null) return false; b.click(); return true; })()`,
+            `(() => { const b = document.querySelector('[role="toolbar"] button[aria-label="Font"]'); if (b == null) return false; b.click(); return true; })()`,
           );
           if (!opened) {
             throw new Error("font menu button not found");
