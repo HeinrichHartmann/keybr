@@ -5,10 +5,10 @@ import { CustomThemeContext } from "./design/context.ts";
 import { DesignPane } from "./design/DesignPane.tsx";
 import { customTheme } from "./themes/themes.ts";
 
-export function ThemeDesigner() {
+export function ThemeDesigner({ expanded = false }: { expanded?: boolean }) {
   return (
     <CustomThemeContext.Provider value={usePersistentCustomTheme()}>
-      <DesignPane />
+      <DesignPane expanded={expanded} />
     </CustomThemeContext.Provider>
   );
 }

@@ -1,5 +1,6 @@
 import { KeyboardProvider } from "@keybr/keyboard";
 import { KeyboardAppearanceSettings } from "@keybr/page-practice";
+import { ScreenFrame } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { CaretShapeStyle, Font, textDisplayProps } from "@keybr/textinput";
 import {
@@ -8,90 +9,69 @@ import {
   TextAppearanceSettings,
 } from "@keybr/textinput-ui";
 import { COLORS, SPECTRAL, useTheme } from "@keybr/themes";
-import {
-  DialogContext,
-  PortalTargetContext,
-  Tab,
-  TabList,
-} from "@keybr/widget";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Button, DialogContext } from "@keybr/widget";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useIntl } from "react-intl";
-import * as styles from "./AppearanceDialog.module.less";
+import { type Section } from "./AppearanceNav.tsx";
+import * as styles from "./AppearancePage.module.less";
 import { FontPicker, useTypingFontContext } from "./FontMenu.tsx";
 
 const ThemeDesigner = lazy(() => import("./upstream/LazyThemeDesigner.tsx"));
 
-export default function AppearanceDialog({
+export default function AppearancePage({
   title,
   close,
+  section,
+  show,
 }: {
   title: string;
   close: () => void;
+  section: Section;
+  show: (section: Section) => void;
 }) {
   const de = useIntl().locale.startsWith("de");
-  const ref = useRef<HTMLDialogElement>(null);
-  const [target, setTarget] = useState<HTMLDivElement | null>(null);
-  const [tab, select] = useState(0);
-  const [design, setDesign] = useState(false);
+  const heading = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const dialog = ref.current!;
-    dialog.showModal();
-    return () => dialog.close();
+    heading.current?.focus();
   }, []);
   return (
-    <dialog
-      ref={ref}
-      className={styles.dialog}
-      aria-labelledby="appearance-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        close();
-      }}
-      onKeyDown={(event) => event.stopPropagation()}
-    >
-      <header className={styles.header}>
-        <h2 id="appearance-title">{title}</h2>
-        <button type="button" onClick={close}>
-          {de ? "Fertig" : "Done"}
-        </button>
-      </header>
-      <div ref={setTarget} />
-      <PortalTargetContext.Provider value={target}>
+    <div className={styles.page} data-appearance="">
+      <ScreenFrame
+        title={
+          <span ref={heading} tabIndex={-1}>
+            {title}
+          </span>
+        }
+        toolbar={<Button label={de ? "Fertig" : "Done"} onClick={close} />}
+      >
         <KeyboardProvider>
-          {design ? (
+          {section === "custom" && (
             <DialogContext.Provider
-              value={{ closeDialog: () => setDesign(false) }}
+              value={{ closeDialog: () => show("themes") }}
             >
               <Suspense>
                 <ThemeDesigner />
               </Suspense>
             </DialogContext.Provider>
-          ) : (
-            <TabList selectedIndex={tab} onSelect={select}>
-              <Tab label={de ? "Designs" : "Themes"}>
-                <ThemeGallery onDesign={() => setDesign(true)} />
-              </Tab>
-              <Tab label="Text">
-                <TextAppearanceSettings
-                  fontPicker={
-                    <div className={styles.font}>
-                      <FontPicker />
-                      <FontSizePicker />
-                    </div>
-                  }
-                />
-              </Tab>
-              <Tab label={de ? "Tastatur" : "Keyboard"}>
-                <KeyboardAppearanceSettings />
-              </Tab>
-              <Tab label={de ? "Klänge" : "Sound"}>
-                <SoundSettings />
-              </Tab>
-            </TabList>
           )}
+          {section === "themes" && (
+            <ThemeGallery onDesign={() => show("custom")} />
+          )}
+          {section === "text" && (
+            <TextAppearanceSettings
+              fontPicker={
+                <div className={styles.font}>
+                  <FontPicker />
+                  <FontSizePicker />
+                </div>
+              }
+            />
+          )}
+          {section === "keyboard" && <KeyboardAppearanceSettings />}
+          {section === "sound" && <SoundSettings />}
         </KeyboardProvider>
-      </PortalTargetContext.Provider>
-    </dialog>
+      </ScreenFrame>
+    </div>
   );
 }
 

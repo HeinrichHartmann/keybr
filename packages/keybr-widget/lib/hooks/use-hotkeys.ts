@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
 import { useWindowEvent } from "./use-window-event.ts";
 
 type HotkeyMap = Record<string, Handler>;
@@ -21,8 +27,11 @@ type Hotkey = {
   readonly key: string;
 };
 
+export const HotkeysEnabledContext = createContext(true);
+
 export const useHotkeys = (map: HotkeyMap): void => {
-  useWindowEvent("keydown", useHotkeysHandler(map));
+  const enabled = useContext(HotkeysEnabledContext);
+  useWindowEvent("keydown", useHotkeysHandler(enabled ? map : {}));
 };
 
 export const useHotkeysHandler = (map: HotkeyMap) => {

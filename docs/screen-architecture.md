@@ -5,7 +5,7 @@ owns placement; each screen supplies content and owns its behavior.
 
 | Region | Owner | Contract |
 | --- | --- | --- |
-| Sidebar | `AppShell` | Persistent navigation. Mount once around the routes, not once per screen. |
+| Sidebar | `AppShell` | One dock for app navigation or Appearance sections. On narrow screens, the same navigation moves above the main panel. |
 | Title | `ScreenFrame` | Required. Identify the active screen or material. Screens may supply context such as a chapter or breadcrumb. |
 | Toolbar | `ScreenFrame` | Optional. Actions and controls for the active screen. |
 | Content | `ScreenFrame` | Required. The primary activity or document. |

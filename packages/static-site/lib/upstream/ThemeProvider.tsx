@@ -16,7 +16,7 @@ import { withDefaultFont } from "../theme.ts";
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
   const fullscreenTarget =
-    document.querySelector("[fullscreen-target]") ??
+    document.querySelector("[data-fullscreen-target]") ??
     document.querySelector("main") ??
     document.documentElement;
 

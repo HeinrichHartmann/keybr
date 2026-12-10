@@ -1,7 +1,7 @@
 // Copied from packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx at upstream commit a5b1c67a.
-// Only import paths were adjusted. See docs/fork.md.
+// The static site embeds the designer in the full Appearance workspace.
 import { ThemeDesigner } from "@keybr/theme-designer";
 
 export default function LazyThemeDesigner() {
-  return <ThemeDesigner />;
+  return <ThemeDesigner expanded={true} />;
 }

@@ -1,28 +1,13 @@
-.dialog {
-  box-sizing: border-box;
-  inline-size: min(42rem, 94vi);
-  max-block-size: 85dvb;
-  padding: clamp(1rem, 3vi, 2rem);
-  border: var(--separator-border);
-  border-radius: 0.6rem;
-  overflow: auto;
-  color: var(--text-color);
-  background: var(--primary);
+.page {
+  container: wrapping-fields / inline-size;
 }
-.dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+.page > section {
+  max-inline-size: none;
 }
-.header,
 .font {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-}
-.header {
-  justify-content: space-between;
-}
-.header h2 {
-  margin: 0 0 0.5rem;
 }
 .gallery {
   display: grid;

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-areas: "nav main";
   grid-template-rows: 1fr;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 13rem minmax(0, 1fr);
   min-block-size: 100vb;
 }
 
@@ -13,10 +13,18 @@
 }
 
 .nav {
+  position: sticky;
+  inset-block-start: 0;
   grid-area: nav;
+  align-self: start;
+  box-sizing: border-box;
+  block-size: 100dvb;
   margin: 0;
   padding-inline: 1rem;
   padding-block: 1rem;
+  border-inline-end: var(--separator-border);
+  overflow: auto;
+  background: var(--studio-surface, var(--primary-l1));
 }
 
 @media (max-width: 60rem) {
@@ -27,8 +35,13 @@
     align-content: start;
   }
 
-  .nav > div {
+  .nav {
     position: static;
+    block-size: auto;
+    border-inline-end: 0;
+    border-block-end: var(--separator-border);
+  }
+  .nav > div {
     grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
     inline-size: auto;
   }

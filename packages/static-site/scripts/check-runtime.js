@@ -425,12 +425,16 @@ async function run({ mapData }) {
         async () => {
           const appearance = `document.querySelector('button[aria-label="Appearance"]')`;
           const picked = (name) =>
-            `document.querySelector('dialog button[aria-label="${name}"]')`;
+            `document.querySelector('[data-appearance] button[aria-label="${name}"]')`;
           const action = (label) =>
-            `[...document.querySelectorAll("dialog button")].find(b => b.textContent === "${label}")`;
+            `[...document.querySelectorAll("[data-appearance] button")].find(b => b.textContent.trim() === "${label}")`;
           const before = await evaluate(anyLessonExpr);
           await evaluate(`${appearance}.click()`);
           await waitFor("theme gallery", `!!${picked("Coffee")}`);
+          await waitFor(
+            "Appearance replaces the sidebar and main content",
+            `!!document.querySelector('nav[aria-label="Appearance"]') && !document.querySelector('nav a[href="#/guided"], dialog') && !document.querySelector("main textarea").getClientRects().length`,
+          );
           await evaluate(`${picked("Coffee")}.click()`);
           await waitFor(
             "Coffee preset",
@@ -439,7 +443,7 @@ async function run({ mapData }) {
           await evaluate(`${action("Done")}.click()`);
           await waitFor(
             "same passage",
-            `!document.querySelector("dialog") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
+            `!document.querySelector("[data-appearance]") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
           );
           await evaluate(
             `document.querySelector('[role="toolbar"] button[aria-label="Font"]').click()`,
@@ -456,6 +460,36 @@ async function run({ mapData }) {
           await waitFor(
             "restored preset",
             `!${action("Restore preset")} && ${picked("Coffee")}.getAttribute("aria-pressed") === "true"`,
+          );
+          const section = (name) =>
+            `[...document.querySelectorAll("nav button")].find(b => b.textContent.trim() === "${name}")`;
+          await evaluate(`${section("Keyboard")}.click()`);
+          await waitFor(
+            "keyboard section",
+            `document.querySelector("[data-appearance]").innerText.includes("Colored keys")`,
+          );
+          await evaluate(`${section("Themes")}.click()`);
+          await waitFor("return to gallery", `!!${picked("Custom...")}`);
+          await evaluate(`${picked("Custom...")}.click()`);
+          await waitFor("custom editor", `!!${action("Export")}`);
+          await send("Emulation.setDeviceMetricsOverride", {
+            width: 390,
+            height: 844,
+            deviceScaleFactor: 1,
+            mobile: false,
+          });
+          try {
+            await waitFor(
+              "custom editor fits a narrow screen",
+              `document.documentElement.scrollWidth <= innerWidth && ${action("Close")}.getBoundingClientRect().right <= innerWidth`,
+            );
+          } finally {
+            await send("Emulation.clearDeviceMetricsOverride");
+          }
+          await evaluate("history.back()");
+          await waitFor(
+            "Back returns to the passage",
+            `!document.querySelector("[data-appearance]") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
           );
         },
       ),

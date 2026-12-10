@@ -1,10 +1,7 @@
-import { createContext, type ReactNode, useContext } from "react";
+import { type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { querySelector } from "../../utils/query.ts";
 import * as styles from "./Portal.module.less";
-
-/** Popovers inside a native modal must stay in the same top-layer subtree. */
-export const PortalTargetContext = createContext<HTMLElement | null>(null);
 
 export function Portal({
   children,
@@ -13,11 +10,7 @@ export function Portal({
   readonly children: ReactNode;
   readonly key?: null | string;
 }): ReactNode {
-  return createPortal(
-    children,
-    useContext(PortalTargetContext) ?? PortalContainer.query(),
-    key,
-  );
+  return createPortal(children, PortalContainer.query(), key);
 }
 
 export function PortalContainer(): ReactNode {

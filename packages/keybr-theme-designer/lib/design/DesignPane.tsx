@@ -24,14 +24,17 @@ import { SyntaxDesign } from "./SyntaxDesign.tsx";
 import { TextInputDesign } from "./TextInputDesign.tsx";
 import { WidgetsDesign } from "./WidgetsDesign.tsx";
 
-export function DesignPane() {
+export function DesignPane({ expanded }: { expanded: boolean }) {
   const { closeDialog } = useDialog();
   const { refresh } = useTheme();
   const { theme, setTheme } = useCustomTheme();
   const exportRef = useRef<HTMLAnchorElement>(null);
   const importRef = useRef<HTMLInputElement>(null);
   return (
-    <Box className={styles.root} direction="column">
+    <Box
+      className={expanded ? styles.expanded : styles.root}
+      direction="column"
+    >
       <a
         ref={exportRef}
         href="#"

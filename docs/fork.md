@@ -253,8 +253,9 @@ upstream commit it was copied from.
 Settings and theme integration points:
 
 - The sidebar links to `PreferencesPage.tsx` for lesson generation, typing-test
-  content, and input rules. `AppearanceProvider.tsx` adds the global Appearance
-  dialog to the `ScreenFrame` toolbar. Its theme gallery changes the palette,
+  content, and input rules. The Appearance tool in `ScreenFrame` switches the
+  shell's docked sidebar to section navigation and fills the main panel. The
+  underlying screen stays mounted until the user returns. The gallery changes the palette,
   built-in passage font and caret shape only. `FontMenu.tsx` owns remote-font
   consent. Passage size, playback, and lesson length are independent.
 - `page-practice/lib/practice/Controls.tsx` groups view, font, size, sound,
