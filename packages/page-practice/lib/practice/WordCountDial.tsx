@@ -62,9 +62,9 @@ function WordCountSlider({
       <input
         type="range"
         aria-label={label}
-        min={wordsPerLessonProp.min}
+        min={10}
         max={wordsPerLessonProp.max}
-        step={1}
+        step={10}
         value={drag ?? value}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);

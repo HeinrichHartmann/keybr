@@ -39,13 +39,18 @@ test("render", async () => {
   await userEvent.click(
     r.getByRole("button", { name: /20 words: Words per lesson/ }),
   );
-  fireEvent.change(r.getByRole("slider", { name: "Words per lesson" }), {
-    target: { value: "3" },
+  const slider = r.getByRole<HTMLInputElement>("slider", {
+    name: "Words per lesson",
+  });
+  slider.stepDown();
+  equal(slider.valueAsNumber, 10);
+  fireEvent.change(slider, {
+    target: { value: "30" },
   });
   await waitFor(() =>
-    equal(r.container.textContent?.match(/abcdefghij/g)?.length, 3),
+    equal(r.container.textContent?.match(/abcdefghij/g)?.length, 30),
   );
-  isNotNull(r.queryByRole("button", { name: /3 words: Words per lesson/ }));
+  isNotNull(r.queryByRole("button", { name: /30 words: Words per lesson/ }));
 
   r.unmount();
 });
