@@ -139,7 +139,9 @@ test("nested collections and search show texts in the typing language", async ()
   );
   await r.findByRole("heading", { name: "Goethe", level: 1 });
   const main = within(r.getByRole("main"));
-  equal(main.getAllByRole("button").length, 8);
+  // The typing language is applied on the first visit, shortly after the
+  // first render.
+  await waitFor(() => equal(main.getAllByRole("button").length, 8));
   equal(
     main.getByRole("link", { name: "Gedichte" }).getAttribute("href"),
     "#/books/pick/poetry",
