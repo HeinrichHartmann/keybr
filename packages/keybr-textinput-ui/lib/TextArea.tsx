@@ -34,6 +34,7 @@ export function TextArea({
   size,
   lineTemplate,
   demo,
+  preview = false,
   moving,
   focusRef,
   onFocus,
@@ -48,6 +49,7 @@ export function TextArea({
   readonly size?: TextLineSize;
   readonly lineTemplate?: ComponentType<any>;
   readonly demo?: boolean;
+  readonly preview?: boolean;
   readonly moving?: boolean;
   readonly focusRef?: RefObject<Focusable | null>;
   readonly onFocus?: () => void;
@@ -80,11 +82,15 @@ export function TextArea({
       setElementCursor(element, "default");
     }
   });
-  useHotkeys({
-    ["Enter"]: () => {
-      innerRef.current?.focus();
-    },
-  });
+  useHotkeys(
+    preview
+      ? {}
+      : {
+          ["Enter"]: () => {
+            innerRef.current?.focus();
+          },
+        },
+  );
   const handleFocus = useCallback(() => {
     setFocus(true);
     onFocus?.();
@@ -100,6 +106,7 @@ export function TextArea({
   return (
     <div ref={ref} className={styles.root} onClick={handleClick}>
       <TextEvents
+        focusOnMount={!preview}
         focusRef={innerRef}
         onFocus={handleFocus}
         onBlur={handleBlur}
@@ -114,7 +121,7 @@ export function TextArea({
         size={preferredSize ?? size}
         lineTemplate={lineTemplate}
         cursor={!demo && focus}
-        focus={demo || focus}
+        focus={preview || demo || focus}
       />
       {!demo && focus && ModifierState.capsLock && (
         <div className={styles.messageArea}>
@@ -126,7 +133,7 @@ export function TextArea({
           </div>
         </div>
       )}
-      {demo || focus || (
+      {preview || demo || focus || (
         <div className={styles.messageArea}>
           <div className={styles.messageText}>
             <FormattedMessage

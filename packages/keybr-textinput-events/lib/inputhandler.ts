@@ -23,10 +23,10 @@ export class InputHandler implements Focusable {
     this.#callbacks = callbacks;
   }
 
-  setInput(input: HTMLTextAreaElement | null) {
+  setInput(input: HTMLTextAreaElement | null, focusOnMount = true) {
     if (input != null) {
       this.#input = input;
-      this.#attachInput();
+      this.#attachInput(focusOnMount);
     } else {
       this.#detachInput();
       this.#input = null;
@@ -41,7 +41,7 @@ export class InputHandler implements Focusable {
     this.#input?.blur();
   }
 
-  #attachInput() {
+  #attachInput(focusOnMount: boolean) {
     ModifierState.initialize();
     const input = this.#input;
     if (input != null) {
@@ -54,7 +54,7 @@ export class InputHandler implements Focusable {
       input.addEventListener("compositionupdate", this.handleComposition);
       input.addEventListener("compositionend", this.handleComposition);
     }
-    this.focus();
+    if (focusOnMount) this.focus();
     this.#clearInput();
   }
 

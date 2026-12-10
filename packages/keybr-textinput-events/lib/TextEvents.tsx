@@ -17,18 +17,20 @@ export const TextEvents = memo(function TextEvents({
   onKeyUp,
   onInput,
   focusRef,
+  focusOnMount = true,
 }: Callbacks & {
+  readonly focusOnMount?: boolean;
   readonly focusRef?: RefObject<Focusable | null>;
 }): ReactNode {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const handler = useInputHandler();
   useImperativeHandle(focusRef, () => handler);
   useEffect(() => {
-    handler.setInput(inputRef.current);
+    handler.setInput(inputRef.current, focusOnMount);
     return () => {
       handler.setInput(null);
     };
-  }, [handler]);
+  }, [handler, focusOnMount]);
   handler.setCallbacks({ onFocus, onBlur, onKeyDown, onKeyUp, onInput });
   return (
     <div style={divStyle}>

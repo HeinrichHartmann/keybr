@@ -1,24 +1,25 @@
 import { KeyboardProvider } from "@keybr/keyboard";
-import { KeyboardAppearanceSettings } from "@keybr/page-practice";
+import {
+  KeyboardAppearanceSettings,
+  PracticePassage,
+} from "@keybr/page-practice";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import {
-  Attr,
   Font,
-  splitStyledText,
   textDisplayProps,
+  TextInput,
   toTextDisplaySettings,
+  toTextInputSettings,
 } from "@keybr/textinput";
 import {
   FontSizePicker,
   SoundSettings,
-  StaticText,
   TextAppearanceSettings,
-  useTextSize,
 } from "@keybr/textinput-ui";
 import { COLORS, useTheme } from "@keybr/themes";
 import { Button, DialogContext } from "@keybr/widget";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import { type Section } from "./AppearanceNav.tsx";
 import * as styles from "./AppearancePage.module.less";
@@ -179,14 +180,27 @@ function PassagePreview() {
           ? font.selectedId.slice(7)
           : display.font.name}
       </figcaption>
-      <StaticText
-        settings={display}
-        size={useTextSize() ?? "X1"}
-        lines={{
-          text,
-          lines: [{ text, chars: splitStyledText(text, Attr.Normal) }],
-        }}
-      />
+      <SamplePassage key={text} text={text} />
     </figure>
+  );
+}
+
+function SamplePassage({ text }: { text: string }) {
+  const { settings } = useSettings();
+  const [input] = useState(
+    () => new TextInput(text, toTextInputSettings(settings)),
+  );
+  const [, redraw] = useReducer((n) => n + 1, 0);
+  return (
+    <PracticePassage
+      preview={true}
+      settings={toTextDisplaySettings(settings)}
+      lines={input.lines}
+      onInput={(event) => {
+        if (input.completed) input.reset();
+        input.onInput(event);
+        redraw();
+      }}
+    />
   );
 }

@@ -454,6 +454,12 @@ async function run({ mapData }) {
             "Coffee preset",
             `document.documentElement.dataset.color === "coffee" && document.querySelector('[role="toolbar"] button[aria-label="Font"]').textContent.includes("Spectral")`,
           );
+          await evaluate(`document.querySelector("figure textarea").focus()`);
+          await typeText("The");
+          await waitFor(
+            "preview uses the trainer input",
+            `Array.from(document.querySelectorAll("figure span")).some(el => el.textContent === "The" && el.style.color.includes("--textinput--hit__color"))`,
+          );
           await evaluate(`${action("Done")}.click()`);
           await waitFor(
             "same passage",
