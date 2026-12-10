@@ -56,8 +56,8 @@ context: |
 
   ## Working conventions
 
-  - We develop locally on `master`. Pushes to GitHub go to feature branches
-    on our fork and are merged via pull requests (never push to master).
+  - Push completed changes directly to `master` on our fork. This triggers
+    the Pages deployment; tests run separately and do not gate publication.
   - Follow AGENTS.md for commands, tests and code style.
 
 # Per-artifact rules.
