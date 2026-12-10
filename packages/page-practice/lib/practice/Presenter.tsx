@@ -21,7 +21,6 @@ import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticeTour } from "./PracticeTour.tsx";
 import { type LessonState } from "./state/index.ts";
 import * as studio from "./Studio.module.less";
-import { FontSize, fontSizeProp } from "./toolbar-settings.ts";
 
 type Props = {
   readonly display: TextDisplaySettings;
@@ -37,7 +36,6 @@ type Props = {
 };
 
 type State = {
-  readonly fontSize: FontSize;
   readonly view: View;
   readonly tour: boolean;
   readonly focus: boolean;
@@ -47,7 +45,6 @@ export class Presenter extends PureComponent<Props, State> {
   readonly focusRef = createRef<Focusable>();
 
   override state: State = {
-    fontSize: Preferences.get(fontSizeProp),
     view: Preferences.get(propView),
     tour: false,
     focus: false,
@@ -82,11 +79,6 @@ export class Presenter extends PureComponent<Props, State> {
         controls={
           <Controls
             view={view}
-            fontSize={this.state.fontSize}
-            onSize={(fontSize) => {
-              Preferences.set(fontSizeProp, fontSize);
-              this.setState({ fontSize });
-            }}
             onChangeView={handleChangeView}
             onResetLesson={handleResetLesson}
             onSkipLesson={handleSkipLesson}
@@ -98,11 +90,7 @@ export class Presenter extends PureComponent<Props, State> {
             focusRef={this.focusRef}
             settings={this.props.display}
             lines={lines}
-            size={
-              this.state.fontSize === FontSize.Auto
-                ? textSize(view)
-                : sizes[this.state.fontSize]
-            }
+            size={textSize(view)}
             demo={tour}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -210,12 +198,6 @@ function textSize(view: View) {
   }
 }
 
-const sizes = {
-  [FontSize.S]: "X0",
-  [FontSize.M]: "X1",
-  [FontSize.L]: "X2",
-  [FontSize.XL]: "X3",
-} as const;
 function PracticeLayout({
   state,
   view,
@@ -247,6 +229,7 @@ function PracticeLayout({
       }
       context={frame.context}
       toolbar={controls}
+      includesAppearanceTool={true}
       bottomBar={
         view === View.Bare ? (
           frame.status

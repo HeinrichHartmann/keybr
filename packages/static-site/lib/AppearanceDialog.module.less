@@ -1,0 +1,102 @@
+.dialog {
+  box-sizing: border-box;
+  inline-size: min(42rem, 94vi);
+  max-block-size: 85dvb;
+  padding: clamp(1rem, 3vi, 2rem);
+  border: var(--separator-border);
+  border-radius: 0.6rem;
+  overflow: auto;
+  color: var(--text-color);
+  background: var(--primary);
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.header,
+.font {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.header {
+  justify-content: space-between;
+}
+.header h2 {
+  margin: 0 0 0.5rem;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--secondary-f2);
+  border-radius: 0.4rem;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.card[aria-pressed="true"] {
+  outline: 2px solid currentcolor;
+}
+.sample {
+  display: block;
+  padding: 0.65rem 0.4rem;
+  border-radius: 0.25rem;
+  color: var(--secondary);
+  background: var(--primary);
+}
+.sample i {
+  display: inline-block;
+  inline-size: 0.5ch;
+  border-block-end: 2px solid;
+}
+.sample[data-preview="coffee"] i {
+  vertical-align: text-bottom;
+  inline-size: 0;
+  block-size: 1em;
+  border-inline-start: 1px solid;
+}
+.sample[data-preview="light"],
+.sample[data-preview="system"] {
+  color: #282640;
+  background: #f4f0f0;
+}
+.sample[data-preview="dark"] {
+  color: #d3cdcd;
+  background: #333;
+}
+@media (prefers-color-scheme: dark) {
+  .sample[data-preview="system"] {
+    color: #d3cdcd;
+    background: #333;
+  }
+}
+.sample[data-preview="coffee"] {
+  color: #262626;
+  background: #faecd7;
+}
+.sample[data-preview="gray"] {
+  color: #262626;
+  background: #b3b3b3;
+}
+.sample[data-preview="yellow"] {
+  color: #26220d;
+  background: #ffe666;
+}
+.sample[data-preview="garden"] {
+  color: #334532;
+  background: #cee0a4;
+}
+.sample[data-preview="chocolate"] {
+  color: #cfcfcf;
+  background: #604a43;
+}
+.sample[data-preview="honey"] {
+  color: #402609;
+  background: #ffbf00;
+}

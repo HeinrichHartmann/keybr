@@ -1,7 +1,8 @@
 import { names } from "@keybr/lesson-ui";
-import { ToolbarPicker } from "@keybr/pages-shared";
+import { AppearanceToolContext, ToolbarPicker } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { PlaySounds, soundProps, SoundTheme } from "@keybr/textinput-sounds";
+import { FontSizePicker } from "@keybr/textinput-ui";
 import { Icon, IconButton, useView } from "@keybr/widget";
 import {
   mdiCog,
@@ -17,7 +18,6 @@ import { views } from "../views.tsx";
 import * as styles from "./Controls.module.less";
 import { PracticeFrameContext } from "./frame.ts";
 import { View } from "./keyboard-visibility.tsx";
-import { FontSize } from "./toolbar-settings.ts";
 import { WordCountDial } from "./WordCountDial.tsx";
 
 const labels = {
@@ -27,8 +27,6 @@ const labels = {
     normal: "Keyboard",
     compact: "Metrics",
     bare: "Text only",
-    size: "Font size",
-    auto: "Auto",
     sound: "Keyboard sounds",
     mode: "Playback",
     theme: "Sound theme",
@@ -43,8 +41,6 @@ const labels = {
     normal: "Tastatur",
     compact: "Kennzahlen",
     bare: "Nur Text",
-    size: "Schriftgröße",
-    auto: "Automatisch",
     sound: "Tastaturklänge",
     mode: "Wiedergabe",
     theme: "Klangprofil",
@@ -58,16 +54,12 @@ const labels = {
 export function Controls({
   view,
   onChangeView,
-  fontSize,
-  onSize,
   onResetLesson,
   onSkipLesson,
   onHelp,
 }: {
   view: View;
   onChangeView: (view: View) => void;
-  fontSize: FontSize;
-  onSize: (size: FontSize) => void;
   onResetLesson: () => void;
   onSkipLesson: () => void;
   onHelp: () => void;
@@ -76,6 +68,7 @@ export function Controls({
   const s = locale.startsWith("de") ? labels.de : labels.en;
   const { setView } = useView(views);
   const frame = useContext(PracticeFrameContext);
+  const appearance = useContext(AppearanceToolContext);
   const { settings, updateSettings } = useSettings();
   const mode = settings.get(soundProps.playSounds);
   return (
@@ -101,20 +94,7 @@ export function Controls({
       </select>
       <div className={styles.group}>
         {frame.fontPicker}
-        <select
-          aria-label={s.size}
-          title={s.size}
-          value={fontSize}
-          onChange={(e) => onSize(Number(e.currentTarget.value))}
-        >
-          {[FontSize.Auto, FontSize.S, FontSize.M, FontSize.L, FontSize.XL].map(
-            (size) => (
-              <option key={size} value={size}>
-                {size === FontSize.Auto ? s.auto : FontSize[size]}
-              </option>
-            ),
-          )}
-        </select>
+        <FontSizePicker />
       </div>
       <WordCountDial />
       <ToolbarPicker
@@ -167,15 +147,17 @@ export function Controls({
         )}
       </ToolbarPicker>
       <div className={styles.group}>
-        <IconButton
-          icon={<Icon shape={mdiCog} />}
-          title={formatMessage({
-            id: "practice.widget.settings.description",
-            defaultMessage:
-              "Change lesson settings, configure language, keyboard layout, etc.",
-          })}
-          onClick={() => setView("settings")}
-        />
+        {appearance ?? (
+          <IconButton
+            icon={<Icon shape={mdiCog} />}
+            title={formatMessage({
+              id: "practice.widget.settings.description",
+              defaultMessage:
+                "Change lesson settings, configure language, keyboard layout, etc.",
+            })}
+            onClick={() => setView("settings")}
+          />
+        )}
         <IconButton
           icon={<Icon shape={mdiHelpCircleOutline} />}
           title={formatMessage({

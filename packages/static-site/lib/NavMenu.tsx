@@ -8,6 +8,7 @@ import {
   mdiClipboardTextOutline,
   mdiFormatListBulleted,
   mdiKeyboardOutline,
+  mdiTune,
 } from "@mdi/js";
 import { clsx } from "clsx";
 import { type ReactNode } from "react";
@@ -18,12 +19,12 @@ import {
   buildInfo as defaultBuildInfo,
   sourceUrl,
 } from "./build-info.ts";
+import { FullscreenButton } from "./FullscreenButton.tsx";
 import { languageSetups } from "./language-setups.ts";
 import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
 import { getShellStrings } from "./strings.ts";
-import { ThemeSwitcher } from "./upstream/ThemeSwitcher.tsx";
 
 export function NavMenu({
   buildInfo = defaultBuildInfo,
@@ -31,10 +32,11 @@ export function NavMenu({
   readonly buildInfo?: BuildInfo;
 }) {
   const strings = getShellStrings(usePageData().locale);
+  const de = useIntl().locale.startsWith("de");
   return (
     <div className={extra.rail}>
       <MenuItem>
-        <ThemeSwitcher />
+        <FullscreenButton />
       </MenuItem>
       <MenuItem>
         <RailLink
@@ -69,6 +71,13 @@ export function NavMenu({
       </MenuItem>
       <MenuItem>
         <MenuItemLink page={Pages.typingTest} />
+      </MenuItem>
+      <MenuItem>
+        <RailLink
+          to="/preferences"
+          label={de ? "Einstellungen" : "Preferences"}
+          icon={mdiTune}
+        />
       </MenuItem>
       <MenuItem>
         <MenuItemLink page={Pages.help} />
@@ -128,6 +137,7 @@ function RailLink({
         )
       }
       to={to}
+      state={to === "/preferences" ? { from: pathname } : undefined}
       title={title}
     >
       <Icon className={extra.icon} shape={icon} />

@@ -1,6 +1,6 @@
 import { KeyboardOptions } from "@keybr/keyboard";
 import { ToolbarPicker } from "@keybr/pages-shared";
-import { useSettings } from "@keybr/settings";
+import { type Settings, useSettings } from "@keybr/settings";
 import { Font, textDisplayProps } from "@keybr/textinput";
 import * as textLinesStyles from "@keybr/textinput-ui/lib/TextLines.module.less";
 import { ensureVisible } from "@keybr/widget";
@@ -116,10 +116,10 @@ export function useTypingFont() {
     remoteAvailable,
     selectedId: remote != null ? `remote:${remote.family}` : font.id,
     consent,
-    selectBuiltin: (id: string) => {
+    selectBuiltin: (id: string, base: Settings = settings) => {
       setSelection(null);
       storeSelection(safeLocalStorage(), null);
-      updateSettings(settings.set(textDisplayProps.font, fonts.get(id)));
+      updateSettings(base.set(textDisplayProps.font, fonts.get(id)));
     },
     selectRemote: (family: string) => {
       const value = { family, baseFontId: font.id };
@@ -160,9 +160,8 @@ export function TypingFontProvider({ children }: { children: ReactNode }) {
 }
 
 export function FontPicker() {
-  const state = useContext(TypingFontContext);
+  const state = useTypingFontContext();
   const { locale } = useIntl();
-  if (!state) throw new Error("Missing TypingFontProvider");
   const name = state.selectedId.startsWith("remote:")
     ? state.selectedId.slice(7)
     : state.fonts.get(state.selectedId).name;
@@ -175,6 +174,12 @@ export function FontPicker() {
       {(close) => <FontMenu state={state} onClose={close} />}
     </ToolbarPicker>
   );
+}
+
+export function useTypingFontContext() {
+  const state = useContext(TypingFontContext);
+  if (!state) throw new Error("Missing TypingFontProvider");
+  return state;
 }
 
 /**

@@ -3,7 +3,7 @@ import { type LineList, makeStats } from "@keybr/textinput";
 import { useSoundPlayer } from "@keybr/textinput-sounds";
 import { TextArea } from "@keybr/textinput-ui";
 import { Box, type Focusable, useView } from "@keybr/widget";
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
 import {
   type TextGenerator,
   TextGeneratorLoader,
@@ -18,10 +18,16 @@ import { typingTestTitle } from "./title.tsx";
 import { Toolbar } from "./Toolbar.tsx";
 
 export function TestScreen() {
+  const focusRef = useRef<Focusable>(null);
+  const { duration, textSource, textInput } = useCompositeSettings();
   return (
     <TextGeneratorLoader>
       {(generator) => (
-        <Controller generator={generator} mark={generator.mark()} />
+        <Controller
+          key={JSON.stringify([duration, textSource, textInput])}
+          generator={generator}
+          focusRef={focusRef}
+        />
       )}
     </TextGeneratorLoader>
   );
@@ -29,24 +35,17 @@ export function TestScreen() {
 
 function Controller({
   generator,
-  mark,
+  focusRef,
 }: {
   generator: TextGenerator;
-  mark: unknown;
+  focusRef: RefObject<Focusable | null>;
 }) {
   const { setView } = useView(views);
   const settings = useCompositeSettings();
-  const focusRef = useRef<Focusable>(null);
   const player = useSoundPlayer();
-  const [session, setSession] = useState(() => nextTest(settings, generator));
-  const [lines, setLines] = useState<LineList>(Session.emptyLines);
+  const [session] = useState(() => nextTest(settings, generator));
+  const [lines, setLines] = useState<LineList>(() => session.getLines());
   const [progress, setProgress] = useState(Session.emptyProgress);
-  useEffect(() => {
-    generator.reset(mark);
-    const session = nextTest(settings, generator);
-    setSession(session);
-    setLines(session.getLines());
-  }, [settings, generator, mark]);
   return (
     <ScreenFrame
       title={typingTestTitle}
@@ -56,7 +55,7 @@ function Controller({
             setView("settings");
           }}
           onChange={() => {
-            focusRef.current?.focus();
+            requestAnimationFrame(() => focusRef.current?.focus());
           }}
         />
       }
@@ -68,12 +67,6 @@ function Controller({
             settings={settings.textDisplay}
             lines={lines}
             wrap={false}
-            onFocus={() => {
-              generator.reset(mark);
-              const session = nextTest(settings, generator);
-              setSession(session);
-              setLines(session.getLines());
-            }}
             onKeyDown={session.handleKeyDown}
             onKeyUp={session.handleKeyUp}
             onInput={(event) => {

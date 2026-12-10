@@ -28,7 +28,11 @@ import { memo, type ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { ShowKeyboardProp } from "../practice/keyboard-visibility.tsx";
 
-export function KeyboardSettings(): ReactNode {
+export function KeyboardSettings({
+  inputOnly = false,
+}: {
+  inputOnly?: boolean;
+}): ReactNode {
   const { formatMessage } = useIntl();
   return (
     <>
@@ -39,7 +43,7 @@ export function KeyboardSettings(): ReactNode {
         })}
       >
         <LayoutProp />
-        <ShowKeyboardProp />
+        {!inputOnly && <ShowKeyboardProp />}
       </FieldSet>
       <FieldSet
         legend={formatMessage({
@@ -49,6 +53,7 @@ export function KeyboardSettings(): ReactNode {
       >
         <KeyboardPreview />
         <GeometryProp />
+        {!inputOnly && <KeyboardAppearanceSettings />}
       </FieldSet>
     </>
   );
@@ -225,6 +230,15 @@ function GeometryProp(): ReactNode {
           />
         </Field>
       </FieldList>
+    </>
+  );
+}
+
+export function KeyboardAppearanceSettings() {
+  const { formatMessage } = useIntl();
+  const { settings, updateSettings } = useSettings();
+  return (
+    <>
       <FieldList>
         <Field>
           <CheckBox

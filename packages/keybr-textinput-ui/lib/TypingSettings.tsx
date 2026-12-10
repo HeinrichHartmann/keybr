@@ -31,12 +31,22 @@ import {
   SettingHint,
 } from "@keybr/widget";
 import { mdiPlayCircleOutline, mdiStopCircleOutline } from "@mdi/js";
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { AnimatedText } from "./AnimatedText.tsx";
 import * as styles from "./TypingSettings.module.less";
 
 export function TypingSettings() {
+  return (
+    <>
+      <TypingBehaviorSettings />
+      <TextAppearanceSettings />
+      <SoundSettings />
+    </>
+  );
+}
+
+export function TypingBehaviorSettings() {
   const { formatMessage } = useIntl();
   return (
     <>
@@ -58,20 +68,37 @@ export function TypingSettings() {
         <ForgiveErrorsProp />
         <SpaceSkipsWordsProp />
       </FieldSet>
-      <FieldSet
-        legend={formatMessage({
-          id: "t_Text_appearance",
-          defaultMessage: "Text appearance",
-        })}
-      >
-        <ExampleText />
-        <FontProp />
-        <WhitespaceProp />
-        <CursorShapeProp />
-        <CursorMovementProp />
-        <SoundsProp />
-        <SoundsThemeProp />
-      </FieldSet>
+    </>
+  );
+}
+
+export function TextAppearanceSettings({
+  fontPicker,
+}: {
+  fontPicker?: ReactNode;
+}) {
+  const { formatMessage } = useIntl();
+  return (
+    <FieldSet
+      legend={formatMessage({
+        id: "t_Text_appearance",
+        defaultMessage: "Text appearance",
+      })}
+    >
+      <ExampleText />
+      {fontPicker ?? <FontProp />}
+      <WhitespaceProp />
+      <CursorShapeProp />
+      <CursorMovementProp />
+    </FieldSet>
+  );
+}
+
+export function SoundSettings() {
+  return (
+    <>
+      <SoundsProp />
+      <SoundsThemeProp />
     </>
   );
 }

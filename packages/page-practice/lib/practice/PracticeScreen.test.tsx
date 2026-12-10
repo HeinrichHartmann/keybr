@@ -39,9 +39,9 @@ test("render", async () => {
   await userEvent.click(
     r.getByRole("button", { name: /20 words: Words per lesson/ }),
   );
-  const slider = r.getByRole<HTMLInputElement>("slider", {
+  const slider = r.getByRole("slider", {
     name: "Words per lesson",
-  });
+  }) as HTMLInputElement;
   slider.stepDown();
   equal(slider.valueAsNumber, 10);
   fireEvent.change(slider, {

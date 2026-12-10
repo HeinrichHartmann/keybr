@@ -243,24 +243,23 @@ These files in `packages/static-site/lib/upstream/` are copies of files from
 with no public exports. Each copy has a header naming its source and the
 upstream commit it was copied from.
 
-| Copy                                     | Source                                                              |
-| ---------------------------------------- | ------------------------------------------------------------------- |
-| `lib/upstream/IntlLoader.tsx`            | `packages/keybr-pages-browser/lib/loader/IntlLoader.tsx`            |
-| `lib/upstream/ThemeProvider.tsx`         | `packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx`         |
-| `lib/upstream/ThemeSwitcher.tsx`         | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.tsx`         |
-| `lib/upstream/ThemeSwitcher.module.less` | `packages/keybr-pages-browser/lib/themes/ThemeSwitcher.module.less` |
-| `lib/upstream/LazyThemeDesigner.tsx`     | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx`     |
-| `lib/upstream/NavMenu.module.less`       | `packages/keybr-pages-browser/lib/NavMenu.module.less`              |
+| Copy                                 | Source                                                          |
+| ------------------------------------ | --------------------------------------------------------------- |
+| `lib/upstream/IntlLoader.tsx`        | `packages/keybr-pages-browser/lib/loader/IntlLoader.tsx`        |
+| `lib/upstream/ThemeProvider.tsx`     | `packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx`     |
+| `lib/upstream/LazyThemeDesigner.tsx` | `packages/keybr-pages-browser/lib/themes/LazyThemeDesigner.tsx` |
+| `lib/upstream/NavMenu.module.less`   | `packages/keybr-pages-browser/lib/NavMenu.module.less`          |
 
-Two copies are deliberately changed (marked in their header comments):
+Settings and theme integration points:
 
-- `ThemeSwitcher.tsx`: the sidebar handles theme and full screen only. The
-  practice toolbar owns the typing font picker (`lib/FontMenu.tsx`)
-  (built-in fonts supporting the typing language via the `textDisplay.font`
-  setting, plus the consent-gated Google fonts).
+- The sidebar links to `PreferencesPage.tsx` for lesson generation, typing-test
+  content, and input rules. `AppearanceProvider.tsx` adds the global Appearance
+  dialog to the `ScreenFrame` toolbar. Its theme gallery changes the palette,
+  built-in passage font and caret shape only. `FontMenu.tsx` owns remote-font
+  consent. Passage size, playback, and lesson length are independent.
 - `page-practice/lib/practice/Controls.tsx` groups view, font, size, sound,
   settings, tour, restart and skip in the practice frame's toolbar.
-  `PracticeScreen.tsx` separates font and playback options from the lesson
+  `PracticeScreen.tsx` separates appearance and playback options from the lesson
   loader's settings; `Controller.tsx` supplies live rendering and audio options
   rather than capturing them in `state/lesson-state.ts`.
 - `ThemeProvider.tsx` (with `lib/theme.ts`): the interface font is always the

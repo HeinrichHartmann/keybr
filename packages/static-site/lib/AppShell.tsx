@@ -1,5 +1,6 @@
 import { PortalContainer, Toaster } from "@keybr/widget";
 import { type ReactNode } from "react";
+import { AppearanceProvider } from "./AppearanceProvider.tsx";
 import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
 import { TypingFontProvider } from "./FontMenu.tsx";
@@ -22,7 +23,9 @@ export function AppShell({
         <NavMenu buildInfo={buildInfo} />
       </nav>
       <main className={styles.main}>
-        <TypingFontProvider>{children}</TypingFontProvider>
+        <TypingFontProvider>
+          <AppearanceProvider>{children}</AppearanceProvider>
+        </TypingFontProvider>
       </main>
       <div className={styles.overlays}>
         <PortalContainer />

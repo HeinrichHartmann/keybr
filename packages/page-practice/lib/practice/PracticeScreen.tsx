@@ -1,5 +1,5 @@
 import { catchError } from "@keybr/debug";
-import { KeyboardProvider } from "@keybr/keyboard";
+import { keyboardProps, KeyboardProvider } from "@keybr/keyboard";
 import { schedule } from "@keybr/lang";
 import { BooksLesson, type Lesson } from "@keybr/lesson";
 import { LessonLoader } from "@keybr/lesson-loader";
@@ -25,7 +25,12 @@ export function PracticeScreen() {
   // changes out of that identity, but give the controls the live settings.
   const lessonKey = useMemo(() => {
     const json = live.settings.toJSON();
-    for (const prop of [textDisplayProps.font, ...Object.values(soundProps)]) {
+    for (const prop of [
+      ...Object.values(textDisplayProps),
+      ...Object.values(soundProps),
+      keyboardProps.colors,
+      keyboardProps.pointers,
+    ]) {
       delete json[prop.key];
     }
     return JSON.stringify(json);

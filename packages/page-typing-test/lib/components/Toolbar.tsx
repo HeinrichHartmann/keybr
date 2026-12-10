@@ -1,8 +1,9 @@
+import { AppearanceToolContext } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { Field, FieldList, Icon, IconButton, LinkButton } from "@keybr/widget";
 import { mdiCog } from "@mdi/js";
 import { clsx } from "clsx";
-import { memo, type ReactNode } from "react";
+import { memo, type ReactNode, useContext } from "react";
 import { durations } from "../session/index.ts";
 import { toCompositeSettings, typingTestProps } from "../settings.ts";
 import * as styles from "./Toolbar.module.less";
@@ -14,14 +15,17 @@ export const Toolbar = memo(function Toolbar({
   onChange: () => void;
   onConfigure: () => void;
 }) {
+  const appearance = useContext(AppearanceToolContext);
   return (
     <FieldList>
       <Field>
         <DurationSwitcher onChange={onChange} />
       </Field>
-      <Field>
-        <IconButton icon={<Icon shape={mdiCog} />} onClick={onConfigure} />
-      </Field>
+      {!appearance && (
+        <Field>
+          <IconButton icon={<Icon shape={mdiCog} />} onClick={onConfigure} />
+        </Field>
+      )}
     </FieldList>
   );
 });

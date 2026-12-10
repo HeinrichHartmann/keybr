@@ -265,6 +265,7 @@ async function run({ mapData }) {
       ["typing test", "#/typing-test"],
       ["profile", "#/profile"],
       ["layouts", "#/layouts"],
+      ["preferences", "#/preferences"],
     ]) {
       stepsOk.push(
         await step(`navigate: ${name}`, async () => {
@@ -411,7 +412,51 @@ async function run({ mapData }) {
           if (remote) {
             throw new Error("remote fonts are offered before the consent");
           }
+          await evaluate(
+            `document.querySelector('[role="toolbar"] button[aria-label="Font"]').click()`,
+          );
           await sleep(300);
+        },
+      ),
+    );
+    stepsOk.push(
+      await step(
+        "appearance: apply Coffee, customize and restore without replacing the passage",
+        async () => {
+          const appearance = `document.querySelector('button[aria-label="Appearance"]')`;
+          const picked = (name) =>
+            `document.querySelector('dialog button[aria-label="${name}"]')`;
+          const action = (label) =>
+            `[...document.querySelectorAll("dialog button")].find(b => b.textContent === "${label}")`;
+          const before = await evaluate(anyLessonExpr);
+          await evaluate(`${appearance}.click()`);
+          await waitFor("theme gallery", `!!${picked("Coffee")}`);
+          await evaluate(`${picked("Coffee")}.click()`);
+          await waitFor(
+            "Coffee preset",
+            `document.documentElement.dataset.color === "coffee" && document.querySelector('[role="toolbar"] button[aria-label="Font"]').textContent.includes("Spectral")`,
+          );
+          await evaluate(`${action("Done")}.click()`);
+          await waitFor(
+            "same passage",
+            `!document.querySelector("dialog") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
+          );
+          await evaluate(
+            `document.querySelector('[role="toolbar"] button[aria-label="Font"]').click()`,
+          );
+          const mono = `[...document.querySelectorAll("button")].find(b => b.textContent === "Ubuntu Mono")`;
+          await waitFor("built-in font", `!!${mono}`);
+          await evaluate(`${mono}.click()`);
+          await evaluate(`${appearance}.click()`);
+          await waitFor(
+            "customization marker",
+            `!!${action("Restore preset")}`,
+          );
+          await evaluate(`${action("Restore preset")}.click()`);
+          await waitFor(
+            "restored preset",
+            `!${action("Restore preset")} && ${picked("Coffee")}.getAttribute("aria-pressed") === "true"`,
+          );
         },
       ),
     );

@@ -78,6 +78,20 @@ test("fragment selects the page", async () => {
   r.unmount();
 });
 
+test("Preferences opens on the active test and keeps appearance controls out of input rules", async () => {
+  window.location.hash = "#/typing-test";
+  const r = render(
+    <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
+  );
+  await userEvent.click(await r.findByRole("link", { name: "Preferences" }));
+  await r.findByText("Choose what text to type in the test.");
+  await userEvent.click(r.getByText("Input", { exact: true }));
+  isNotNull(r.queryByText("Stop cursor on error"));
+  isNull(r.queryByText("Colored keys"));
+  isNull(r.queryByText("Play sounds:"));
+  isNotNull(r.queryByRole("button", { name: "Appearance" }));
+});
+
 test("Custom Text opens a focused paste area and its own history section", async () => {
   const r = render(
     <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
@@ -163,7 +177,7 @@ test("nested collections and search show texts in the typing language", async ()
   const main = within(r.getByRole("main"));
   // The typing language is applied on the first visit, shortly after the
   // first render.
-  await waitFor(() => equal(main.getAllByRole("button").length, 8));
+  await waitFor(() => equal(main.getAllByRole("listitem").length, 8));
   equal(
     main.getByRole("link", { name: "Gedichte" }).getAttribute("href"),
     "#/books/pick/poetry",
@@ -171,17 +185,17 @@ test("nested collections and search show texts in the typing language", async ()
   const search = main.getByRole("searchbox");
   await userEvent.type(search, "erlkonig");
   await main.findByRole("heading", { name: "Suchergebnisse" });
-  equal(main.getAllByRole("button").length, 1);
+  equal(main.getAllByRole("listitem").length, 1);
   isNotNull(main.queryByRole("button", { name: /Erlkönig/ }));
   await userEvent.clear(search);
   await userEvent.type(search, "weihnachtslieder");
-  equal(main.getAllByRole("button").length, 5);
+  equal(main.getAllByRole("listitem").length, 5);
   await userEvent.clear(search);
   await userEvent.type(search, "not a title");
   await main.findByText(/Keine passenden Texte/);
-  equal(main.queryAllByRole("button").length, 0);
+  equal(main.queryAllByRole("listitem").length, 0);
   await userEvent.clear(search);
-  equal(main.getAllByRole("button").length, 8);
+  equal(main.getAllByRole("listitem").length, 8);
 });
 
 test("chapter jumps reach late chapters and restart previously read chapters", async () => {

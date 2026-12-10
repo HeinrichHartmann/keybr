@@ -10,7 +10,14 @@ import {
   Root,
 } from "@keybr/pages-shared";
 import { SettingsLoader } from "@keybr/settings-loader";
-import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { AppShell } from "./AppShell.tsx";
@@ -31,6 +38,8 @@ import { PracticeContent } from "./PracticeContent.tsx";
 import { Title } from "./Title.tsx";
 import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
+
+const PreferencesPage = lazy(() => import("./PreferencesPage.tsx"));
 
 export function App({
   pages = lazyPages,
@@ -121,6 +130,14 @@ function PageRoutes({
     <HashRouter>
       <AppShell buildInfo={buildInfo}>
         <Routes>
+          <Route
+            path="/preferences"
+            element={
+              <Suspense fallback={<LoadingProgress />}>
+                <PreferencesPage />
+              </Suspense>
+            }
+          />
           <Route index={true} path={Pages.practice.path} element={practice()} />
           <Route path="/guided" element={practice(LessonType.GUIDED)} />
           <Route path="/words" element={practice(LessonType.WORDLIST)} />

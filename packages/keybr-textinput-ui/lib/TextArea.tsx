@@ -23,6 +23,7 @@ import {
   useState,
 } from "react";
 import { FormattedMessage } from "react-intl";
+import { useTextSize } from "./FontSizePicker.tsx";
 import * as styles from "./TextArea.module.less";
 import { TextLines, type TextLineSize } from "./TextLines.tsx";
 
@@ -56,6 +57,7 @@ export function TextArea({
   readonly onInput?: (event: IInputEvent) => void;
 } & ZoomableProps): ReactNode {
   const ref = useRef<HTMLDivElement>(null);
+  const preferredSize = useTextSize();
   const innerRef = useRef<Focusable>(null);
   useImperativeHandle(focusRef, () => ({
     focus() {
@@ -109,7 +111,7 @@ export function TextArea({
         settings={settings}
         lines={lines}
         wrap={wrap}
-        size={size}
+        size={preferredSize ?? size}
         lineTemplate={lineTemplate}
         cursor={!demo && focus}
         focus={demo || focus}
