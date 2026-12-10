@@ -1,6 +1,7 @@
 import { parseColor } from "@keybr/color";
 import { Settings, SettingsContext, useSettings } from "@keybr/settings";
 import { textDisplayProps } from "@keybr/textinput";
+import { PlaySounds, soundProps } from "@keybr/textinput-sounds";
 import {
   applyTheme,
   clearTheme,
@@ -21,7 +22,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { TypingFontContext, useTypingFont } from "./FontMenu.tsx";
+import {
+  TypewriterFontDialog,
+  TypingFontContext,
+  useTypingFont,
+} from "./FontMenu.tsx";
 import {
   preset,
   readWorkspace,
@@ -52,12 +57,18 @@ function currentPalette(base: string) {
     if (raw && themePropsMap[prop].type === "color")
       theme = theme.set(prop, parseColor(raw));
   }
-  return base === "coffee" || base === "garden" || base === "chocolate"
+  return base === "coffee" ||
+    base === "garden" ||
+    base === "chocolate" ||
+    base === "handwriting" ||
+    base === "music" ||
+    base === "typewriter"
     ? theme.set("--background-image", images[base])
     : theme;
 }
 export function AppearanceWorkspace({ children }: { children: ReactNode }) {
   const fonts = useTypingFont();
+  const [askFont, setAskFont] = useState(false);
   const { settings, updateSettings } = useSettings();
   const { color, switchColor, refresh } = useTheme();
   const remote = fonts.selectedId.startsWith("remote:")
@@ -133,6 +144,7 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
       return;
     if (!workspace.custom) editPalette(currentPalette(color));
     save({
+      ...workspace,
       custom: true,
       draft: {
         base: workspace.custom ? workspace.draft!.base : color,
@@ -152,17 +164,25 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
       settings,
       custom ? new Settings(draft!.values) : preset(id),
     );
+    const typewriter = id === "typewriter" && fonts.remoteAvailable;
+    const family = custom ? draft?.remote : typewriter ? "Special Elite" : null;
     fonts.replaceSelection(
-      custom && draft?.remote && fonts.consent
-        ? {
-            family: draft.remote,
-            baseFontId: next.get(textDisplayProps.font).id,
-          }
+      fonts.consent && family
+        ? { family, baseFontId: next.get(textDisplayProps.font).id }
         : null,
     );
+    setAskFont(
+      typewriter && !fonts.consent && !workspace.useLocalTypewriterFont,
+    );
     switchColor(custom ? draft!.base : id);
-    updateSettings(next);
-    save({ custom, draft });
+    updateSettings(
+      id === "music"
+        ? next.set(soundProps.playSounds, PlaySounds.KeysOnly)
+        : id === "garden" || id === "handwriting"
+          ? next.set(soundProps.playSounds, PlaySounds.None)
+          : next,
+    );
+    save({ ...workspace, custom, draft });
   }
   return (
     <Context.Provider
@@ -208,6 +228,19 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
           }}
         >
           {children}
+          {askFont && (
+            <TypewriterFontDialog
+              onAllow={() => {
+                fonts.allow();
+                fonts.selectRemote("Special Elite");
+                setAskFont(false);
+              }}
+              onLocal={() => {
+                save({ ...workspace, useLocalTypewriterFont: true });
+                setAskFont(false);
+              }}
+            />
+          )}
         </TypingFontContext.Provider>
       </SettingsContext.Provider>
     </Context.Provider>

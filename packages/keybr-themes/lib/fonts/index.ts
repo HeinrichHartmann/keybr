@@ -4,15 +4,7 @@ export type FontWeight = "100" | "200" | "300" | "400" | "500" | "600" | "700" |
 export type FontStyle = "normal" | "italic";
 export type Fallback = "cursive" | "fantasy" | "monospace" | "sans-serif" | "serif" | "whitespace" | string;
 export type Script =
-  | "arabic"
-  | "armenian"
-  | "cyrillic"
-  | "greek"
-  | "hebrew"
-  | "hiragana"
-  | "katakana"
-  | "latin"
-  | "thai";
+  "arabic" | "armenian" | "cyrillic" | "greek" | "hebrew" | "hiragana" | "katakana" | "latin" | "thai";
 
 export class FontFace {
   readonly family: string;
@@ -125,6 +117,8 @@ export const CURSIVE_B = new FontFace("cursive", "700", "normal", ["whitespace"]
 export const CURSIVE_BI = new FontFace("cursive", "700", "italic", ["whitespace"], aacghlt);
 
 export const FONTS_FACES: readonly FontFace[] = [
+  new FontFace("Courier Prime", "400", "normal", ["whitespace", "monospace"], ["latin"]),
+  new FontFace("Merriweather", "400", "normal", ["whitespace", "serif"], ["latin"]),
   ARAD,
   ARAD_B,
   CORMORANT,

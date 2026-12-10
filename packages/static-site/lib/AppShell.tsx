@@ -1,4 +1,6 @@
 import { AppearanceToolContext, LoadingProgress } from "@keybr/pages-shared";
+import { booleanProp, Preferences } from "@keybr/settings";
+import { COLORS, useTheme } from "@keybr/themes";
 import {
   type Focusable,
   HotkeysEnabledContext,
@@ -7,8 +9,15 @@ import {
   PortalContainer,
   Toaster,
 } from "@keybr/widget";
-import { mdiPaletteOutline } from "@mdi/js";
-import { lazy, type ReactNode, Suspense, useEffect, useRef } from "react";
+import { mdiEyeOutline, mdiPaletteOutline } from "@mdi/js";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useIntl } from "react-intl";
 import { useLocation, useNavigate } from "react-router";
 import {
@@ -16,12 +25,40 @@ import {
   appearanceSection,
   type Section,
 } from "./AppearanceNav.tsx";
-import { AppearanceWorkspace } from "./AppearanceWorkspace.tsx";
+import { AppearanceWorkspace, useAppearance } from "./AppearanceWorkspace.tsx";
 import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
 import { NavMenu } from "./NavMenu.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
+const handsFreeProp = booleanProp("prefs.practice.handsFree", false);
+
+function ThemePicker() {
+  const { color } = useTheme();
+  const { workspace, select } = useAppearance();
+  const de = useIntl().locale.startsWith("de");
+  return (
+    <select
+      className={styles.themePicker}
+      aria-label={de ? "Design" : "Theme"}
+      title={de ? "Design" : "Theme"}
+      value={workspace.custom ? "custom" : color}
+      onChange={(event) => select(event.currentTarget.value)}
+    >
+      {[...COLORS].map(({ id, name }) => (
+        <option key={id} value={id}>
+          {id === "custom"
+            ? de
+              ? "Eigenes Design"
+              : "Custom"
+            : id === "music" && de
+              ? "Musik"
+              : name}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 /**
  * Mounted once around the routes: the persistent navigation, the main
@@ -38,10 +75,14 @@ export function AppShell({
   const navigate = useNavigate();
   const section = appearanceSection(state?.appearance);
   const tool = useRef<Focusable>(null);
+  const [handsFree, setHandsFree] = useState(() =>
+    Preferences.get(handsFreeProp),
+  );
+  const [faded, setFaded] = useState(false);
   const wasOpen = useRef(false);
-  const label = useIntl().locale.startsWith("de")
-    ? "Darstellung"
-    : "Appearance";
+  const de = useIntl().locale.startsWith("de");
+  const label = de ? "Darstellung" : "Appearance";
+  const handsFreeLabel = de ? "Beim Tippen ausblenden" : "Hands-free mode";
   function show(next: Section) {
     void navigate(
       { pathname, search, hash },
@@ -56,7 +97,24 @@ export function AppShell({
     <div
       className={styles.body}
       data-fullscreen-target=""
+      data-faded={handsFree && faded && !section ? "" : undefined}
+      onInputCapture={
+        handsFree && !faded
+          ? (event) => {
+              if (
+                event.target instanceof HTMLTextAreaElement &&
+                event.target.closest("[data-practice-passage]")
+              )
+                setFaded(true);
+            }
+          : undefined
+      }
+      onPointerMove={faded ? () => setFaded(false) : undefined}
+      onPointerDownCapture={faded ? () => setFaded(false) : undefined}
+      onBlurCapture={faded ? () => setFaded(false) : undefined}
       onKeyDown={(event) => {
+        if (faded && (event.key === "Escape" || event.key === "Tab"))
+          setFaded(false);
         if (section && event.key === "Escape" && !event.defaultPrevented) {
           event.preventDefault();
           void navigate(-1);
@@ -75,15 +133,31 @@ export function AppShell({
           <div hidden={section != null}>
             <HotkeysEnabledContext.Provider value={!section}>
               <AppearanceToolContext.Provider
-                value={
-                  <IconButton
-                    ref={tool}
-                    title={label}
-                    aria-label={label}
-                    icon={<Icon shape={mdiPaletteOutline} />}
-                    onClick={() => show("themes")}
-                  />
-                }
+                value={{
+                  handsFree: (
+                    <IconButton
+                      title={handsFreeLabel}
+                      aria-label={handsFreeLabel}
+                      aria-pressed={handsFree}
+                      icon={<Icon shape={mdiEyeOutline} />}
+                      onClick={() => {
+                        Preferences.set(handsFreeProp, !handsFree);
+                        setHandsFree(!handsFree);
+                        setFaded(false);
+                      }}
+                    />
+                  ),
+                  picker: <ThemePicker />,
+                  settings: (
+                    <IconButton
+                      ref={tool}
+                      title={label}
+                      aria-label={label}
+                      icon={<Icon shape={mdiPaletteOutline} />}
+                      onClick={() => show("themes")}
+                    />
+                  ),
+                }}
               >
                 {children}
               </AppearanceToolContext.Provider>

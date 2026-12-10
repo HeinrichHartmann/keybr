@@ -214,12 +214,59 @@ async function run({ mapData }) {
             "passage centered vertically on screen",
             `(() => { const rect=document.querySelector("main textarea").closest("[id]").firstElementChild.getBoundingClientRect();return Math.abs(rect.top+rect.height/2-innerHeight/2)<2; })()`,
           );
+          const toggle = (name) =>
+            evaluate(
+              `document.querySelector('[role="toolbar"] button[aria-label="${name}"]').click()`,
+            );
+          const lineSignature = `(() => {
+            const line = document.querySelector("main textarea").closest("[id]").querySelector("[dir]");
+            return [getComputedStyle(line).font, line.clientWidth, line.clientHeight].join("|");
+          })()`;
+          await toggle("Statistics");
+          const bareLine = await evaluate(lineSignature);
+          await toggle("Keyboard");
+          await toggle("Statistics");
+          await waitFor(
+            "keyboard docks without resizing or rewrapping the passage",
+            `(() => {
+              const lesson = document.querySelector("main textarea").closest("[id]");
+              const keyboard = lesson.nextElementSibling?.querySelector(":scope > svg");
+              if (!keyboard) return false;
+              const text = lesson.firstElementChild.getBoundingClientRect();
+              const keys = keyboard.getBoundingClientRect();
+              const stage = lesson.parentElement.getBoundingClientRect();
+              const gap = keys.top - text.bottom;
+              return ${lineSignature} === ${JSON.stringify(bareLine)} &&
+                keys.height > 0 && gap >= 1 && Math.abs(keys.bottom - stage.bottom) < 2 &&
+                text.top + text.height / 2 < innerHeight / 2 - 10 &&
+                document.scrollingElement.scrollHeight <= innerHeight + 1;
+            })()`,
+          );
+          await toggle("Keyboard");
         } finally {
           await send("Emulation.clearDeviceMetricsOverride");
         }
         const line = await lessonLine();
-        await evaluate(`document.querySelector("textarea").focus()`);
-        await typeText(line);
+        const handsFree = `document.querySelector('button[aria-label="Hands-free mode"]')`;
+        const chromeOpacity = `Array.from([document.querySelector("nav"), document.querySelector('[role="toolbar"]')], el => getComputedStyle(el).opacity).join(",")`;
+        await evaluate(`${handsFree}.click()`);
+        await evaluate(`document.activeElement.blur()`);
+        await typeText(line[0]);
+        await waitFor(
+          "hands-free hides navigation and toolbar on typing",
+          `${chromeOpacity} === "0,0"`,
+        );
+        await send("Input.dispatchMouseEvent", {
+          type: "mouseMoved",
+          x: 40,
+          y: 40,
+        });
+        await waitFor(
+          "mouse movement restores controls",
+          `${chromeOpacity} === "1,1"`,
+        );
+        await evaluate(`${handsFree}.click()`);
+        await typeText(line.slice(1));
         await waitFor(
           "lesson completion (new lesson text)",
           `${lessonExpr} !== ${JSON.stringify(line)}`,
@@ -334,9 +381,8 @@ async function run({ mapData }) {
         }
         await waitFor("practice page", `${anyLessonExpr}.length >= 30`);
         await evaluate(`(() => {
-          const view = document.querySelector('[role="toolbar"] select[aria-label="View"]');
-          view.value = [...view.options].find(option => option.text === "Keyboard").value;
-          view.dispatchEvent(new Event("change", { bubbles: true }));
+          const keyboard = document.querySelector('[role="toolbar"] button[aria-label="Keyboard"]');
+          if (keyboard.getAttribute("aria-pressed") === "false") keyboard.click();
         })()`);
         await waitFor("US layout", `${keyRowExpr} === "QWERTY"`);
         englishLesson = await evaluate(anyLessonExpr);
@@ -443,13 +489,72 @@ async function run({ mapData }) {
           const action = (label) =>
             `[...document.querySelectorAll("[data-appearance] button")].find(b => b.textContent.trim() === "${label}")`;
           const before = await evaluate(anyLessonExpr);
+          const themes = `document.querySelector('[role="toolbar"] select[aria-label="Theme"]')`;
+          await waitFor(
+            "Appearance is last",
+            `Array.from(${themes}.closest('[role="toolbar"]').querySelectorAll('button,select')).at(-1) === ${appearance}`,
+          );
+          await waitFor(
+            "theme follows the visibility toggles",
+            `(() => { const theme = ${themes}; const group = theme.parentElement.firstElementChild; return group.nextElementSibling === theme && group.querySelector('button[aria-label="Keyboard"]') && !!group.querySelector('button[aria-label="Statistics"]'); })()`,
+          );
+          const selectPreset = (id) =>
+            evaluate(
+              `(() => { const select = ${themes}; select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event("change", { bubbles: true })); })()`,
+            );
+          await selectPreset("typewriter");
+          await waitFor(
+            "Special Elite waits for consent",
+            `!!document.querySelector("dialog[open]") && !document.querySelector('link[href*="fonts.googleapis.com"]')`,
+          );
+          await evaluate(`document.querySelector("dialog button").click()`);
+          await selectPreset("garden");
+          await waitFor(
+            "handwritten Garden preset",
+            `document.querySelector('button[aria-label="Font"]').textContent.includes("Shantell Sans")`,
+          );
+          await selectPreset("typewriter");
+          await waitFor(
+            "local typewriter choice remembered",
+            `!document.querySelector("dialog[open]") && document.querySelector('button[aria-label="Font"]').textContent.includes("Courier Prime")`,
+          );
+          await selectPreset("music");
+          await waitFor(
+            "Music toolbar preset keeps the passage",
+            `document.documentElement.dataset.color === "music" && document.querySelector('button[aria-label="Font"]').textContent.includes("Nunito") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
+          );
+          const sounds = `document.querySelector('button[aria-label="Keyboard sounds"]')`;
+          await evaluate(`${sounds}.click()`);
+          await waitFor(
+            "Music enables notes on keys",
+            `Array.from(document.querySelectorAll('[role="group"][aria-label="Keyboard sounds"] select'), s => s.selectedOptions[0].textContent).join(",") === "Keys,Music"`,
+          );
+          await evaluate(`${sounds}.click()`);
+          for (const quiet of ["garden", "handwriting"]) {
+            await selectPreset(quiet);
+            await evaluate(`${sounds}.click()`);
+            await waitFor(
+              `${quiet} mutes key and error sounds`,
+              `document.querySelector('[role="group"][aria-label="Keyboard sounds"] select')?.selectedOptions[0].textContent === "Off"`,
+            );
+            await evaluate(`${sounds}.click()`);
+            await selectPreset("music");
+            await waitFor(
+              "Music restores its score background",
+              `document.documentElement.dataset.color === "music" && getComputedStyle(document.body).backgroundImage.startsWith("url(")`,
+            );
+          }
           await evaluate(`${appearance}.click()`);
-          await waitFor("theme gallery", `!!${picked("Coffee")}`);
+          await waitFor(
+            "gallery follows toolbar",
+            `${picked("Music")}?.getAttribute("aria-pressed") === "true"`,
+          );
+          await waitFor("theme gallery", `!!${picked("Coffee House")}`);
           await waitFor(
             "Appearance replaces the sidebar and main content",
             `!!document.querySelector('nav[aria-label="Appearance"]') && !document.querySelector('nav a[href="#/guided"], dialog') && !document.querySelector("main textarea").getClientRects().length`,
           );
-          await evaluate(`${picked("Coffee")}.click()`);
+          await evaluate(`${picked("Coffee House")}.click()`);
           await waitFor(
             "Coffee preset",
             `document.documentElement.dataset.color === "coffee" && document.querySelector('[role="toolbar"] button[aria-label="Font"]').textContent.includes("Spectral")`,
@@ -476,10 +581,10 @@ async function run({ mapData }) {
             "toolbar edit created Custom from Coffee",
             `document.querySelector("[data-appearance]").innerText.includes("Based on Coffee") && document.querySelector("figcaption").innerText.includes("Ubuntu Mono")`,
           );
-          await evaluate(`${picked("Coffee")}.click()`);
+          await evaluate(`${picked("Coffee House")}.click()`);
           await waitFor(
             "restored preset",
-            `${picked("Coffee")}.getAttribute("aria-pressed") === "true" && document.querySelector("figcaption").innerText.includes("Spectral")`,
+            `${picked("Coffee House")}.getAttribute("aria-pressed") === "true" && document.querySelector("figcaption").innerText.includes("Spectral")`,
           );
           const section = (name) =>
             `[...document.querySelectorAll("nav button")].find(b => b.textContent.trim() === "${name}")`;

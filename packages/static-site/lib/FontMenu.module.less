@@ -94,3 +94,25 @@
   text-align: start;
   cursor: pointer;
 }
+.fontDialog {
+  box-sizing: border-box;
+  max-inline-size: min(30rem, calc(100vi - 2rem));
+  padding: 1.5rem;
+  border: var(--separator-border);
+  border-radius: 0.5rem;
+  color: var(--text-color);
+  background: var(--background-color);
+  box-shadow: var(--Popup__box-shadow);
+}
+.fontDialog::backdrop {
+  background: #0006;
+}
+.fontDialog h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.fontDialog > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

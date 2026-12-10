@@ -163,7 +163,12 @@ test("sidebar modes, book selection and language-specific resume", async () => {
   await r.findByText(Book.DE_ALICE_WONDERLAND.title);
   await userEvent.selectOptions(r.getByLabelText("Sprache"), "en");
   await r.findByText(Book.EN_CALL_WILD.title);
-  await userEvent.click(r.getByRole("link", { name: "Choose another text" }));
+  const location = within(
+    r.getByRole("navigation", { name: "Library location" }),
+  );
+  await userEvent.click(
+    location.getByRole("link", { name: "Stories & novels" }),
+  );
   await r.findByRole("button", { name: /Wonderland/ });
   r.unmount();
 });
@@ -230,7 +235,9 @@ test("chapter jumps reach late chapters and restart previously read chapters", a
     equal((select as HTMLSelectElement).value, "");
   }
   equal(
-    r.getByRole("link", { name: "Choose another text" }).getAttribute("href"),
+    within(r.getByRole("navigation", { name: "Library location" }))
+      .getByRole("link", { name: "Stories & novels" })
+      .getAttribute("href"),
     "#/books/pick/fiction",
   );
 });

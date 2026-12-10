@@ -121,7 +121,7 @@ export function TextArea({
         size={preferredSize ?? size}
         lineTemplate={lineTemplate}
         cursor={!demo && focus}
-        focus={preview || demo || focus}
+        focus={true}
       />
       {!demo && focus && ModifierState.capsLock && (
         <div className={styles.messageArea}>
@@ -129,16 +129,6 @@ export function TextArea({
             <FormattedMessage
               id="t_Caps_Lock_is_on"
               defaultMessage="Caps Lock is on"
-            />
-          </div>
-        </div>
-      )}
-      {preview || demo || focus || (
-        <div className={styles.messageArea}>
-          <div className={styles.messageText}>
-            <FormattedMessage
-              id="t_Click_or_press_Enter_"
-              defaultMessage="Click or press Enter to activate..."
             />
           </div>
         </div>

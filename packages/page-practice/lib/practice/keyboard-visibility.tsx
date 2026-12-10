@@ -1,9 +1,7 @@
 // Fork addition (not in upstream): hide the practice keyboard from the UI and
 // show it again from the settings. See docs/fork.md.
 //
-// The keyboard is hidden by switching the practice page to upstream's compact
-// layout, which has no keyboard. The view preference is the one upstream's
-// "Switch the current interface layout" button uses.
+// Preserve the original three stored values; the fourth adds keyboard without statistics.
 
 import { enumProp, Preferences } from "@keybr/settings";
 import { CheckBox, Field, FieldList, Icon, IconButton } from "@keybr/widget";
@@ -16,7 +14,21 @@ export enum View {
   Normal = 1,
   Compact = 2,
   Bare = 3,
+  KeyboardOnly = 4,
 }
+
+export const hasKeyboard = (view: View) =>
+  view === View.Normal || view === View.KeyboardOnly;
+export const hasStatistics = (view: View) =>
+  view === View.Normal || view === View.Compact;
+export const practiceView = (keyboard: boolean, statistics: boolean) =>
+  keyboard
+    ? statistics
+      ? View.Normal
+      : View.KeyboardOnly
+    : statistics
+      ? View.Compact
+      : View.Bare;
 
 export const propView = enumProp("prefs.practice.view", View, View.Compact);
 
@@ -66,8 +78,8 @@ export function HideKeyboardButton({
 /** The settings checkbox to show the practice keyboard again. */
 export function ShowKeyboardProp(): ReactNode {
   const { show } = useStrings();
-  const [visible, setVisible] = useState(
-    () => Preferences.get(propView) === View.Normal,
+  const [visible, setVisible] = useState(() =>
+    hasKeyboard(Preferences.get(propView)),
   );
   return (
     <FieldList>
@@ -76,7 +88,10 @@ export function ShowKeyboardProp(): ReactNode {
           label={show}
           checked={visible}
           onChange={(value) => {
-            Preferences.set(propView, value ? View.Normal : View.Compact);
+            Preferences.set(
+              propView,
+              practiceView(value, hasStatistics(Preferences.get(propView))),
+            );
             setVisible(value);
           }}
         />

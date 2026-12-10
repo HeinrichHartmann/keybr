@@ -78,6 +78,53 @@ const overrideStyleId = "static-site-typing-font";
 const overrideLinkId = "static-site-typing-font-css";
 const previewLinkId = "static-site-font-preview-css";
 
+export function TypewriterFontDialog({
+  onAllow,
+  onLocal,
+}: {
+  onAllow: () => void;
+  onLocal: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const de = useIntl().locale.startsWith("de");
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="typewriter-font-title"
+      className={styles.fontDialog}
+      onKeyDown={(event) => event.stopPropagation()}
+      onCancel={(event) => {
+        event.preventDefault();
+        onLocal();
+      }}
+    >
+      <h2 id="typewriter-font-title">
+        {de
+          ? "Special Elite von Google Fonts laden?"
+          : "Load Special Elite from Google Fonts?"}
+      </h2>
+      <p>
+        {de
+          ? "Special Elite imitiert den Abdruck eines alten Farbbands. Beim Laden wird deine IP-Adresse an Google übertragen. Mit Courier Prime bleibt die Schrift lokal."
+          : "Special Elite has the uneven ink of a vintage typewriter ribbon. Loading it shares your IP address with Google. Use Courier Prime to keep the font local."}
+      </p>
+      <div>
+        <button type="button" onClick={onLocal}>
+          {de ? "Courier Prime behalten" : "Keep Courier Prime"}
+        </button>
+        <button type="button" onClick={onAllow}>
+          {de ? "Google Fonts erlauben" : "Allow Google Fonts"}
+        </button>
+      </div>
+    </dialog>
+  );
+}
+
 /**
  * The state of the typing text font: built-in fonts from the settings,
  * remote fonts from browser storage. Applies the selected remote font to the

@@ -50,8 +50,12 @@ export const COLORS = new ThemeList([
   },
   {
     id: "coffee",
-    name: "Coffee",
+    name: "Coffee House",
   },
+  { id: "typewriter", name: "Typewriter" },
+  { id: "handwriting", name: "Handwriting" },
+  { id: "modern-classic", name: "Modern Classic" },
+  { id: "music", name: "Music" },
   {
     id: "chocolate",
     name: "Chocolate",

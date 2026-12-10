@@ -2,7 +2,11 @@
 import { createContext, type ReactNode, useContext } from "react";
 import * as styles from "./ScreenFrame.module.less";
 
-export const AppearanceToolContext = createContext<ReactNode>(null);
+export const AppearanceToolContext = createContext<{
+  readonly handsFree?: ReactNode;
+  readonly picker: ReactNode;
+  readonly settings: ReactNode;
+} | null>(null);
 
 /**
  * The shared layout of a routed screen: a required title (with optional
@@ -12,6 +16,7 @@ export const AppearanceToolContext = createContext<ReactNode>(null);
  * inside them.
  */
 export function ScreenFrame({
+  className,
   title,
   context,
   toolbar,
@@ -19,6 +24,7 @@ export function ScreenFrame({
   bottomBar,
   children,
 }: {
+  readonly className?: string;
   readonly title: ReactNode;
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
@@ -31,16 +37,17 @@ export function ScreenFrame({
   // Every region keeps its position among the children, so that adding or
   // removing an optional region never remounts the content.
   return (
-    <section className={styles.frame}>
+    <section className={[styles.frame, className].filter(Boolean).join(" ")}>
       <header className={styles.header}>
         <div className={styles.heading}>
           {present(context) && <div className={styles.context}>{context}</div>}
           <h1 className={styles.title}>{title}</h1>
         </div>
-        {(present(toolbar) || present(appearance)) && (
+        {(present(toolbar) || appearance != null) && (
           <div className={styles.toolbar}>
             {toolbar}
-            {appearance}
+            {appearance?.picker}
+            {appearance?.settings}
           </div>
         )}
       </header>

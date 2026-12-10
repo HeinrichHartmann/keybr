@@ -86,7 +86,7 @@ export function PracticeContent({
   );
 }
 
-/** The library location as title context, and chapter and text choice as tools. */
+/** The breadcrumbs return to the library; chapter jumps stay within the book. */
 function readingFrame(
   book: { readonly id: string },
   locale: string,
@@ -109,38 +109,29 @@ function readingFrame(
         )}
       </nav>
     ),
-    toolbar: (
-      <>
-        {chapters.length > 1 && (
-          <select
-            className={styles.chapter}
-            aria-label={strings.chapter}
-            value=""
-            onChange={(event) => {
-              const chapter = chapters.find(
-                ({ id }) => id === event.currentTarget.value,
-              );
-              if (chapter != null) {
-                onChapter(chapter.paragraphIndex);
-              }
-            }}
-          >
-            <option value="" disabled={true}>
-              {strings.chapter}
-            </option>
-            {chapters.map(({ id, title }) => (
-              <option key={id} value={id}>
-                {title}
-              </option>
-            ))}
-          </select>
-        )}
-        <Link
-          to={entry != null ? `/books/pick/${entry.collection}` : "/books/pick"}
-        >
-          {strings.changeBook}
-        </Link>
-      </>
+    toolbar: chapters.length > 1 && (
+      <select
+        className={styles.chapter}
+        aria-label={strings.chapter}
+        value=""
+        onChange={(event) => {
+          const chapter = chapters.find(
+            ({ id }) => id === event.currentTarget.value,
+          );
+          if (chapter != null) {
+            onChapter(chapter.paragraphIndex);
+          }
+        }}
+      >
+        <option value="" disabled={true}>
+          {strings.chapter}
+        </option>
+        {chapters.map(({ id, title }) => (
+          <option key={id} value={id}>
+            {title}
+          </option>
+        ))}
+      </select>
     ),
   };
 }

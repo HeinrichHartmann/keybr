@@ -23,7 +23,6 @@ export type ShellStrings = {
   readonly guided: string;
   readonly books: string;
   readonly words: string;
-  readonly changeBook: string;
   readonly emptyLibrary: string;
   readonly libraryIntro: string;
   readonly libraryLocation: string;
@@ -61,7 +60,6 @@ const en: ShellStrings = {
   guided: "Guided lessons",
   books: "Library",
   words: "Common words",
-  changeBook: "Choose another text",
   emptyLibrary: "No texts are available here for this typing language.",
   libraryIntro: "Books, poems and songs. Choose a text and start typing.",
   libraryLocation: "Library location",
@@ -100,7 +98,6 @@ const de: ShellStrings = {
   guided: "Geführte Lektionen",
   books: "Bibliothek",
   words: "Häufige Wörter",
-  changeBook: "Anderen Text auswählen",
   emptyLibrary: "Hier sind keine Texte für diese Schreibsprache verfügbar.",
   libraryIntro: "Bücher, Gedichte und Lieder. Text auswählen und losschreiben.",
   libraryLocation: "Bibliothekspfad",

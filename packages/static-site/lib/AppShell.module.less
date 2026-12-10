@@ -12,6 +12,13 @@
   min-inline-size: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .nav,
+  .body [role="toolbar"] {
+    transition: opacity 180ms ease-out;
+  }
+}
+
 .nav {
   position: sticky;
   inset-block-start: 0;
@@ -51,4 +58,21 @@
   z-index: 2;
   grid-area: main;
   align-self: start;
+}
+
+.themePicker {
+  max-inline-size: 9rem;
+  padding: 0.25rem;
+  border: var(--separator-border);
+  border-radius: 0.35rem;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  font: inherit;
+}
+
+.body[data-faded]:has([data-practice-passage] textarea:focus) {
+  .nav,
+  [role="toolbar"] {
+    opacity: 0;
+  }
 }

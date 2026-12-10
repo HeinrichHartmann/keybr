@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <g id="phrase" stroke="currentColor">
+      <path d="M0 0h480M0 8h480M0 16h480M0 24h480M0 32h480" fill="none" opacity=".45"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="74" cy="24" rx="6" ry="4" transform="rotate(-18 74 24)"/>
+        <ellipse cx="158" cy="16" rx="6" ry="4" transform="rotate(-18 158 16)"/>
+        <ellipse cx="202" cy="12" rx="6" ry="4" transform="rotate(-18 202 12)"/>
+        <ellipse cx="308" cy="20" rx="6" ry="4" transform="rotate(-18 308 20)"/>
+      </g>
+      <path d="M79 23V-4m84 19v-28l44-4v28m106 8V-9" fill="none" stroke-width="2"/>
+      <path d="m163-13 44-4v4l-44 4z" fill="currentColor"/>
+      <path d="M405 0v32" fill="none" stroke-width="2"/>
+    </g>
+  </defs>
+  <g color="#65577e" opacity=".22">
+    <use href="#phrase" transform="translate(812 106) rotate(-7)"/>
+    <use href="#phrase" transform="translate(-60 716) rotate(-7)"/>
+  </g>
+</svg>

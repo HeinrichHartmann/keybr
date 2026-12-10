@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#796041" stop-opacity=".20"/>
+      <stop offset=".025" stop-color="#a18154" stop-opacity=".10"/>
+      <stop offset=".12" stop-color="#f7eccf" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#f7eccf" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9a7448" stop-opacity=".16"/>
+    </linearGradient>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".26 .76" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="stock" width="192" height="192" patternUnits="userSpaceOnUse">
+      <rect width="192" height="192" filter="url(#fibres)" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#edge)"/>
+  <rect width="100%" height="100%" fill="url(#stock)"/>
+  <g stroke="#994c43" opacity=".22">
+    <line x1="97%" x2="97%" y2="100%"/>
+    <line x1="97.25%" x2="97.25%" y2="100%" stroke-width=".5"/>
+  </g>
+</svg>

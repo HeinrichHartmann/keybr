@@ -1,19 +1,28 @@
 import { keyboardProps } from "@keybr/keyboard";
 import { type AnyProp, Settings } from "@keybr/settings";
-import { CaretShapeStyle, Font, textDisplayProps } from "@keybr/textinput";
+import {
+  CaretShapeStyle,
+  Font,
+  textDisplayProps,
+  WhitespaceStyle,
+} from "@keybr/textinput";
 import { soundProps, SoundTheme } from "@keybr/textinput-sounds";
 import { COLORS } from "@keybr/themes";
 
 const designs: Record<string, [string, SoundTheme]> = {
-  system: ["Ubuntu Mono", SoundTheme.DEFAULT],
-  light: ["Open Sans", SoundTheme.DEFAULT],
-  dark: ["Roboto Mono", SoundTheme.MECHANICAL1],
-  gray: ["Roboto", SoundTheme.MECHANICAL2],
-  yellow: ["Rubik", SoundTheme.DEFAULT],
-  garden: ["Nunito", SoundTheme.DEFAULT],
-  coffee: ["Spectral", SoundTheme.TYPEWRITER1],
-  chocolate: ["Newsreader", SoundTheme.TYPEWRITER2],
-  honey: ["Cormorant", SoundTheme.TYPEWRITER1],
+  "system": ["Ubuntu Mono", SoundTheme.DEFAULT],
+  "light": ["Open Sans", SoundTheme.DEFAULT],
+  "dark": ["Roboto Mono", SoundTheme.MECHANICAL1],
+  "gray": ["Roboto", SoundTheme.MECHANICAL2],
+  "yellow": ["Rubik", SoundTheme.DEFAULT],
+  "garden": ["Shantell Sans", SoundTheme.DEFAULT],
+  "coffee": ["Spectral", SoundTheme.TYPEWRITER1],
+  "typewriter": ["Courier Prime", SoundTheme.TYPEWRITER2],
+  "handwriting": ["Shantell Sans", SoundTheme.DEFAULT],
+  "modern-classic": ["Merriweather", SoundTheme.MECHANICAL2],
+  "music": ["Nunito", SoundTheme.MUSIC],
+  "chocolate": ["Newsreader", SoundTheme.TYPEWRITER2],
+  "honey": ["Cormorant", SoundTheme.TYPEWRITER1],
 };
 export const themeFields = [
   ...Object.values(textDisplayProps),
@@ -26,10 +35,18 @@ export function preset(id: string) {
   return new Settings()
     .set(textDisplayProps.font, Font.ALL.get(`${family}-400-normal`))
     .set(
+      textDisplayProps.whitespaceStyle,
+      id === "handwriting" || id === "typewriter"
+        ? WhitespaceStyle.Space
+        : WhitespaceStyle.Bullet,
+    )
+    .set(
       textDisplayProps.caretShapeStyle,
-      ["coffee", "chocolate", "honey"].includes(id)
-        ? CaretShapeStyle.Line
-        : CaretShapeStyle.Underline,
+      id === "modern-classic"
+        ? CaretShapeStyle.Box
+        : ["coffee", "chocolate", "honey", "handwriting"].includes(id)
+          ? CaretShapeStyle.Line
+          : CaretShapeStyle.Underline,
     )
     .set(soundProps.soundTheme, sound);
 }
@@ -48,7 +65,11 @@ export type Draft = {
   values: Record<string, unknown>;
   remote: string | null;
 };
-export type Workspace = { custom: boolean; draft: Draft | null };
+export type Workspace = {
+  custom: boolean;
+  draft: Draft | null;
+  useLocalTypewriterFont?: boolean;
+};
 export const workspaceKey = "static-site.appearance.workspace";
 export function readWorkspace(): Workspace | null {
   const raw = localStorage.getItem(workspaceKey);

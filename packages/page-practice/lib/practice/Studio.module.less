@@ -1,3 +1,10 @@
+.stage {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: clamp(1rem, 3dvb, 2rem);
+}
+
 .lesson {
   display: flex;
   flex: 1 0 auto;
@@ -19,8 +26,45 @@
   text-align: center;
 }
 
-.keyboard svg {
+.keyboard > svg {
+  display: block;
   max-inline-size: 100%;
   block-size: auto;
-  max-block-size: 16rem;
+  max-block-size: min(16rem, 28dvb);
+  margin-inline: auto;
+}
+
+.keyboardFrame .stage {
+  display: grid;
+  grid-template-rows: minmax(max-content, 1fr) minmax(5rem, min(16rem, 28dvb));
+  gap: clamp(0.5rem, 1.5dvb, 1rem);
+}
+
+.keyboardFrame .lesson {
+  padding-block: 0.5rem;
+}
+
+.keyboardFrame .keyboard {
+  min-block-size: 0;
+}
+
+.keyboardFrame .keyboard > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+@media (min-width: 60.01rem) {
+  section.keyboardFrame {
+    display: grid;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    block-size: 100dvb;
+    padding-block-start: clamp(0.5rem, 2dvb, 1.5rem);
+  }
+
+  .keyboardFrame > :has(> .stage) {
+    display: grid;
+    padding-block: clamp(0.5rem, 1.5dvb, 1rem);
+  }
 }

@@ -1,11 +1,11 @@
 @import "palettes.less";
 
-.light-theme-props() {
+.light-theme-props(@paper: #f4f0f0; @ink: #282640; @highlight: #3d475c; @miss: #ff3333) {
   @colors: {
-    @primary: #f4f0f0;
-    @secondary: #282640;
-    @accent: #3d475c;
-    @error: #ff3333;
+    @primary: @paper;
+    @secondary: @ink;
+    @accent: @highlight;
+    @error: @miss;
   };
 
   --primary-d2: darken(@colors[@primary], 10);

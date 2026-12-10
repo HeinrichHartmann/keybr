@@ -15,7 +15,14 @@ import { Controls } from "./Controls.tsx";
 import { PracticeFrameContext } from "./frame.ts";
 import { Indicators } from "./Indicators.tsx";
 import * as visibilityStyles from "./keyboard-visibility.module.less";
-import { HideKeyboardButton, propView, View } from "./keyboard-visibility.tsx";
+import {
+  hasKeyboard,
+  hasStatistics,
+  HideKeyboardButton,
+  practiceView,
+  propView,
+  View,
+} from "./keyboard-visibility.tsx";
 import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticePassage } from "./PracticePassage.tsx";
 import { PracticeTour } from "./PracticeTour.tsx";
@@ -80,6 +87,7 @@ export class Presenter extends PureComponent<Props, State> {
           <Controls
             view={view}
             onChangeView={handleChangeView}
+            onResumeTyping={() => this.focusRef.current?.focus()}
             onResetLesson={handleResetLesson}
             onSkipLesson={handleSkipLesson}
             onHelp={handleHelp}
@@ -88,10 +96,10 @@ export class Presenter extends PureComponent<Props, State> {
         textInput={
           <PracticePassage
             id={names.textInput}
+            keyboardVisible={hasKeyboard(view)}
             focusRef={this.focusRef}
             settings={this.props.display}
             lines={lines}
-            view={view}
             demo={tour}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -150,15 +158,7 @@ export class Presenter extends PureComponent<Props, State> {
   };
 
   handleHideKeyboard = () => {
-    this.setState(
-      () => {
-        Preferences.set(propView, View.Compact);
-        return { view: View.Compact };
-      },
-      () => {
-        this.focusRef.current?.focus();
-      },
-    );
+    this.handleChangeView(practiceView(false, hasStatistics(this.state.view)));
   };
 
   handleHelp = () => {
@@ -212,6 +212,7 @@ function PracticeLayout({
   const frame = useContext(PracticeFrameContext);
   return (
     <ScreenFrame
+      className={hasKeyboard(view) ? studio.keyboardFrame : undefined}
       title={
         frame.title ?? (
           <FormattedMessage id="t_Practice" defaultMessage="Practice" />
@@ -221,7 +222,7 @@ function PracticeLayout({
       toolbar={controls}
       includesAppearanceTool={true}
       bottomBar={
-        view === View.Bare ? (
+        !hasStatistics(view) ? (
           frame.status
         ) : (
           <>
@@ -231,22 +232,24 @@ function PracticeLayout({
         )
       }
     >
-      {textInput}
-      {view === View.Normal && (
-        <div
-          id={names.keyboard}
-          className={`${studio.keyboard} ${visibilityStyles.keyboardContainer}`}
-        >
-          <HideKeyboardButton onClick={onHideKeyboard} />
-          <DeferredKeyboardPresenter
-            focus={focus}
-            depressedKeys={depressedKeys}
-            toggledKeys={toggledKeys}
-            suffix={state.suffix}
-            lastLesson={state.lastLesson}
-          />
-        </div>
-      )}
+      <div className={studio.stage}>
+        {textInput}
+        {hasKeyboard(view) && (
+          <div
+            id={names.keyboard}
+            className={`${studio.keyboard} ${visibilityStyles.keyboardContainer}`}
+          >
+            <HideKeyboardButton onClick={onHideKeyboard} />
+            <DeferredKeyboardPresenter
+              focus={focus}
+              depressedKeys={depressedKeys}
+              toggledKeys={toggledKeys}
+              suffix={state.suffix}
+              lastLesson={state.lastLesson}
+            />
+          </div>
+        )}
+      </div>
       {tour}
     </ScreenFrame>
   );

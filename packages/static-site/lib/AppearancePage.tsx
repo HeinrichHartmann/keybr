@@ -12,6 +12,7 @@ import {
   toTextDisplaySettings,
   toTextInputSettings,
 } from "@keybr/textinput";
+import { useSoundPlayer } from "@keybr/textinput-sounds";
 import {
   FontSizePicker,
   SoundSettings,
@@ -107,13 +108,29 @@ function ThemeGallery({ onDesign }: { onDesign: () => void }) {
   const active = workspace.custom ? "custom" : color;
   return (
     <>
-      <p aria-live="polite">
-        <strong>
+      <div className={styles.selection}>
+        <strong aria-live="polite">
           {workspace.custom
             ? `Custom · ${de ? "Vorlage" : "Based on"} ${COLORS.find(workspace.draft!.base).name}`
             : COLORS.find(color).name}
         </strong>
-      </p>
+        <button
+          className={styles.customize}
+          type="button"
+          onClick={() => {
+            customize();
+            onDesign();
+          }}
+        >
+          {workspace.custom
+            ? de
+              ? "Bearbeiten"
+              : "Edit Custom"
+            : de
+              ? "Anpassen"
+              : "Customize"}
+        </button>
+      </div>
       <div className={styles.gallery}>
         {[...COLORS]
           .filter(({ id }) => id !== "custom")
@@ -143,21 +160,6 @@ function ThemeGallery({ onDesign }: { onDesign: () => void }) {
           ))}
       </div>
       <PassagePreview />
-      <button
-        type="button"
-        onClick={() => {
-          customize();
-          onDesign();
-        }}
-      >
-        {workspace.custom
-          ? de
-            ? "Eigenes Design bearbeiten"
-            : "Edit Custom"
-          : de
-            ? "Design anpassen"
-            : "Customize preset"}
-      </button>
     </>
   );
 }
@@ -187,6 +189,7 @@ function PassagePreview() {
 
 function SamplePassage({ text }: { text: string }) {
   const { settings } = useSettings();
+  const play = useSoundPlayer();
   const [input] = useState(
     () => new TextInput(text, toTextInputSettings(settings)),
   );
@@ -198,7 +201,7 @@ function SamplePassage({ text }: { text: string }) {
       lines={input.lines}
       onInput={(event) => {
         if (input.completed) input.reset();
-        input.onInput(event);
+        play(input.onInput(event), event.codePoint);
         redraw();
       }}
     />

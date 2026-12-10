@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { FakeHttpResponse, useAdapter } from "@fastr/fetch";
 import { FakeIntlProvider } from "@keybr/intl";
 import { lessonProps, LessonType } from "@keybr/lesson";
+import { names } from "@keybr/lesson-ui";
 import { FakePhoneticModel } from "@keybr/phonetic-model";
 import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
 import { FakeResultContext, ResultFaker } from "@keybr/result";
@@ -89,10 +90,20 @@ test("view, font size and sound changes preserve the current passage", async (t)
   isNotNull(r.queryByRole("button", { name: "host-tool" }));
   const input = r.container.querySelector("textarea");
   isNotNull(input);
-  const switchView = r.getByRole("combobox", { name: "View" });
+  const keyboard = r.getByRole("button", { name: "Keyboard" });
+  const statistics = r.getByRole("button", { name: "Statistics" });
   await userEvent.type(input!, "abc");
-  for (const name of ["Text only", "Keyboard", "Metrics"]) {
-    await userEvent.selectOptions(switchView, r.getByRole("option", { name }));
+  for (const [button, keys, stats] of [
+    [statistics, false, false],
+    [keyboard, true, false],
+    [statistics, true, true],
+    [keyboard, false, true],
+  ] as const) {
+    await userEvent.click(button);
+    equal(keyboard.getAttribute("aria-pressed"), String(keys));
+    equal(statistics.getAttribute("aria-pressed"), String(stats));
+    equal(document.getElementById(names.keyboard) != null, keys);
+    equal(document.getElementById(names.indicators) != null, stats);
     equal(r.container.querySelector("textarea"), input);
     equal(document.activeElement, input);
     isNotNull(r.queryByText("abc", { selector: "span" }));

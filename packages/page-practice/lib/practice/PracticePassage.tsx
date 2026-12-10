@@ -1,21 +1,60 @@
-import { Preferences } from "@keybr/settings";
 import { TextArea } from "@keybr/textinput-ui";
-import { type ComponentProps, useLayoutEffect, useRef } from "react";
-import { propView, View } from "./keyboard-visibility.tsx";
+import { HotkeysEnabledContext, useWindowEvent } from "@keybr/widget";
+import {
+  type ComponentProps,
+  useContext,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import * as studio from "./Studio.module.less";
 
 export function PracticePassage({
   id,
-  view = Preferences.get(propView),
+  keyboardVisible = false,
   preview = false,
+  focusRef,
   ...props
 }: Omit<ComponentProps<typeof TextArea>, "size"> & {
   id?: string;
-  view?: View;
+  keyboardVisible?: boolean;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
+  const enabled = useContext(HotkeysEnabledContext);
+  useWindowEvent(
+    "keydown",
+    (event) => {
+      const target = event.target;
+      if (
+        preview ||
+        props.demo ||
+        !enabled ||
+        !focusRef?.current ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        (event.key.length !== 1 && event.key !== "Dead") ||
+        !(target instanceof HTMLElement) ||
+        (target !== document.body &&
+          target !== document.documentElement &&
+          !slotRef.current?.closest("section")?.contains(target)) ||
+        target.isContentEditable ||
+        target.closest(
+          "input, textarea, select, [role=textbox], [role=menu], [role=listbox], [role=dialog], dialog, [aria-expanded=true]",
+        ) ||
+        (event.key === " " && target.closest("button, a, [role=button]")) ||
+        !slotRef.current?.getClientRects().length
+      )
+        return;
+      // Move focus before the browser delivers this key's native input event.
+      focusRef.current.focus();
+    },
+    true,
+  );
   useLayoutEffect(() => {
+    if (keyboardVisible) return;
     const lesson = slotRef.current!;
     const passage = textRef.current!;
     // Center on the viewport without overlapping surrounding controls.
@@ -45,18 +84,18 @@ export function PracticePassage({
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", align);
+      lesson.style.removeProperty("--passage-offset");
     };
-  }, [preview]);
+  }, [preview, keyboardVisible]);
   return (
-    <div ref={slotRef} id={id} className={studio.lesson}>
+    <div
+      ref={slotRef}
+      id={id}
+      className={studio.lesson}
+      data-practice-passage={preview || props.demo ? undefined : ""}
+    >
       <div ref={textRef} className={studio.text}>
-        <TextArea
-          {...props}
-          preview={preview}
-          size={
-            view === View.Normal ? "X0" : view === View.Compact ? "X1" : "X2"
-          }
-        />
+        <TextArea {...props} focusRef={focusRef} preview={preview} size="X2" />
       </div>
     </div>
   );

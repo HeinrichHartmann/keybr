@@ -5,8 +5,10 @@ import { PlaySounds, soundProps, SoundTheme } from "@keybr/textinput-sounds";
 import { FontSizePicker } from "@keybr/textinput-ui";
 import { Icon, IconButton, useView } from "@keybr/widget";
 import {
+  mdiChartBar,
   mdiCog,
   mdiHelpCircleOutline,
+  mdiKeyboardOutline,
   mdiRestart,
   mdiSkipNext,
   mdiVolumeHigh,
@@ -17,16 +19,19 @@ import { useIntl } from "react-intl";
 import { views } from "../views.tsx";
 import * as styles from "./Controls.module.less";
 import { PracticeFrameContext } from "./frame.ts";
-import { View } from "./keyboard-visibility.tsx";
+import {
+  hasKeyboard,
+  hasStatistics,
+  practiceView,
+  type View,
+} from "./keyboard-visibility.tsx";
 import { WordCountDial } from "./WordCountDial.tsx";
 
 const labels = {
   en: {
     toolbar: "Practice toolbar",
-    view: "View",
-    normal: "Keyboard",
-    compact: "Metrics",
-    bare: "Text only",
+    keyboard: "Keyboard",
+    statistics: "Statistics",
     sound: "Keyboard sounds",
     mode: "Playback",
     theme: "Sound theme",
@@ -37,10 +42,8 @@ const labels = {
   },
   de: {
     toolbar: "Übungswerkzeuge",
-    view: "Ansicht",
-    normal: "Tastatur",
-    compact: "Kennzahlen",
-    bare: "Nur Text",
+    keyboard: "Tastatur",
+    statistics: "Statistik",
     sound: "Tastaturklänge",
     mode: "Wiedergabe",
     theme: "Klangprofil",
@@ -54,12 +57,14 @@ const labels = {
 export function Controls({
   view,
   onChangeView,
+  onResumeTyping,
   onResetLesson,
   onSkipLesson,
   onHelp,
 }: {
   view: View;
   onChangeView: (view: View) => void;
+  onResumeTyping: () => void;
   onResetLesson: () => void;
   onSkipLesson: () => void;
   onHelp: () => void;
@@ -77,21 +82,41 @@ export function Controls({
       role="toolbar"
       aria-label={s.toolbar}
       className={styles.controls}
+      onChange={(event) => {
+        if (
+          event.target instanceof HTMLSelectElement &&
+          event.currentTarget.contains(event.target)
+        ) {
+          onResumeTyping();
+        }
+      }}
       onKeyDown={(event) => {
         if (event.key === "Enter") event.stopPropagation();
       }}
     >
+      <div className={styles.group}>
+        <IconButton
+          title={s.keyboard}
+          aria-label={s.keyboard}
+          aria-pressed={hasKeyboard(view)}
+          icon={<Icon shape={mdiKeyboardOutline} />}
+          onClick={() =>
+            onChangeView(practiceView(!hasKeyboard(view), hasStatistics(view)))
+          }
+        />
+        <IconButton
+          title={s.statistics}
+          aria-label={s.statistics}
+          aria-pressed={hasStatistics(view)}
+          icon={<Icon shape={mdiChartBar} />}
+          onClick={() =>
+            onChangeView(practiceView(hasKeyboard(view), !hasStatistics(view)))
+          }
+        />
+        {appearance?.handsFree}
+      </div>
+      {appearance?.picker}
       {frame.toolbar}
-      <select
-        aria-label={s.view}
-        title={s.view}
-        value={view}
-        onChange={(e) => onChangeView(Number(e.currentTarget.value))}
-      >
-        <option value={View.Normal}>{s.normal}</option>
-        <option value={View.Compact}>{s.compact}</option>
-        <option value={View.Bare}>{s.bare}</option>
-      </select>
       <div className={styles.group}>
         {frame.fontPicker}
         <FontSizePicker />
@@ -147,7 +172,7 @@ export function Controls({
         )}
       </ToolbarPicker>
       <div className={styles.group}>
-        {appearance ?? (
+        {appearance == null && (
           <IconButton
             icon={<Icon shape={mdiCog} />}
             title={formatMessage({
@@ -184,6 +209,7 @@ export function Controls({
           })}
           onClick={onSkipLesson}
         />
+        {appearance?.settings}
       </div>
     </div>
   );

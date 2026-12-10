@@ -4,7 +4,7 @@ import { createContext, type ReactNode } from "react";
 /**
  * Screen frame regions supplied by the host of the practice page. The title
  * identifies the active material, the context is shown with it (for example a
- * breadcrumb), the toolbar elements precede the practice controls, and the
+ * breadcrumb), the toolbar elements follow the visibility and appearance controls, and the
  * status precedes the practice indicators in the bottom bar.
  */
 export type PracticeFrame = {

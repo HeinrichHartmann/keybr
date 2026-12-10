@@ -65,7 +65,6 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Grenze Gotisch", group: "historic" },
   { family: "Fondamento", group: "historic" },
   { family: "Literata", group: "book" },
-  { family: "Merriweather", group: "book" },
   { family: "Playfair Display", group: "book" },
   { family: "Lora", group: "book" },
   { family: "Crimson Pro", group: "book" },
@@ -93,7 +92,6 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Source Code Pro", group: "code" },
   { family: "IBM Plex Mono", group: "code" },
   { family: "Space Mono", group: "code" },
-  { family: "Courier Prime", group: "code" },
   { family: "Special Elite", group: "code" },
   { family: "Inconsolata", group: "code" },
   { family: "DM Mono", group: "code" },
@@ -119,6 +117,8 @@ export const remoteFonts: readonly RemoteFont[] = [
 
 /** Groups of the built-in fonts, by name. Unlisted fonts go to "other". */
 const builtinGroups: Readonly<Record<string, FontGroup | null>> = {
+  "Courier Prime": "code",
+  "Merriweather": "book",
   "Shantell Sans": "handwriting",
   "Cormorant": "historic",
   "Newsreader": "book",
