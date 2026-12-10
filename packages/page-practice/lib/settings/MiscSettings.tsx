@@ -2,11 +2,11 @@ import { SpeedUnit, uiProps } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import {
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   OptionList,
+  SettingHint,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -53,15 +53,15 @@ function SpeedUnitProp(): ReactNode {
             }}
           />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="settings.typingSpeedUnit.description"
+              defaultMessage="For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.typingSpeedUnit.description"
-            defaultMessage="For the purpose of typing measurement, each word is standardized to be five characters or keystrokes in English, including spaces and punctuation."
-          />
-        </Description>
-      </Explainer>
     </>
   );
 }

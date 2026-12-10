@@ -18,11 +18,11 @@ import { type CodePoint } from "@keybr/unicode";
 import {
   CheckBox,
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   OptionList,
+  SettingHint,
 } from "@keybr/widget";
 import { memo, type ReactNode, useEffect, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -137,15 +137,15 @@ function LayoutProp(): ReactNode {
             }}
           />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="keyboard.emulation.forward.description"
+              defaultMessage="Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys)."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="keyboard.emulation.forward.description"
-            defaultMessage="Keyboard emulation ignores the keyboard layout configured in your system and allows you to practice the selected keyboard regardless of how your system is configured. It is more convenient to keep the emulation option enabled. If the above option is disabled (greyed out), this means the layout cannot be emulated (mainly for layouts which use dead keys)."
-          />
-        </Description>
-      </Explainer>
       <FieldList>
         <Field>
           <CheckBox
@@ -167,15 +167,15 @@ function LayoutProp(): ReactNode {
             }}
           />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="keyboard.emulation.reverse.description"
+              defaultMessage="Use this option if you have a hardware layout switcher on your keyboard, and you see that incorrect keys are highlighted on the virtual keyboard."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="keyboard.emulation.reverse.description"
-            defaultMessage="Use this option if you have a hardware layout switcher on your keyboard, and you see that incorrect keys are highlighted on the virtual keyboard."
-          />
-        </Description>
-      </Explainer>
     </>
   );
 }
@@ -238,15 +238,15 @@ function GeometryProp(): ReactNode {
             }}
           />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="settings.keyboardColors.description"
+              defaultMessage="Show color coding of the keyboard zones. Use this option to learn which finger to use to press a key."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.keyboardColors.description"
-            defaultMessage="Show color coding of the keyboard zones. Use this option to learn which finger to use to press a key."
-          />
-        </Description>
-      </Explainer>
       <FieldList>
         <Field>
           <CheckBox
@@ -260,15 +260,15 @@ function GeometryProp(): ReactNode {
             }}
           />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="settings.keyboardPointers.description"
+              defaultMessage="Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.keyboardPointers.description"
-            defaultMessage="Highlight a key that must to be pressed next. Use this option to quickly find the position of a key if you don’t know the keyboard layout well."
-          />
-        </Description>
-      </Explainer>
     </>
   );
 }

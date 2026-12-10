@@ -4,11 +4,11 @@ import { useSettings } from "@keybr/settings";
 import {
   CheckBox,
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   OptionList,
+  SettingHint,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
@@ -24,14 +24,14 @@ export function CodeLessonSettings({
   const flags = settings.get(lessonProps.code.flags);
   return (
     <>
-      <Explainer>
+      <SettingHint>
         <Description>
           <FormattedMessage
             id="lessonType.code.description"
             defaultMessage="Practice punctuation characters that are specific to a programming language syntax."
           />
         </Description>
-      </Explainer>
+      </SettingHint>
       <FieldSet
         legend={formatMessage({
           id: "t_Lesson_options",
@@ -77,15 +77,15 @@ export function CodeLessonSettings({
               </Field>
             );
           })}
+          <SettingHint>
+            <Description>
+              <FormattedMessage
+                id="lessonType.syntax.description"
+                defaultMessage="Generate lessons that resemble the specified programming language syntax."
+              />
+            </Description>
+          </SettingHint>
         </FieldList>
-        <Explainer>
-          <Description>
-            <FormattedMessage
-              id="lessonType.syntax.description"
-              defaultMessage="Generate lessons that resemble the specified programming language syntax."
-            />
-          </Description>
-        </Explainer>
       </FieldSet>
     </>
   );

@@ -4,7 +4,6 @@ import { SettingsContext, useSettings } from "@keybr/settings";
 import { TypingSettings } from "@keybr/textinput-ui";
 import {
   Button,
-  ExplainerBoundary,
   Field,
   FieldList,
   Header,
@@ -16,7 +15,6 @@ import { mdiCheckCircle, mdiDeleteForever } from "@mdi/js";
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { views } from "../views.tsx";
-import { ExplainSettings } from "./ExplainSettings.tsx";
 import { KeyboardSettings } from "./KeyboardSettings.tsx";
 import { LessonSettings } from "./LessonSettings.tsx";
 import { MiscSettings } from "./MiscSettings.tsx";
@@ -81,38 +79,31 @@ function Content({ onSubmit }: { readonly onSubmit: () => void }) {
         </FieldList>
       }
     >
-      <ExplainerBoundary>
-        <ExplainSettings />
+      <Header level={2}>
+        <FormattedMessage id="t_Lessons" defaultMessage="Lessons" />
+      </Header>
+      <LessonSettings />
 
-        <Header level={2}>
-          <FormattedMessage id="t_Lessons" defaultMessage="Lessons" />
-        </Header>
-        <LessonSettings />
+      <Spacer size={5} />
 
-        <Spacer size={5} />
+      <Header level={2}>
+        <FormattedMessage id="t_Typing" defaultMessage="Typing" />
+      </Header>
+      <TypingSettings />
 
-        <Header level={2}>
-          <FormattedMessage id="t_Typing" defaultMessage="Typing" />
-        </Header>
-        <TypingSettings />
+      <Spacer size={5} />
 
-        <Spacer size={5} />
+      <Header level={2}>
+        <FormattedMessage id="t_Keyboard" defaultMessage="Keyboard" />
+      </Header>
+      <KeyboardSettings />
 
-        <Header level={2}>
-          <FormattedMessage id="t_Keyboard" defaultMessage="Keyboard" />
-        </Header>
-        <KeyboardSettings />
+      <Spacer size={5} />
 
-        <Spacer size={5} />
-
-        <Header level={2}>
-          <FormattedMessage
-            id="t_Miscellaneous"
-            defaultMessage="Miscellaneous"
-          />
-        </Header>
-        <MiscSettings />
-      </ExplainerBoundary>
+      <Header level={2}>
+        <FormattedMessage id="t_Miscellaneous" defaultMessage="Miscellaneous" />
+      </Header>
+      <MiscSettings />
     </ScreenFrame>
   );
 }

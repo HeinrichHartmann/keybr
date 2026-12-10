@@ -5,13 +5,13 @@ import { useSettings } from "@keybr/settings";
 import {
   CheckBox,
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   NameValue,
   Para,
   Range,
+  SettingHint,
   TextField,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
@@ -29,14 +29,14 @@ export function WordListLessonSettings({
   const { formatMessage } = useIntl();
   return (
     <>
-      <Explainer>
+      <SettingHint>
         <Description>
           <FormattedMessage
             id="lessonType.wordList.description"
             defaultMessage="Generate typing lessons from the list of the most common words of your language. All keys are included by default. This mode is for the pros."
           />
         </Description>
-      </Explainer>
+      </SettingHint>
       <FieldSet
         legend={formatMessage({
           id: "t_Lesson_options",

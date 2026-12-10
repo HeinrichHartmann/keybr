@@ -9,10 +9,10 @@ import { useSettings } from "@keybr/settings";
 import {
   CheckBox,
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
+  SettingHint,
   Spacer,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
@@ -30,14 +30,14 @@ export function BooksLessonSettings({
   const { book, content, paragraphs, paragraphIndex } = lesson;
   return (
     <>
-      <Explainer>
+      <SettingHint>
         <Description>
           <FormattedMessage
             id="lessonType.books.description"
             defaultMessage="Generate typing lessons from the text of a book. All keys are included by default. This mode is for the pros."
           />
         </Description>
-      </Explainer>
+      </SettingHint>
       <FieldSet
         legend={formatMessage({
           id: "t_Lesson_options",

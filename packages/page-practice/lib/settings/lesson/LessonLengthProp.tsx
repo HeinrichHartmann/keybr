@@ -2,10 +2,10 @@ import { wordsPerLessonProp } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
 import {
   Description,
-  Explainer,
   Field,
   FieldList,
   Range,
+  SettingHint,
   Value,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
@@ -51,10 +51,10 @@ export function LessonLengthProp(): ReactNode {
         <Field>
           <Value value={settings.get(wordsPerLessonProp)} />
         </Field>
+        <SettingHint>
+          <Description>{description}</Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>{description}</Description>
-      </Explainer>
     </>
   );
 }

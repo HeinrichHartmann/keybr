@@ -3,10 +3,10 @@ import { lessonProps } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
 import {
   Description,
-  Explainer,
   Field,
   FieldList,
   Range,
+  SettingHint,
   Value,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
@@ -38,15 +38,15 @@ export function RepeatWordsProp(): ReactNode {
         <Field>
           <Value value={settings.get(lessonProps.repeatWords)} />
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="settings.repeatWords.description"
+              defaultMessage="Repeat each word a number of times. Type a word for the first time to develop your muscle memory. Typing the same word consecutively should be easier."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.repeatWords.description"
-            defaultMessage="Repeat each word a number of times. Type a word for the first time to develop your muscle memory. Typing the same word consecutively should be easier."
-          />
-        </Description>
-      </Explainer>
     </>
   );
 }

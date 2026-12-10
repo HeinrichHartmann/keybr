@@ -1,5 +1,5 @@
 import { type GuidedLesson } from "@keybr/lesson";
-import { Description, Explainer, FieldSet } from "@keybr/widget";
+import { Description, FieldSet, SettingHint } from "@keybr/widget";
 import { type ReactNode } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { AlphabetSizeProp } from "./AlphabetSizeProp.tsx";
@@ -19,14 +19,14 @@ export function GuidedLessonSettings({
   const { formatMessage } = useIntl();
   return (
     <>
-      <Explainer>
+      <SettingHint>
         <Description>
           <FormattedMessage
             id="lessonType.guided.description"
             defaultMessage="Generate typing lessons with random words using the phonetic rules of your language. The key set is expanded dynamically based on your performance. This mode is for the beginners."
           />
         </Description>
-      </Explainer>
+      </SettingHint>
       <FieldSet
         legend={formatMessage({
           id: "t_Lesson_options",

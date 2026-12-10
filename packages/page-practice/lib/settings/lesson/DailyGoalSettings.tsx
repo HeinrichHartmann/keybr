@@ -3,11 +3,11 @@ import { lessonProps } from "@keybr/lesson";
 import { useSettings } from "@keybr/settings";
 import {
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   Range,
+  SettingHint,
   Value,
 } from "@keybr/widget";
 import { type ReactNode } from "react";
@@ -49,15 +49,15 @@ export function DailyGoalSettings(): ReactNode {
             />
           )}
         </Field>
+        <SettingHint>
+          <Description>
+            <FormattedMessage
+              id="settings.dailyGoal.description"
+              defaultMessage="Set the time you want to spend on the exercises daily. It is a simple reminder which does not limit you in any way. You can stop practicing whenever you want."
+            />
+          </Description>
+        </SettingHint>
       </FieldList>
-      <Explainer>
-        <Description>
-          <FormattedMessage
-            id="settings.dailyGoal.description"
-            defaultMessage="Set the time you want to spend on the exercises daily. It is a simple reminder which does not limit you in any way. You can stop practicing whenever you want."
-          />
-        </Description>
-      </Explainer>
     </FieldSet>
   );
 }

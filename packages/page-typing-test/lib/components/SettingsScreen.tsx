@@ -2,7 +2,6 @@ import { ScreenFrame } from "@keybr/pages-shared";
 import { TypingSettings } from "@keybr/textinput-ui";
 import {
   Button,
-  ExplainerBoundary,
   Field,
   FieldList,
   Icon,
@@ -33,22 +32,20 @@ export function SettingsScreen() {
         />
       }
     >
-      <ExplainerBoundary defaultVisible={false}>
-        <TabList
-          selectedIndex={tabIndex}
-          onSelect={(tabIndex) => {
-            setTabIndex(tabIndex);
-          }}
-        >
-          <Tab label="Text">
-            <TextGeneratorSettings />
-          </Tab>
+      <TabList
+        selectedIndex={tabIndex}
+        onSelect={(tabIndex) => {
+          setTabIndex(tabIndex);
+        }}
+      >
+        <Tab label="Text">
+          <TextGeneratorSettings />
+        </Tab>
 
-          <Tab label="Typing">
-            <TypingSettings />
-          </Tab>
-        </TabList>
-      </ExplainerBoundary>
+        <Tab label="Typing">
+          <TypingSettings />
+        </Tab>
+      </TabList>
     </ScreenFrame>
   );
 }

@@ -1,0 +1,39 @@
+.hint {
+  position: relative;
+  inline-size: fit-content;
+  margin-inline-start: auto;
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  padding: 0;
+  border: var(--separator-border);
+  border-radius: 50%;
+  color: var(--text-color);
+  background: transparent;
+  font: inherit;
+  cursor: help;
+}
+
+.panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  z-index: 3;
+  box-sizing: border-box;
+  inline-size: min(28rem, calc(100vi - 5rem));
+  max-block-size: 50dvb;
+  padding: 0.75rem 1rem;
+  border: var(--separator-border);
+  border-radius: 0.5rem;
+  overflow: auto;
+  background: var(--background-color);
+  box-shadow: var(--Popup__box-shadow);
+}
+
+.panel > p {
+  margin: 0;
+}

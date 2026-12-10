@@ -112,6 +112,10 @@ instead of copying it, so a change there applies to the static app too.
   `SettingsScreen.tsx` (new `title.tsx`; duration and settings, Next test and
   Done in the toolbar; `Toolbar.tsx` without centering fillers; the test text
   no longer has a 60rem minimum width), and `page-profile/lib/ProfilePage.tsx`.
+  Settings explanations in `page-practice/lib/settings` and
+  `keybr-textinput-ui/lib/TypingSettings.tsx` use the shared widget `SettingHint`
+  beside the relevant control or group instead of the page-wide explanation
+  switch. Profile retains its independent explanation switch.
   Help and Layouts are framed by the static page modules. `HelpPage.tsx` and
   `LayoutsPage.tsx` omit their localized article title when framed and keep it
   when rendered standalone. In practice, `Controller.tsx` clears held keys and

@@ -6,13 +6,13 @@ import { textStatsOf } from "@keybr/unicode";
 import {
   CheckBox,
   Description,
-  Explainer,
   Field,
   FieldList,
   FieldSet,
   LinkButton,
   NameValue,
   Para,
+  SettingHint,
   TextField,
 } from "@keybr/widget";
 import { type ReactNode, useMemo } from "react";
@@ -30,14 +30,14 @@ export function CustomTextLessonSettings({
   const { settings } = useSettings();
   return (
     <>
-      <Explainer>
+      <SettingHint>
         <Description>
           <FormattedMessage
             id="lessonType.customText.description"
             defaultMessage="Generate typing lessons from the words of your own custom text. All keys are included by default. This mode is for the pros."
           />
         </Description>
-      </Explainer>
+      </SettingHint>
 
       <FieldSet
         legend={formatMessage({
