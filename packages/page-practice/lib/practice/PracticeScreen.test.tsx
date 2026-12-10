@@ -27,6 +27,7 @@ test("render", async () => {
       >
         <FakeResultContext initialResults={faker.nextResultList(100)}>
           <PracticeScreen />
+          <PortalContainer />
         </FakeResultContext>
       </FakeSettingsContext>
     </FakeIntlProvider>,
@@ -34,12 +35,17 @@ test("render", async () => {
 
   isNotNull(await r.findByTitle("Change lesson settings", { exact: false }));
   includes(r.container.textContent!, "abcdefghij");
+  equal(r.queryByRole("slider", { name: "Words per lesson" }), null);
+  await userEvent.click(
+    r.getByRole("button", { name: /20 words: Words per lesson/ }),
+  );
   fireEvent.change(r.getByRole("slider", { name: "Words per lesson" }), {
     target: { value: "3" },
   });
   await waitFor(() =>
     equal(r.container.textContent?.match(/abcdefghij/g)?.length, 3),
   );
+  isNotNull(r.queryByRole("button", { name: /3 words: Words per lesson/ }));
 
   r.unmount();
 });

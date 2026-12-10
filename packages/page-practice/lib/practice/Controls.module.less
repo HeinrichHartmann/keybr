@@ -59,14 +59,12 @@
 }
 
 .wordCount {
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-  font-size: 0.85rem;
+  min-inline-size: 11rem;
 }
 
 .wordCount input {
-  inline-size: 5rem;
+  grid-column: 1 / -1;
+  inline-size: 100%;
 }
 
 .wordCount span {

@@ -1,5 +1,7 @@
 import { lessonProps, LessonType, wordsPerLessonProp } from "@keybr/lesson";
+import { ToolbarPicker } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
+import { mdiMenuDown } from "@mdi/js";
 import { useContext, useState } from "react";
 import { useIntl } from "react-intl";
 import * as styles from "./Controls.module.less";
@@ -9,20 +11,54 @@ export function WordCountDial() {
   const { settings, updateSettings } = useSettings();
   const { wordCount } = useContext(PracticeFrameContext);
   const { locale } = useIntl();
-  const [drag, setDrag] = useState<number | null>(null);
   const type = settings.get(lessonProps.type);
   if (type === LessonType.CODE || type === LessonType.NUMBERS) return null;
   const value = wordCount?.value ?? settings.get(wordsPerLessonProp);
   const german = locale.startsWith("de");
   const label = german ? "Wörter pro Lektion" : "Words per lesson";
+  const unit = german
+    ? value === 1
+      ? "Wort"
+      : "Wörter"
+    : value === 1
+      ? "word"
+      : "words";
   const commit = (count: number) => {
     if (count === value) return;
     if (wordCount) wordCount.onChange(count);
     else updateSettings(settings.set(wordsPerLessonProp, count));
   };
   return (
-    <label className={styles.wordCount} title={label}>
-      {german ? "Wörter" : "Words"}
+    <div className={styles.group}>
+      <ToolbarPicker
+        label={`${value} ${unit}: ${label}`}
+        value={`${value} ${unit}`}
+        icon={mdiMenuDown}
+      >
+        {() => (
+          <div className={styles.panel}>
+            <WordCountSlider label={label} value={value} commit={commit} />
+          </div>
+        )}
+      </ToolbarPicker>
+    </div>
+  );
+}
+
+function WordCountSlider({
+  label,
+  value,
+  commit,
+}: {
+  label: string;
+  value: number;
+  commit: (count: number) => void;
+}) {
+  const [drag, setDrag] = useState<number | null>(null);
+  return (
+    <label className={styles.wordCount}>
+      {label}
+      <span>{drag ?? value}</span>
       <input
         type="range"
         aria-label={label}
@@ -45,7 +81,6 @@ export function WordCountDial() {
         }}
         onPointerCancel={() => setDrag(null)}
       />
-      <span>{drag ?? value}</span>
     </label>
   );
 }
