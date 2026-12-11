@@ -1,0 +1,21 @@
+.container {
+  position: relative;
+  flex: 1;
+}
+
+.viewport {
+  display: grid;
+  position: absolute;
+  inset: clamp(0.5rem, 3dvb, 2rem) clamp(0.5rem, 3%, 2.5rem);
+  place-items: center;
+}
+
+.ruler {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page {
+  line-height: var(--verse-leading, 1.55);
+}

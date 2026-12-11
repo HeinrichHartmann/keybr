@@ -109,11 +109,14 @@ function readingFrame(
         )}
       </nav>
     ),
-    toolbar: chapters.length > 1 && (
+    titleActions: chapters.length > 1 && (
       <select
         className={styles.chapter}
         aria-label={strings.chapter}
         value=""
+        onKeyDown={(event) => {
+          if (event.key === "Enter") event.stopPropagation();
+        }}
         onChange={(event) => {
           const chapter = chapters.find(
             ({ id }) => id === event.currentTarget.value,

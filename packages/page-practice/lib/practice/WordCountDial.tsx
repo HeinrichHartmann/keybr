@@ -12,7 +12,13 @@ export function WordCountDial() {
   const { wordCount } = useContext(PracticeFrameContext);
   const { locale } = useIntl();
   const type = settings.get(lessonProps.type);
-  if (type === LessonType.CODE || type === LessonType.NUMBERS) return null;
+  if (
+    type === LessonType.CODE ||
+    type === LessonType.NUMBERS ||
+    (type === LessonType.BOOKS &&
+      settings.get(lessonProps.books.book).onePassageAtATime)
+  )
+    return null;
   const value = wordCount?.value ?? settings.get(wordsPerLessonProp);
   const german = locale.startsWith("de");
   const label = german ? "Wörter pro Lektion" : "Words per lesson";

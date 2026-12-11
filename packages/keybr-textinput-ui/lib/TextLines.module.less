@@ -2,7 +2,7 @@
   display: block;
   font-kerning: none;
   font-variant: none;
-  line-height: 1.2;
+  line-height: var(--verse-leading, 1.2);
   user-select: none;
 }
 
@@ -42,4 +42,8 @@
 
 .size_X3 {
   font-size: 5rem;
+}
+
+[data-poem-page] .root {
+  font-size: inherit;
 }

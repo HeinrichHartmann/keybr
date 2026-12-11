@@ -6,6 +6,7 @@ import {
   type LineList,
   type TextDisplaySettings,
   textDisplaySettings,
+  verseBreak,
 } from "@keybr/textinput";
 import { clsx } from "clsx";
 import {
@@ -141,7 +142,12 @@ const TextItem = memo(
     readonly settings: TextDisplaySettings;
     readonly chars: readonly Char[];
   }): ReactNode {
-    return <span style={textItemStyle}>{renderChars(settings, chars)}</span>;
+    return (
+      <>
+        <span style={textItemStyle}>{renderChars(settings, chars)}</span>
+        {chars.at(-1)?.cls === verseBreak.cls && <br />}
+      </>
+    );
   },
   (prevProps, nextProps) =>
     prevProps.settings === nextProps.settings &&

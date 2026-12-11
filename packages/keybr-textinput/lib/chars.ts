@@ -4,6 +4,9 @@ export type StyledText = string | StyledTextSpan | readonly StyledText[];
 
 export type StyledTextSpan = { readonly text: string; readonly cls: string };
 
+// Keep a verse boundary typable with either Space or Enter.
+export const verseBreak: StyledTextSpan = { text: " ", cls: "verse-break" };
+
 export const enum Attr {
   Normal = 0,
   Hit = 1,

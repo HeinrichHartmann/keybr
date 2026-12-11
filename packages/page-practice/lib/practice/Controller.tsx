@@ -1,15 +1,11 @@
 import { type KeyId, useKeyboard } from "@keybr/keyboard";
+import { BooksLesson } from "@keybr/lesson";
 import { type Result } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import { type LineList, toTextDisplaySettings } from "@keybr/textinput";
 import { addKey, deleteKey, emulateLayout } from "@keybr/textinput-events";
 import { useSoundPlayer } from "@keybr/textinput-sounds";
-import {
-  useDocumentEvent,
-  useHotkeys,
-  useTimeout,
-  useWindowEvent,
-} from "@keybr/widget";
+import { useDocumentEvent, useHotkeys, useWindowEvent } from "@keybr/widget";
 import {
   memo,
   type ReactNode,
@@ -79,7 +75,6 @@ function useLessonState(
   onResult: (result: Result) => void,
 ) {
   const keyboard = useKeyboard();
-  const timeout = useTimeout();
   const playSounds = useSoundPlayer();
   const player = useRef(playSounds);
   player.current = playSounds;
@@ -93,8 +88,12 @@ function useLessonState(
 
   return useMemo(() => {
     // New lesson.
+    let poemFinished = false;
     const state = new LessonState(progress, (result, textInput) => {
-      setKey(key + 1);
+      const { lesson } = progress;
+      poemFinished =
+        lesson instanceof BooksLesson && lesson.currentPassage?.isLast === true;
+      if (!poemFinished) setKey(key + 1);
       lastLessonRef.current = makeLastLesson(result, textInput.steps);
       onResultRef.current(result);
     });
@@ -103,14 +102,15 @@ function useLessonState(
     setDepressedKeys(state.depressedKeys);
     const handleLeaveInput = () => {
       setDepressedKeys((state.depressedKeys = []));
-      timeout.cancel();
     };
     const handleResetLesson = () => {
+      if (poemFinished) return;
       state.resetLesson();
       setLines(state.lines);
       handleLeaveInput();
     };
     const handleSkipLesson = () => {
+      if (poemFinished) return;
       state.skipLesson();
       setLines(state.lines);
       handleLeaveInput();
@@ -130,11 +130,11 @@ function useLessonState(
           );
         },
         onInput: (event) => {
+          if (poemFinished) return;
           state.lastLesson = null;
           const feedback = state.onInput(event);
           setLines(state.lines);
           player.current(feedback, event.codePoint);
-          timeout.schedule(handleResetLesson, 10000);
         },
       },
     );
@@ -147,5 +147,5 @@ function useLessonState(
       handleKeyUp: onKeyUp,
       handleInput: onInput,
     };
-  }, [progress, keyboard, timeout, key]);
+  }, [progress, keyboard, key]);
 }

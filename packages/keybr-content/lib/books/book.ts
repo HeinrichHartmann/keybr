@@ -1,6 +1,7 @@
 import { Language } from "@keybr/keyboard";
 import { Enum, type EnumItem } from "@keybr/lang";
 import { libraryCovers, libraryEntries } from "./library.generated.ts";
+import { type LibraryEntry } from "./library.ts";
 
 // The title, author, language and cover of every book come from the generated
 // library catalog, see `packages/static-site/texts`. The constants below only
@@ -95,6 +96,8 @@ export class Book implements EnumItem {
       entry.title,
       entry.author,
       coverImage,
+      entry.collection.split("/")[0] === "poetry",
+      entry,
     );
   }
 
@@ -104,12 +107,28 @@ export class Book implements EnumItem {
     readonly title: string,
     readonly author: string,
     readonly coverImage: string,
+    readonly isPoetry: boolean,
+    readonly entry: LibraryEntry,
   ) {
     Object.freeze(this);
   }
 
   toString() {
     return this.id;
+  }
+
+  get onePassageAtATime() {
+    return (
+      this.isPoetry ||
+      this.entry.verseRefs != null ||
+      this.entry.lineBreaks === "preserve"
+    );
+  }
+
+  get preserveLines() {
+    return this.entry.lineBreaks != null
+      ? this.entry.lineBreaks === "preserve"
+      : this.isPoetry;
   }
 
   toJSON() {

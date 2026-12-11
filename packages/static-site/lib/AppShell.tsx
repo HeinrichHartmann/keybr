@@ -31,7 +31,7 @@ import { type BuildInfo } from "./build-info.ts";
 import { NavMenu } from "./NavMenu.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
-const handsFreeProp = booleanProp("prefs.practice.handsFree", false);
+const handsFreeProp = booleanProp("prefs.practice.handsFree", true);
 
 function ThemePicker() {
   const { color } = useTheme();

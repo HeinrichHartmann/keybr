@@ -11,6 +11,7 @@ import {
   mdiKeyboardOutline,
   mdiRestart,
   mdiSkipNext,
+  mdiTextBoxSearchOutline,
   mdiVolumeHigh,
   mdiVolumeOff,
 } from "@mdi/js";
@@ -32,6 +33,7 @@ const labels = {
     toolbar: "Practice toolbar",
     keyboard: "Keyboard",
     statistics: "Statistics",
+    focusBand: "Word focus band",
     sound: "Keyboard sounds",
     mode: "Playback",
     theme: "Sound theme",
@@ -44,6 +46,7 @@ const labels = {
     toolbar: "Übungswerkzeuge",
     keyboard: "Tastatur",
     statistics: "Statistik",
+    focusBand: "Wortfokus",
     sound: "Tastaturklänge",
     mode: "Wiedergabe",
     theme: "Klangprofil",
@@ -57,6 +60,8 @@ const labels = {
 export function Controls({
   view,
   onChangeView,
+  focusBand,
+  onToggleFocusBand,
   onResumeTyping,
   onResetLesson,
   onSkipLesson,
@@ -64,6 +69,8 @@ export function Controls({
 }: {
   view: View;
   onChangeView: (view: View) => void;
+  focusBand: boolean;
+  onToggleFocusBand: () => void;
   onResumeTyping: () => void;
   onResetLesson: () => void;
   onSkipLesson: () => void;
@@ -114,6 +121,13 @@ export function Controls({
           }
         />
         {appearance?.handsFree}
+        <IconButton
+          title={s.focusBand}
+          aria-label={s.focusBand}
+          aria-pressed={focusBand}
+          icon={<Icon shape={mdiTextBoxSearchOutline} />}
+          onClick={onToggleFocusBand}
+        />
       </div>
       {appearance?.picker}
       {frame.toolbar}

@@ -1,14 +1,32 @@
 .frame {
+  --frame-width: 70rem;
+  --frame-gutter: clamp(1rem, 4vi, 4rem);
+
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  max-inline-size: 70rem;
+  max-inline-size: var(--frame-width);
   min-block-size: 100dvb;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vi, 4rem);
+  padding-inline: var(--frame-gutter);
   padding-block-start: 2rem;
+}
+
+@media (min-width: 60.01rem) {
+  .frame:has([data-poem-page]) {
+    max-inline-size: none;
+
+    > .header,
+    > .bottomBar {
+      inline-size: min(
+        100%,
+        calc(var(--frame-width) - 2 * var(--frame-gutter))
+      );
+      margin-inline: auto;
+    }
+  }
 }
 
 .header {
@@ -88,4 +106,8 @@
   align-items: center;
   margin-inline-start: auto;
   font-size: 0.875rem;
+}
+
+.titleActions:has(> select) {
+  align-self: flex-end;
 }

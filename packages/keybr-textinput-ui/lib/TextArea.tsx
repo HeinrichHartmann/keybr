@@ -24,6 +24,7 @@ import {
 } from "react";
 import { FormattedMessage } from "react-intl";
 import { useTextSize } from "./FontSizePicker.tsx";
+import { PoemPage } from "./PoemPage.tsx";
 import * as styles from "./TextArea.module.less";
 import { TextLines, type TextLineSize } from "./TextLines.tsx";
 
@@ -32,6 +33,7 @@ export function TextArea({
   lines,
   wrap,
   size,
+  poem,
   lineTemplate,
   demo,
   preview = false,
@@ -47,6 +49,11 @@ export function TextArea({
   readonly lines: LineList;
   readonly wrap?: boolean;
   readonly size?: TextLineSize;
+  readonly poem?: {
+    stanzas: readonly string[];
+    current: string;
+    wrap: boolean;
+  };
   readonly lineTemplate?: ComponentType<any>;
   readonly demo?: boolean;
   readonly preview?: boolean;
@@ -83,7 +90,7 @@ export function TextArea({
     }
   });
   useHotkeys(
-    preview
+    preview || (focus && poem != null)
       ? {}
       : {
           ["Enter"]: () => {
@@ -103,6 +110,17 @@ export function TextArea({
     innerRef.current?.focus();
     event.preventDefault();
   };
+  const passage = (
+    <TextLines
+      settings={settings}
+      lines={lines}
+      wrap={wrap}
+      size={preferredSize ?? size}
+      lineTemplate={lineTemplate}
+      cursor={!demo && focus}
+      focus={true}
+    />
+  );
   return (
     <div ref={ref} className={styles.root} onClick={handleClick}>
       <TextEvents
@@ -114,15 +132,13 @@ export function TextArea({
         onKeyUp={onKeyUp}
         onInput={onInput}
       />
-      <TextLines
-        settings={settings}
-        lines={lines}
-        wrap={wrap}
-        size={preferredSize ?? size}
-        lineTemplate={lineTemplate}
-        cursor={!demo && focus}
-        focus={true}
-      />
+      {poem ? (
+        <PoemPage {...poem} settings={settings} size={preferredSize}>
+          {passage}
+        </PoemPage>
+      ) : (
+        passage
+      )}
       {!demo && focus && ModifierState.capsLock && (
         <div className={styles.messageArea}>
           <div className={styles.messageText}>

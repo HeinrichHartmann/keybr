@@ -262,6 +262,54 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "en-shakespeare-sonnet-18": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-shakespeare-sonnet-18" */
+        "./data/en-shakespeare-sonnet-18.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-shakespeare-sonnet-30": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-shakespeare-sonnet-30" */
+        "./data/en-shakespeare-sonnet-30.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-shakespeare-sonnet-73": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-shakespeare-sonnet-73" */
+        "./data/en-shakespeare-sonnet-73.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-stevenson-at-the-sea-side": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-stevenson-at-the-sea-side" */
+        "./data/en-stevenson-at-the-sea-side.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-stevenson-rain": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-stevenson-rain" */
+        "./data/en-stevenson-rain.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-stevenson-the-swing": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-stevenson-the-swing" */
+        "./data/en-stevenson-the-swing.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "en-tao-te-ching": async () =>
     (
       await import(

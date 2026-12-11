@@ -249,7 +249,10 @@ async function run({ mapData }) {
         const line = await lessonLine();
         const handsFree = `document.querySelector('button[aria-label="Hands-free mode"]')`;
         const chromeOpacity = `Array.from([document.querySelector("nav"), document.querySelector('[role="toolbar"]')], el => getComputedStyle(el).opacity).join(",")`;
-        await evaluate(`${handsFree}.click()`);
+        const handsFreeWasOn = await evaluate(
+          `${handsFree}.getAttribute("aria-pressed") === "true"`,
+        );
+        if (!handsFreeWasOn) await evaluate(`${handsFree}.click()`);
         await evaluate(`document.activeElement.blur()`);
         await typeText(line[0]);
         await waitFor(
@@ -265,7 +268,7 @@ async function run({ mapData }) {
           "mouse movement restores controls",
           `${chromeOpacity} === "1,1"`,
         );
-        await evaluate(`${handsFree}.click()`);
+        if (!handsFreeWasOn) await evaluate(`${handsFree}.click()`);
         await typeText(line.slice(1));
         await waitFor(
           "lesson completion (new lesson text)",
@@ -318,6 +321,69 @@ async function run({ mapData }) {
             "persisted book passage",
             `${passage} === ${JSON.stringify(next)}`,
           );
+        },
+      ),
+    );
+    stepsOk.push(
+      await step(
+        "Dhammapada: type a verse, resume, and jump chapters",
+        async () => {
+          await evaluate(`location.hash = "#/books/pick/all?q=Dhammapada"`);
+          const pick = `[...document.querySelectorAll("main button")].find(b => b.textContent.includes("The Dhammapada"))`;
+          await waitFor("Dhammapada picker result", `!!${pick}`);
+          await evaluate(`${pick}.click()`);
+          const caption = (text) =>
+            `document.querySelector("main h1")?.textContent === ${JSON.stringify(`The Dhammapada / ${text}`)}`;
+          await waitFor("verse 1", caption("The Twin-Verses · Verse 1"));
+          const chapterSelect = `document.querySelector('select[aria-label="Jump to chapter…"]')`;
+          await waitFor(
+            "chapter navigation beside the title",
+            `${chapterSelect}?.closest("header") && !${chapterSelect}.closest('[role="toolbar"]')`,
+          );
+          await waitFor(
+            "four source lines in the opening verse",
+            `document.querySelectorAll("[data-poem-page] [dir] br").length === 3`,
+          );
+          const first = await evaluate(
+            `document.querySelector("[data-practice-passage] [dir]").innerText.replace(/[\\u00A0\\uE000\\uE001]/g, " ").replace(/ +\\n/g, "\\n")`,
+          );
+          if (
+            !first.startsWith("All that we are") ||
+            !first.endsWith("the carriage.")
+          ) {
+            throw new Error("expected the complete first verse");
+          }
+          await evaluate(`document.querySelector("textarea").focus()`);
+          for (const text of first) {
+            if (text === "\n") {
+              const enter = {
+                key: "Enter",
+                code: "Enter",
+                windowsVirtualKeyCode: 13,
+              };
+              await send("Input.dispatchKeyEvent", {
+                ...enter,
+                type: "keyDown",
+                text: "\r",
+              });
+              await send("Input.dispatchKeyEvent", { ...enter, type: "keyUp" });
+            } else {
+              await send("Input.insertText", { text });
+            }
+          }
+          await waitFor("verse 2", caption("The Twin-Verses · Verse 2"));
+          await waitFor(
+            "reading navigation hidden while typing",
+            `getComputedStyle(${chapterSelect}).visibility === "hidden" && getComputedStyle(document.querySelector('nav[aria-label="Library location"]')).visibility === "hidden" && getComputedStyle(document.querySelector("main h1")).visibility === "visible"`,
+          );
+          await send("Page.reload");
+          await waitFor("resume verse 2", caption("The Twin-Verses · Verse 2"));
+          await evaluate(`{
+          const select = document.querySelector('select[aria-label="Jump to chapter…"]');
+          select.value = "on-earnestness";
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }`);
+          await waitFor("chapter 2", caption("On Earnestness · Verse 21"));
         },
       ),
     );

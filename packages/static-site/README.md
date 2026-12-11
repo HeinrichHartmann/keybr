@@ -6,6 +6,15 @@ anonymous local user (settings in localStorage, results in IndexedDB), and a
 reduced menu (practice, profile, typing test, help, layouts, theme switcher and a
 language quick switch). No upstream file is edited, see `docs/fork.md`.
 
+## Practice design
+
+Touch typing can be a mindfulness exercise. Keep the reading surface quiet:
+the passage and caret are the focus. Put the collection, book, chapter and
+verse reference in the header, not among the words being typed. Leave space
+around the text and keep its position steady as one verse gives way to the next.
+Auto size fits the whole work; an explicit size is respected unless the
+current verse needs to shrink to fit.
+
 ## Language setups
 
 The sidebar opens guided lessons, common words, or the Library (see below).
@@ -37,7 +46,22 @@ collections. `docs/fork.md` tracks the fork's implementation.
 - Resume: the last text and position of each language are remembered, and an
   unfinished lesson is offered again.
 
-Collections in use: `fiction`, `poetry/goethe`, `songs/christmas`,
+In `poetry` and its subcollections, write each verse line on its own line and
+leave a blank line between stanzas. Practice presents one stanza per lesson;
+either Space or Enter continues to the next line.
+Other texts normally join consecutive source lines with spaces. Set
+`lineBreaks: preserve` in a text's front matter to keep each newline as a
+visible line ending, or `lineBreaks: flow` to join lines even in a poem.
+No trailing Markdown spaces or reader-side toggle is needed.
+
+The Dhammapada stays in **Philosophy & wisdom**. Its `#` headings are chapters.
+With `numberedVerses: true`, each blank-line-separated paragraph starts with
+a source reference such as `1.` or `58-59.`. Practice shows the reference
+beside the chapter title, but only the translated text is typed. Jointly
+translated verses remain one exercise. The import preserves the line endings
+of the Gutenberg plain-text edition within each verse.
+
+Collections in use: `fiction`, `poetry`, `poetry/goethe`, `songs/christmas`,
 `bible/new-testament` and `wisdom`. Existing text IDs (for example
 `de-weihnachtslieder` or `en-matthew`) stay unchanged, so saved bookmarks keep
 working. The legacy IDs of the song and Goethe anthologies still resolve.

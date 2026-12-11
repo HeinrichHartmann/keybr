@@ -182,8 +182,9 @@ instead of copying it, so a change there applies to the static app too.
   version on a merge conflict and re-add the entries). The Dhammapada
   (F. Max Müller's translation, Sacred Books of the East, public domain) comes
   from Project Gutenberg ebook #2017 through
-  `packages/static-site/scripts/book-dhammapada.mjs`, which documents how the
-  JSON was made. Books appear in the sidebar's Library, filtered by language.
+  `packages/static-site/scripts/book-dhammapada.mjs`, which imports the
+  numbered verses into the library's Markdown source. Books appear in the
+  sidebar's Library, filtered by language.
   Eight more public-domain English books were added the same way (one
   original cover each, `cover-image-en-<id>.jpg`, drawn as SVG; one
   `Book.EN_*` entry, one `Book.ALL` item, one cover import and one loader

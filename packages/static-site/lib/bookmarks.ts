@@ -20,7 +20,8 @@ export const bookmarks = {
     const index = Number(localStorage.getItem(key(lesson)));
     return Number.isSafeInteger(index) &&
       index >= 0 &&
-      index < lesson.wordList.length
+      (index < lesson.wordList.length ||
+        (lesson.book.onePassageAtATime && index === lesson.wordList.length))
       ? index
       : 0;
   },

@@ -150,7 +150,11 @@ export function useTypingFont() {
       setStylesheet(overrideLinkId, stylesheetUrl([remote.family]));
       setStyle(
         overrideStyleId,
-        overrideCss(`.${textLinesStyles.root}`, remote, builtinFamily),
+        overrideCss(
+          `.${textLinesStyles.root}, [data-typing-band]`,
+          remote,
+          builtinFamily,
+        ),
       );
     } else {
       setStylesheet(overrideLinkId, null);

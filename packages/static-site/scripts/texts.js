@@ -30,6 +30,8 @@ const keys = [
   "author",
   "edition",
   "collection",
+  "numberedVerses",
+  "lineBreaks",
   "source",
   "credits",
   "cover",
@@ -108,6 +110,12 @@ function checkMeta(meta, name) {
   if ("hidden" in meta && typeof meta.hidden !== "boolean") {
     throw new Error(`${name}: "hidden" must be true or false`);
   }
+  if ("numberedVerses" in meta && typeof meta.numberedVerses !== "boolean") {
+    throw new Error(`${name}: "numberedVerses" must be true or false`);
+  }
+  if ("lineBreaks" in meta && !["preserve", "flow"].includes(meta.lineBreaks)) {
+    throw new Error(`${name}: "lineBreaks" must be "preserve" or "flow"`);
+  }
   if ("includes" in meta) {
     if (
       !Array.isArray(meta.includes) ||
@@ -128,7 +136,7 @@ const headingIdPattern = /[ \t]*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}$/;
  * paragraph that starts with `#` or `\` is written with a leading `\`.
  * A heading may end with `{#chapter-id}` to fix the id of the chapter.
  */
-export function parseBody(body, name = "text") {
+export function parseBody(body, name = "text", separator = " ") {
   const chapters = [];
   let lines = [];
   const flush = () => {
@@ -136,7 +144,7 @@ export function parseBody(body, name = "text") {
       if (chapters.length === 0) {
         throw new Error(`${name}: text before the first "# " chapter heading`);
       }
-      const paragraph = lines.join(" ");
+      const paragraph = lines.join(separator);
       chapters.at(-1).paragraphs.push(paragraph.replace(/^\\(?=[#\\])/, ""));
       lines = [];
     }
@@ -177,7 +185,7 @@ export function parseBody(body, name = "text") {
 export function parseText(source, name = "text") {
   const { meta, body } = splitFrontMatter(source, name);
   checkMeta(meta, name);
-  const chapters = parseBody(body, name);
+  const chapters = parseBody(body, name, preserveLines(meta) ? "\n" : " ");
   if (meta.includes != null) {
     if (chapters.length > 0) {
       throw new Error(`${name}: a book with "includes" must have no text`);
@@ -214,7 +222,11 @@ export function renderText(meta, chapters) {
     }
     parts.push(`# ${title}${id != null ? ` {#${id}}` : ""}\n`);
     for (const paragraph of paragraphs) {
-      const lines = Array.isArray(paragraph) ? paragraph : [paragraph];
+      const lines = Array.isArray(paragraph)
+        ? paragraph
+        : preserveLines(meta)
+          ? paragraph.split("\n")
+          : [paragraph];
       if (
         lines.length === 0 ||
         lines.some(
@@ -235,6 +247,12 @@ export function renderText(meta, chapters) {
 }
 
 const collator = new Intl.Collator("en", { numeric: true });
+
+function preserveLines(meta) {
+  return meta.lineBreaks != null
+    ? meta.lineBreaks === "preserve"
+    : meta.collection.split("/")[0] === "poetry";
+}
 
 export function slugify(text) {
   return text
@@ -332,6 +350,18 @@ export function buildLibrary(texts, { assets = assetsDir } = {}) {
         ? meta.includes.flatMap((id) => byId.get(id).chapters)
         : chapters;
     const ids = chapterIds(members, name);
+    const verseRefs = [];
+    const content = members.map(({ title, paragraphs }) => [
+      title,
+      paragraphs.map((text) => {
+        if (!meta.numberedVerses) return text;
+        const match = /^(\d+(?:-\d+)?)\. (.+)$/su.exec(text);
+        if (!match)
+          throw new Error(`${name}: missing verse reference in "${text}"`);
+        verseRefs.push(match[1]);
+        return match[2];
+      }),
+    ]);
     let paragraphIndex = 0;
     const entry = {
       id: meta.id,
@@ -339,6 +369,8 @@ export function buildLibrary(texts, { assets = assetsDir } = {}) {
       title: meta.title,
       author: meta.author,
       collection: meta.collection,
+      ...(meta.numberedVerses ? { verseRefs } : {}),
+      ...(meta.lineBreaks ? { lineBreaks: meta.lineBreaks } : {}),
       ...(meta.edition != null ? { edition: meta.edition } : {}),
       ...(meta.source != null ? { source: meta.source } : {}),
       chapters: members.map(({ title, paragraphs }, index) => {
@@ -349,10 +381,7 @@ export function buildLibrary(texts, { assets = assetsDir } = {}) {
       ...(meta.hidden ? { hidden: true } : {}),
     };
     entries.push(entry);
-    contents.set(
-      meta.id,
-      members.map(({ title, paragraphs }) => [title, [...paragraphs]]),
-    );
+    contents.set(meta.id, content);
     const cover = meta.cover ?? meta.id;
     if (!byId.has(cover)) {
       throw new Error(`${name}: unknown cover book "${cover}"`);

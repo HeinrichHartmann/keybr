@@ -21,3 +21,11 @@
   background: var(--background-color);
   font: inherit;
 }
+
+[data-faded]:has([data-practice-passage] textarea:focus),
+section:has([data-focus-band]) {
+  .crumbs,
+  .chapter {
+    visibility: hidden;
+  }
+}

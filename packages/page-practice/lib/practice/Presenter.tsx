@@ -1,4 +1,5 @@
 import { type KeyId } from "@keybr/keyboard";
+import { BooksLesson } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { Preferences } from "@keybr/settings";
@@ -9,9 +10,17 @@ import {
   ModifierState,
 } from "@keybr/textinput-events";
 import { type Focusable } from "@keybr/widget";
-import { createRef, PureComponent, type ReactNode, useContext } from "react";
-import { FormattedMessage } from "react-intl";
+import {
+  createRef,
+  PureComponent,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
+import { FormattedMessage, useIntl } from "react-intl";
 import { Controls } from "./Controls.tsx";
+import { FocusBand } from "./FocusBand.tsx";
 import { PracticeFrameContext } from "./frame.ts";
 import { Indicators } from "./Indicators.tsx";
 import * as visibilityStyles from "./keyboard-visibility.module.less";
@@ -43,6 +52,12 @@ type Props = {
 };
 
 type State = {
+  readonly finished: {
+    lines: LineList;
+    lesson: LessonState["lesson"];
+    passage: BooksLesson["currentPassage"];
+  } | null;
+  readonly focusBand: boolean;
   readonly view: View;
   readonly tour: boolean;
   readonly focus: boolean;
@@ -52,6 +67,8 @@ export class Presenter extends PureComponent<Props, State> {
   readonly focusRef = createRef<Focusable>();
 
   override state: State = {
+    finished: null,
+    focusBand: false,
     view: Preferences.get(propView),
     tour: false,
     focus: false,
@@ -60,7 +77,7 @@ export class Presenter extends PureComponent<Props, State> {
   override render() {
     const {
       props: { state, lines, depressedKeys },
-      state: { view, tour, focus },
+      state: { tour, focus, focusBand },
       handleResetLesson,
       handleSkipLesson,
       handleKeyDown,
@@ -73,11 +90,22 @@ export class Presenter extends PureComponent<Props, State> {
       handleHelp,
       handleTourClose,
     } = this;
+    const view = focusBand ? View.Bare : this.state.view;
+    const finished =
+      this.state.finished?.lesson === state.lesson ? this.state.finished : null;
+    const passage = finished
+      ? finished.passage
+      : state.lesson instanceof BooksLesson
+        ? state.lesson.currentPassage
+        : null;
     // One layout for every view: a view only adds or removes the keyboard
     // and the indicators, so the text input is never remounted.
     return (
       <PracticeLayout
         state={state}
+        titleDetail={
+          passage?.reference && <VerseCaption {...passage.reference} />
+        }
         view={view}
         focus={tour || focus}
         depressedKeys={depressedKeys}
@@ -86,6 +114,13 @@ export class Presenter extends PureComponent<Props, State> {
         controls={
           <Controls
             view={view}
+            focusBand={focusBand}
+            onToggleFocusBand={() =>
+              this.setState(
+                ({ focusBand }) => ({ focusBand: !focusBand, finished: null }),
+                () => this.focusRef.current?.focus(),
+              )
+            }
             onChangeView={handleChangeView}
             onResumeTyping={() => this.focusRef.current?.focus()}
             onResetLesson={handleResetLesson}
@@ -96,10 +131,34 @@ export class Presenter extends PureComponent<Props, State> {
         textInput={
           <PracticePassage
             id={names.textInput}
+            finished={finished != null}
+            band={
+              focusBand &&
+              !state.textInput.completed &&
+              (finished ? (
+                <ContinueStrip onContinue={this.handleContinue} />
+              ) : (
+                <FocusBand
+                  font={this.props.display.font}
+                  text={lines.text}
+                  position={state.textInput.pos}
+                  direction={this.props.display.language.direction}
+                />
+              ))
+            }
             keyboardVisible={hasKeyboard(view)}
+            poem={
+              state.lesson instanceof BooksLesson && passage
+                ? {
+                    stanzas: state.lesson.paragraphs,
+                    current: passage.text,
+                    wrap: !state.lesson.book.preserveLines,
+                  }
+                : undefined
+            }
             focusRef={this.focusRef}
             settings={this.props.display}
-            lines={lines}
+            lines={finished?.lines ?? lines}
             demo={tour}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -114,11 +173,16 @@ export class Presenter extends PureComponent<Props, State> {
   }
 
   handleResetLesson = () => {
+    this.setState({ finished: null });
     this.props.onResetLesson();
     this.focusRef.current?.focus();
   };
 
   handleSkipLesson = () => {
+    if (this.state.finished?.lesson === this.props.state.lesson) {
+      this.handleContinue();
+      return;
+    }
     this.props.onSkipLesson();
     this.focusRef.current?.focus();
   };
@@ -137,8 +201,26 @@ export class Presenter extends PureComponent<Props, State> {
 
   handleInput = (ev: IInputEvent) => {
     if (this.state.focus) {
+      if (this.state.finished?.lesson === this.props.state.lesson) {
+        if (ev.inputType === "appendLineBreak") this.handleContinue();
+        return;
+      }
+      const { state } = this.props;
       this.props.onInput(ev);
+      if (this.state.focusBand && state.textInput.completed) {
+        const passage =
+          state.lesson instanceof BooksLesson
+            ? state.lesson.currentPassage
+            : null;
+        this.setState({
+          finished: { lines: state.lines, lesson: state.lesson, passage },
+        });
+      }
     }
+  };
+
+  handleContinue = () => {
+    this.setState({ finished: null }, () => this.focusRef.current?.focus());
   };
 
   handleFocus = () => {
@@ -152,7 +234,7 @@ export class Presenter extends PureComponent<Props, State> {
 
   handleChangeView = (view: View) => {
     Preferences.set(propView, view);
-    this.setState({ view }, () => {
+    this.setState({ view, focusBand: false, finished: null }, () => {
       this.focusRef.current?.focus();
     });
   };
@@ -165,6 +247,8 @@ export class Presenter extends PureComponent<Props, State> {
     this.setState(
       {
         view: View.Normal,
+        focusBand: false,
+        finished: null,
         tour: true,
       },
       () => {
@@ -188,8 +272,52 @@ export class Presenter extends PureComponent<Props, State> {
   };
 }
 
+function VerseCaption({ chapter, verse }: { chapter: string; verse: string }) {
+  const { locale } = useIntl();
+  const plural = verse.includes("-");
+  const unit = locale.startsWith("de")
+    ? plural
+      ? "Verse"
+      : "Vers"
+    : plural
+      ? "Verses"
+      : "Verse";
+  return (
+    <>
+      {chapter} · {unit} {verse}
+    </>
+  );
+}
+
+function ContinueStrip({ onContinue }: { onContinue: () => void }) {
+  const { locale } = useIntl();
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    button.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <div className={studio.finished}>
+      <button
+        ref={button}
+        type="button"
+        onClick={onContinue}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!event.repeat) onContinue();
+          }
+        }}
+      >
+        {locale.startsWith("de") ? "Weiter" : "Continue"} ↵
+      </button>
+    </div>
+  );
+}
+
 function PracticeLayout({
   state,
+  titleDetail,
   view,
   focus,
   depressedKeys,
@@ -200,6 +328,7 @@ function PracticeLayout({
   tour,
 }: {
   readonly state: LessonState;
+  readonly titleDetail?: ReactNode;
   readonly view: View;
   readonly focus: boolean;
   readonly depressedKeys: readonly string[];
@@ -214,9 +343,14 @@ function PracticeLayout({
     <ScreenFrame
       className={hasKeyboard(view) ? studio.keyboardFrame : undefined}
       title={
-        frame.title ?? (
-          <FormattedMessage id="t_Practice" defaultMessage="Practice" />
-        )
+        <>
+          {frame.title ?? (
+            <FormattedMessage id="t_Practice" defaultMessage="Practice" />
+          )}
+          {titleDetail && (
+            <span className={studio.reference}> / {titleDetail}</span>
+          )}
+        </>
       }
       context={frame.context}
       titleActions={frame.titleActions}

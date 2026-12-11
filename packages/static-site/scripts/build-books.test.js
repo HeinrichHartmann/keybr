@@ -40,7 +40,7 @@ Vier.
   );
   assert.equal(meta.title, "Ein Test: mit Doppelpunkt");
   assert.deepEqual(chapters, [
-    { title: "Erstes", id: null, paragraphs: ["Eins, zwei.", "Drei."] },
+    { title: "Erstes", id: null, paragraphs: ["Eins,\nzwei.", "Drei."] },
     { title: "Zweites", id: "zwei", paragraphs: ["Vier."] },
   ]);
 });
@@ -64,6 +64,24 @@ includes: [de-a, de-b]
   assert.equal(meta.author, "Quote's");
   assert.equal(meta.hidden, true);
   assert.deepEqual(meta.includes, ["de-a", "de-b"]);
+});
+
+test("the text can preserve or flow source lines independently of its collection", () => {
+  const body = "\n# Chapter\n\nFirst line\nSecond line\n";
+  for (const [collection, policy, separator] of [
+    ["wisdom", "preserve", "\n"],
+    ["poetry/test", "flow", " "],
+  ]) {
+    const source = front.replace(
+      "collection: poetry/test",
+      `collection: ${collection}\nlineBreaks: ${policy}`,
+    );
+    const text = parseText(source + body);
+    assert.deepEqual(text.chapters[0].paragraphs, [
+      `First line${separator}Second line`,
+    ]);
+    assert.deepEqual(parseText(renderText(text.meta, text.chapters)), text);
+  }
 });
 
 test("a malformed text is rejected", () => {
@@ -112,12 +130,14 @@ test("a paragraph that starts with # is escaped", () => {
   assert.deepEqual(parseText(source).chapters[0].paragraphs, [
     "#hash",
     "\\backslash",
-    "Eins zwei",
+    "Eins\nzwei",
   ]);
 });
 
 test("unrenderable text is refused", () => {
-  const { meta } = parseText(front + "\n# A\n\nx\n");
+  const { meta } = parseText(
+    front.replace("poetry/test", "fiction") + "\n# A\n\nx\n",
+  );
   for (const paragraph of [" a", "a\nb", ""]) {
     assert.throws(
       () => renderText(meta, [{ title: "A", paragraphs: [paragraph] }]),
@@ -325,6 +345,20 @@ test("the standalone songs and poems are the legacy anthologies", () => {
       members.flatMap((member) => contents.get(member)),
     );
   }
+});
+
+test("the Dhammapada keeps chapter and verse references outside the typing text", () => {
+  const { entries, contents } = buildLibrary(loadTexts());
+  const { chapters, verseRefs } = entries.find(
+    ({ id }) => id === "en-dhammapada",
+  );
+  const passages = contents.get("en-dhammapada").flatMap(([, texts]) => texts);
+  assert.equal(chapters.length, 26);
+  assert.equal(verseRefs.length, passages.length);
+  assert.equal(verseRefs[chapters[1].paragraphIndex], "21");
+  assert.deepEqual(verseRefs.slice(56, 59), ["57", "58-59", "60"]);
+  assert.equal(verseRefs.at(-1), "423");
+  assert.ok(passages.every((text) => !/^\d/.test(text)));
 });
 
 test("the committed generated files are up to date with the texts", async () => {

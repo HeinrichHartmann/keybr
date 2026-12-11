@@ -54,7 +54,10 @@ export function renderChars(
   return nodes;
 }
 
-function specialChar(whitespaceStyle: WhitespaceStyle, codePoint: CodePoint) {
+export function specialChar(
+  whitespaceStyle: WhitespaceStyle,
+  codePoint: CodePoint,
+) {
   switch (codePoint) {
     case 0x0009:
       return "\uE002";
