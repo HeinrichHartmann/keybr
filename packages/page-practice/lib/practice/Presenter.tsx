@@ -12,6 +12,7 @@ import { type Focusable } from "@keybr/widget";
 import { createRef, PureComponent, type ReactNode, useContext } from "react";
 import { FormattedMessage } from "react-intl";
 import { Controls } from "./Controls.tsx";
+import { FocusBand } from "./FocusBand.tsx";
 import { PracticeFrameContext } from "./frame.ts";
 import { Indicators } from "./Indicators.tsx";
 import * as visibilityStyles from "./keyboard-visibility.module.less";
@@ -43,6 +44,7 @@ type Props = {
 };
 
 type State = {
+  readonly focusBand: boolean;
   readonly view: View;
   readonly tour: boolean;
   readonly focus: boolean;
@@ -52,6 +54,7 @@ export class Presenter extends PureComponent<Props, State> {
   readonly focusRef = createRef<Focusable>();
 
   override state: State = {
+    focusBand: false,
     view: Preferences.get(propView),
     tour: false,
     focus: false,
@@ -86,6 +89,13 @@ export class Presenter extends PureComponent<Props, State> {
         controls={
           <Controls
             view={view}
+            focusBand={this.state.focusBand}
+            onToggleFocusBand={() =>
+              this.setState(
+                ({ focusBand }) => ({ focusBand: !focusBand }),
+                () => this.focusRef.current?.focus(),
+              )
+            }
             onChangeView={handleChangeView}
             onResumeTyping={() => this.focusRef.current?.focus()}
             onResetLesson={handleResetLesson}
@@ -97,6 +107,17 @@ export class Presenter extends PureComponent<Props, State> {
           <PracticePassage
             id={names.textInput}
             keyboardVisible={hasKeyboard(view)}
+            band={
+              this.state.focusBand &&
+              !tour && (
+                <FocusBand
+                  text={lines.text}
+                  position={state.textInput.pos}
+                  direction={this.props.display.language.direction}
+                  font={this.props.display.font}
+                />
+              )
+            }
             focusRef={this.focusRef}
             settings={this.props.display}
             lines={lines}
