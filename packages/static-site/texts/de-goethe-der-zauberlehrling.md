@@ -3,7 +3,7 @@ id: de-goethe-der-zauberlehrling
 title: Der Zauberlehrling
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Der_Zauberlehrling_(1827)
 credits: Johann Wolfgang von Goethe (1749–1832), 1797
 cover: de-goethe-gedichte

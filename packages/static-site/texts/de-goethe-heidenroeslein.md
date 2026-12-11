@@ -3,7 +3,7 @@ id: de-goethe-heidenroeslein
 title: Heidenröslein
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Heidenröslein
 credits: Johann Wolfgang von Goethe (1749–1832), vor 1771
 cover: de-goethe-gedichte

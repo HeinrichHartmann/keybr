@@ -11,7 +11,7 @@ export type LibraryEntry = {
   readonly language: string;
   readonly title: string;
   readonly author: string;
-  /** The logical path of the collection, for example `poetry/goethe`. */
+  /** The logical path of the collection, for example `songs/christmas`. */
   readonly collection: string;
   /** Source verse numbers or ranges, one per translated passage. */
   readonly verseRefs?: readonly string[];

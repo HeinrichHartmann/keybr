@@ -11,6 +11,10 @@
   -webkit-text-stroke-width: 0.012em;
 }
 
+[data-color="handwriting"] .root {
+  -webkit-text-stroke-width: 0.02em;
+}
+
 .boldInk {
   --typing-guide-weight: 700;
   --typing-font-weight: 700;
@@ -39,19 +43,19 @@
 }
 
 .size_X0 {
-  font-size: 2rem;
+  font-size: calc(2 * var(--practice-size-unit, 1rem));
 }
 
 .size_X1 {
-  font-size: 3rem;
+  font-size: calc(3 * var(--practice-size-unit, 1rem));
 }
 
 .size_X2 {
-  font-size: 4rem;
+  font-size: calc(4 * var(--practice-size-unit, 1rem));
 }
 
 .size_X3 {
-  font-size: 5rem;
+  font-size: calc(5 * var(--practice-size-unit, 1rem));
 }
 
 [data-poem-page] .root {

@@ -1,3 +1,5 @@
+@writing-paper: #fcfcfa;
+
 html[data-color="music"] {
   .light-theme-props(#f6f3ed; #37364d; #65577e; #a14448);
   --background-image: url(../../assets/bg-music.svg);
@@ -10,7 +12,6 @@ html[data-color="music"] {
 
 .writing-ink() {
   --background-image: url(../../assets/bg-typescript-paper.png);
-  --typing-ink-coverage: url(../../assets/typewriter-ink-coverage.png);
   --textinput__color: #797773;
   --textinput--special__color: var(--textinput__color);
   --textinput--hit__color: #14253ad6;
@@ -21,7 +22,7 @@ html[data-color="music"] {
 }
 
 html[data-color="typewriter"] {
-  .light-theme-props(#fcfcfa; #141414; #47494b; #9a3440);
+  .light-theme-props(@writing-paper; #141414; #47494b; #9a3440);
   --background-image: url(../../assets/bg-typescript-paper.png);
   --textinput__color: #787570;
   --typing-underline-height: max(3px, 0.075em);
@@ -65,17 +66,20 @@ html:is([data-color="typewriter"], [data-color="typewriter-dark"]) {
 }
 
 html[data-color="handwriting"] {
-  .light-theme-props();
+  .light-theme-props(@writing-paper);
   .writing-ink();
-  --primary: #f3ead4;
-  --primary-l1: #fcf8ee;
-  --primary-d1: #d9d3c4;
   --secondary: #304763;
   --accent: #495d70;
   --textinput__color: #656565b8;
-  --textinput--hit__color: #121417f2;
-  --textinput--miss__color: #674640d6;
-  --textinput-cursor__background-color: #375b84;
+  --textinput--hit__color: #0c203e;
+  --textinput--miss__color: #8c2030;
+  --textinput-cursor__background-color: #0c203e;
+  --typing-underline-height: max(3px, 0.13em);
+  --typing-underline-clip: circle(closest-side);
+
+  [data-auto-size] {
+    --practice-size-unit: 1.15rem;
+  }
 }
 
 html:is(

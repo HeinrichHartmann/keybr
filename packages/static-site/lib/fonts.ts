@@ -44,7 +44,6 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Satisfy", group: "handwriting" },
   { family: "Great Vibes", group: "handwriting" },
   { family: "Sacramento", group: "handwriting" },
-  { family: "Parisienne", group: "handwriting" },
   { family: "Courgette", group: "handwriting" },
   { family: "Kaushan Script", group: "handwriting" },
   { family: "Marck Script", group: "handwriting" },
@@ -117,6 +116,7 @@ export const remoteFonts: readonly RemoteFont[] = [
 const builtinGroups: Readonly<Record<string, FontGroup | null>> = {
   "Courier Prime": "code",
   "Gloria Hallelujah": "handwriting",
+  "Parisienne": "handwriting",
   "Merriweather": "book",
   "Shantell Sans": "handwriting",
   "Cormorant": "historic",

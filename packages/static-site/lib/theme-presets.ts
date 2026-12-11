@@ -16,7 +16,7 @@ const designs: Record<string, [string, SoundTheme, number?]> = {
   "code-light": ["Share Tech", SoundTheme.MECHANICAL1],
   "terminal-8bit": ["VT323", SoundTheme.MECHANICAL2],
   "typewriter": ["Courier Prime", SoundTheme.TYPEWRITER2],
-  "handwriting": ["Gloria Hallelujah", SoundTheme.DEFAULT],
+  "handwriting": ["Parisienne", SoundTheme.DEFAULT],
   "modern-classic": ["Merriweather", SoundTheme.MECHANICAL2],
   "music": ["Nunito", SoundTheme.MUSIC],
 };
@@ -43,10 +43,7 @@ export function preset(color: string) {
   return new Settings()
     .set(textDisplayProps.font, Font.ALL.get(`${family}-${weight}-normal`))
     .set(textDisplayProps.boldInk, false)
-    .set(
-      textDisplayProps.impression,
-      id === "handwriting" ? Impression.Subtle : Impression.Off,
-    )
+    .set(textDisplayProps.impression, Impression.Off)
     .set(
       textDisplayProps.whitespaceStyle,
       ["handwriting", "typewriter", "terminal-8bit"].includes(id)
@@ -55,7 +52,13 @@ export function preset(color: string) {
     )
     .set(
       textDisplayProps.caretMovementStyle,
-      ["light", "code-light", "terminal-8bit", "modern-classic"].includes(id)
+      [
+        "light",
+        "code-light",
+        "terminal-8bit",
+        "modern-classic",
+        "handwriting",
+      ].includes(id)
         ? CaretMovementStyle.Jumping
         : CaretMovementStyle.Smooth,
     )
@@ -65,7 +68,7 @@ export function preset(color: string) {
         ? CaretShapeStyle.Block
         : id === "modern-classic"
           ? CaretShapeStyle.Box
-          : id === "light" || id === "handwriting"
+          : id === "light"
             ? CaretShapeStyle.Line
             : CaretShapeStyle.Underline,
     )

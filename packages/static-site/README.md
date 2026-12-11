@@ -48,7 +48,7 @@ collections. `docs/fork.md` tracks the fork's implementation.
 - Collections are nested and virtual. They come from the `collection` field of
   each text, not from the file layout. Move through them with the breadcrumbs;
   every level has its own route, `#/books/pick/<path>`, for example
-  `#/books/pick/poetry/goethe`.
+  `#/books/pick/songs/christmas`.
 - A search field finds texts of the current language by title, author, edition
   or collection, across the whole library.
 - Picking a text starts practice at once. A chapter selector jumps within texts
@@ -77,7 +77,7 @@ English Bible Classic, Lutherbibel 1912, or Vulgata Clementina (1598). Choose
 a psalm in the chapter selector and type one verse at a time. Psalm and verse
 numbers follow the chosen edition, so Latin references can differ.
 
-Collections in use: `fiction`, `poetry`, `poetry/goethe`, `songs/christmas`,
+Collections in use: `fiction`, `poetry`, `songs/christmas`,
 `bible/new-testament` and `wisdom`. Existing text IDs (for example
 `de-weihnachtslieder` or `en-matthew`) stay unchanged, so saved bookmarks keep
 working. The legacy IDs of the song and Goethe anthologies still resolve.
@@ -108,7 +108,7 @@ title: Title of the text
 language: de
 author: Name of the author (years)
 edition: optional, the edition or version used
-collection: poetry/goethe
+collection: poetry
 source: where the text was taken from
 ---
 ```

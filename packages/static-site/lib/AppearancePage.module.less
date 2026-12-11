@@ -86,8 +86,8 @@
   background: #f3f4f6;
 }
 .sample[data-preview="code-dark"] {
-  color: #bcd4ab;
-  background: #101811;
+  color: #e2e5ef;
+  background: #151821;
 }
 .sample[data-preview="terminal-8bit"] {
   border-radius: 0;
@@ -104,7 +104,7 @@
   border-block-end: max(3px, 0.1em) solid #9c4265;
 }
 .sample[data-preview="code-dark"] i {
-  border-color: #a2ed70;
+  border-color: #a6a2ff;
 }
 .sample:is([data-preview="terminal-8bit"], [data-preview="terminal-8bit-light"])
   i {
@@ -123,12 +123,23 @@
 .sample[data-preview="typewriter"],
 .sample[data-preview="handwriting"] {
   color: #172536;
-  background: #f3ead4 url("../../keybr-themes/assets/bg-typescript-paper.png") 0
+  background: #fcfcfa url("../../keybr-themes/assets/bg-typescript-paper.png") 0
     0 / 32rem auto;
 }
 .sample[data-preview="typewriter"] {
   color: #141414;
-  background-color: #fcfcfa;
+}
+.sample[data-preview="handwriting"] {
+  color: #0c203e;
+  -webkit-text-stroke-width: 0.02em;
+}
+.sample[data-preview="handwriting"] i {
+  vertical-align: text-bottom;
+  inline-size: max(3px, 0.13em);
+  block-size: max(3px, 0.13em);
+  border: none;
+  border-radius: 50%;
+  background: currentcolor;
 }
 .sample[data-preview="typewriter-dark"] {
   color: #f3efe2;

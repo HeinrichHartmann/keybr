@@ -4,7 +4,6 @@ import { type Language } from "@keybr/keyboard";
 const collections = [
   ["fiction", "Stories & novels", "Geschichten & Romane"],
   ["poetry", "Poetry", "Gedichte"],
-  ["poetry/goethe", "Goethe", "Goethe"],
   ["songs", "Songs", "Lieder"],
   ["songs/christmas", "Christmas songs", "Weihnachtslieder"],
   ["bible", "Bible", "Bibel"],

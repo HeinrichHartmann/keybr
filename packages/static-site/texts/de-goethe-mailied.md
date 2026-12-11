@@ -3,7 +3,7 @@ id: de-goethe-mailied
 title: Mailied (Erstdruck 1775 als Mayfest)
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Mayfest_(Johann_Wolfgang_von_Goethe)
 credits: Johann Wolfgang von Goethe (1749–1832), 1771, Erstdruck 1775
 cover: de-goethe-gedichte

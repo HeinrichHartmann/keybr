@@ -54,7 +54,7 @@ upstream files.
   illustrations. The generated files are committed. The former books
   "Weihnachtslieder" and "Gedichte" by Goethe (public-domain German texts, in
   modern spelling) are now the collections `songs/christmas` and
-  `poetry/goethe`. Their legacy IDs still resolve. The legacy text directories
+  `poetry`. Their legacy IDs still resolve. The legacy text directories
   `packages/static-site/songbook/` and `goethe/` are superseded by `texts/`;
   their sources are recorded in the `source` fields.
 - `docs/fork.md` is this file.

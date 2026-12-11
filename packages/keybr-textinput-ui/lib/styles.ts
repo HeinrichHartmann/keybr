@@ -16,6 +16,7 @@ const cursorStyles = {
   } satisfies CSSProperties,
   underline: {
     backgroundColor: "var(--textinput-cursor__background-color)",
+    clipPath: "var(--typing-underline-clip, none)",
     transform: "var(--typing-underline-transform, none)",
   } satisfies CSSProperties,
 } as const;

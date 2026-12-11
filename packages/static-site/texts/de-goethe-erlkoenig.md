@@ -3,7 +3,7 @@ id: de-goethe-erlkoenig
 title: Erlkönig
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Erlkönig
 credits: Johann Wolfgang von Goethe (1749–1832), 1782
 cover: de-goethe-gedichte

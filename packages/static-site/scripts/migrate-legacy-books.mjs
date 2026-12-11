@@ -203,7 +203,7 @@ const anthologies = [
   {
     id: "de-goethe-gedichte",
     dir: "goethe",
-    collection: "poetry/goethe",
+    collection: "poetry",
     files: poems,
   },
 ];

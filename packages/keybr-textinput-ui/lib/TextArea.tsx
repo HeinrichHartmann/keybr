@@ -123,7 +123,12 @@ export function TextArea({
     />
   );
   return (
-    <div ref={ref} className={styles.root} onClick={handleClick}>
+    <div
+      ref={ref}
+      className={styles.root}
+      data-auto-size={preferredSize == null || undefined}
+      onClick={handleClick}
+    >
       <TextEvents
         focusOnMount={!preview}
         focusRef={innerRef}

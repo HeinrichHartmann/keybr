@@ -3,7 +3,7 @@ id: de-goethe-der-fischer
 title: Der Fischer
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Der_Fischer
 credits: Johann Wolfgang von Goethe (1749–1832), 1779
 cover: de-goethe-gedichte

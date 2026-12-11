@@ -19,6 +19,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "de-goethe-der-koenig-in-thule": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-de-goethe-der-koenig-in-thule" */
+        "./data/de-goethe-der-koenig-in-thule.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "de-goethe-der-zauberlehrling": async () =>
     (
       await import(
@@ -53,12 +61,23 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       "de-goethe-ein-gleiches",
       "de-goethe-erlkoenig",
       "de-goethe-der-zauberlehrling",
+      "de-goethe-meeresstille",
+      "de-goethe-glueckliche-fahrt",
+      "de-goethe-der-koenig-in-thule",
     ]),
   "de-goethe-gefunden": async () =>
     (
       await import(
         /* webpackChunkName: "book-de-goethe-gefunden" */
         "./data/de-goethe-gefunden.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "de-goethe-glueckliche-fahrt": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-de-goethe-glueckliche-fahrt" */
+        "./data/de-goethe-glueckliche-fahrt.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
@@ -75,6 +94,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       await import(
         /* webpackChunkName: "book-de-goethe-mailied" */
         "./data/de-goethe-mailied.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "de-goethe-meeresstille": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-de-goethe-meeresstille" */
+        "./data/de-goethe-meeresstille.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
@@ -182,6 +209,38 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "en-blake-a-poison-tree": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-blake-a-poison-tree" */
+        "./data/en-blake-a-poison-tree.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-blake-the-lamb": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-blake-the-lamb" */
+        "./data/en-blake-the-lamb.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-blake-the-tiger": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-blake-the-tiger" */
+        "./data/en-blake-the-tiger.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-burns-a-red-red-rose": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-burns-a-red-red-rose" */
+        "./data/en-burns-a-red-red-rose.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "en-call-wild": async () =>
     (
       await import(
@@ -219,6 +278,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       await import(
         /* webpackChunkName: "book-en-john" */
         "./data/en-john.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-keats-ode-to-autumn": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-keats-ode-to-autumn" */
+        "./data/en-keats-ode-to-autumn.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
@@ -302,6 +369,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "en-shelley-ozymandias": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-shelley-ozymandias" */
+        "./data/en-shelley-ozymandias.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "en-stevenson-at-the-sea-side": async () =>
     (
       await import(
@@ -355,6 +430,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       await import(
         /* webpackChunkName: "book-en-wizard-of-oz" */
         "./data/en-wizard-of-oz.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-wordsworth-the-daffodils": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-wordsworth-the-daffodils" */
+        "./data/en-wordsworth-the-daffodils.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,

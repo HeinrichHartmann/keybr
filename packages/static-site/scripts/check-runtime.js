@@ -751,7 +751,7 @@ async function run({ mapData }) {
           await selectPreset("handwriting");
           await waitFor(
             "handwriting preset",
-            `document.querySelector('button[aria-label="Font"]').textContent.includes("Gloria Hallelujah")`,
+            `document.querySelector('button[aria-label="Font"]').textContent.includes("Parisienne")`,
           );
           for (const [id, scheme] of [
             ["typewriter-dark", "dark"],

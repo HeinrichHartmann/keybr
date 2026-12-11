@@ -3,7 +3,7 @@ id: de-goethe-wandrers-nachtlied
 title: Wandrers Nachtlied (Der du von dem Himmel bist)
 language: de
 author: Johann Wolfgang von Goethe
-collection: poetry/goethe
+collection: poetry
 source: https://de.wikisource.org/wiki/Wandrers_Nachtlied
 credits: Johann Wolfgang von Goethe (1749–1832), 1776
 cover: de-goethe-gedichte

@@ -316,7 +316,7 @@ test("the corpus is consistent", () => {
   const collections = new Set(entries.map(({ collection }) => collection));
   for (const collection of [
     "fiction",
-    "poetry/goethe",
+    "poetry",
     "songs/christmas",
     "bible/new-testament",
     "wisdom",
@@ -355,7 +355,7 @@ test("the standalone songs and poems are the legacy anthologies", () => {
   const { entries, contents, aggregates } = buildLibrary(loadTexts());
   for (const [id, count, collection] of [
     ["de-weihnachtslieder", 5, "songs/christmas"],
-    ["de-goethe-gedichte", 8, "poetry/goethe"],
+    ["de-goethe-gedichte", 11, "poetry"],
   ]) {
     const members = aggregates.get(id);
     assert.equal(members.length, count);
