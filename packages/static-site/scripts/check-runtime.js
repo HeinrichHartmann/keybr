@@ -336,8 +336,9 @@ async function run({ mapData }) {
           await waitFor("Dhammapada picker result", `!!${pick}`);
           await evaluate(`${pick}.click()`);
           const caption = (text) =>
-            `document.querySelector("main h1")?.textContent === ${JSON.stringify(`The Dhammapada / ${text}`)}`;
-          await waitFor("verse 1", caption("The Twin-Verses · Verse 1"));
+            `document.querySelector("main h1")?.textContent === ${JSON.stringify(`The Dhammapada / ${text} / 423`)}`;
+          const firstChapter = "The Twin-Verses · Chapter 1 / 26 - Verse ";
+          await waitFor("verse 1", caption(firstChapter + "1"));
           try {
             for (const width of [1920, 390]) {
               await send("Emulation.setDeviceMetricsOverride", {
@@ -417,17 +418,17 @@ async function run({ mapData }) {
               await send("Input.insertText", { text });
             }
           }
-          await waitFor("verse 2", caption("The Twin-Verses · Verse 2"));
+          await waitFor("verse 2", caption(firstChapter + "2"));
           await waitFor(
             "reading navigation hidden while typing",
             `getComputedStyle(${chapterSelect}).visibility === "hidden" && getComputedStyle(document.querySelector('nav[aria-label="Library location"]')).visibility === "hidden" && getComputedStyle(document.querySelector("main h1")).visibility === "visible"`,
           );
           await send("Page.reload");
-          await waitFor("resume verse 2", caption("The Twin-Verses · Verse 2"));
+          await waitFor("resume verse 2", caption(firstChapter + "2"));
           await evaluate(
             `document.querySelector('button[aria-label="Previous passage"]').click()`,
           );
-          await waitFor("previous verse", caption("The Twin-Verses · Verse 1"));
+          await waitFor("previous verse", caption(firstChapter + "1"));
           await waitFor(
             "back disabled at first verse",
             `document.querySelector('button[aria-label="Previous passage"]').disabled`,
@@ -437,14 +438,17 @@ async function run({ mapData }) {
           );
           await waitFor(
             "forward to verse 2 again",
-            caption("The Twin-Verses · Verse 2"),
+            caption(firstChapter + "2"),
           );
           await evaluate(`{
           const select = document.querySelector('select[aria-label="Jump to chapter…"]');
           select.value = "on-earnestness";
           select.dispatchEvent(new Event("change", { bubbles: true }));
         }`);
-          await waitFor("chapter 2", caption("On Earnestness · Verse 21"));
+          await waitFor(
+            "chapter 2",
+            caption("On Earnestness · Chapter 2 / 26 - Verse 21"),
+          );
         },
       ),
     );
@@ -610,7 +614,7 @@ async function run({ mapData }) {
             await evaluate(`${next}.click()`);
             await waitFor(
               "second stanza",
-              `${text}?.textContent.includes("Gottes") && document.querySelector("main h1").textContent.endsWith("2/3")`,
+              `${text}?.textContent.includes("Gottes") && document.querySelector("main h1").textContent.endsWith("Kapitel 1 / 1 - Strophe 2 / 3")`,
             );
             await evaluate(`${next}.click()`);
             await waitFor(
@@ -628,7 +632,7 @@ async function run({ mapData }) {
               "stanza number stays visible while typing",
               `(() => {
               const heading = document.querySelector("main h1");
-              return document.activeElement.matches("textarea") && heading.innerText.endsWith("3/3") && getComputedStyle(heading).visibility === "visible";
+              return document.activeElement.matches("textarea") && heading.innerText.endsWith("Kapitel 1 / 1 - Strophe 3 / 3") && getComputedStyle(heading).visibility === "visible";
             })()`,
             );
           } finally {
@@ -721,8 +725,21 @@ async function run({ mapData }) {
             await waitFor(
               `Code ${scheme} applies its palette and typing font`,
               `getComputedStyle(document.documentElement).colorScheme === "${scheme}" &&
-                getComputedStyle(document.querySelector("[data-practice-passage] [dir]")).fontFamily.includes("${scheme === "light" ? "Share Tech" : "Roboto Mono"}") &&
+                getComputedStyle(document.querySelector("[data-practice-passage] [dir]")).fontFamily.includes("Share Tech") &&
                 getComputedStyle(document.querySelector("[data-practice-passage] [dir] > span > span")).fontWeight === "400"`,
+            );
+          }
+          for (const [id, scheme] of [
+            ["terminal-8bit", "dark"],
+            ["terminal-8bit-light", "light"],
+          ]) {
+            await selectPreset(id);
+            await waitFor(
+              `${id} loads its pixel font without Google Fonts`,
+              `getComputedStyle(document.documentElement).colorScheme === "${scheme}" &&
+              getComputedStyle(document.querySelector("[data-practice-passage] [dir]")).fontFamily.includes("VT323") &&
+              [...document.fonts].some(face => face.family.includes("VT323") && face.status === "loaded") &&
+              !document.querySelector('link[href*="fonts.googleapis.com"]')`,
             );
           }
           await selectPreset("typewriter");
@@ -748,35 +765,26 @@ async function run({ mapData }) {
                 !document.querySelector("dialog[open]") && document.querySelector('button[aria-label="Font"]').textContent.includes("Courier Prime")`,
             );
           }
-          const bold = `document.querySelector('button[aria-label="Bold passage text"]')`;
           const weight = `getComputedStyle(document.querySelector('[data-practice-passage] [dir] > span > span')).fontWeight`;
           await waitFor(
-            "Bold applies to untyped letters",
-            `${weight} === "700"`,
+            "Typewriter starts at regular weight",
+            `${weight} === "400"`,
           );
-          await evaluate(`${bold}.click()`);
-          await waitFor("regular untyped letters", `${weight} === "400"`);
-          await evaluate(`${bold}.click()`);
-          await waitFor("bold untyped letters restored", `${weight} === "700"`);
           await selectPreset("music");
           await waitFor(
             "Music toolbar preset keeps the passage",
             `document.documentElement.dataset.color === "music" && document.querySelector('button[aria-label="Font"]').textContent.includes("Nunito") && ${anyLessonExpr} === ${JSON.stringify(before)}`,
           );
           const sounds = `document.querySelector('button[aria-label="Keyboard sounds"]')`;
-          await evaluate(`${sounds}.click()`);
           await waitFor(
-            "Music enables notes on keys",
-            `Array.from(document.querySelectorAll('[role="group"][aria-label="Keyboard sounds"] select'), s => s.selectedOptions[0].textContent).join(",") === "Keys,Music"`,
+            "Music enables keyboard sounds",
+            `${sounds}.getAttribute("aria-pressed") === "true"`,
           );
-          await evaluate(`${sounds}.click()`);
           await selectPreset("handwriting");
-          await evaluate(`${sounds}.click()`);
           await waitFor(
             "Handwriting mutes key and error sounds",
-            `document.querySelector('[role="group"][aria-label="Keyboard sounds"] select')?.selectedOptions[0].textContent === "Off"`,
+            `${sounds}.getAttribute("aria-pressed") === "false"`,
           );
-          await evaluate(`${sounds}.click()`);
           await selectPreset("music");
           await waitFor(
             "Music restores its score background",

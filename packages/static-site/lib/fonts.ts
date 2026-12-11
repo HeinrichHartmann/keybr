@@ -99,7 +99,6 @@ export const remoteFonts: readonly RemoteFont[] = [
   { family: "Share Tech Mono", group: "code" },
   { family: "Cutive Mono", group: "code" },
   { family: "Anonymous Pro", group: "code" },
-  { family: "VT323", group: "retro" },
   { family: "Press Start 2P", group: "retro" },
   { family: "Lobster", group: "retro" },
   { family: "Orbitron", group: "retro" },
@@ -131,6 +130,7 @@ const builtinGroups: Readonly<Record<string, FontGroup | null>> = {
   "Open Dyslexic": "reading",
   "Ubuntu Mono": "code",
   "Share Tech": "code",
+  "VT323": "retro",
   "Roboto Mono": "code",
   // Generic browser fonts are not offered.
   "serif": null,
@@ -221,6 +221,8 @@ export function overrideCss(
 }
 
 export function findRemoteFont(family: string): RemoteFont | null {
+  // Keep previously saved remote VT323 selections readable.
+  if (family === "VT323") return { family, group: "retro" };
   return remoteFonts.find((font) => font.family === family) ?? null;
 }
 

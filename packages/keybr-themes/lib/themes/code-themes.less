@@ -3,7 +3,6 @@ html[data-color="code-light"] {
   --textinput__color: #696e78;
   --textinput--hit__color: var(--secondary);
   --textinput-cursor__background-color: #9c4265;
-  --typing-underline-height: max(3px, 0.1em);
   --KeyboardKey-pointer__color: var(--secondary);
   color-scheme: light;
 }
@@ -11,12 +10,33 @@ html[data-color="code-light"] {
 html[data-color="code-dark"] {
   .dark-theme-props(#101811; #bcd4ab; #a2ed70; #ff927d);
   --textinput__color: #849981;
-  --textinput--hit__color: var(--accent);
+  --textinput--hit__color: var(--secondary);
   --textinput-cursor__background-color: var(--accent);
   --KeyboardKey-pointer__color: var(--accent);
   color-scheme: dark;
 }
 
 html:is([data-color="code-light"], [data-color="code-dark"]) {
+  --typing-underline-height: max(3px, 0.1em);
   --textinput--special__color: var(--textinput__color);
+}
+
+html[data-color="terminal-8bit"] {
+  .dark-theme-props(#061009; #acecaa; #78ff86; #ffbf69);
+  --textinput__color: #70a079;
+  --textinput--hit__color: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-color="terminal-8bit-light"] {
+  .light-theme-props(#ecf2e4; #203d2b; #13562d; #943d1c);
+  --textinput__color: #64715f;
+  --textinput--hit__color: #082312;
+  color-scheme: light;
+}
+
+html:is([data-color="terminal-8bit"], [data-color="terminal-8bit-light"]) {
+  --textinput--special__color: var(--textinput__color);
+  --textinput-cursor__background-color: var(--accent);
+  --KeyboardKey-pointer__color: var(--accent);
 }

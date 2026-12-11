@@ -9,6 +9,7 @@ import { fitVersePage } from "./verse-fit.ts";
 export function PoemPage({
   stanzas,
   current,
+  showCapitals = false,
   wrap,
   settings,
   size,
@@ -16,6 +17,7 @@ export function PoemPage({
 }: {
   stanzas: readonly string[];
   current: string;
+  showCapitals?: boolean;
   wrap: boolean;
   settings: TextDisplaySettings;
   size?: TextLineSize;
@@ -39,7 +41,10 @@ export function PoemPage({
       const width = (word: string) => {
         let value = cache.get(word);
         if (value == null) {
-          value = canvas.measureText(word).width / 64;
+          value =
+            canvas.measureText(
+              showCapitals ? settings.language.upperCase(word) : word,
+            ).width / 64;
           cache.set(word, value);
         }
         return value;
@@ -82,6 +87,8 @@ export function PoemPage({
     };
   }, [
     sample,
+    showCapitals,
+    settings.language,
     wrap,
     size,
     settings.font,

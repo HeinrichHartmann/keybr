@@ -78,7 +78,12 @@ export function specialChar(
 }
 
 function getClassName({ attrs }: { readonly attrs: Attr }) {
-  if (attrs === Attr.Hit || attrs === Attr.Miss || attrs === Attr.Garbage) {
+  if (
+    attrs === Attr.Hit ||
+    attrs === Attr.Miss ||
+    attrs === Attr.Garbage ||
+    attrs === Attr.Revealed
+  ) {
     return styles.ink;
   }
   if (attrs === Attr.Cursor) {

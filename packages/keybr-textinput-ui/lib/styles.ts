@@ -5,6 +5,7 @@ const cursorStyles = {
   block: {
     color: "var(--textinput-cursor__color)",
     backgroundColor: "var(--textinput-cursor__background-color)",
+    outline: "var(--typing-block-outline, none)",
   } satisfies CSSProperties,
   box: {
     borderStyle: "solid",
@@ -15,6 +16,7 @@ const cursorStyles = {
   } satisfies CSSProperties,
   underline: {
     backgroundColor: "var(--textinput-cursor__background-color)",
+    transform: "var(--typing-underline-transform, none)",
   } satisfies CSSProperties,
 } as const;
 
@@ -84,6 +86,7 @@ export function getTextStyle(
       );
     }
     case Attr.Hit:
+    case Attr.Revealed:
       return textStyles.hit;
     case Attr.Miss:
       return textStyles.miss;

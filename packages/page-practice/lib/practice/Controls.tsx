@@ -1,8 +1,8 @@
 import { matchingProps, practiceMatching } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
-import { AppearanceToolContext, ToolbarPicker } from "@keybr/pages-shared";
+import { AppearanceToolContext } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
-import { PlaySounds, soundProps, SoundTheme } from "@keybr/textinput-sounds";
+import { PlaySounds, soundProps } from "@keybr/textinput-sounds";
 import { FontSizePicker } from "@keybr/textinput-ui";
 import { Icon, IconButton, useView } from "@keybr/widget";
 import {
@@ -10,6 +10,7 @@ import {
   mdiCog,
   mdiComma,
   mdiFormatLetterCaseLower,
+  mdiFormatLetterCaseUpper,
   mdiHelpCircleOutline,
   mdiKeyboardOutline,
   mdiRestart,
@@ -42,12 +43,6 @@ const labels = {
     skipPunctuation: "Skip punctuation",
     acceptLowercase: "Accept lowercase for capital letters",
     sound: "Keyboard sounds",
-    mode: "Playback",
-    theme: "Sound theme",
-    off: "Off",
-    keys: "Keys",
-    errors: "Errors",
-    all: "Keys and errors",
   },
   de: {
     toolbar: "Übungswerkzeuge",
@@ -58,12 +53,6 @@ const labels = {
     skipPunctuation: "Satzzeichen überspringen",
     acceptLowercase: "Kleinbuchstaben statt Großbuchstaben akzeptieren",
     sound: "Tastaturklänge",
-    mode: "Wiedergabe",
-    theme: "Klangprofil",
-    off: "Aus",
-    keys: "Tasten",
-    errors: "Fehler",
-    all: "Tasten und Fehler",
   },
 };
 
@@ -157,96 +146,103 @@ export function Controls({
       </div>
       {frame.toolbar}
       <div className={styles.group}>
-        {(["skipPunctuation", "acceptLowercase"] as const).map((key) => (
-          <IconButton
-            key={key}
-            title={
-              key === "skipPunctuation"
+        <IconButton
+          title={
+            de
+              ? "Satzzeichen und Text in Klammern beim Tippen überspringen."
+              : "Skip punctuation and parenthetical notes without hiding them."
+          }
+          aria-label={s.skipPunctuation}
+          aria-pressed={matching.skipPunctuation}
+          icon={<Icon shape={mdiComma} />}
+          onClick={() => {
+            updateSettings(
+              settings.set(
+                matchingProps.skipPunctuation,
+                !matching.skipPunctuation,
+              ),
+            );
+            onResumeTyping();
+          }}
+        />
+        <IconButton
+          title={
+            matching.showCapitals
+              ? de
+                ? "Nur Großbuchstaben. Klicken für Originalschreibung."
+                : "Showing capitals. Click to restore exact case."
+              : matching.acceptLowercase
                 ? de
-                  ? "Satzzeichen und Text in Klammern beim Tippen überspringen."
-                  : "Skip punctuation and parenthetical notes without hiding them."
+                  ? "Kleinbuchstaben erlaubt. Klicken für Anzeige in Großbuchstaben."
+                  : "Lowercase accepted. Click to show all capitals."
                 : de
-                  ? "Für Großbuchstaben auch Kleinbuchstaben annehmen."
-                  : "Accept lowercase input without changing the displayed capitals."
-            }
-            aria-label={s[key]}
-            aria-pressed={matching[key]}
-            icon={
-              <Icon
-                shape={
-                  key === "skipPunctuation"
-                    ? mdiComma
-                    : mdiFormatLetterCaseLower
-                }
-              />
-            }
-            onClick={() => {
-              updateSettings(settings.set(matchingProps[key], !matching[key]));
-              onResumeTyping();
-            }}
-          />
-        ))}
+                  ? "Originalschreibung. Klicken, um Kleinbuchstaben zu erlauben."
+                  : "Exact case. Click to accept lowercase."
+          }
+          aria-label={
+            matching.showCapitals
+              ? de
+                ? "Alles in Großbuchstaben anzeigen"
+                : "Show all capitals"
+              : s.acceptLowercase
+          }
+          data-capitals={matching.showCapitals || undefined}
+          aria-pressed={matching.acceptLowercase}
+          icon={
+            <Icon
+              shape={
+                matching.showCapitals
+                  ? mdiFormatLetterCaseUpper
+                  : mdiFormatLetterCaseLower
+              }
+            />
+          }
+          onClick={() => {
+            updateSettings(
+              settings
+                .set(matchingProps.acceptLowercase, !matching.showCapitals)
+                .set(
+                  matchingProps.showCapitals,
+                  matching.acceptLowercase && !matching.showCapitals,
+                ),
+            );
+            onResumeTyping();
+          }}
+        />
       </div>
       <div className={styles.group}>
         {frame.fontPicker}
         <FontSizePicker />
       </div>
       <WordCountDial />
-      <ToolbarPicker
-        label={s.sound}
-        help={
-          de
-            ? "Tastaturklänge auswählen oder ausschalten."
-            : "Choose keyboard sounds or turn them off."
-        }
-        icon={mode === PlaySounds.None ? mdiVolumeOff : mdiVolumeHigh}
-      >
-        {() => (
-          <div className={styles.panel}>
-            <label>
-              {s.mode}
-              <select
-                value={mode}
-                onChange={(e) =>
-                  updateSettings(
-                    settings.set(
-                      soundProps.playSounds,
-                      Number(e.currentTarget.value),
-                    ),
-                  )
-                }
-              >
-                <option value={PlaySounds.None}>{s.off}</option>
-                <option value={PlaySounds.KeysOnly}>{s.keys}</option>
-                <option value={PlaySounds.ErrorsOnly}>{s.errors}</option>
-                <option value={PlaySounds.All}>{s.all}</option>
-              </select>
-            </label>
-            <label>
-              {s.theme}
-              <select
-                disabled={mode === PlaySounds.None}
-                value={settings.get(soundProps.soundTheme).id}
-                onChange={(e) =>
-                  updateSettings(
-                    settings.set(
-                      soundProps.soundTheme,
-                      SoundTheme.ALL.get(e.currentTarget.value),
-                    ),
-                  )
-                }
-              >
-                {SoundTheme.ALL.map((theme) => (
-                  <option key={theme.id} value={theme.id}>
-                    {theme.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        )}
-      </ToolbarPicker>
       <div className={styles.group}>
+        <IconButton
+          title={
+            de
+              ? "Tastaturklänge ein- oder ausschalten."
+              : "Toggle keyboard sounds."
+          }
+          aria-label={s.sound}
+          aria-pressed={mode !== PlaySounds.None}
+          icon={
+            <Icon
+              shape={mode === PlaySounds.None ? mdiVolumeOff : mdiVolumeHigh}
+            />
+          }
+          onClick={() => {
+            updateSettings(
+              mode === PlaySounds.None
+                ? settings.set(
+                    soundProps.playSounds,
+                    settings.get(soundProps.unmutedMode),
+                  )
+                : settings
+                    .set(soundProps.unmutedMode, mode)
+                    .set(soundProps.playSounds, PlaySounds.None),
+            );
+            onResumeTyping();
+          }}
+        />
         {appearance == null && (
           <IconButton
             icon={<Icon shape={mdiCog} />}

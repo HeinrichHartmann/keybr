@@ -16,6 +16,40 @@ import { PracticeScreen } from "./PracticeScreen.tsx";
 
 const faker = new ResultFaker();
 
+test("capital display accepts lowercase without restarting the passage", async () => {
+  PhoneticModelLoader.loader = FakePhoneticModel.loader;
+  const r = render(
+    <FakeIntlProvider>
+      <FakeSettingsContext
+        initialSettings={new Settings()
+          .set(lessonProps.type, LessonType.CUSTOM)
+          .set(lessonProps.customText.lowercase, false)
+          .set(lessonProps.customText.content, "aBcdefghij")}
+      >
+        <FakeResultContext initialResults={faker.nextResultList(10)}>
+          <PracticeScreen />
+        </FakeResultContext>
+      </FakeSettingsContext>
+    </FakeIntlProvider>,
+  );
+  const button = await r.findByRole("button", {
+    name: "Accept lowercase for capital letters",
+  });
+  const passage = r.container.querySelector("[data-practice-passage]")!;
+  await userEvent.type(passage.querySelector("textarea")!, "a");
+  await userEvent.click(button);
+  equal(button.getAttribute("aria-pressed"), "true");
+  equal(passage.hasAttribute("data-capitals"), false);
+  await userEvent.click(button);
+  equal(passage.hasAttribute("data-capitals"), true);
+  await userEvent.keyboard("b");
+  isNotNull(r.queryByText("aB", { selector: "span" }));
+  await userEvent.click(button);
+  equal(button.getAttribute("aria-pressed"), "false");
+  equal(passage.hasAttribute("data-capitals"), false);
+  r.unmount();
+});
+
 test("render", async () => {
   PhoneticModelLoader.loader = FakePhoneticModel.loader;
 
@@ -94,10 +128,10 @@ test("view, font size and sound changes preserve the current passage", async (t)
   const statistics = r.getByRole("button", { name: "Statistics" });
   await userEvent.type(input!, "abc");
   for (const [button, keys, stats] of [
-    [statistics, false, false],
     [keyboard, true, false],
     [statistics, true, true],
     [keyboard, false, true],
+    [statistics, false, false],
   ] as const) {
     await userEvent.click(button);
     equal(keyboard.getAttribute("aria-pressed"), String(keys));
@@ -113,16 +147,12 @@ test("view, font size and sound changes preserve the current passage", async (t)
     r.getByRole("option", { name: "L" }),
   );
   const speaker = r.getByRole("button", { name: "Keyboard sounds" });
+  equal(speaker.getAttribute("aria-pressed"), "false");
   await userEvent.click(speaker);
-  equal((r.getByLabelText("Sound theme") as HTMLSelectElement).disabled, true);
-  await userEvent.selectOptions(
-    r.getByLabelText("Playback"),
-    r.getByRole("option", { name: "Errors" }),
-  );
-  await userEvent.selectOptions(r.getByLabelText("Sound theme"), "music");
-  await userEvent.keyboard("{Escape}");
-  equal(document.activeElement, speaker);
-  await userEvent.click(input!);
+  equal(speaker.getAttribute("aria-pressed"), "true");
+  await userEvent.click(speaker);
+  equal(speaker.getAttribute("aria-pressed"), "false");
+  equal(document.activeElement, input);
   await userEvent.keyboard("d");
   isNotNull(r.queryByText("abcd", { selector: "span" }));
 

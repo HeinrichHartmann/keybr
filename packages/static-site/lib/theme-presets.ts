@@ -14,7 +14,7 @@ import { COLORS } from "@keybr/themes";
 const designs: Record<string, [string, SoundTheme, number?]> = {
   "light": ["system-ui", SoundTheme.DEFAULT, 600],
   "code-light": ["Share Tech", SoundTheme.MECHANICAL1],
-  "code-dark": ["Roboto Mono", SoundTheme.MECHANICAL1],
+  "terminal-8bit": ["VT323", SoundTheme.MECHANICAL2],
   "typewriter": ["Courier Prime", SoundTheme.TYPEWRITER2],
   "handwriting": ["Gloria Hallelujah", SoundTheme.DEFAULT],
   "modern-classic": ["Merriweather", SoundTheme.MECHANICAL2],
@@ -29,37 +29,39 @@ export const themeFields = [
 export function isTypewriter(id: string) {
   return id === "typewriter" || id === "typewriter-dark";
 }
+const pairedDesigns: ReadonlyMap<string, string> = new Map([
+  ["system", "light"],
+  ["dark", "light"],
+  ["code-dark", "code-light"],
+  ["terminal-8bit-light", "terminal-8bit"],
+  ["typewriter-dark", "typewriter"],
+  ["modern-classic-light", "modern-classic"],
+]);
 export function preset(color: string) {
-  // Paired themes share a base design.
-  const id =
-    color === "system" || color === "dark"
-      ? "light"
-      : isTypewriter(color)
-        ? "typewriter"
-        : color;
+  const id = pairedDesigns.get(color) ?? color;
   const [family, sound, weight = 400] = designs[id];
   return new Settings()
     .set(textDisplayProps.font, Font.ALL.get(`${family}-${weight}-normal`))
-    .set(textDisplayProps.boldInk, id === "typewriter")
+    .set(textDisplayProps.boldInk, false)
     .set(
       textDisplayProps.impression,
       id === "handwriting" ? Impression.Subtle : Impression.Off,
     )
     .set(
       textDisplayProps.whitespaceStyle,
-      id === "handwriting" || id === "typewriter"
+      ["handwriting", "typewriter", "terminal-8bit"].includes(id)
         ? WhitespaceStyle.Space
         : WhitespaceStyle.Bullet,
     )
     .set(
       textDisplayProps.caretMovementStyle,
-      ["light", "code-light", "code-dark", "modern-classic"].includes(id)
+      ["light", "code-light", "terminal-8bit", "modern-classic"].includes(id)
         ? CaretMovementStyle.Jumping
         : CaretMovementStyle.Smooth,
     )
     .set(
       textDisplayProps.caretShapeStyle,
-      id === "code-dark"
+      id === "terminal-8bit" || color === "modern-classic-light"
         ? CaretShapeStyle.Block
         : id === "modern-classic"
           ? CaretShapeStyle.Box

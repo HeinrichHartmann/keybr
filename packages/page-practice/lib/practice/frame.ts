@@ -1,4 +1,5 @@
 // Fork addition (not in upstream), see docs/fork.md.
+import { type ReadingPosition } from "@keybr/lesson";
 import { createContext, type ReactNode } from "react";
 
 /**
@@ -16,6 +17,7 @@ export type PracticeFrame = {
   /** Hosts that paginate their own passages supply null at the beginning. */
   readonly previousPassage?: (() => void) | null;
   readonly readingParagraph?: string;
+  readonly readingPosition?: ReadingPosition;
   readonly status?: ReactNode;
 };
 

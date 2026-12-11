@@ -21,6 +21,10 @@
   transform: translateY(var(--passage-offset, 0));
 }
 
+.lesson[data-capitals] .text {
+  text-transform: uppercase;
+}
+
 .reference {
   color: var(--secondary);
   font-size: 0.8em;
@@ -35,8 +39,6 @@
 }
 
 .lesson[data-poetry] .text {
-  --verse-leading: 1.55;
-
   display: flex;
   flex-direction: column;
   max-inline-size: 100%;
@@ -53,18 +55,24 @@
 }
 
 .lesson[data-focus-band] .text {
+  --textinput-cursor__color: transparent;
+
   inline-size: 100%;
 }
 
 .band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) fit-content(48%) minmax(0, 1fr);
-  align-items: baseline;
   margin-block-start: clamp(2rem, 6vb, 4rem);
   padding-block: 0.4em;
   border-block: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  overflow: clip;
   color: var(--secondary);
   font-size: clamp(1.25rem, 3vi, 2rem);
+}
+
+.bandTrack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(48%) minmax(0, 1fr);
+  align-items: baseline;
   column-gap: 0.55em;
 }
 

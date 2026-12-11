@@ -93,6 +93,7 @@ export class TextInput {
   #matching: InputMatching = { skipPunctuation: false };
   readonly #kinds: readonly MatchKind[];
   readonly #asideOnly: boolean;
+  #filteredPrompt?: { text: string; offsets: number[] };
   #dismissed = false;
   #steps: (Step & { readonly char: Char; readonly index: number })[] = [];
   #garbage: (Step & { readonly char: Char })[] = [];
@@ -136,6 +137,33 @@ export class TextInput {
 
   get pos(): number {
     return this.#dismissed ? this.length : this.#nextRequired(this.#typedEnd);
+  }
+
+  get focusPrompt(): { text: string; position: number } {
+    if (!this.#matching.skipPunctuation) {
+      return { text: this.#text, position: this.pos };
+    }
+    if (!this.#filteredPrompt) {
+      const letters: string[] = [];
+      const offsets = [0];
+      for (const [i, char] of this.#chars.entries()) {
+        if (this.#kinds[i] === MatchKind.Required)
+          letters.push(String.fromCodePoint(char.codePoint));
+        offsets.push(letters.length);
+      }
+      // An all-aside passage advances with Space. A punctuation-only passage
+      // still requires its first character.
+      if (!letters.length && this.length) {
+        letters.push(
+          this.#asideOnly ? "␣" : String.fromCodePoint(this.at(0).codePoint),
+        );
+        offsets[this.length] = 1;
+      }
+      const text = letters.join("");
+      this.#filteredPrompt = { text, offsets };
+    }
+    const { text, offsets } = this.#filteredPrompt;
+    return { text, position: offsets[this.pos] };
   }
 
   get #typedEnd() {
@@ -342,6 +370,10 @@ export class TextInput {
     const remaining = this.#chars.slice(this.pos);
     const chars = this.#chars.slice(0, this.pos);
     for (const { index, char } of this.#steps) chars[index] = char;
+    for (let i = 0; i < chars.length; i++) {
+      if (chars[i].attrs === Attr.Normal)
+        chars[i] = { ...chars[i], attrs: Attr.Revealed };
+    }
     if (!this.stopOnError) {
       chars.push(...this.#garbage.map(({ char }) => char));
     }

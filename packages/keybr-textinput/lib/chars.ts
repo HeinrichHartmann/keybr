@@ -19,6 +19,7 @@ export const enum Attr {
   Miss = 2,
   Garbage = 4,
   Cursor = 8,
+  Revealed = 16,
 }
 
 export type Char = {

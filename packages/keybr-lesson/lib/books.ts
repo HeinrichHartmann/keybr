@@ -16,6 +16,15 @@ import { Lesson } from "./lesson.ts";
 import { lessonProps } from "./settings.ts";
 import { Target } from "./target.ts";
 
+export type ReadingPosition = {
+  chapter: number;
+  chapters: number;
+  chapterTitle?: string;
+  unit: "paragraph" | "stanza" | "verse";
+  number: string | number;
+  total: string | number;
+};
+
 export class BooksLesson extends Lesson {
   readonly book: Book;
   readonly content: Content;
@@ -25,8 +34,7 @@ export class BooksLesson extends Lesson {
   readonly #passages: {
     text: string;
     end: number;
-    reference: { chapter: string; verse: string; total?: string } | null;
-    stanza: { number: number; total: number } | null;
+    position: ReadingPosition;
   }[] = [];
   #passageIndex: number | null = null;
   #wordIndex = 0;
@@ -69,35 +77,30 @@ export class BooksLesson extends Lesson {
       if (text) {
         const index = this.paragraphIndex + i;
         const verse = verseRefs?.[index];
-        const chapterIndex =
-          verse || showStanza
-            ? chapters.findLastIndex(
-                ({ paragraphIndex }) => paragraphIndex <= index,
-              )
-            : -1;
+        const chapterIndex = chapters.findLastIndex(
+          ({ paragraphIndex }) => paragraphIndex <= index,
+        );
         const chapter = chapters[chapterIndex];
         const chapterEnd =
           chapters[chapterIndex + 1]?.paragraphIndex ?? this.paragraphs.length;
         this.#passages.push({
           text,
           end: offset,
-          reference:
-            chapter && verse
-              ? {
-                  chapter: chapter.title,
-                  verse,
-                  ...(chapterNumbering && {
-                    total: verseRefs[chapterEnd - 1].split("-").at(-1),
-                  }),
-                }
-              : null,
-          stanza:
-            chapter && showStanza && !verse
-              ? {
-                  number: index - chapter.paragraphIndex + 1,
-                  total: chapterEnd - chapter.paragraphIndex,
-                }
-              : null,
+          position: {
+            chapter: chapterIndex + 1,
+            chapters: chapters.length,
+            chapterTitle: verse ? chapter.title : undefined,
+            unit: verse ? "verse" : showStanza ? "stanza" : "paragraph",
+            number: verse ?? index - chapter.paragraphIndex + 1,
+            total:
+              verseRefs && verse
+                ? verseRefs[
+                    chapterNumbering ? chapterEnd - 1 : verseRefs.length - 1
+                  ]
+                    .split("-")
+                    .at(-1)!
+                : chapterEnd - chapter.paragraphIndex,
+          },
         });
       }
       return words;
@@ -119,11 +122,10 @@ export class BooksLesson extends Lesson {
 
   get currentPassage() {
     if (this.#passageIndex == null) return null;
-    const { text, reference, stanza } = this.#passages[this.#passageIndex];
+    const { text, position } = this.#passages[this.#passageIndex];
     return {
       text,
-      reference,
-      stanza,
+      position,
       isLast: this.#passageIndex === this.#passages.length - 1,
     };
   }

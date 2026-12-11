@@ -21,25 +21,47 @@ html[data-color="music"] {
 }
 
 html[data-color="typewriter"] {
-  .light-theme-props(#fcfcfa; #202122; #47494b; #9a3440);
-  --textinput__color: #606264;
+  .light-theme-props(#fcfcfa; #141414; #47494b; #9a3440);
+  --background-image: url(../../assets/bg-typescript-paper.png);
+  --textinput__color: #787570;
+  --typing-underline-height: max(3px, 0.075em);
+  --typing-underline-transform: translateY(-0.09em) scaleX(1.12);
+  --paper-surround: #b6b5b1;
+  --paper-edge: #a7a6a2;
   color-scheme: light;
 }
 
 html[data-color="typewriter-dark"] {
-  .dark-theme-props(#303133; #f8f8f5; #d5d6d3; #ff9a9e);
-  --textinput__color: #b0b1af;
+  .dark-theme-props(#1a1c1c; #f3efe2; #d9dad5; #c1837b);
+  --background-image: url(../../assets/bg-chalkboard.svg);
+  --typing-ink-coverage: url(../../assets/typewriter-ink-coverage.png);
+  --textinput__color: #7e8180;
+  --paper-surround: #050505;
+  --paper-edge: #414342;
   color-scheme: dark;
 }
 
 html:is([data-color="typewriter"], [data-color="typewriter-dark"]) {
-  --background-image: url(../../assets/bg-typescript-paper.png);
   --textinput--special__color: var(--textinput__color);
   --textinput--hit__color: var(--secondary);
   --textinput-cursor__background-color: var(--secondary);
   --typing-extra-color: var(--textinput--miss__color);
   --typing-extra-background: transparent;
   --typing-guide-weight: 400;
+
+  [data-fullscreen-target]:has([data-practice-passage]):not(
+      :has([hidden] [data-practice-passage])
+    ) {
+    background: var(--paper-surround);
+  }
+
+  section:has(> header):has([data-practice-passage]) {
+    inline-size: calc(100% - clamp(0.75rem, 3%, 3rem));
+    background: var(--primary) var(--background-image) repeat 0 0 / 32rem auto;
+    box-shadow:
+      0 0 0 1px var(--paper-edge),
+      0 0 1.5rem #0003;
+  }
 }
 
 html[data-color="handwriting"] {
@@ -64,6 +86,19 @@ html:is(
   :is(body, :fullscreen) {
   background-size: 32rem auto;
   background-repeat: repeat;
+}
+
+html[data-color="modern-classic-light"] {
+  .light-theme-props(#f5f6f8; #24252b; #41434b; #982f48);
+  --textinput__color: #686c76;
+  --textinput--special__color: var(--textinput__color);
+  --textinput--hit__color: var(--secondary);
+  --textinput-cursor__color: var(--secondary);
+  --textinput-cursor__background-color: #e7f032;
+  --typing-block-outline: 1px solid var(--secondary);
+  --KeyboardKey-pointer__color: var(--accent);
+  --LessonKey--focused__outline-color: var(--accent);
+  color-scheme: light;
 }
 
 html[data-color="modern-classic"] {

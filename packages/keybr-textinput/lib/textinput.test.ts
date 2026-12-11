@@ -13,6 +13,30 @@ const D = /* "d" */ 0x0064;
 const X = /* "x" */ 0x0078;
 const Space = /* SPACE */ 0x0020;
 
+test("the band follows required characters while skipped source text is revealed behind the cursor", () => {
+  const source = "a, (one (two)) b!";
+  const input = new TextInput(source, {
+    stopOnError: true,
+    forgiveErrors: false,
+    spaceSkipsWords: false,
+  });
+  input.setMatching({ skipPunctuation: true });
+  deepEqual(input.focusPrompt, { text: "a b", position: 0 });
+  input.appendChar(1, A, 10);
+  deepEqual(input.focusPrompt, { text: "a b", position: 1 });
+  equal(input.chars[0].attrs, Attr.Hit);
+  isTrue(
+    input.chars.slice(1, input.pos).every((c) => c.attrs === Attr.Revealed),
+  );
+  equal(input.chars[input.pos].attrs, Attr.Cursor);
+  equal(input.chars.at(-1)?.attrs, Attr.Normal);
+  input.appendChar(2, Space, 10);
+  deepEqual(input.focusPrompt, { text: "a b", position: 2 });
+  input.setMatching({ skipPunctuation: false });
+  deepEqual(input.focusPrompt, { text: source, position: source.indexOf("b") });
+  equal(input.steps.length, 2);
+});
+
 test("matching keeps the passage intact and scores only typed punctuation", () => {
   for (const typed of ['"hello," 2', "Hello 2"]) {
     const text = new TextInput('"Hello," 2!', {

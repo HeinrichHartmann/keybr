@@ -2,8 +2,13 @@
   display: block;
   font-kerning: none;
   font-variant: none;
-  line-height: var(--verse-leading, 1.2);
+  line-height: 1.4;
   user-select: none;
+}
+
+:is([data-color="typewriter"], [data-color="typewriter-dark"]) .root {
+  // Special Elite has no medium face. Add a little ink without changing the metrics.
+  -webkit-text-stroke-width: 0.012em;
 }
 
 .boldInk {

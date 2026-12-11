@@ -50,6 +50,7 @@ export function TextArea({
   readonly wrap?: boolean;
   readonly size?: TextLineSize;
   readonly poem?: {
+    showCapitals?: boolean;
     stanzas: readonly string[];
     current: string;
     wrap: boolean;

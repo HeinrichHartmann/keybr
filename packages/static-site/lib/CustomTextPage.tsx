@@ -202,6 +202,17 @@ function Content({
           <Practice
             key={index}
             readingParagraph={passage.text}
+            readingPosition={{
+              chapter: passage.chapter + 1,
+              chapters: chapters + 1,
+              unit: "paragraph",
+              number:
+                index -
+                passages.findIndex((p) => p.chapter === passage.chapter) +
+                1,
+              total: passages.filter((p) => p.chapter === passage.chapter)
+                .length,
+            }}
             onPracticed={onPracticed}
             previousPassage={index > 0 ? () => setIndex(index - 1) : null}
             title={titleOf(source)}

@@ -86,14 +86,28 @@
   background: #f3f4f6;
 }
 .sample[data-preview="code-dark"] {
-  color: #a2ed70;
+  color: #bcd4ab;
   background: #101811;
 }
-.sample[data-preview="code-light"] i {
+.sample[data-preview="terminal-8bit"] {
+  border-radius: 0;
+  color: #78ff86;
+  background: #061009;
+}
+.sample[data-preview="terminal-8bit-light"] {
+  border-radius: 0;
+  color: #13562d;
+  background: #ecf2e4;
+}
+.sample:is([data-preview="code-light"], [data-preview="code-dark"]) i {
   inline-size: 1ch;
   border-block-end: max(3px, 0.1em) solid #9c4265;
 }
 .sample[data-preview="code-dark"] i {
+  border-color: #a2ed70;
+}
+.sample:is([data-preview="terminal-8bit"], [data-preview="terminal-8bit-light"])
+  i {
   vertical-align: text-bottom;
   inline-size: 1ch;
   block-size: 1em;
@@ -107,19 +121,19 @@
   }
 }
 .sample[data-preview="typewriter"],
-.sample[data-preview="typewriter-dark"],
 .sample[data-preview="handwriting"] {
   color: #172536;
   background: #f3ead4 url("../../keybr-themes/assets/bg-typescript-paper.png") 0
     0 / 32rem auto;
 }
 .sample[data-preview="typewriter"] {
-  color: #202122;
+  color: #141414;
   background-color: #fcfcfa;
 }
 .sample[data-preview="typewriter-dark"] {
-  color: #f8f8f5;
-  background-color: #303133;
+  color: #f3efe2;
+  background: #1a1c1c url("../../keybr-themes/assets/bg-chalkboard.svg") 0 0 /
+    32rem auto;
 }
 .sample[data-preview="music"] {
   color: #37364d;
@@ -130,12 +144,25 @@
   border-color: #65577e;
 }
 .sample[data-preview="modern-classic"] {
+  --sample-caret: #f0ce64;
   color: #e8c35d;
   background: #211c2a;
 }
-.sample[data-preview="modern-classic"] i {
+.sample[data-preview="modern-classic-light"] {
+  --sample-caret: #24252b;
+  color: #24252b;
+  background: #f5f6f8;
+}
+.sample[data-preview="modern-classic-light"] i {
+  background: #e7f032;
+}
+.sample:is(
+    [data-preview="modern-classic"],
+    [data-preview="modern-classic-light"]
+  )
+  i {
   vertical-align: text-bottom;
   inline-size: 0.55em;
   block-size: 0.95em;
-  border: 1px solid #f0ce64;
+  border: 1px solid var(--sample-caret);
 }

@@ -42,6 +42,11 @@ export class SoundTheme implements EnumItem {
 
 export const soundProps = {
   playSounds: enumProp("textInput.playSounds", PlaySounds, PlaySounds.None),
+  unmutedMode: enumProp(
+    "textInput.unmutedMode",
+    PlaySounds,
+    PlaySounds.KeysOnly,
+  ),
   soundVolume: numberProp("textInput.soundVolume", 0.5, { min: 0, max: 1 }),
   soundTheme: itemProp(
     "textInput.soundTheme",

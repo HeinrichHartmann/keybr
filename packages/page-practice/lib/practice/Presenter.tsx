@@ -1,5 +1,5 @@
 import { type KeyId } from "@keybr/keyboard";
-import { BooksLesson, GuidedLesson } from "@keybr/lesson";
+import { BooksLesson, GuidedLesson, type ReadingPosition } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { Preferences } from "@keybr/settings";
@@ -104,13 +104,7 @@ export class Presenter extends PureComponent<Props, State> {
     return (
       <PracticeLayout
         state={state}
-        titleDetail={
-          passage?.reference ? (
-            <VerseCaption {...passage.reference} />
-          ) : passage?.stanza ? (
-            `${passage.stanza.number}/${passage.stanza.total}`
-          ) : null
-        }
+        position={passage?.position}
         view={view}
         focus={tour || focus}
         depressedKeys={depressedKeys}
@@ -160,8 +154,7 @@ export class Presenter extends PureComponent<Props, State> {
               ) : (
                 <FocusBand
                   font={this.props.display.font}
-                  text={lines.text}
-                  position={state.textInput.pos}
+                  {...state.textInput.focusPrompt}
                   direction={this.props.display.language.direction}
                 />
               ))
@@ -294,30 +287,28 @@ export class Presenter extends PureComponent<Props, State> {
   };
 }
 
-function VerseCaption({
+function PassageCaption({
   chapter,
-  verse,
+  chapters,
+  chapterTitle,
+  unit,
+  number,
   total,
-}: {
-  chapter: string;
-  verse: string;
-  total?: string;
-}) {
+}: ReadingPosition) {
   const { locale } = useIntl();
-  const plural = verse.includes("-");
-  const unit = locale.startsWith("de")
-    ? plural
-      ? "Verse"
-      : "Vers"
-    : plural
-      ? "Verses"
-      : "Verse";
-  return (
-    <>
-      {chapter} · {unit} {verse}
-      {total && `/${total}`}
-    </>
-  );
+  const de = locale.startsWith("de");
+  const labels = {
+    paragraph: de ? "Absatz" : "Paragraph",
+    stanza: de ? "Strophe" : "Stanza",
+    verse: String(number).includes("-")
+      ? de
+        ? "Verse"
+        : "Verses"
+      : de
+        ? "Vers"
+        : "Verse",
+  };
+  return `${chapterTitle ? chapterTitle + " · " : ""}${de ? "Kapitel" : "Chapter"} ${chapter} / ${chapters} - ${labels[unit]} ${number} / ${total}`;
 }
 
 function ContinueStrip({ onContinue }: { onContinue: () => void }) {
@@ -348,7 +339,7 @@ function ContinueStrip({ onContinue }: { onContinue: () => void }) {
 
 function PracticeLayout({
   state,
-  titleDetail,
+  position,
   view,
   focus,
   depressedKeys,
@@ -359,7 +350,7 @@ function PracticeLayout({
   tour,
 }: {
   readonly state: LessonState;
-  readonly titleDetail?: ReactNode;
+  readonly position?: ReadingPosition;
   readonly view: View;
   readonly focus: boolean;
   readonly depressedKeys: readonly string[];
@@ -370,6 +361,7 @@ function PracticeLayout({
   readonly tour: ReactNode;
 }) {
   const frame = useContext(PracticeFrameContext);
+  const readingPosition = position ?? frame.readingPosition;
   return (
     <ScreenFrame
       className={hasKeyboard(view) ? studio.keyboardFrame : undefined}
@@ -378,8 +370,11 @@ function PracticeLayout({
           {frame.title ?? (
             <FormattedMessage id="t_Practice" defaultMessage="Practice" />
           )}
-          {titleDetail && (
-            <span className={studio.reference}> / {titleDetail}</span>
+          {readingPosition && (
+            <span className={studio.reference}>
+              {" "}
+              / <PassageCaption {...readingPosition} />
+            </span>
           )}
         </>
       }

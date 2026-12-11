@@ -1,3 +1,5 @@
+import { matchingProps } from "@keybr/lesson";
+import { useSettings } from "@keybr/settings";
 import { TextArea } from "@keybr/textinput-ui";
 import { HotkeysEnabledContext, useWindowEvent } from "@keybr/widget";
 import {
@@ -28,6 +30,8 @@ export function PracticePassage({
   const slotRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const enabled = useContext(HotkeysEnabledContext);
+  const { settings } = useSettings();
+  const showCapitals = !preview && settings.get(matchingProps.showCapitals);
   useWindowEvent(
     "keydown",
     (event) => {
@@ -101,6 +105,8 @@ export function PracticePassage({
       id={id}
       className={studio.lesson}
       data-poetry={poem ? true : undefined}
+      data-capitals={showCapitals || undefined}
+      lang={props.settings.language.id}
       data-focus-band={band ? "" : undefined}
       data-practice-passage={preview || props.demo ? undefined : ""}
     >
@@ -109,7 +115,7 @@ export function PracticePassage({
           {...props}
           focusRef={focusRef}
           preview={preview}
-          poem={poem}
+          poem={poem && { ...poem, showCapitals }}
           size={size}
         />
         {band}

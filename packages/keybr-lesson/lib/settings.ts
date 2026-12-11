@@ -64,6 +64,7 @@ export const lessonProps = {
 export const matchingProps = {
   skipPunctuation: booleanProp("practice.skipPunctuation", false),
   acceptLowercase: booleanProp("practice.acceptLowercase", false),
+  showCapitals: booleanProp("practice.showCapitals", false),
 };
 
 export function practiceMatching(settings: Settings) {
@@ -74,14 +75,18 @@ export function practiceMatching(settings: Settings) {
       : type === LessonType.BOOKS
         ? lessonProps.books
         : null;
+  const showCapitals = settings.get(matchingProps.showCapitals);
   return {
+    showCapitals,
     skipPunctuation: settings.get(
       matchingProps.skipPunctuation,
       legacy ? settings.get(legacy.lettersOnly) : false,
     ),
-    acceptLowercase: settings.get(
-      matchingProps.acceptLowercase,
-      legacy ? settings.get(legacy.lowercase) : false,
-    ),
+    acceptLowercase:
+      showCapitals ||
+      settings.get(
+        matchingProps.acceptLowercase,
+        legacy ? settings.get(legacy.lowercase) : false,
+      ),
   };
 }

@@ -18,11 +18,36 @@ test("Psalm references keep the full psalm total after a mid-psalm start", () =>
     { book, content: [["", Array<string>(start + 14).fill("Text")]] },
   );
   lesson.generate();
-  deepEqual(lesson.currentPassage?.reference, {
-    chapter: "Psalm 19",
-    verse: "4",
+  deepEqual(lesson.currentPassage?.position, {
+    chapter: 19,
+    chapters: 150,
+    chapterTitle: "Psalm 19",
+    unit: "verse",
+    number: "4",
     total: "14",
   });
+});
+
+test("Tao Te Ching counts paragraphs within each chapter after resuming", () => {
+  const lesson = new BooksLesson(
+    new Settings().set(lessonProps.books.paragraphIndex, 3),
+    loadKeyboard(Layout.EN_US),
+    new FakePhoneticModel(),
+    {
+      book: Book.EN_TAO_TE_CHING,
+      content: [["", Array<string>(9).fill("Text")]],
+    },
+  );
+  const position = () => {
+    const p = lesson.currentPassage?.position;
+    return [p?.chapter, p?.chapters, p?.unit, p?.number, p?.total];
+  };
+  lesson.generate();
+  deepEqual(position(), [1, 81, "paragraph", 4, 4]);
+  lesson.generate();
+  deepEqual(position(), [2, 81, "paragraph", 1, 5]);
+  lesson.previousPassage();
+  deepEqual(position(), [1, 81, "paragraph", 4, 4]);
 });
 
 test("prose keeps short paragraphs separate and resumes inside a paragraph at its start", () => {
