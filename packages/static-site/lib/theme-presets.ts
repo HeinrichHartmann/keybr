@@ -37,7 +37,6 @@ export function preset(id: string) {
   return new Settings()
     .set(textDisplayProps.font, Font.ALL.get(`${family}-400-normal`))
     .set(textDisplayProps.boldInk, id === "typewriter")
-    .set(textDisplayProps.outlineGuides, id === "typewriter")
     .set(
       textDisplayProps.impression,
       id === "typewriter" || id === "handwriting"
