@@ -147,7 +147,7 @@ test("generate text with empty settings", () => {
 describe("generate text using settings", () => {
   const keyboard = loadKeyboard(Layout.EN_US);
 
-  it("should transform to lower case", () => {
+  it("keeps the original words even with legacy cleanup preferences", () => {
     const settings = new Settings()
       .set(lessonProps.customText.content, "Abc! Def? 123")
       .set(lessonProps.customText.lowercase, true)
@@ -159,7 +159,7 @@ describe("generate text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "abc def abc def abc def abc def abc def abc def abc def abc def abc def abc def",
+      "Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def? 123 Abc! Def?",
     );
   });
 
@@ -183,7 +183,7 @@ describe("generate text using settings", () => {
 describe("generate randomized text using settings", () => {
   const keyboard = loadKeyboard(Layout.EN_US);
 
-  it("should transform to lower case", () => {
+  it("keeps punctuation and case when shuffling", () => {
     const settings = new Settings()
       .set(
         lessonProps.customText.content,
@@ -198,7 +198,7 @@ describe("generate randomized text using settings", () => {
 
     equal(
       lesson.generate(lessonKeys, model.rng),
-      "abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa bbb abc aaa",
+      "Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA bbb Abc! AAA",
     );
   });
 

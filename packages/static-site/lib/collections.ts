@@ -8,6 +8,7 @@ const collections = [
   ["songs", "Songs", "Lieder"],
   ["songs/christmas", "Christmas songs", "Weihnachtslieder"],
   ["bible", "Bible", "Bibel"],
+  ["bible/old-testament", "Old Testament", "Altes Testament"],
   ["bible/new-testament", "New Testament", "Neues Testament"],
   ["wisdom", "Philosophy & wisdom", "Philosophie & Weisheit"],
   ["other", "More texts", "Weitere Texte"],

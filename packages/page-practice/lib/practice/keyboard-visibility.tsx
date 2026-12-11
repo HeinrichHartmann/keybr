@@ -30,7 +30,7 @@ export const practiceView = (keyboard: boolean, statistics: boolean) =>
       ? View.Compact
       : View.Bare;
 
-export const propView = enumProp("prefs.practice.view", View, View.Compact);
+export const propView = enumProp("prefs.practice.view", View, View.Bare);
 
 // New texts are kept here instead of upstream's translation files, which the
 // build would otherwise need for every new message.

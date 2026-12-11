@@ -32,9 +32,12 @@ test("the songs are typeable text", async () => {
   for (const [title, paragraphs] of content) {
     isTrue(paragraphs.length > 0, title);
     for (const paragraph of paragraphs) {
-      // Letters (with umlauts and ß), spaces and plain punctuation only.
-      isTrue(/^[A-Za-zÄÖÜäöüß' ,.:;!?-]+$/.test(paragraph), paragraph);
-      isTrue(!/\s{2,}/.test(paragraph) && paragraph === paragraph.trim());
+      // Letters (with umlauts and ß), spaces, newlines and plain punctuation only.
+      isTrue(/^[A-Za-zÄÖÜäöüß' ,.:;!?\n-]+$/.test(paragraph), paragraph);
+      isTrue(
+        !/\s{2,}/.test(paragraph.replaceAll("\n", " ")) &&
+          paragraph === paragraph.trim(),
+      );
     }
   }
 });

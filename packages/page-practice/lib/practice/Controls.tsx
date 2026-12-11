@@ -1,3 +1,4 @@
+import { matchingProps, practiceMatching } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
 import { AppearanceToolContext, ToolbarPicker } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
@@ -7,10 +8,13 @@ import { Icon, IconButton, useView } from "@keybr/widget";
 import {
   mdiChartBar,
   mdiCog,
+  mdiComma,
+  mdiFormatLetterCaseLower,
   mdiHelpCircleOutline,
   mdiKeyboardOutline,
   mdiRestart,
   mdiSkipNext,
+  mdiSkipPrevious,
   mdiTextBoxSearchOutline,
   mdiVolumeHigh,
   mdiVolumeOff,
@@ -31,9 +35,12 @@ import { WordCountDial } from "./WordCountDial.tsx";
 const labels = {
   en: {
     toolbar: "Practice toolbar",
+    previous: "Previous passage",
     keyboard: "Keyboard",
     statistics: "Statistics",
     focusBand: "Word focus band",
+    skipPunctuation: "Skip punctuation",
+    acceptLowercase: "Accept lowercase for capital letters",
     sound: "Keyboard sounds",
     mode: "Playback",
     theme: "Sound theme",
@@ -44,9 +51,12 @@ const labels = {
   },
   de: {
     toolbar: "Übungswerkzeuge",
+    previous: "Vorheriger Abschnitt",
     keyboard: "Tastatur",
     statistics: "Statistik",
     focusBand: "Wortfokus",
+    skipPunctuation: "Satzzeichen überspringen",
+    acceptLowercase: "Kleinbuchstaben statt Großbuchstaben akzeptieren",
     sound: "Tastaturklänge",
     mode: "Wiedergabe",
     theme: "Klangprofil",
@@ -64,6 +74,7 @@ export function Controls({
   onToggleFocusBand,
   onResumeTyping,
   onResetLesson,
+  onPreviousLesson,
   onSkipLesson,
   onHelp,
 }: {
@@ -73,16 +84,19 @@ export function Controls({
   onToggleFocusBand: () => void;
   onResumeTyping: () => void;
   onResetLesson: () => void;
+  onPreviousLesson: (() => void) | null;
   onSkipLesson: () => void;
   onHelp: () => void;
 }) {
   const { locale, formatMessage } = useIntl();
   const s = locale.startsWith("de") ? labels.de : labels.en;
+  const de = locale.startsWith("de");
   const { setView } = useView(views);
   const frame = useContext(PracticeFrameContext);
   const appearance = useContext(AppearanceToolContext);
   const { settings, updateSettings } = useSettings();
   const mode = settings.get(soundProps.playSounds);
+  const matching = practiceMatching(settings);
   return (
     <div
       id={names.controls}
@@ -103,7 +117,11 @@ export function Controls({
     >
       <div className={styles.group}>
         <IconButton
-          title={s.keyboard}
+          title={
+            de
+              ? "Bildschirmtastatur ein- oder ausblenden."
+              : "Show or hide the on-screen keyboard."
+          }
           aria-label={s.keyboard}
           aria-pressed={hasKeyboard(view)}
           icon={<Icon shape={mdiKeyboardOutline} />}
@@ -112,7 +130,11 @@ export function Controls({
           }
         />
         <IconButton
-          title={s.statistics}
+          title={
+            de
+              ? "Übungsstatistik ein- oder ausblenden."
+              : "Show or hide practice metrics."
+          }
           aria-label={s.statistics}
           aria-pressed={hasStatistics(view)}
           icon={<Icon shape={mdiChartBar} />}
@@ -122,15 +144,49 @@ export function Controls({
         />
         {appearance?.handsFree}
         <IconButton
-          title={s.focusBand}
+          title={
+            de
+              ? "Das aktuelle Wort in einer eigenen Zeile hervorheben."
+              : "Highlight the current word in a separate reading strip."
+          }
           aria-label={s.focusBand}
           aria-pressed={focusBand}
           icon={<Icon shape={mdiTextBoxSearchOutline} />}
           onClick={onToggleFocusBand}
         />
       </div>
-      {appearance?.picker}
       {frame.toolbar}
+      <div className={styles.group}>
+        {(["skipPunctuation", "acceptLowercase"] as const).map((key) => (
+          <IconButton
+            key={key}
+            title={
+              key === "skipPunctuation"
+                ? de
+                  ? "Satzzeichen und Text in Klammern beim Tippen überspringen."
+                  : "Skip punctuation and parenthetical notes without hiding them."
+                : de
+                  ? "Für Großbuchstaben auch Kleinbuchstaben annehmen."
+                  : "Accept lowercase input without changing the displayed capitals."
+            }
+            aria-label={s[key]}
+            aria-pressed={matching[key]}
+            icon={
+              <Icon
+                shape={
+                  key === "skipPunctuation"
+                    ? mdiComma
+                    : mdiFormatLetterCaseLower
+                }
+              />
+            }
+            onClick={() => {
+              updateSettings(settings.set(matchingProps[key], !matching[key]));
+              onResumeTyping();
+            }}
+          />
+        ))}
+      </div>
       <div className={styles.group}>
         {frame.fontPicker}
         <FontSizePicker />
@@ -138,6 +194,11 @@ export function Controls({
       <WordCountDial />
       <ToolbarPicker
         label={s.sound}
+        help={
+          de
+            ? "Tastaturklänge auswählen oder ausschalten."
+            : "Choose keyboard sounds or turn them off."
+        }
         icon={mode === PlaySounds.None ? mdiVolumeOff : mdiVolumeHigh}
       >
         {() => (
@@ -208,6 +269,21 @@ export function Controls({
       </div>
       <div className={styles.actions}>
         <IconButton
+          title={
+            onPreviousLesson
+              ? de
+                ? "Zum vorherigen Abschnitt wechseln."
+                : "Go back to the previous passage."
+              : de
+                ? "Kein vorheriger Abschnitt."
+                : "No previous passage."
+          }
+          aria-label={s.previous}
+          icon={<Icon shape={mdiSkipPrevious} />}
+          disabled={!onPreviousLesson}
+          onClick={onPreviousLesson ?? undefined}
+        />
+        <IconButton
           icon={<Icon shape={mdiRestart} />}
           title={formatMessage({
             id: "practice.widget.resetLesson.description",
@@ -223,8 +299,13 @@ export function Controls({
           })}
           onClick={onSkipLesson}
         />
-        {appearance?.settings}
       </div>
+      {appearance && (
+        <div className={styles.appearance}>
+          {appearance.picker}
+          {appearance.settings}
+        </div>
+      )}
     </div>
   );
 }

@@ -222,7 +222,10 @@ async function run({ mapData }) {
             const line = document.querySelector("main textarea").closest("[id]").querySelector("[dir]");
             return [getComputedStyle(line).font, line.clientWidth, line.clientHeight].join("|");
           })()`;
-          await toggle("Statistics");
+          await waitFor(
+            "metrics off by default",
+            `document.querySelector('button[aria-label="Statistics"]').getAttribute("aria-pressed") === "false"`,
+          );
           const bareLine = await evaluate(lineSignature);
           await toggle("Keyboard");
           await toggle("Statistics");
@@ -335,6 +338,34 @@ async function run({ mapData }) {
           const caption = (text) =>
             `document.querySelector("main h1")?.textContent === ${JSON.stringify(`The Dhammapada / ${text}`)}`;
           await waitFor("verse 1", caption("The Twin-Verses · Verse 1"));
+          try {
+            for (const width of [1920, 390]) {
+              await send("Emulation.setDeviceMetricsOverride", {
+                width,
+                height: 900,
+                deviceScaleFactor: 1,
+                mobile: false,
+              });
+              await waitFor(
+                `Auto verse centered with at most 25% overhang per side at ${width}px`,
+                `(() => {
+                  const verse = document.querySelector("[data-poem-page] [dir]");
+                  const header = document.querySelector("main h1").closest("header").getBoundingClientRect();
+                  const surface = verse.closest("[data-practice-passage]").getBoundingClientRect();
+                  const rect = verse.getBoundingClientRect();
+                  return surface.left >= header.left - header.width / 4 - 1 &&
+                    surface.right <= header.right + header.width / 4 + 1 &&
+                    ${width === 1920 ? "surface.width > header.width + 1" : "surface.left >= 0 && surface.right <= innerWidth"} &&
+                    rect.width > 0 && rect.left >= surface.left && rect.right <= surface.right &&
+                    Math.abs(rect.left + rect.right - header.left - header.right) < 3 &&
+                    verse.scrollWidth <= verse.clientWidth + 1 &&
+                    parseFloat(getComputedStyle(verse).fontSize) <= 3 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+                })()`,
+              );
+            }
+          } finally {
+            await send("Emulation.clearDeviceMetricsOverride");
+          }
           const chapterSelect = `document.querySelector('select[aria-label="Jump to chapter…"]')`;
           await waitFor(
             "chapter navigation beside the title",
@@ -344,17 +375,32 @@ async function run({ mapData }) {
             "four source lines in the opening verse",
             `document.querySelectorAll("[data-poem-page] [dir] br").length === 3`,
           );
-          const first = await evaluate(
-            `document.querySelector("[data-practice-passage] [dir]").innerText.replace(/[\\u00A0\\uE000\\uE001]/g, " ").replace(/ +\\n/g, "\\n")`,
-          );
+          const passageText = `document.querySelector("[data-practice-passage] [dir]").innerText.replace(/[\\u00A0\\uE000\\uE001]/g, " ").replace(/ +\\n/g, "\\n")`;
+          const first = await evaluate(passageText);
           if (
             !first.startsWith("All that we are") ||
             !first.endsWith("the carriage.")
           ) {
             throw new Error("expected the complete first verse");
           }
+          for (const name of [
+            "Skip punctuation",
+            "Accept lowercase for capital letters",
+          ]) {
+            const toggle = `document.querySelector('[role="toolbar"] button[aria-label="${name}"]')`;
+            await evaluate(`${toggle}.click()`);
+            await waitFor(
+              name,
+              `${toggle}.getAttribute("aria-pressed") === "true"`,
+            );
+          }
+          await waitFor(
+            "matching options preserve the original verse",
+            `${passageText} === ${JSON.stringify(first)}`,
+          );
           await evaluate(`document.querySelector("textarea").focus()`);
-          for (const text of first) {
+          // Keep the colon and final period, omit commas and type capitals in lowercase.
+          for (const text of first.toLowerCase().replaceAll(",", "")) {
             if (text === "\n") {
               const enter = {
                 key: "Enter",
@@ -378,12 +424,60 @@ async function run({ mapData }) {
           );
           await send("Page.reload");
           await waitFor("resume verse 2", caption("The Twin-Verses · Verse 2"));
+          await evaluate(
+            `document.querySelector('button[aria-label="Previous passage"]').click()`,
+          );
+          await waitFor("previous verse", caption("The Twin-Verses · Verse 1"));
+          await waitFor(
+            "back disabled at first verse",
+            `document.querySelector('button[aria-label="Previous passage"]').disabled`,
+          );
+          await evaluate(
+            `document.querySelector('button[title^="Skip the current lesson"]').click()`,
+          );
+          await waitFor(
+            "forward to verse 2 again",
+            caption("The Twin-Verses · Verse 2"),
+          );
           await evaluate(`{
           const select = document.querySelector('select[aria-label="Jump to chapter…"]');
           select.value = "on-earnestness";
           select.dispatchEvent(new Event("change", { bubbles: true }));
         }`);
           await waitFor("chapter 2", caption("On Earnestness · Verse 21"));
+        },
+      ),
+    );
+    stepsOk.push(
+      await step(
+        "pasted text: type a paragraph with a hard break",
+        async () => {
+          await clickNav("#/custom");
+          const editor = `document.querySelector('textarea[aria-label="Paste your text here"]')`;
+          await waitFor("paste editor", `!!${editor}`);
+          await evaluate(`(() => {
+          const clipboardData = new DataTransfer();
+          clipboardData.setData("text/plain", "one\\ntwo \\nthree\\n\\nfour");
+          ${editor}.dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles: true, cancelable: true}));
+        })()`);
+          await evaluate(
+            `[...document.querySelectorAll("main button")].find(b => b.textContent === "Start typing").click()`,
+          );
+          const text = `document.querySelector("[data-poem-page] [dir]")`;
+          await waitFor(
+            "only the first paragraph, with its hard break",
+            `${text}?.querySelectorAll("br").length === 1 && ${text}.textContent.endsWith("three")`,
+          );
+          await evaluate(`document.querySelector("main textarea").focus()`);
+          await typeText("one two three");
+          await waitFor("second paragraph", `${text}?.textContent === "four"`);
+          await evaluate(
+            `document.querySelector('button[aria-label="Previous passage"]').click()`,
+          );
+          await waitFor(
+            "back to first paragraph",
+            `${text}?.querySelectorAll("br").length === 1`,
+          );
         },
       ),
     );
@@ -488,6 +582,52 @@ async function run({ mapData }) {
           `${keyRowExpr} === "QWERTZ"`,
         );
       }),
+    );
+
+    stepsOk.push(
+      await step(
+        "Stille Nacht: third stanza retains its sung lines",
+        async () => {
+          await evaluate(`location.hash = "#/books/pick/all?q=Stille%20Nacht"`);
+          try {
+            const song = `[...document.querySelectorAll("main button")].find(b => b.textContent.includes("Stille Nacht"))`;
+            await waitFor("Stille Nacht in the library", `!!${song}`);
+            await evaluate(`${song}.click()`);
+            const text = `document.querySelector("[data-poem-page] [dir]")`;
+            const next = `document.querySelector('button[title^="Überspringen Sie die aktuelle Lektion"]')`;
+            await waitFor(
+              "first stanza",
+              `${text}?.textContent.includes("Alles")`,
+            );
+            await evaluate(`${next}.click()`);
+            await waitFor(
+              "second stanza",
+              `${text}?.textContent.includes("Gottes") && document.querySelector("main h1").textContent.endsWith("2/3")`,
+            );
+            await evaluate(`${next}.click()`);
+            await waitFor(
+              "third stanza has separate refrain lines",
+              `(() => {
+              const verse = ${text};
+              if (!verse?.textContent.includes("Hirten")) return false;
+              const lines = verse.innerText.replace(/[\\uE000\\uE001\\u00A0]/g, " ").split("\\n").map(line => line.trim());
+              return verse.querySelectorAll("br").length === 5 && lines.at(-2) === "Christ, der Retter, ist da," && lines.at(-1) === "Christ, der Retter, ist da!";
+            })()`,
+            );
+            await evaluate(`document.querySelector("main textarea").focus()`);
+            await typeText("S");
+            await waitFor(
+              "stanza number stays visible while typing",
+              `(() => {
+              const heading = document.querySelector("main h1");
+              return document.activeElement.matches("textarea") && heading.innerText.endsWith("3/3") && getComputedStyle(heading).visibility === "visible";
+            })()`,
+            );
+          } finally {
+            await clickNav("#/guided");
+          }
+        },
+      ),
     );
 
     stepsOk.push(

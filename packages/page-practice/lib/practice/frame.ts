@@ -13,10 +13,9 @@ export type PracticeFrame = {
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly fontPicker?: ReactNode;
-  readonly wordCount?: {
-    readonly value: number;
-    readonly onChange: (count: number) => void;
-  };
+  /** Hosts that paginate their own passages supply null at the beginning. */
+  readonly previousPassage?: (() => void) | null;
+  readonly readingParagraph?: string;
   readonly status?: ReactNode;
 };
 

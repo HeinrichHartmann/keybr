@@ -1,7 +1,7 @@
 import { catchError } from "@keybr/debug";
 import { keyboardProps, KeyboardProvider } from "@keybr/keyboard";
 import { schedule } from "@keybr/lang";
-import { BooksLesson, type Lesson } from "@keybr/lesson";
+import { BooksLesson, type Lesson, matchingProps } from "@keybr/lesson";
 import { LessonLoader } from "@keybr/lesson-loader";
 import { LoadingProgress } from "@keybr/pages-shared";
 import { type Result, useResults } from "@keybr/result";
@@ -28,6 +28,7 @@ export function PracticeScreen() {
     for (const prop of [
       ...Object.values(textDisplayProps),
       ...Object.values(soundProps),
+      ...Object.values(matchingProps),
       keyboardProps.colors,
       keyboardProps.pointers,
     ]) {

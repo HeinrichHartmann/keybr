@@ -134,11 +134,19 @@ test("a paragraph that starts with # is escaped", () => {
   ]);
 });
 
+test("flowing prose round-trips explicit breaks", () => {
+  const parsed = parseText(
+    front.replace("poetry/test", "fiction") + "\n# A\n\nOne\nline \nTwo.\n",
+  );
+  assert.deepEqual(parsed.chapters[0].paragraphs, ["One line\nTwo."]);
+  assert.deepEqual(parseText(renderText(parsed.meta, parsed.chapters)), parsed);
+});
+
 test("unrenderable text is refused", () => {
   const { meta } = parseText(
     front.replace("poetry/test", "fiction") + "\n# A\n\nx\n",
   );
-  for (const paragraph of [" a", "a\nb", ""]) {
+  for (const paragraph of [" a", "a\n\nb", ""]) {
     assert.throws(
       () => renderText(meta, [{ title: "A", paragraphs: [paragraph] }]),
       /cannot render/,
@@ -283,6 +291,23 @@ test("sources survive rendering and parsing", () => {
     assert.deepEqual(again.meta, meta, meta.id);
     assert.deepEqual(again.chapters, chapters, meta.id);
   }
+});
+
+test("Psalm practice starts with the verse, not its superscription", () => {
+  const { contents, entries } = buildLibrary(loadTexts());
+  const german = contents.get("de-psalms");
+  assert.match(german[100][1][0], /^Von Gnade und Recht/);
+  assert.match(german[103][1][0], /^Lobe den HERRN, meine Seele!/);
+  assert.match(
+    contents.get("en-psalms")[2][1][0],
+    /^Yahweh, how my adversaries/,
+  );
+  const latin = entries.find(({ id }) => id === "la-psalms");
+  assert.equal(latin.verseRefs[latin.chapters[2].paragraphIndex], "2");
+  assert.match(
+    contents.get("la-psalms")[2][1][0],
+    /^Domine, quid multiplicati/,
+  );
 });
 
 test("the corpus is consistent", () => {

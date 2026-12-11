@@ -41,7 +41,7 @@ function ThemePicker() {
     <select
       className={styles.themePicker}
       aria-label={de ? "Design" : "Theme"}
-      title={de ? "Design" : "Theme"}
+      title={de ? "Ein Farbdesign auswählen." : "Choose a color theme."}
       value={workspace.custom ? "custom" : color}
       onChange={(event) => select(event.currentTarget.value)}
     >
@@ -136,7 +136,11 @@ export function AppShell({
                 value={{
                   handsFree: (
                     <IconButton
-                      title={handsFreeLabel}
+                      title={
+                        de
+                          ? "Navigation und Werkzeuge beim Tippen ausblenden."
+                          : "Hide navigation and toolbar controls while typing."
+                      }
                       aria-label={handsFreeLabel}
                       aria-pressed={handsFree}
                       icon={<Icon shape={mdiEyeOutline} />}
@@ -151,7 +155,11 @@ export function AppShell({
                   settings: (
                     <IconButton
                       ref={tool}
-                      title={label}
+                      title={
+                        de
+                          ? "Darstellung anpassen."
+                          : "Open appearance settings."
+                      }
                       aria-label={label}
                       icon={<Icon shape={mdiPaletteOutline} />}
                       onClick={() => show("themes")}

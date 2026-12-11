@@ -9,17 +9,17 @@ import { PracticeFrameContext } from "./frame.ts";
 
 export function WordCountDial() {
   const { settings, updateSettings } = useSettings();
-  const { wordCount } = useContext(PracticeFrameContext);
+  const { readingParagraph } = useContext(PracticeFrameContext);
   const { locale } = useIntl();
   const type = settings.get(lessonProps.type);
   if (
     type === LessonType.CODE ||
     type === LessonType.NUMBERS ||
-    (type === LessonType.BOOKS &&
-      settings.get(lessonProps.books.book).onePassageAtATime)
+    type === LessonType.BOOKS ||
+    readingParagraph != null
   )
     return null;
-  const value = wordCount?.value ?? settings.get(wordsPerLessonProp);
+  const value = settings.get(wordsPerLessonProp);
   const german = locale.startsWith("de");
   const label = german ? "Wörter pro Lektion" : "Words per lesson";
   const unit = german
@@ -31,13 +31,17 @@ export function WordCountDial() {
       : "words";
   const commit = (count: number) => {
     if (count === value) return;
-    if (wordCount) wordCount.onChange(count);
-    else updateSettings(settings.set(wordsPerLessonProp, count));
+    updateSettings(settings.set(wordsPerLessonProp, count));
   };
   return (
     <div className={styles.group}>
       <ToolbarPicker
         label={`${value} ${unit}: ${label}`}
+        help={
+          german
+            ? "Anzahl der Wörter pro Lektion ändern."
+            : "Change the number of words in each lesson."
+        }
         value={`${value} ${unit}`}
         icon={mdiMenuDown}
       >

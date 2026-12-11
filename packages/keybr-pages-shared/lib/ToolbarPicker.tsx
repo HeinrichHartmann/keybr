@@ -10,11 +10,13 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 /** An anchored disclosure for toolbar controls, separate from passage hotkeys. */
 export function ToolbarPicker({
   label,
+  help,
   value,
   icon,
   children,
 }: {
   label: string;
+  help?: string;
   value?: string;
   icon: string;
   children: (close: () => void) => ReactNode;
@@ -63,7 +65,7 @@ export function ToolbarPicker({
         anchor={
           <Trigger
             ref={trigger}
-            title={label}
+            title={help ?? label}
             aria-label={label}
             aria-expanded={open}
             icon={<Icon shape={icon} />}

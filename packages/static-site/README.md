@@ -12,8 +12,18 @@ Touch typing can be a mindfulness exercise. Keep the reading surface quiet:
 the passage and caret are the focus. Put the collection, book, chapter and
 verse reference in the header, not among the words being typed. Leave space
 around the text and keep its position steady as one verse gives way to the next.
-Auto size fits the whole work; an explicit size is respected unless the
-current verse needs to shrink to fit.
+Auto fits verse within a 3rem ceiling and flowing prose within 2rem. When space permits, the verse area can
+extend up to a quarter of the reading column's width on each side.
+For verse, it fits the whole work at one size and centers each stanza as a
+block, keeping its lines aligned. An explicit size is respected unless the
+current verse needs to shrink to fit. Practice metrics are off by default.
+
+The comma and lowercase toolbar buttons change what you need to type, not
+what you see. **Skip punctuation** moves the caret past punctuation and
+parenthetical notes. Type `Mara will` for `Mara (the tempter) will`.
+Standalone punctuation can still be typed. If the entire passage is a note,
+Space or Enter continues. **Accept lowercase for capital letters** lets
+you type `B` or `b` for a printed `B`. Both work across practice modes.
 
 ## Language setups
 
@@ -46,13 +56,14 @@ collections. `docs/fork.md` tracks the fork's implementation.
 - Resume: the last text and position of each language are remembered, and an
   unfinished lesson is offered again.
 
-In `poetry` and its subcollections, write each verse line on its own line and
-leave a blank line between stanzas. Practice presents one stanza per lesson;
-either Space or Enter continues to the next line.
-Other texts normally join consecutive source lines with spaces. Set
+Library books and pasted texts show one paragraph or stanza at a time, regardless
+of the words-per-lesson setting. Separate passages with a blank line. In prose
+and pasted text, an ordinary newline flows as a space; leave a space before a
+newline to keep an explicit line break. Auto fits the current prose paragraph.
+In `poetry` and its subcollections, write each verse line on its own line;
+either Space or Enter continues to the next line. Set
 `lineBreaks: preserve` in a text's front matter to keep each newline as a
 visible line ending, or `lineBreaks: flow` to join lines even in a poem.
-No trailing Markdown spaces or reader-side toggle is needed.
 
 The Dhammapada stays in **Philosophy & wisdom**. Its `#` headings are chapters.
 With `numberedVerses: true`, each blank-line-separated paragraph starts with
@@ -60,6 +71,11 @@ a source reference such as `1.` or `58-59.`. Practice shows the reference
 beside the chapter title, but only the translated text is typed. Jointly
 translated verses remain one exercise. The import preserves the line endings
 of the Gutenberg plain-text edition within each verse.
+
+Under **Bible / Old Testament**, each language has its complete Psalter: World
+English Bible Classic, Lutherbibel 1912, or Vulgata Clementina (1598). Choose
+a psalm in the chapter selector and type one verse at a time. Psalm and verse
+numbers follow the chosen edition, so Latin references can differ.
 
 Collections in use: `fiction`, `poetry`, `poetry/goethe`, `songs/christmas`,
 `bible/new-testament` and `wisdom`. Existing text IDs (for example

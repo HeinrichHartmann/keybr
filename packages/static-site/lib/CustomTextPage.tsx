@@ -1,9 +1,5 @@
-import {
-  KeyboardOptions,
-  KeyboardProvider,
-  useKeyboard,
-} from "@keybr/keyboard";
-import { lessonProps, LessonType, wordsPerLessonProp } from "@keybr/lesson";
+import { KeyboardProvider, useKeyboard } from "@keybr/keyboard";
+import { lessonProps, LessonType } from "@keybr/lesson";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { SettingsContext, useSettings } from "@keybr/settings";
 import {
@@ -17,7 +13,7 @@ import {
 } from "react";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
-import { cleanText, passagesOf, titleOf } from "./custom-text.ts";
+import { buildPassages, cleanText, titleOf } from "./custom-text.ts";
 import {
   addToHistory,
   readHistory,
@@ -26,8 +22,6 @@ import {
 import * as styles from "./CustomTextPage.module.less";
 import { type CustomPracticeProps } from "./pages/custom-text.tsx";
 import { getShellStrings } from "./strings.ts";
-
-const custom = lessonProps.customText;
 
 function safeLocalStorage(): Storage | null {
   try {
@@ -89,22 +83,15 @@ function Content({
     };
   }, [source, index]);
 
-  const lettersOnly = settings.get(custom.lettersOnly);
-  const lowercase = settings.get(custom.lowercase);
-  const size = settings.get(wordsPerLessonProp);
-  const { language } = KeyboardOptions.from(settings);
   const options = useMemo(
     () => ({
       codePoints: keyboard.getCodePoints(),
-      language,
-      lettersOnly,
-      lowercase,
     }),
-    [keyboard, language, lettersOnly, lowercase],
+    [keyboard],
   );
   const passages = useMemo(
-    () => (source != null ? passagesOf(source, options, size) : []),
-    [source, options, size],
+    () => (source != null ? buildPassages(source, options) : []),
+    [source, options],
   );
 
   const onPracticed = useCallback(() => {
@@ -123,7 +110,7 @@ function Content({
       event.clipboardData.getData("text/plain"),
       options,
     );
-    if (pasted === "") {
+    if (!pasted.trim()) {
       setNotice(strings.nothingTypeable);
       return;
     }
@@ -137,7 +124,7 @@ function Content({
   };
 
   const start = (text: string) => {
-    if (passagesOf(text, options, size).length === 0) {
+    if (buildPassages(text, options).length === 0) {
       setNotice(strings.nothingTypeable);
       return;
     }
@@ -146,35 +133,6 @@ function Content({
     setNotice(saved ? null : strings.notSaved);
     open(text);
   };
-
-  const cleanupOptions = (
-    <>
-      <label>
-        <input
-          type="checkbox"
-          checked={lowercase}
-          onChange={(event) => {
-            updateSettings(
-              settings.set(custom.lowercase, event.target.checked),
-            );
-          }}
-        />
-        {strings.lowercaseOption}
-      </label>
-      <label>
-        <input
-          type="checkbox"
-          checked={lettersOnly}
-          onChange={(event) => {
-            updateSettings(
-              settings.set(custom.lettersOnly, event.target.checked),
-            );
-          }}
-        />
-        {strings.lettersOnlyOption}
-      </label>
-    </>
-  );
 
   const passage = passages[Math.min(index, passages.length)];
   if (source != null) {
@@ -187,7 +145,6 @@ function Content({
         <button type="button" onClick={back}>
           {strings.pasteAnother}
         </button>
-        {cleanupOptions}
       </>
     );
     const status = (passage != null || notice != null) && (
@@ -224,33 +181,17 @@ function Content({
         </ScreenFrame>
       );
     }
-    // The trainer sees one passage at a time as a custom lesson. The overridden
-    // properties are never persisted.
-    const scoped = settings
-      .set(lessonProps.type, LessonType.CUSTOM)
-      .set(custom.content, passage.words.join(" "))
-      .set(custom.randomize, false)
-      .set(custom.lettersOnly, false)
-      .set(custom.lowercase, false)
-      .set(wordsPerLessonProp, passage.words.length);
+    const scoped = settings.set(lessonProps.type, LessonType.CUSTOM);
     return (
       <SettingsContext.Provider
         value={{
           settings: scoped,
           updateSettings: (next) => {
-            let persisted = next;
-            const keep = <T,>(prop: Parameters<typeof settings.get<T>>[0]) => {
-              if (next.get(prop) === scoped.get(prop)) {
-                persisted = persisted.set(prop, settings.get(prop));
-              }
-            };
-            keep(lessonProps.type);
-            keep(custom.content);
-            keep(custom.randomize);
-            keep(custom.lettersOnly);
-            keep(custom.lowercase);
-            keep(wordsPerLessonProp);
-            updateSettings(persisted);
+            updateSettings(
+              next.get(lessonProps.type) === LessonType.CUSTOM
+                ? next.set(lessonProps.type, settings.get(lessonProps.type))
+                : next,
+            );
             if (next.get(lessonProps.type) !== LessonType.CUSTOM) {
               navigate("/");
             }
@@ -259,15 +200,10 @@ function Content({
       >
         <div ref={trainer}>
           <Practice
+            key={index}
+            readingParagraph={passage.text}
             onPracticed={onPracticed}
-            wordCount={{
-              value: size,
-              onChange: (count) => {
-                // Keep the first word of the current passage in view after rechunking.
-                setIndex(Math.floor((index * size) / count));
-                updateSettings(settings.set(wordsPerLessonProp, count));
-              },
-            }}
+            previousPassage={index > 0 ? () => setIndex(index - 1) : null}
             title={titleOf(source)}
             context={strings.customText}
             titleActions={titleActions}
@@ -292,7 +228,6 @@ function Content({
           >
             {strings.startTyping}
           </button>
-          {cleanupOptions}
         </>
       }
       bottomBar={notice != null && <span role="alert">{notice}</span>}

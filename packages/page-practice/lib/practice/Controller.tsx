@@ -1,5 +1,5 @@
-import { type KeyId, useKeyboard } from "@keybr/keyboard";
-import { BooksLesson } from "@keybr/lesson";
+import { filterText, type KeyId, useKeyboard } from "@keybr/keyboard";
+import { BooksLesson, practiceMatching } from "@keybr/lesson";
 import { type Result } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import { type LineList, toTextDisplaySettings } from "@keybr/textinput";
@@ -10,11 +10,13 @@ import {
   memo,
   type ReactNode,
   useContext,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import { LessonSkippedContext } from "./completed.ts";
+import { PracticeFrameContext } from "./frame.ts";
 import { Presenter } from "./Presenter.tsx";
 import {
   type LastLesson,
@@ -36,12 +38,14 @@ export const Controller = memo(function Controller({
     state,
     handleResetLesson,
     handleSkipLesson,
+    handlePreviousLesson,
     handleLeaveInput,
     handleKeyDown,
     handleKeyUp,
     handleInput,
   } = useLessonState(progress, onResult);
   const onSkipped = useContext(LessonSkippedContext);
+  const { previousPassage } = useContext(PracticeFrameContext);
   const skipLesson = () => {
     handleSkipLesson();
     onSkipped?.();
@@ -61,6 +65,13 @@ export const Controller = memo(function Controller({
       lines={state.lines}
       depressedKeys={state.depressedKeys}
       onResetLesson={handleResetLesson}
+      onPreviousLesson={
+        previousPassage === undefined
+          ? progress.hasPrevious
+            ? handlePreviousLesson
+            : null
+          : previousPassage
+      }
       onSkipLesson={skipLesson}
       onLeaveInput={handleLeaveInput}
       onKeyDown={handleKeyDown}
@@ -75,6 +86,10 @@ function useLessonState(
   onResult: (result: Result) => void,
 ) {
   const keyboard = useKeyboard();
+  const { readingParagraph } = useContext(PracticeFrameContext);
+  const { settings } = useSettings();
+  const { skipPunctuation, acceptLowercase } = practiceMatching(settings);
+  const trailing = useRef<readonly number[]>([]);
   const playSounds = useSoundPlayer();
   const player = useRef(playSounds);
   player.current = playSounds;
@@ -86,17 +101,23 @@ function useLessonState(
   const onResultRef = useRef(onResult);
   onResultRef.current = onResult;
 
-  return useMemo(() => {
+  const handlers = useMemo(() => {
     // New lesson.
     let poemFinished = false;
-    const state = new LessonState(progress, (result, textInput) => {
-      const { lesson } = progress;
-      poemFinished =
-        lesson instanceof BooksLesson && lesson.currentPassage?.isLast === true;
-      if (!poemFinished) setKey(key + 1);
-      lastLessonRef.current = makeLastLesson(result, textInput.steps);
-      onResultRef.current(result);
-    });
+    const state = new LessonState(
+      progress,
+      (result, textInput) => {
+        const { lesson } = progress;
+        trailing.current = textInput.pendingPunctuation;
+        poemFinished =
+          lesson instanceof BooksLesson &&
+          lesson.currentPassage?.isLast === true;
+        if (!poemFinished && readingParagraph == null) setKey(key + 1);
+        lastLessonRef.current = makeLastLesson(result, textInput.steps);
+        onResultRef.current(result);
+      },
+      readingParagraph,
+    );
     state.lastLesson = lastLessonRef.current;
     setLines(state.lines);
     setDepressedKeys(state.depressedKeys);
@@ -104,12 +125,22 @@ function useLessonState(
       setDepressedKeys((state.depressedKeys = []));
     };
     const handleResetLesson = () => {
+      trailing.current = [];
       if (poemFinished) return;
       state.resetLesson();
       setLines(state.lines);
       handleLeaveInput();
     };
+    const handlePreviousLesson = () => {
+      poemFinished = false;
+      trailing.current = [];
+      state.previousLesson();
+      state.lastLesson = null;
+      setLines(state.lines);
+      handleLeaveInput();
+    };
     const handleSkipLesson = () => {
+      trailing.current = [];
       if (poemFinished) return;
       state.skipLesson();
       setLines(state.lines);
@@ -131,6 +162,19 @@ function useLessonState(
         },
         onInput: (event) => {
           if (poemFinished) return;
+          if (trailing.current.length) {
+            const index =
+              event.inputType === "appendChar"
+                ? trailing.current.findIndex(
+                    (cp) =>
+                      cp === event.codePoint ||
+                      filterText.normalize(cp) === event.codePoint,
+                  )
+                : -1;
+            trailing.current =
+              index < 0 ? [] : trailing.current.slice(index + 1);
+            if (index >= 0) return;
+          }
           state.lastLesson = null;
           const feedback = state.onInput(event);
           setLines(state.lines);
@@ -142,10 +186,22 @@ function useLessonState(
       state,
       handleResetLesson,
       handleSkipLesson,
+      handlePreviousLesson,
       handleLeaveInput,
       handleKeyDown: onKeyDown,
       handleKeyUp: onKeyUp,
       handleInput: onInput,
     };
-  }, [progress, keyboard, key]);
+  }, [progress, keyboard, key, readingParagraph]);
+  useLayoutEffect(() => {
+    if (!skipPunctuation) trailing.current = [];
+    handlers.state.setMatching({
+      skipPunctuation,
+      lowerCase: acceptLowercase
+        ? progress.lesson.model.language.lowerCase
+        : undefined,
+    });
+    setLines(handlers.state.lines);
+  }, [handlers, skipPunctuation, acceptLowercase, progress]);
+  return handlers;
 }

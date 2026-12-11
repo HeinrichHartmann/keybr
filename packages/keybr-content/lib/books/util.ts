@@ -1,4 +1,19 @@
-import { type Content } from "./types.ts";
+import type { Content } from "./types.ts";
+
+/** Unmarked source wraps flow; a trailing space marks a hard line break. */
+export function joinParagraph(lines: readonly string[], preserveLines = false) {
+  return lines
+    .map(
+      (line, i) =>
+        line.trim() +
+        (i === lines.length - 1
+          ? ""
+          : preserveLines || line.endsWith(" ")
+            ? "\n"
+            : " "),
+    )
+    .join("");
+}
 
 export function flattenContent(content: Content): readonly string[] {
   const result: string[] = [];

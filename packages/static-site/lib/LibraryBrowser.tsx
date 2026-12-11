@@ -85,6 +85,7 @@ export function LibraryBrowser() {
             <input
               type="search"
               aria-label={strings.searchLibrary}
+              title={strings.searchLibrary}
               placeholder={strings.searchLibrary}
               value={query}
               onChange={(event) => {
@@ -94,7 +95,11 @@ export function LibraryBrowser() {
             />
           </label>
           {!all && (
-            <Link className={styles.link} to={collectionHref("all")}>
+            <Link
+              className={styles.link}
+              title={strings.allTexts}
+              to={collectionHref("all")}
+            >
               {strings.allTexts} <span aria-hidden="true">↗</span>
             </Link>
           )}

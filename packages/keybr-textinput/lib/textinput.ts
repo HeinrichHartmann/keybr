@@ -25,8 +25,62 @@ export type Step = {
 
 export type StepListener = (step: Step) => void;
 
+export type InputMatching = {
+  readonly skipPunctuation: boolean;
+  readonly lowerCase?: (text: string) => string;
+};
+
 const recoverBufferLength = 3;
 const garbageBufferLength = 10;
+
+const enum MatchKind {
+  Required,
+  Punctuation,
+  Aside,
+}
+
+function classifyPassage(chars: readonly Char[]): MatchKind[] {
+  const kinds = chars.map<MatchKind>(({ codePoint }) =>
+    /\p{P}/u.test(String.fromCodePoint(codePoint))
+      ? MatchKind.Punctuation
+      : MatchKind.Required,
+  );
+  const opens: number[] = [];
+  const ends = new Map<number, number>();
+  for (const [i, { codePoint }] of chars.entries()) {
+    if (codePoint === 40) opens.push(i);
+    if (codePoint === 41 && opens.length) ends.set(opens.pop()!, i + 1);
+  }
+  if (!ends.size) return kinds;
+  for (let i = 0; i < chars.length; i++) {
+    const end = ends.get(i);
+    if (end != null) {
+      kinds.fill(MatchKind.Aside, i, end);
+      i = end - 1;
+    }
+  }
+  // Where an aside disappears, keep just one word boundary, not a double
+  // space (or a leading/trailing space when the aside starts/ends a passage).
+  let start = 0;
+  for (let i = 0; i <= chars.length; i++) {
+    if (
+      i < chars.length &&
+      (kinds[i] !== MatchKind.Required || chars[i].codePoint === 32)
+    )
+      continue;
+    if (kinds.slice(start, i).includes(MatchKind.Aside)) {
+      let keepSpace = start > 0 && i < chars.length;
+      for (let j = i - 1; j >= start; j--) {
+        if (kinds[j] === MatchKind.Required) {
+          if (!keepSpace) kinds[j] = MatchKind.Aside;
+          keepSpace = false;
+        }
+      }
+    }
+    start = i + 1;
+  }
+  return kinds;
+}
 
 export class TextInput {
   readonly text: StyledText;
@@ -36,7 +90,11 @@ export class TextInput {
   readonly onStep: StepListener;
   readonly #text: string;
   readonly #chars: readonly Char[];
-  #steps: (Step & { readonly char: Char })[] = [];
+  #matching: InputMatching = { skipPunctuation: false };
+  readonly #kinds: readonly MatchKind[];
+  readonly #asideOnly: boolean;
+  #dismissed = false;
+  #steps: (Step & { readonly char: Char; readonly index: number })[] = [];
   #garbage: (Step & { readonly char: Char })[] = [];
   #typo!: boolean;
   #output!: { chars: Char[]; lines: LineList; remaining: Char[] };
@@ -53,10 +111,15 @@ export class TextInput {
     this.onStep = onStep;
     this.#text = flattenStyledText(text);
     this.#chars = splitStyledText(text);
+    this.#kinds = classifyPassage(this.#chars);
+    this.#asideOnly =
+      !this.#kinds.includes(MatchKind.Required) &&
+      this.#kinds.includes(MatchKind.Aside);
     this.reset();
   }
 
   reset(): void {
+    this.#dismissed = false;
     this.#steps = [];
     this.#garbage = [];
     this.#typo = false;
@@ -72,7 +135,46 @@ export class TextInput {
   }
 
   get pos(): number {
-    return this.#steps.length;
+    return this.#dismissed ? this.length : this.#nextRequired(this.#typedEnd);
+  }
+
+  get #typedEnd() {
+    return (this.#steps.at(-1)?.index ?? -1) + 1;
+  }
+
+  #nextRequired(index: number) {
+    if (this.#matching.skipPunctuation) {
+      const start = index;
+      while (index < this.length && this.#kinds[index] !== MatchKind.Required)
+        index++;
+      // Even a punctuation-only passage needs a keystroke to finish.
+      if (start === 0 && index === this.length) return 0;
+    }
+    return index;
+  }
+
+  setMatching(matching: InputMatching) {
+    this.#matching = matching;
+    this.#update();
+  }
+
+  get pendingPunctuation(): readonly CodePoint[] {
+    return this.#chars
+      .slice(this.#typedEnd, this.pos)
+      .flatMap(({ codePoint }, i) =>
+        this.#kinds[this.#typedEnd + i] === MatchKind.Punctuation
+          ? [codePoint]
+          : [],
+      );
+  }
+
+  #matches(expected: number, actual: number) {
+    return (
+      expected === actual ||
+      filterText.normalize(expected) === actual ||
+      this.#matching.lowerCase?.(String.fromCodePoint(expected)) ===
+        String.fromCodePoint(actual)
+    );
   }
 
   get completed(): boolean {
@@ -103,10 +205,7 @@ export class TextInput {
   }: {
     readonly timeStamp: number;
     readonly inputType:
-      | "appendChar"
-      | "appendLineBreak"
-      | "clearChar"
-      | "clearWord";
+      "appendChar" | "appendLineBreak" | "clearChar" | "clearWord";
     readonly codePoint: CodePoint;
     readonly timeToType: number;
   }): Feedback {
@@ -130,7 +229,10 @@ export class TextInput {
 
   clearWord(): Feedback {
     this.#garbage = [];
-    while (this.pos > 0 && this.at(this.pos - 1).codePoint !== 0x0020) {
+    while (
+      this.#typedEnd > 0 &&
+      this.at(this.#typedEnd - 1).codePoint !== 0x0020
+    ) {
       this.#steps.pop();
     }
     this.#typo = true;
@@ -142,11 +244,30 @@ export class TextInput {
     codePoint: CodePoint,
     timeToType: number,
   ): Feedback {
-    if (this.completed) {
+    if (
+      this.#matching.skipPunctuation &&
+      this.#asideOnly &&
+      codePoint === 32 &&
+      !this.completed
+    ) {
+      this.#dismissed = true;
+      return this.#return(Feedback.Succeeded);
+    }
+    let index = this.pos;
+    for (let i = this.#typedEnd; i < index; i++) {
+      if (
+        this.#kinds[i] === MatchKind.Punctuation &&
+        this.#matches(this.at(i).codePoint, codePoint)
+      ) {
+        index = i;
+        break;
+      }
+    }
+    if (index === this.length) {
       throw new Error();
     }
 
-    const { codePoint: expected } = this.at(this.pos);
+    const { codePoint: expected } = this.at(index);
 
     if (expected !== 0x0020 && codePoint === 0x0020) {
       if (
@@ -163,8 +284,7 @@ export class TextInput {
     }
 
     if (
-      (expected === codePoint ||
-        filterText.normalize(expected) === codePoint) &&
+      this.#matches(expected, codePoint) &&
       (this.forgiveErrors || this.#garbage.length === 0)
     ) {
       const typo = this.#typo;
@@ -175,7 +295,7 @@ export class TextInput {
           timeToType,
           typo,
         },
-        this.at(this.pos),
+        index,
       );
       this.#garbage = [];
       this.#typo = false;
@@ -220,8 +340,8 @@ export class TextInput {
   #update(): void {
     const text = this.#text;
     const remaining = this.#chars.slice(this.pos);
-    const chars = [];
-    chars.push(...this.#steps.map(({ char }) => char));
+    const chars = this.#chars.slice(0, this.pos);
+    for (const { index, char } of this.#steps) chars[index] = char;
     if (!this.stopOnError) {
       chars.push(...this.#garbage.map(({ char }) => char));
     }
@@ -233,36 +353,30 @@ export class TextInput {
     this.#output = { chars, lines, remaining };
   }
 
-  #addStep(step: Step, char: Char): void {
+  #addStep(step: Step, index = this.pos): void {
     const attrs = step.typo ? Attr.Miss : Attr.Hit;
-    this.#steps.push({ ...step, char: { ...char, attrs } });
+    this.#steps.push({ ...step, index, char: { ...this.at(index), attrs } });
     this.onStep(step);
   }
 
   #skipWord(timeStamp: number): void {
     // Skip the remaining non-space characters inside the word.
     while (this.pos < this.length && this.at(this.pos).codePoint !== 0x0020) {
-      this.#addStep(
-        {
-          timeStamp,
-          codePoint: this.at(this.pos).codePoint,
-          timeToType: 0,
-          typo: true,
-        },
-        this.at(this.pos),
-      );
+      this.#addStep({
+        timeStamp,
+        codePoint: this.at(this.pos).codePoint,
+        timeToType: 0,
+        typo: true,
+      });
     }
     // Skip the space character to position at the beginning of the next word.
     if (this.pos < this.length && this.at(this.pos).codePoint === 0x0020) {
-      this.#addStep(
-        {
-          timeStamp,
-          codePoint: this.at(this.pos).codePoint,
-          timeToType: 0,
-          typo: false,
-        },
-        this.at(this.pos),
-      );
+      this.#addStep({
+        timeStamp,
+        codePoint: this.at(this.pos).codePoint,
+        timeToType: 0,
+        typo: false,
+      });
     }
     this.#garbage = [];
     this.#typo = false;
@@ -282,27 +396,19 @@ export class TextInput {
     }
 
     // Check whether we can recover.
-    for (let i = 0; i < recoverBufferLength; i++) {
-      const char = this.at(this.pos + i + 1);
-      if (char.codePoint !== this.#garbage[i + 1].codePoint) {
-        return false;
-      }
-    }
+    if (!this.#canRecover(1)) return false;
 
     // Append a step with an error.
-    this.#addStep(
-      {
-        timeStamp: this.#garbage[0].timeStamp,
-        codePoint: this.at(this.pos).codePoint,
-        timeToType: 0,
-        typo: true,
-      },
-      this.at(this.pos),
-    );
+    this.#addStep({
+      timeStamp: this.#garbage[0].timeStamp,
+      codePoint: this.at(this.pos).codePoint,
+      timeToType: 0,
+      typo: true,
+    });
 
     // Append successful steps.
     for (let i = 1; i < this.#garbage.length; i++) {
-      this.#addStep(this.#garbage[i], this.#garbage[i].char);
+      this.#addStep(this.#garbage[i]);
     }
 
     this.#garbage = [];
@@ -324,31 +430,36 @@ export class TextInput {
     }
 
     // Check whether we can recover.
-    for (let i = 0; i < recoverBufferLength; i++) {
-      const char = this.at(this.pos + i + 1);
-      if (char.codePoint !== this.#garbage[i].codePoint) {
-        return false;
-      }
-    }
+    if (!this.#canRecover(0)) return false;
 
     // Append a step with an error.
-    this.#addStep(
-      {
-        timeStamp: this.#garbage[0].timeStamp,
-        codePoint: this.at(this.pos).codePoint,
-        timeToType: 0,
-        typo: true,
-      },
-      this.at(this.pos),
-    );
+    this.#addStep({
+      timeStamp: this.#garbage[0].timeStamp,
+      codePoint: this.at(this.pos).codePoint,
+      timeToType: 0,
+      typo: true,
+    });
 
     // Append successful steps.
     for (let i = 0; i < this.#garbage.length; i++) {
-      this.#addStep(this.#garbage[i], this.#garbage[i].char);
+      this.#addStep(this.#garbage[i]);
     }
 
     this.#garbage = [];
     this.#typo = false;
+    return true;
+  }
+
+  #canRecover(start: number) {
+    let pos = this.pos;
+    for (const key of this.#garbage.slice(start)) {
+      pos = this.#nextRequired(pos + 1);
+      if (
+        pos >= this.length ||
+        !this.#matches(this.at(pos).codePoint, key.codePoint)
+      )
+        return false;
+    }
     return true;
   }
 }

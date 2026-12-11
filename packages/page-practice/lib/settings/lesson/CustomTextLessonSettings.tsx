@@ -150,44 +150,6 @@ function CustomTextProcessing(): ReactNode {
     <FieldList>
       <Field>
         <CheckBox
-          checked={settings.get(lessonProps.customText.lettersOnly)}
-          label={formatMessage({
-            id: "t_Remove_punctuation_characters",
-            defaultMessage: "Remove punctuation characters",
-          })}
-          title={formatMessage({
-            id: "settings.customTextLettersOnly.description",
-            defaultMessage:
-              "Remove punctuation from the text to make it simpler to type.",
-          })}
-          onChange={(value) => {
-            updateSettings(
-              settings.set(lessonProps.customText.lettersOnly, value),
-            );
-          }}
-        />
-      </Field>
-      <Field>
-        <CheckBox
-          checked={settings.get(lessonProps.customText.lowercase)}
-          label={formatMessage({
-            id: "t_Transform_to_lowercase",
-            defaultMessage: "Transform to lowercase",
-          })}
-          title={formatMessage({
-            id: "settings.customTextLowercase.description",
-            defaultMessage:
-              "Transform all text to lower case to make it simpler to type.",
-          })}
-          onChange={(value) => {
-            updateSettings(
-              settings.set(lessonProps.customText.lowercase, value),
-            );
-          }}
-        />
-      </Field>
-      <Field>
-        <CheckBox
           checked={settings.get(lessonProps.customText.randomize)}
           label={formatMessage({
             id: "t_Shuffle_words",

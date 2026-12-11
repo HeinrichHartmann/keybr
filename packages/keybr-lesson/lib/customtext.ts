@@ -42,20 +42,6 @@ export class CustomTextLesson extends Lesson {
 
   #getWordList() {
     const content = this.settings.get(lessonProps.customText.content);
-    const lettersOnly = this.settings.get(lessonProps.customText.lettersOnly);
-    const lowercase = this.settings.get(lessonProps.customText.lowercase);
-    const codePoints = new Set(this.codePoints);
-    if (lettersOnly) {
-      for (const codePoint of codePoints) {
-        if (!this.model.language.includes(codePoint)) {
-          codePoints.delete(codePoint);
-        }
-      }
-    }
-    let text = filterText(content, codePoints);
-    if (lowercase) {
-      text = this.model.language.lowerCase(text);
-    }
-    return text.split(/\s+/);
+    return filterText(content, this.codePoints).split(/\s+/);
   }
 }

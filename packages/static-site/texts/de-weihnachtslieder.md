@@ -4,6 +4,7 @@ title: Weihnachtslieder
 language: de
 author: Joseph Mohr, Johannes Daniel Falk u. a.
 collection: songs/christmas
+lineBreaks: preserve
 hidden: true
 includes:
   - de-song-o-du-froehliche

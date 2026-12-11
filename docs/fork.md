@@ -23,8 +23,9 @@ upstream files.
 - `packages/static-site/lib/CustomTextPage.tsx`, `custom-text.ts`,
   `custom-text-history.ts` and `pages/custom-text.tsx` (with tests): the
   Custom Text page. A paste is split into chapters (Markdown headings and two
-  or more blank lines), cleaned with the existing custom-lesson settings
-  (lowercase, remove punctuation) and cut into passages of "words per lesson".
+  or more blank lines) and cut into passages of "words per lesson".
+  Punctuation and casing stay visible; the practice toolbar controls which
+  keystrokes are required.
   Each passage runs in the normal trainer as a scoped custom lesson; the
   overridden settings are never persisted. Texts are remembered only in
   `localStorage` (`static-site.customText.history`), never in Books.

@@ -18,6 +18,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
+import { joinParagraph } from "../../keybr-content/lib/books/util.ts";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const textsDir = join(root, "texts");
@@ -144,7 +145,7 @@ export function parseBody(body, name = "text", separator = " ") {
       if (chapters.length === 0) {
         throw new Error(`${name}: text before the first "# " chapter heading`);
       }
-      const paragraph = lines.join(separator);
+      const paragraph = joinParagraph(lines, separator === "\n");
       chapters.at(-1).paragraphs.push(paragraph.replace(/^\\(?=[#\\])/, ""));
       lines = [];
     }
@@ -174,7 +175,7 @@ export function parseBody(body, name = "text", separator = " ") {
       }
       chapters.push({ title, id, paragraphs: [] });
     } else {
-      lines.push(line);
+      lines.push(raw);
     }
   }
   flush();
@@ -224,9 +225,7 @@ export function renderText(meta, chapters) {
     for (const paragraph of paragraphs) {
       const lines = Array.isArray(paragraph)
         ? paragraph
-        : preserveLines(meta)
-          ? paragraph.split("\n")
-          : [paragraph];
+        : paragraph.split("\n");
       if (
         lines.length === 0 ||
         lines.some(
@@ -240,7 +239,9 @@ export function renderText(meta, chapters) {
         throw new Error(`${meta.id}: cannot render paragraph "${paragraph}"`);
       }
       const escape = /^[#\\]/.test(lines[0]) ? "\\" : "";
-      parts.push(`${escape}${lines.join("\n")}\n`);
+      parts.push(
+        `${escape}${lines.join(preserveLines(meta) ? "\n" : " \n")}\n`,
+      );
     }
   }
   return parts.join("\n");

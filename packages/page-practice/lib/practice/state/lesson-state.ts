@@ -1,7 +1,7 @@
 import { keyboardProps, type KeyId } from "@keybr/keyboard";
 import {
   type DailyGoal,
-  Lesson,
+  type Lesson,
   type LessonKeys,
   lessonProps,
 } from "@keybr/lesson";
@@ -14,8 +14,10 @@ import {
 import { type Settings } from "@keybr/settings";
 import {
   type Feedback,
+  type InputMatching,
   type LineList,
   makeStats,
+  passageText,
   type StyledText,
   TextInput,
   type TextInputSettings,
@@ -43,12 +45,16 @@ export class LessonState {
   lines!: LineList; // Mutable.
   suffix!: readonly CodePoint[]; // Mutable.
   depressedKeys: readonly KeyId[] = []; // Mutable.
+  #matching?: InputMatching;
+  readonly #progress: Progress;
 
   constructor(
     progress: Progress,
     onResult: (result: Result, textInput: TextInput) => void,
+    readonly readingParagraph?: string,
   ) {
     this.#onResult = onResult;
+    this.#progress = progress;
     this.settings = progress.settings;
     this.lesson = progress.lesson;
     this.textInputSettings = toTextInputSettings(this.settings);
@@ -57,7 +63,7 @@ export class LessonState {
     this.streakList = progress.streakList.copy();
     this.dailyGoal = progress.dailyGoal.copy();
     this.lessonKeys = this.lesson.update(this.keyStatsMap);
-    this.#reset(this.lesson.generate(this.lessonKeys, Lesson.rng));
+    this.skipLesson();
   }
 
   resetLesson() {
@@ -65,21 +71,41 @@ export class LessonState {
   }
 
   skipLesson() {
-    this.#reset(this.lesson.generate(this.lessonKeys, Lesson.rng));
+    this.#reset(
+      this.readingParagraph != null
+        ? passageText(this.readingParagraph)
+        : this.#progress.nextText(this.lessonKeys),
+    );
+  }
+
+  previousLesson() {
+    this.#reset(this.#progress.previousText());
   }
 
   onInput(event: IInputEvent): Feedback {
     const feedback = this.textInput.onInput(event);
+    this.#afterInput();
+    return feedback;
+  }
+
+  setMatching(matching: InputMatching) {
+    this.#matching = matching;
+    if (this.textInput.completed) return;
+    this.textInput.setMatching(matching);
+    this.#afterInput();
+  }
+
+  #afterInput() {
     this.lines = this.textInput.lines;
     this.suffix = this.textInput.remaining.map(({ codePoint }) => codePoint);
     if (this.textInput.completed) {
       this.#onResult(this.#makeResult(), this.textInput);
     }
-    return feedback;
   }
 
   #reset(fragment: StyledText) {
     this.textInput = new TextInput(fragment, this.textInputSettings);
+    if (this.#matching) this.textInput.setMatching(this.#matching);
     this.lines = this.textInput.lines;
     this.suffix = this.textInput.remaining.map(({ codePoint }) => codePoint);
   }

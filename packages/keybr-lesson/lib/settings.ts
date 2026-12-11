@@ -5,6 +5,7 @@ import {
   flagsProp,
   itemProp,
   numberProp,
+  type Settings,
   stringProp,
 } from "@keybr/settings";
 import { LessonType } from "./lessontype.ts";
@@ -59,3 +60,28 @@ export const lessonProps = {
   targetSpeed: numberProp("lesson.targetSpeed", 175, { min: 75, max: 750 }),
   dailyGoal: numberProp("lesson.dailyGoal", 30, { min: 0, max: 120 }),
 } as const;
+
+export const matchingProps = {
+  skipPunctuation: booleanProp("practice.skipPunctuation", false),
+  acceptLowercase: booleanProp("practice.acceptLowercase", false),
+};
+
+export function practiceMatching(settings: Settings) {
+  const type = settings.get(lessonProps.type);
+  const legacy =
+    type === LessonType.CUSTOM
+      ? lessonProps.customText
+      : type === LessonType.BOOKS
+        ? lessonProps.books
+        : null;
+  return {
+    skipPunctuation: settings.get(
+      matchingProps.skipPunctuation,
+      legacy ? settings.get(legacy.lettersOnly) : false,
+    ),
+    acceptLowercase: settings.get(
+      matchingProps.acceptLowercase,
+      legacy ? settings.get(legacy.lowercase) : false,
+    ),
+  };
+}

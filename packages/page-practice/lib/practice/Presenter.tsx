@@ -1,5 +1,5 @@
 import { type KeyId } from "@keybr/keyboard";
-import { BooksLesson } from "@keybr/lesson";
+import { BooksLesson, GuidedLesson } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { Preferences } from "@keybr/settings";
@@ -45,6 +45,7 @@ type Props = {
   readonly depressedKeys: readonly KeyId[];
   readonly onResetLesson: () => void;
   readonly onSkipLesson: () => void;
+  readonly onPreviousLesson: (() => void) | null;
   readonly onLeaveInput: () => void;
   readonly onKeyDown: (ev: IKeyboardEvent) => void;
   readonly onKeyUp: (ev: IKeyboardEvent) => void;
@@ -104,7 +105,11 @@ export class Presenter extends PureComponent<Props, State> {
       <PracticeLayout
         state={state}
         titleDetail={
-          passage?.reference && <VerseCaption {...passage.reference} />
+          passage?.reference ? (
+            <VerseCaption {...passage.reference} />
+          ) : passage?.stanza ? (
+            `${passage.stanza.number}/${passage.stanza.total}`
+          ) : null
         }
         view={view}
         focus={tour || focus}
@@ -124,6 +129,14 @@ export class Presenter extends PureComponent<Props, State> {
             onChangeView={handleChangeView}
             onResumeTyping={() => this.focusRef.current?.focus()}
             onResetLesson={handleResetLesson}
+            onPreviousLesson={
+              this.props.onPreviousLesson &&
+              (() => {
+                this.setState({ finished: null });
+                this.props.onPreviousLesson?.();
+                this.focusRef.current?.focus();
+              })
+            }
             onSkipLesson={handleSkipLesson}
             onHelp={handleHelp}
           />
@@ -131,6 +144,13 @@ export class Presenter extends PureComponent<Props, State> {
         textInput={
           <PracticePassage
             id={names.textInput}
+            size={
+              state.lesson instanceof GuidedLesson
+                ? "X1"
+                : state.lesson instanceof BooksLesson
+                  ? "X0"
+                  : undefined
+            }
             finished={finished != null}
             band={
               focusBand &&
@@ -154,7 +174,9 @@ export class Presenter extends PureComponent<Props, State> {
                     current: passage.text,
                     wrap: !state.lesson.book.preserveLines,
                   }
-                : undefined
+                : state.readingParagraph != null
+                  ? { current: state.readingParagraph, wrap: true, stanzas: [] }
+                  : undefined
             }
             focusRef={this.focusRef}
             settings={this.props.display}
@@ -272,7 +294,15 @@ export class Presenter extends PureComponent<Props, State> {
   };
 }
 
-function VerseCaption({ chapter, verse }: { chapter: string; verse: string }) {
+function VerseCaption({
+  chapter,
+  verse,
+  total,
+}: {
+  chapter: string;
+  verse: string;
+  total?: string;
+}) {
   const { locale } = useIntl();
   const plural = verse.includes("-");
   const unit = locale.startsWith("de")
@@ -285,6 +315,7 @@ function VerseCaption({ chapter, verse }: { chapter: string; verse: string }) {
   return (
     <>
       {chapter} · {unit} {verse}
+      {total && `/${total}`}
     </>
   );
 }

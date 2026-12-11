@@ -13,6 +13,73 @@ const D = /* "d" */ 0x0064;
 const X = /* "x" */ 0x0078;
 const Space = /* SPACE */ 0x0020;
 
+test("matching keeps the passage intact and scores only typed punctuation", () => {
+  for (const typed of ['"hello," 2', "Hello 2"]) {
+    const text = new TextInput('"Hello," 2!', {
+      stopOnError: true,
+      forgiveErrors: false,
+      spaceSkipsWords: false,
+    });
+    text.setMatching({
+      skipPunctuation: true,
+      lowerCase: (s) => s.toLowerCase(),
+    });
+    equal(text.pos, 1);
+    for (const [i, cp] of [...toCodePoints(typed)].entries()) {
+      equal(text.appendChar(i, cp, 10), Feedback.Succeeded);
+    }
+    isTrue(text.completed);
+    equal(text.steps.length, typed.length);
+    equal(text.lines.text, '"Hello," 2!');
+    equal(
+      String.fromCodePoint(...text.chars.map((c) => c.codePoint)),
+      text.lines.text,
+    );
+    deepEqual(text.pendingPunctuation, [33]);
+  }
+});
+
+test("changing matching rules keeps progress and still rejects unrelated input", () => {
+  const text = new TextInput("a,Bc", {
+    stopOnError: true,
+    forgiveErrors: false,
+    spaceSkipsWords: false,
+  });
+
+  equal(text.appendChar(1, A, 1), Feedback.Succeeded);
+  text.setMatching({
+    skipPunctuation: true,
+    lowerCase: (s) => s.toLowerCase(),
+  });
+  equal(text.pos, 2);
+  equal(text.appendChar(2, B, 1), Feedback.Succeeded);
+  equal(text.appendChar(3, 67, 1), Feedback.Failed);
+  equal(text.appendChar(4, C, 1), Feedback.Recovered);
+  isTrue(text.completed);
+});
+
+test("skip balanced asides without extra spaces, accidental matches or scored steps", () => {
+  for (const [source, typed] of [
+    ["(Start) Mara (the tempter) will (end).", "Mara will"],
+    ["Mara (one (nested) note), (another) will.", "Mara, will"],
+    ["ab(cd)cd", "abcd"],
+    ["a (unclosed note", "a unclosed note"],
+    ["(whole passage)", " "],
+  ]) {
+    const text = new TextInput(source, {
+      stopOnError: true,
+      forgiveErrors: false,
+      spaceSkipsWords: false,
+    });
+    text.setMatching({ skipPunctuation: true });
+    for (const cp of toCodePoints(typed))
+      equal(text.appendChar(100, cp, 10), Feedback.Succeeded);
+    isTrue(text.completed);
+    equal(text.lines.text, source);
+    equal(text.steps.length, typed.trim() ? typed.length : 0);
+  }
+});
+
 test("allow empty text", () => {
   const textInput = new TextInput("", {
     stopOnError: true,

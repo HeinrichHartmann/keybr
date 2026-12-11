@@ -24,7 +24,7 @@ export function PoemPage({
   const viewport = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLSpanElement>(null);
-  const sample = size ? current : stanzas;
+  const sample = size || wrap ? current : stanzas;
   useLayoutEffect(() => {
     const box = viewport.current!;
     const target = page.current!;
@@ -94,10 +94,10 @@ export function PoemPage({
         <span
           aria-hidden="true"
           ref={ruler}
-          className={`${styles.ruler} ${lines.root} ${lines[`size_${size ?? "X2"}`]}`}
+          className={`${styles.ruler} ${lines.root} ${settings.boldInk ? lines.boldInk : ""} ${size ? lines[`size_${size}`] : wrap ? styles.autoProse : styles.autoVerse}`}
           style={{
             ...settings.font.cssProperties,
-            fontWeight: settings.boldInk ? 700 : undefined,
+            ...(settings.boldInk && { fontWeight: 700 }),
           }}
         >
           M

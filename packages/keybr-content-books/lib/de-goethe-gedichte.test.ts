@@ -35,10 +35,13 @@ test("the poems are typeable text", async () => {
   for (const [title, paragraphs] of content) {
     isTrue(paragraphs.length > 0, title);
     for (const paragraph of paragraphs) {
-      // Letters (with umlauts and ß), spaces and plain punctuation only,
-      // none of the typographic quotes and dashes that no key produces.
-      isTrue(/^[A-Za-zÄÖÜäöüß'" ,.:;!?-]+$/.test(paragraph), paragraph);
-      isTrue(!/\s{2,}/.test(paragraph) && paragraph === paragraph.trim());
+      // A stanza keeps the lines of the poem, one per line break.
+      for (const line of paragraph.split("\n")) {
+        // Letters (with umlauts and ß), spaces and plain punctuation only,
+        // none of the typographic quotes and dashes that no key produces.
+        isTrue(/^[A-Za-zÄÖÜäöüß'" ,.:;!?-]+$/.test(line), line);
+        isTrue(!/\s{2,}/.test(line) && line === line.trim(), line);
+      }
     }
   }
 });

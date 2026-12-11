@@ -14,21 +14,6 @@
   padding-block-start: 2rem;
 }
 
-@media (min-width: 60.01rem) {
-  .frame:has([data-poem-page]) {
-    max-inline-size: none;
-
-    > .header,
-    > .bottomBar {
-      inline-size: min(
-        100%,
-        calc(var(--frame-width) - 2 * var(--frame-gutter))
-      );
-      margin-inline: auto;
-    }
-  }
-}
-
 .header {
   display: flex;
   flex-shrink: 0;
@@ -110,4 +95,16 @@
 
 .titleActions:has(> select) {
   align-self: flex-end;
+}
+
+.frame:has([data-poem-page]) {
+  --column-width: calc(var(--frame-width) - 2 * var(--frame-gutter));
+
+  max-inline-size: calc(var(--frame-width) + 0.5 * var(--column-width));
+
+  > .header,
+  > .bottomBar {
+    inline-size: min(100%, var(--column-width));
+    margin-inline: auto;
+  }
 }

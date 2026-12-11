@@ -13,12 +13,13 @@ export function PracticePassage({
   id,
   keyboardVisible = false,
   poem,
+  size = "X2",
   band,
   finished = false,
   preview = false,
   focusRef,
   ...props
-}: Omit<ComponentProps<typeof TextArea>, "size"> & {
+}: ComponentProps<typeof TextArea> & {
   id?: string;
   keyboardVisible?: boolean;
   band?: ReactNode;
@@ -109,7 +110,7 @@ export function PracticePassage({
           focusRef={focusRef}
           preview={preview}
           poem={poem}
-          size="X2"
+          size={size}
         />
         {band}
       </div>

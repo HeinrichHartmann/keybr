@@ -122,21 +122,19 @@ test("Custom Text starts practice on paste and remembers the text", async () => 
   equal(localStorage.getItem(historyKey), null);
 
   await userEvent.paste("\u201cHello\u201d \u{1F33B} world");
-  equal((input as HTMLTextAreaElement).value, "hello world");
+  equal((input as HTMLTextAreaElement).value, "“Hello” world");
   isNull(r.queryByText("custom-practice-page"));
   equal(localStorage.getItem(historyKey), null);
 
   await userEvent.click(r.getByRole("button", { name: "Start typing" }));
   await waitFor(() => isNotNull(r.queryByText("custom-practice-page")));
   equal(readHistory(localStorage).length, 1);
-  equal(readHistory(localStorage)[0].title, "hello world");
+  equal(readHistory(localStorage)[0].title, "“Hello” world");
 
   const titleRow = within(
-    r.getByRole("heading", { name: "hello world" }).parentElement!
+    r.getByRole("heading", { name: "“Hello” world" }).parentElement!
       .parentElement!,
   );
-  isNotNull(titleRow.getByRole("checkbox", { name: "Convert to lowercase" }));
-  isNotNull(titleRow.getByRole("checkbox", { name: "Remove punctuation" }));
   await userEvent.click(
     titleRow.getByRole("button", { name: "Paste another text" }),
   );

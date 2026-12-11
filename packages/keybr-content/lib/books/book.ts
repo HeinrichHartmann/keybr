@@ -117,14 +117,6 @@ export class Book implements EnumItem {
     return this.id;
   }
 
-  get onePassageAtATime() {
-    return (
-      this.isPoetry ||
-      this.entry.verseRefs != null ||
-      this.entry.lineBreaks === "preserve"
-    );
-  }
-
   get preserveLines() {
     return this.entry.lineBreaks != null
       ? this.entry.lineBreaks === "preserve"

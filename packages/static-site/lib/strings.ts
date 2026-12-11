@@ -18,8 +18,6 @@ export type ShellStrings = {
   readonly practiceAgain: string;
   readonly textDone: string;
   readonly passage: string;
-  readonly lowercaseOption: string;
-  readonly lettersOnlyOption: string;
   readonly guided: string;
   readonly books: string;
   readonly words: string;
@@ -55,8 +53,6 @@ const en: ShellStrings = {
   practiceAgain: "Practice again",
   textDone: "You have typed the whole text.",
   passage: "Passage",
-  lowercaseOption: "Convert to lowercase",
-  lettersOnlyOption: "Remove punctuation",
   guided: "Guided lessons",
   books: "Library",
   words: "Common words",
@@ -93,8 +89,6 @@ const de: ShellStrings = {
   practiceAgain: "Nochmal üben",
   textDone: "Du hast den ganzen Text geschrieben.",
   passage: "Abschnitt",
-  lowercaseOption: "In Kleinbuchstaben umwandeln",
-  lettersOnlyOption: "Satzzeichen entfernen",
   guided: "Geführte Lektionen",
   books: "Bibliothek",
   words: "Häufige Wörter",

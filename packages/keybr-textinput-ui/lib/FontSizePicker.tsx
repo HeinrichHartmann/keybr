@@ -36,7 +36,11 @@ export function FontSizePicker() {
   return (
     <select
       aria-label={label}
-      title={label}
+      title={
+        de
+          ? "Schriftgröße wählen oder automatisch anpassen lassen."
+          : "Choose a text size or let Auto size the passage."
+      }
       value={size}
       onChange={(e) => {
         Preferences.set(fontSizeProp, Number(e.currentTarget.value));

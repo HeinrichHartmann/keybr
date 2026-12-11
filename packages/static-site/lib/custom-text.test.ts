@@ -2,39 +2,28 @@ import { test } from "node:test";
 import { deepEqual, equal } from "rich-assert";
 import {
   buildPassages,
+  cleanText,
   type CleanupOptions,
   cleanWords,
   splitChapters,
   titleOf,
 } from "./custom-text.ts";
 
-const letters = /[\p{L}]/u;
 const typeable = new Set(
   [
     ..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 !\".,?-'",
   ].map((c) => c.codePointAt(0)!),
 );
 
-function options(lettersOnly: boolean, lowercase: boolean): CleanupOptions {
-  return {
-    codePoints: typeable,
-    language: {
-      includes: (codePoint) => letters.test(String.fromCodePoint(codePoint)),
-      lowerCase: (text) => text.toLowerCase(),
-    },
-    lettersOnly,
-    lowercase,
-  };
-}
+const options: CleanupOptions = { codePoints: typeable };
 
-test("normalization with and without the cleanup settings", () => {
+test("normalization keeps punctuation and capitalization", () => {
   const source = "“Hello!” \u{1F33B} World";
-  deepEqual(cleanWords(source, options(false, false)), ['"Hello!"', "World"]);
-  deepEqual(cleanWords(source, options(true, true)), ["hello", "world"]);
+  deepEqual(cleanWords(source, options), ["“Hello!”", "World"]);
 });
 
 test("emoji and invisible formatting do not join words", () => {
-  deepEqual(cleanWords("one\u{1F33B}two​three", options(false, false)), [
+  deepEqual(cleanWords("one\u{1F33B}two​three", options), [
     "one",
     "two",
     "three",
@@ -46,12 +35,12 @@ test("chapters: paragraph break, large gap and heading", () => {
   deepEqual(splitChapters(source), [
     "First one.\n\nSame chapter.",
     "Second.",
-    "Next\nThird.",
+    "Next\n\nThird.",
   ]);
 });
 
 test("line endings and heading markup", () => {
-  deepEqual(splitChapters("# A #\r\nx\r\n\r\n\r\n\r\ny"), ["A\nx", "y"]);
+  deepEqual(splitChapters("# A #\r\nx\r\n\r\n\r\n\r\ny"), ["A\n\nx", "y"]);
   deepEqual(splitChapters("#nospace\n####### seven"), [
     "#nospace\n####### seven",
   ]);
@@ -60,34 +49,29 @@ test("line endings and heading markup", () => {
 test("empty chapters are dropped, passages stay in order within chapters", () => {
   const passages = buildPassages(
     "\u{1F33B}\n\n\n\n# One\na b c d e\n\n\n\nf g",
-    options(false, false),
-    2,
+    options,
   );
   deepEqual(
-    passages.map(({ chapter, words }) => [chapter, words.join(" ")]),
+    passages.map(({ chapter, text }) => [chapter, text]),
     [
-      [0, "One a"],
-      [0, "b c"],
-      [0, "d e"],
+      [0, "One"],
+      [0, "a b c d e"],
       [1, "f g"],
     ],
   );
 });
 
-test("a short final passage is not padded", () => {
-  const passages = buildPassages("a b c", options(false, false), 2);
-  deepEqual(
-    passages.map(({ words }) => words.length),
-    [2, 1],
-  );
+test("pasting preserves paragraphs and only marked line breaks", () => {
+  const draft = cleanText("first\r\nline  \r\nsecond\r\n\r\nlast", options);
+  deepEqual(buildPassages(draft, options), [
+    { chapter: 0, text: "first line\nsecond" },
+    { chapter: 0, text: "last" },
+  ]);
 });
 
 test("nothing typeable", () => {
-  equal(
-    buildPassages("\u{1F33B}\u{1F33B}\n\n", options(false, false), 5).length,
-    0,
-  );
-  equal(buildPassages("", options(false, false), 5).length, 0);
+  equal(buildPassages("\u{1F33B}\u{1F33B}\n\n", options).length, 0);
+  equal(buildPassages("", options).length, 0);
 });
 
 test("title", () => {

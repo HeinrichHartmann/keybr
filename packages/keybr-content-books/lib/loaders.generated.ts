@@ -118,6 +118,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
+  "de-psalms": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-de-psalms" */
+        "./data/de-psalms.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
   "de-song-es-ist-ein-ros-entsprungen": async () =>
     (
       await import(
@@ -259,6 +267,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       await import(
         /* webpackChunkName: "book-en-peter-pan" */
         "./data/en-peter-pan.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "en-psalms": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-en-psalms" */
+        "./data/en-psalms.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,
@@ -411,6 +427,14 @@ export const bookLoaders: Readonly<Record<string, () => Promise<Content>>> = {
       await import(
         /* webpackChunkName: "book-la-ovid-metamorphoses" */
         "./data/la-ovid-metamorphoses.json",
+        { with: { type: "json" } }
+      )
+    ).default as unknown as Content,
+  "la-psalms": async () =>
+    (
+      await import(
+        /* webpackChunkName: "book-la-psalms" */
+        "./data/la-psalms.json",
         { with: { type: "json" } }
       )
     ).default as unknown as Content,

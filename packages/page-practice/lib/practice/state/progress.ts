@@ -1,5 +1,10 @@
 import { type LoadingEventListener } from "@keybr/lang";
-import { type Lesson, MutableDailyGoal } from "@keybr/lesson";
+import {
+  BooksLesson,
+  Lesson,
+  type LessonKeys,
+  MutableDailyGoal,
+} from "@keybr/lesson";
 import {
   MutableKeyStatsMap,
   MutableStreakList,
@@ -7,6 +12,7 @@ import {
   type Result,
 } from "@keybr/result";
 import { type Settings } from "@keybr/settings";
+import { type StyledText } from "@keybr/textinput";
 import { DailyGoalEvents } from "./event-source-daily-goal.ts";
 import { LetterEvents } from "./event-source-letter.ts";
 import { TopScoreEvents } from "./event-source-top-score.ts";
@@ -25,6 +31,31 @@ export class Progress {
   readonly #streakList: MutableStreakList;
   readonly #dailyGoal: MutableDailyGoal;
   readonly #events: LessonEventSource;
+  readonly #passages: StyledText[] = [];
+  #position = -1;
+
+  get hasPrevious() {
+    if (this.lesson instanceof BooksLesson)
+      return this.lesson.hasPreviousPassage;
+    return this.#position > 0;
+  }
+
+  previousText() {
+    if (!this.hasPrevious) throw new RangeError("No previous lesson");
+    if (this.lesson instanceof BooksLesson)
+      return this.lesson.previousPassage();
+    return this.#passages[--this.#position];
+  }
+
+  nextText(keys: LessonKeys) {
+    const lesson = this.lesson;
+    if (lesson instanceof BooksLesson) return lesson.generate();
+    if (++this.#position < this.#passages.length)
+      return this.#passages[this.#position];
+    const text = lesson.generate(keys, Lesson.rng);
+    this.#passages.push(text);
+    return text;
+  }
 
   constructor(settings: Settings, lesson: Lesson) {
     this.#settings = settings;
