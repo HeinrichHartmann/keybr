@@ -2,6 +2,7 @@ import { TextArea } from "@keybr/textinput-ui";
 import { HotkeysEnabledContext, useWindowEvent } from "@keybr/widget";
 import {
   type ComponentProps,
+  type ReactNode,
   useContext,
   useLayoutEffect,
   useRef,
@@ -11,12 +12,14 @@ import * as studio from "./Studio.module.less";
 export function PracticePassage({
   id,
   keyboardVisible = false,
+  band,
   preview = false,
   focusRef,
   ...props
 }: Omit<ComponentProps<typeof TextArea>, "size"> & {
   id?: string;
   keyboardVisible?: boolean;
+  band?: ReactNode;
 }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -96,6 +99,7 @@ export function PracticePassage({
     >
       <div ref={textRef} className={studio.text}>
         <TextArea {...props} focusRef={focusRef} preview={preview} size="X2" />
+        {band}
       </div>
     </div>
   );
