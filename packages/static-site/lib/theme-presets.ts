@@ -1,6 +1,7 @@
 import { keyboardProps } from "@keybr/keyboard";
 import { type AnyProp, Settings } from "@keybr/settings";
 import {
+  CaretMovementStyle,
   CaretShapeStyle,
   Font,
   Impression,
@@ -48,6 +49,12 @@ export function preset(id: string) {
       id === "handwriting" || id === "typewriter"
         ? WhitespaceStyle.Space
         : WhitespaceStyle.Bullet,
+    )
+    .set(
+      textDisplayProps.caretMovementStyle,
+      id === "modern-classic"
+        ? CaretMovementStyle.Jumping
+        : CaretMovementStyle.Smooth,
     )
     .set(
       textDisplayProps.caretShapeStyle,
