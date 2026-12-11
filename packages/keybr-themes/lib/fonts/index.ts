@@ -21,13 +21,14 @@ export class FontFace {
     style: FontStyle,
     fallbacks: readonly Fallback[],
     scripts: readonly Script[],
+    displayName = fontName(family, weight, style),
   ) {
     this.family = family;
     this.weight = weight;
     this.style = style;
     this.fallbacks = fallbacks;
     this.scripts = scripts;
-    this.name = fontName(family, weight, style);
+    this.name = displayName;
     this.cssProperties = {
       fontFamily: [family, ...fallbacks].join(","),
       fontWeight: weight,
@@ -104,6 +105,14 @@ export const SERIF_I = new FontFace("serif", "400", "italic", ["whitespace"], aa
 export const SERIF_B = new FontFace("serif", "700", "normal", ["whitespace"], aacghlt);
 export const SERIF_BI = new FontFace("serif", "700", "italic", ["whitespace"], aacghlt);
 export const SANS_SERIF = new FontFace("sans-serif", "400", "normal", ["whitespace"], aacghlt);
+export const SYSTEM_SANS = new FontFace(
+  "system-ui",
+  "600",
+  "normal",
+  ["whitespace", "sans-serif"],
+  aacghlt,
+  "System Sans",
+);
 export const SANS_SERIF_I = new FontFace("sans-serif", "400", "italic", ["whitespace"], aacghlt);
 export const SANS_SERIF_B = new FontFace("sans-serif", "700", "normal", ["whitespace"], aacghlt);
 export const SANS_SERIF_BI = new FontFace("sans-serif", "700", "italic", ["whitespace"], aacghlt);
@@ -120,6 +129,7 @@ export const FONTS_FACES: readonly FontFace[] = [
   new FontFace("Courier Prime", "400", "normal", ["whitespace", "monospace"], ["latin"]),
   new FontFace("Gloria Hallelujah", "400", "normal", ["whitespace", "cursive"], ["latin"]),
   new FontFace("Merriweather", "400", "normal", ["whitespace", "serif"], ["latin"]),
+  new FontFace("Share Tech", "400", "normal", ["whitespace", "sans-serif"], ["latin"]),
   ARAD,
   ARAD_B,
   CORMORANT,
@@ -177,6 +187,7 @@ export const FONTS_FACES: readonly FontFace[] = [
   SERIF_B,
   SERIF_BI,
   SANS_SERIF,
+  SYSTEM_SANS,
   SANS_SERIF_I,
   SANS_SERIF_B,
   SANS_SERIF_BI,

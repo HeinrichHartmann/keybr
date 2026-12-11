@@ -156,7 +156,9 @@ test("override css falls back to the built-in font for the marker glyphs", () =>
   isTrue(
     css.includes(`font-family: "Caveat", Ubuntu Mono,monospace !important`),
   );
-  isTrue(css.includes("font-weight: 400 !important"));
+  isTrue(
+    css.includes("font-weight: var(--typing-font-weight, 400) !important"),
+  );
   isTrue(css.includes("font-style: normal !important"));
 });
 

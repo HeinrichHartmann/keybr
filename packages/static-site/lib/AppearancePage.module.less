@@ -72,12 +72,6 @@
   inline-size: 0.5ch;
   border-block-end: 2px solid;
 }
-.sample[data-preview="coffee"] i {
-  vertical-align: text-bottom;
-  inline-size: 0;
-  block-size: 1em;
-  border-inline-start: 1px solid;
-}
 .sample[data-preview="light"],
 .sample[data-preview="system"] {
   color: #282640;
@@ -87,24 +81,45 @@
   color: #d3cdcd;
   background: #333;
 }
+.sample[data-preview="code-light"] {
+  color: #171923;
+  background: #f3f4f6;
+}
+.sample[data-preview="code-dark"] {
+  color: #a2ed70;
+  background: #101811;
+}
+.sample[data-preview="code-light"] i {
+  inline-size: 1ch;
+  border-block-end: max(3px, 0.1em) solid #9c4265;
+}
+.sample[data-preview="code-dark"] i {
+  vertical-align: text-bottom;
+  inline-size: 1ch;
+  block-size: 1em;
+  border: 1px solid;
+  background: currentcolor;
+}
 @media (prefers-color-scheme: dark) {
   .sample[data-preview="system"] {
     color: #d3cdcd;
     background: #333;
   }
 }
-.sample[data-preview="coffee"] {
-  color: #412c24;
-  background: #faecd7;
-}
 .sample[data-preview="typewriter"],
+.sample[data-preview="typewriter-dark"],
 .sample[data-preview="handwriting"] {
   color: #172536;
   background: #f3ead4 url("../../keybr-themes/assets/bg-typescript-paper.png") 0
     0 / 32rem auto;
 }
-.sample[data-preview="typewriter"] i {
-  border-color: #8e493e;
+.sample[data-preview="typewriter"] {
+  color: #202122;
+  background-color: #fcfcfa;
+}
+.sample[data-preview="typewriter-dark"] {
+  color: #f8f8f5;
+  background-color: #303133;
 }
 .sample[data-preview="music"] {
   color: #37364d;
@@ -123,24 +138,4 @@
   inline-size: 0.55em;
   block-size: 0.95em;
   border: 1px solid #f0ce64;
-}
-.sample[data-preview="gray"] {
-  color: #262626;
-  background: #b3b3b3;
-}
-.sample[data-preview="yellow"] {
-  color: #26220d;
-  background: #ffe666;
-}
-.sample[data-preview="garden"] {
-  color: #334532;
-  background: #cee0a4;
-}
-.sample[data-preview="chocolate"] {
-  color: #cfcfcf;
-  background: #604a43;
-}
-.sample[data-preview="honey"] {
-  color: #402609;
-  background: #ffbf00;
 }

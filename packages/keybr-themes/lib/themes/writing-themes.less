@@ -21,13 +21,25 @@ html[data-color="music"] {
 }
 
 html[data-color="typewriter"] {
-  .light-theme-props(#f3ead4; #332f2a; #704839; #92493e);
-  .writing-ink();
-  --textinput__color: #807c72;
-  --textinput--hit__color: #0a1626;
-  --textinput--miss__color: #752f29;
+  .light-theme-props(#fcfcfa; #202122; #47494b; #9a3440);
+  --textinput__color: #606264;
+  color-scheme: light;
+}
+
+html[data-color="typewriter-dark"] {
+  .dark-theme-props(#303133; #f8f8f5; #d5d6d3; #ff9a9e);
+  --textinput__color: #b0b1af;
+  color-scheme: dark;
+}
+
+html:is([data-color="typewriter"], [data-color="typewriter-dark"]) {
+  --background-image: url(../../assets/bg-typescript-paper.png);
+  --textinput--special__color: var(--textinput__color);
+  --textinput--hit__color: var(--secondary);
+  --textinput-cursor__background-color: var(--secondary);
+  --typing-extra-color: var(--textinput--miss__color);
+  --typing-extra-background: transparent;
   --typing-guide-weight: 400;
-  --textinput-cursor__background-color: #8e493e;
 }
 
 html[data-color="handwriting"] {
@@ -44,7 +56,11 @@ html[data-color="handwriting"] {
   --textinput-cursor__background-color: #375b84;
 }
 
-html:is([data-color="typewriter"], [data-color="handwriting"])
+html:is(
+    [data-color="typewriter"],
+    [data-color="typewriter-dark"],
+    [data-color="handwriting"]
+  )
   :is(body, :fullscreen) {
   background-size: 32rem auto;
   background-repeat: repeat;

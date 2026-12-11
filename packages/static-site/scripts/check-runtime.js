@@ -540,6 +540,14 @@ async function run({ mapData }) {
           throw new Error("practice link not found");
         }
         await waitFor("practice page", `${anyLessonExpr}.length >= 30`);
+        await waitFor(
+          "Guided Auto uses M and the semibold system font",
+          `(() => {
+            const line = getComputedStyle(document.querySelector("[data-practice-passage] [dir]"));
+            return parseFloat(line.fontSize) === 3 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+              && line.fontFamily.startsWith("system-ui") && line.fontWeight === "600";
+          })()`,
+        );
         await evaluate(`(() => {
           const keyboard = document.querySelector('[role="toolbar"] button[aria-label="Keyboard"]');
           if (keyboard.getAttribute("aria-pressed") === "false") keyboard.click();
@@ -687,7 +695,7 @@ async function run({ mapData }) {
     );
     stepsOk.push(
       await step(
-        "appearance: apply Coffee, customize and restore without replacing the passage",
+        "appearance: apply Code Light, customize and restore without replacing the passage",
         async () => {
           const appearance = `document.querySelector('button[aria-label="Appearance"]')`;
           const picked = (name) =>
@@ -701,29 +709,55 @@ async function run({ mapData }) {
             `Array.from(${themes}.closest('[role="toolbar"]').querySelectorAll('button,select')).at(-1) === ${appearance}`,
           );
           await waitFor(
-            "theme follows the visibility toggles",
-            `(() => { const theme = ${themes}; const group = theme.parentElement.firstElementChild; return group.nextElementSibling === theme && group.querySelector('button[aria-label="Keyboard"]') && !!group.querySelector('button[aria-label="Statistics"]'); })()`,
+            "previous, reset, forward precede Theme and Appearance",
+            `(() => { const controls = [...${themes}.closest('[role="toolbar"]').querySelectorAll('button,select')].slice(-5); return controls[0]?.getAttribute("aria-label") === "Previous passage" && controls[1]?.title.startsWith("Reset the current lesson") && controls[2]?.title.startsWith("Skip the current lesson") && controls[3] === ${themes} && controls[4] === ${appearance}; })()`,
           );
           const selectPreset = (id) =>
             evaluate(
               `(() => { const select = ${themes}; select.value = ${JSON.stringify(id)}; select.dispatchEvent(new Event("change", { bubbles: true })); })()`,
             );
+          for (const scheme of ["light", "dark"]) {
+            await selectPreset(`code-${scheme}`);
+            await waitFor(
+              `Code ${scheme} applies its palette and typing font`,
+              `getComputedStyle(document.documentElement).colorScheme === "${scheme}" &&
+                getComputedStyle(document.querySelector("[data-practice-passage] [dir]")).fontFamily.includes("${scheme === "light" ? "Share Tech" : "Roboto Mono"}") &&
+                getComputedStyle(document.querySelector("[data-practice-passage] [dir] > span > span")).fontWeight === "400"`,
+            );
+          }
           await selectPreset("typewriter");
           await waitFor(
             "Special Elite waits for consent",
             `!!document.querySelector("dialog[open]") && !document.querySelector('link[href*="fonts.googleapis.com"]')`,
           );
           await evaluate(`document.querySelector("dialog button").click()`);
-          await selectPreset("garden");
+          await selectPreset("handwriting");
           await waitFor(
-            "handwritten Garden preset",
-            `document.querySelector('button[aria-label="Font"]').textContent.includes("Shantell Sans")`,
+            "handwriting preset",
+            `document.querySelector('button[aria-label="Font"]').textContent.includes("Gloria Hallelujah")`,
           );
-          await selectPreset("typewriter");
+          for (const [id, scheme] of [
+            ["typewriter-dark", "dark"],
+            ["typewriter", "light"],
+          ]) {
+            await selectPreset(id);
+            await waitFor(
+              `${id} uses its paper palette and remembers the local font`,
+              `getComputedStyle(document.documentElement).colorScheme === "${scheme}" &&
+                getComputedStyle(document.body).backgroundImage.startsWith("url(") &&
+                !document.querySelector("dialog[open]") && document.querySelector('button[aria-label="Font"]').textContent.includes("Courier Prime")`,
+            );
+          }
+          const bold = `document.querySelector('button[aria-label="Bold passage text"]')`;
+          const weight = `getComputedStyle(document.querySelector('[data-practice-passage] [dir] > span > span')).fontWeight`;
           await waitFor(
-            "local typewriter choice remembered",
-            `!document.querySelector("dialog[open]") && document.querySelector('button[aria-label="Font"]').textContent.includes("Courier Prime")`,
+            "Bold applies to untyped letters",
+            `${weight} === "700"`,
           );
+          await evaluate(`${bold}.click()`);
+          await waitFor("regular untyped letters", `${weight} === "400"`);
+          await evaluate(`${bold}.click()`);
+          await waitFor("bold untyped letters restored", `${weight} === "700"`);
           await selectPreset("music");
           await waitFor(
             "Music toolbar preset keeps the passage",
@@ -736,34 +770,32 @@ async function run({ mapData }) {
             `Array.from(document.querySelectorAll('[role="group"][aria-label="Keyboard sounds"] select'), s => s.selectedOptions[0].textContent).join(",") === "Keys,Music"`,
           );
           await evaluate(`${sounds}.click()`);
-          for (const quiet of ["garden", "handwriting"]) {
-            await selectPreset(quiet);
-            await evaluate(`${sounds}.click()`);
-            await waitFor(
-              `${quiet} mutes key and error sounds`,
-              `document.querySelector('[role="group"][aria-label="Keyboard sounds"] select')?.selectedOptions[0].textContent === "Off"`,
-            );
-            await evaluate(`${sounds}.click()`);
-            await selectPreset("music");
-            await waitFor(
-              "Music restores its score background",
-              `document.documentElement.dataset.color === "music" && getComputedStyle(document.body).backgroundImage.startsWith("url(")`,
-            );
-          }
+          await selectPreset("handwriting");
+          await evaluate(`${sounds}.click()`);
+          await waitFor(
+            "Handwriting mutes key and error sounds",
+            `document.querySelector('[role="group"][aria-label="Keyboard sounds"] select')?.selectedOptions[0].textContent === "Off"`,
+          );
+          await evaluate(`${sounds}.click()`);
+          await selectPreset("music");
+          await waitFor(
+            "Music restores its score background",
+            `document.documentElement.dataset.color === "music" && getComputedStyle(document.body).backgroundImage.startsWith("url(")`,
+          );
           await evaluate(`${appearance}.click()`);
           await waitFor(
             "gallery follows toolbar",
             `${picked("Music")}?.getAttribute("aria-pressed") === "true"`,
           );
-          await waitFor("theme gallery", `!!${picked("Coffee House")}`);
+          await waitFor("theme gallery", `!!${picked("Code Light")}`);
           await waitFor(
             "Appearance replaces the sidebar and main content",
             `!!document.querySelector('nav[aria-label="Appearance"]') && !document.querySelector('nav a[href="#/guided"], dialog') && !document.querySelector("main textarea").getClientRects().length`,
           );
-          await evaluate(`${picked("Coffee House")}.click()`);
+          await evaluate(`${picked("Code Light")}.click()`);
           await waitFor(
-            "Coffee preset",
-            `document.documentElement.dataset.color === "coffee" && document.querySelector('[role="toolbar"] button[aria-label="Font"]').textContent.includes("Spectral")`,
+            "Code Light preset",
+            `document.documentElement.dataset.color === "code-light" && document.querySelector('[role="toolbar"] button[aria-label="Font"]').textContent.includes("Share Tech")`,
           );
           await evaluate(`document.querySelector("figure textarea").focus()`);
           await typeText("The");
@@ -779,31 +811,31 @@ async function run({ mapData }) {
           await evaluate(
             `document.querySelector('[role="toolbar"] button[aria-label="Font"]').click()`,
           );
-          const mono = `[...document.querySelectorAll("button")].find(b => b.textContent === "Ubuntu Mono")`;
+          const mono = `[...document.querySelectorAll("button")].find(b => b.textContent === "Roboto Mono")`;
           await waitFor("built-in font", `!!${mono}`);
           await evaluate(`${mono}.click()`);
           await evaluate(`${appearance}.click()`);
           await waitFor(
-            "toolbar edit created Custom from Coffee",
-            `document.querySelector("[data-appearance]").innerText.includes("Based on Coffee") && document.querySelector("figcaption").innerText.includes("Ubuntu Mono")`,
+            "toolbar edit created Custom from Code Light",
+            `document.querySelector("[data-appearance]").innerText.includes("Based on Code Light") && document.querySelector("figcaption").innerText.includes("Roboto Mono")`,
           );
-          await evaluate(`${picked("Coffee House")}.click()`);
+          await evaluate(`${picked("Code Light")}.click()`);
           await waitFor(
             "restored preset",
-            `${picked("Coffee House")}.getAttribute("aria-pressed") === "true" && document.querySelector("figcaption").innerText.includes("Spectral")`,
+            `${picked("Code Light")}.getAttribute("aria-pressed") === "true" && document.querySelector("figcaption").innerText.includes("Share Tech")`,
           );
           const section = (name) =>
             `[...document.querySelectorAll("nav button")].find(b => b.textContent.trim() === "${name}")`;
           await evaluate(`${section("Custom")}.click()`);
           await waitFor(
             "keyboard section",
-            `document.querySelector("[data-appearance]").innerText.includes("Colored keys") && document.querySelector("figcaption").innerText.includes("Ubuntu Mono")`,
+            `document.querySelector("[data-appearance]").innerText.includes("Colored keys") && document.querySelector("figcaption").innerText.includes("Roboto Mono")`,
           );
           await waitFor("custom editor", `!!${action("Export")}`);
           await send("Page.reload");
           await waitFor(
             "saved Custom restored after reload",
-            `!!${action("Export")} && document.querySelector("figcaption").innerText.includes("Ubuntu Mono") && document.documentElement.dataset.color === "coffee"`,
+            `!!${action("Export")} && document.querySelector("figcaption").innerText.includes("Roboto Mono") && document.documentElement.dataset.color === "code-light"`,
           );
           await waitFor(
             "expanded color sections",

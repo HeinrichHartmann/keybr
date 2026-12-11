@@ -4,7 +4,7 @@ import {
   type FontFace,
   FONTS_FACES,
   type Script,
-  UBUNTU_MONO,
+  SYSTEM_SANS,
 } from "@keybr/themes";
 import { type CSSProperties } from "react";
 
@@ -14,8 +14,8 @@ export class Font implements EnumItem {
   );
 
   static get default() {
-    return (
-      Font.ALL.find(({ name }) => name === UBUNTU_MONO.name) ?? Font.ALL.at(0)
+    return Font.ALL.get(
+      `${SYSTEM_SANS.family}-${SYSTEM_SANS.weight}-${SYSTEM_SANS.style}`,
     );
   }
 

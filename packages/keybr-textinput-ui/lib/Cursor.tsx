@@ -117,9 +117,9 @@ export class Cursor extends Component<{
         style.display = "block";
         style.borderWidth = "";
         style.width = `${w}px`;
-        style.height = "2px";
+        style.height = "var(--typing-underline-height, 2px)";
         left = x;
-        top = y + h - 2;
+        top = y + h - cursor.offsetHeight;
         break;
     }
 

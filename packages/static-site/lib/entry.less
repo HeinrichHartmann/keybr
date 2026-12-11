@@ -17,9 +17,9 @@ body {
   --Value-color: #d5dfe5;
   --Value--more__color: #85cbb7;
   --Value--less__color: #de9493;
-  --textinput__color: #eef3f5;
+  --textinput__color: #8a9ba5;
   --textinput--special__color: #71818b;
-  --textinput--hit__color: #8a9ba5;
+  --textinput--hit__color: #eef3f5;
   --textinput--miss__color: #ff9f9a;
   --textinput-cursor__background-color: #7ce3c6;
   --KeyboardKey-pointer__color: #7ce3c6;
@@ -39,6 +39,22 @@ body {
 
 html[data-color="dark"] {
   .studio-dark();
+}
+
+.studio-light-ink() {
+  --textinput__color: #686679;
+  --textinput--hit__color: #282640;
+  --textinput-cursor__background-color: #282640;
+}
+
+html[data-color="light"] {
+  .studio-light-ink();
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-color="system"] {
+    .studio-light-ink();
+  }
 }
 
 @media (prefers-color-scheme: dark) {

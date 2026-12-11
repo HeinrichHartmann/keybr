@@ -130,6 +130,7 @@ const builtinGroups: Readonly<Record<string, FontGroup | null>> = {
   "Ubuntu": "reading",
   "Open Dyslexic": "reading",
   "Ubuntu Mono": "code",
+  "Share Tech": "code",
   "Roboto Mono": "code",
   // Generic browser fonts are not offered.
   "serif": null,
@@ -140,7 +141,7 @@ const builtinGroups: Readonly<Record<string, FontGroup | null>> = {
 
 /**
  * The group of a built-in font, or null if it is not offered. Only the
- * regular variant of each font is offered.
+ * default variant of each font is offered.
  */
 export function builtinGroup(font: {
   readonly name: string;
@@ -150,6 +151,7 @@ export function builtinGroup(font: {
   };
 }): FontGroup | null {
   const { fontWeight = 400, fontStyle = "normal" } = font.cssProperties;
+  if (font.name === "System Sans") return "reading";
   if (String(fontWeight) !== "400" || String(fontStyle) !== "normal") {
     return null;
   }
@@ -212,7 +214,7 @@ export function overrideCss(
   return (
     `${selector} {` +
     ` font-family: "${font.family}", ${builtinFamily} !important;` +
-    ` font-weight: 400 !important;` +
+    ` font-weight: var(--typing-font-weight, 400) !important;` +
     ` font-style: normal !important;` +
     ` }`
   );

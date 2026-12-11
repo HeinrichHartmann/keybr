@@ -90,8 +90,8 @@ export const textDisplaySettings = {
   boldInk: false,
   outlineGuides: false,
   impression: Impression.Off,
-  caretShapeStyle: CaretShapeStyle.Underline,
-  caretMovementStyle: CaretMovementStyle.Smooth,
+  caretShapeStyle: CaretShapeStyle.Line,
+  caretMovementStyle: CaretMovementStyle.Jumping,
   whitespaceStyle: WhitespaceStyle.Bullet,
   language: Language.EN,
 } as const satisfies TextDisplaySettings;
@@ -104,12 +104,12 @@ export const textDisplayProps = {
   caretShapeStyle: enumProp(
     "textDisplay.caretShapeStyle",
     CaretShapeStyle,
-    CaretShapeStyle.Underline,
+    textDisplaySettings.caretShapeStyle,
   ),
   caretMovementStyle: enumProp(
     "textDisplay.caretMovementStyle",
     CaretMovementStyle,
-    CaretMovementStyle.Smooth,
+    textDisplaySettings.caretMovementStyle,
   ),
   whitespaceStyle: enumProp(
     "textDisplay.whitespaceStyle",

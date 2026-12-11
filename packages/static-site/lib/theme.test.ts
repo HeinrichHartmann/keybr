@@ -1,6 +1,49 @@
+import { deepStrictEqual } from "node:assert";
 import { test } from "node:test";
 import { equal } from "rich-assert";
 import { applyThemeAttributes } from "./theme.ts";
+import {
+  preset,
+  readWorkspace,
+  themeValues,
+  workspaceKey,
+} from "./theme-presets.ts";
+
+test("retired theme cookies and custom draft bases fall back to System", () => {
+  const element = document.createElement("html");
+  for (const base of [
+    "gray",
+    "yellow",
+    "garden",
+    "coffee",
+    "chocolate",
+    "honey",
+  ]) {
+    const cookie = encodeURIComponent(JSON.stringify({ color: base }));
+    equal(applyThemeAttributes(element, `prefs=${cookie}`).color, "system");
+    const draft = {
+      base,
+      values: { "textDisplay.boldInk": true },
+      remote: null,
+    };
+    localStorage.setItem(workspaceKey, JSON.stringify({ custom: true, draft }));
+    try {
+      deepStrictEqual(readWorkspace(), {
+        custom: true,
+        draft: { ...draft, base: "system" },
+      });
+    } finally {
+      localStorage.removeItem(workspaceKey);
+    }
+  }
+});
+
+test("System, Light and Dark differ only in palette", () => {
+  const light = themeValues(preset("light"));
+  for (const id of ["system", "dark"]) {
+    deepStrictEqual(themeValues(preset(id)), light);
+  }
+});
 
 test("apply color from cookie, interface font is always the default", () => {
   const element = document.createElement("html");

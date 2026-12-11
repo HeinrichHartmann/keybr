@@ -28,6 +28,7 @@ import {
   useTypingFont,
 } from "./FontMenu.tsx";
 import {
+  isTypewriter,
   preset,
   readWorkspace,
   themeValues,
@@ -57,13 +58,9 @@ function currentPalette(base: string) {
     if (raw && themePropsMap[prop].type === "color")
       theme = theme.set(prop, parseColor(raw));
   }
-  return base === "coffee" ||
-    base === "garden" ||
-    base === "chocolate" ||
-    base === "handwriting" ||
-    base === "music" ||
-    base === "typewriter"
-    ? theme.set("--background-image", images[base])
+  const paper = isTypewriter(base) ? "typewriter" : base;
+  return paper === "handwriting" || paper === "music" || paper === "typewriter"
+    ? theme.set("--background-image", images[paper])
     : theme;
 }
 export function AppearanceWorkspace({ children }: { children: ReactNode }) {
@@ -164,7 +161,7 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
       settings,
       custom ? new Settings(draft!.values) : preset(id),
     );
-    const typewriter = id === "typewriter" && fonts.remoteAvailable;
+    const typewriter = isTypewriter(id) && fonts.remoteAvailable;
     const family = custom ? draft?.remote : typewriter ? "Special Elite" : null;
     fonts.replaceSelection(
       fonts.consent && family
@@ -178,7 +175,7 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
     updateSettings(
       id === "music"
         ? next.set(soundProps.playSounds, PlaySounds.KeysOnly)
-        : id === "garden" || id === "handwriting"
+        : id === "handwriting"
           ? next.set(soundProps.playSounds, PlaySounds.None)
           : next,
     );

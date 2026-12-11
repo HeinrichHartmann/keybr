@@ -11,20 +11,14 @@ import {
 import { soundProps, SoundTheme } from "@keybr/textinput-sounds";
 import { COLORS } from "@keybr/themes";
 
-const designs: Record<string, [string, SoundTheme]> = {
-  "system": ["Ubuntu Mono", SoundTheme.DEFAULT],
-  "light": ["Open Sans", SoundTheme.DEFAULT],
-  "dark": ["Roboto Mono", SoundTheme.MECHANICAL1],
-  "gray": ["Roboto", SoundTheme.MECHANICAL2],
-  "yellow": ["Rubik", SoundTheme.DEFAULT],
-  "garden": ["Shantell Sans", SoundTheme.DEFAULT],
-  "coffee": ["Spectral", SoundTheme.TYPEWRITER1],
+const designs: Record<string, [string, SoundTheme, number?]> = {
+  "light": ["system-ui", SoundTheme.DEFAULT, 600],
+  "code-light": ["Share Tech", SoundTheme.MECHANICAL1],
+  "code-dark": ["Roboto Mono", SoundTheme.MECHANICAL1],
   "typewriter": ["Courier Prime", SoundTheme.TYPEWRITER2],
   "handwriting": ["Gloria Hallelujah", SoundTheme.DEFAULT],
   "modern-classic": ["Merriweather", SoundTheme.MECHANICAL2],
   "music": ["Nunito", SoundTheme.MUSIC],
-  "chocolate": ["Newsreader", SoundTheme.TYPEWRITER2],
-  "honey": ["Cormorant", SoundTheme.TYPEWRITER1],
 };
 export const themeFields = [
   ...Object.values(textDisplayProps),
@@ -32,16 +26,24 @@ export const themeFields = [
   keyboardProps.pointers,
   soundProps.soundTheme,
 ];
-export function preset(id: string) {
-  const [family, sound] = designs[id];
+export function isTypewriter(id: string) {
+  return id === "typewriter" || id === "typewriter-dark";
+}
+export function preset(color: string) {
+  // Paired themes share a base design.
+  const id =
+    color === "system" || color === "dark"
+      ? "light"
+      : isTypewriter(color)
+        ? "typewriter"
+        : color;
+  const [family, sound, weight = 400] = designs[id];
   return new Settings()
-    .set(textDisplayProps.font, Font.ALL.get(`${family}-400-normal`))
+    .set(textDisplayProps.font, Font.ALL.get(`${family}-${weight}-normal`))
     .set(textDisplayProps.boldInk, id === "typewriter")
     .set(
       textDisplayProps.impression,
-      id === "typewriter" || id === "handwriting"
-        ? Impression.Subtle
-        : Impression.Off,
+      id === "handwriting" ? Impression.Subtle : Impression.Off,
     )
     .set(
       textDisplayProps.whitespaceStyle,
@@ -51,17 +53,19 @@ export function preset(id: string) {
     )
     .set(
       textDisplayProps.caretMovementStyle,
-      id === "modern-classic"
+      ["light", "code-light", "code-dark", "modern-classic"].includes(id)
         ? CaretMovementStyle.Jumping
         : CaretMovementStyle.Smooth,
     )
     .set(
       textDisplayProps.caretShapeStyle,
-      id === "modern-classic"
-        ? CaretShapeStyle.Box
-        : ["coffee", "chocolate", "honey", "handwriting"].includes(id)
-          ? CaretShapeStyle.Line
-          : CaretShapeStyle.Underline,
+      id === "code-dark"
+        ? CaretShapeStyle.Block
+        : id === "modern-classic"
+          ? CaretShapeStyle.Box
+          : id === "light" || id === "handwriting"
+            ? CaretShapeStyle.Line
+            : CaretShapeStyle.Underline,
     )
     .set(soundProps.soundTheme, sound);
 }
@@ -90,6 +94,14 @@ export function readWorkspace(): Workspace | null {
   const raw = localStorage.getItem(workspaceKey);
   if (!raw) return null;
   const value = JSON.parse(raw) as Workspace;
+  if (
+    value.draft &&
+    ["gray", "yellow", "garden", "coffee", "chocolate", "honey"].includes(
+      value.draft.base,
+    )
+  ) {
+    value.draft.base = COLORS.default.id;
+  }
   if (
     typeof value.custom !== "boolean" ||
     (value.custom && !value.draft) ||

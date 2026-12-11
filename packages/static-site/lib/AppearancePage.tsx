@@ -59,7 +59,13 @@ export default function AppearancePage({
             {title}
           </span>
         }
-        toolbar={<Button label={de ? "Fertig" : "Done"} onClick={close} />}
+        toolbar={
+          <Button
+            label={de ? "Fertig" : "Done"}
+            title={de ? "Darstellung schließen." : "Close appearance settings."}
+            onClick={close}
+          />
+        }
       >
         <KeyboardProvider>
           {section === "themes" && (
@@ -184,30 +190,38 @@ function ThemeGallery({ onDesign }: { onDesign: () => void }) {
       <div className={styles.gallery}>
         {[...COLORS]
           .filter(({ id }) => id !== "custom")
-          .map(({ id, name }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={id === active}
-              aria-label={name}
-              className={styles.card}
-              onClick={() => select(id)}
-            >
-              <span
-                className={styles.sample}
-                data-preview={id}
-                style={
-                  Font.find(fonts.fonts, preset(id).get(textDisplayProps.font))
-                    .cssProperties
-                }
-                aria-hidden="true"
+          .map(({ id, name }) => {
+            const settings = preset(id);
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={id === active}
+                aria-label={name}
+                className={styles.card}
+                onClick={() => select(id)}
               >
-                {de ? "Wort für Wort" : "Word by word"}
-                <i />
-              </span>
-              <strong>{name}</strong>
-            </button>
-          ))}
+                <span
+                  className={styles.sample}
+                  data-preview={id}
+                  style={{
+                    ...Font.find(
+                      fonts.fonts,
+                      settings.get(textDisplayProps.font),
+                    ).cssProperties,
+                    ...(settings.get(textDisplayProps.boldInk) && {
+                      fontWeight: 700,
+                    }),
+                  }}
+                  aria-hidden="true"
+                >
+                  {de ? "Wort für Wort" : "Word by word"}
+                  <i />
+                </span>
+                <strong>{name}</strong>
+              </button>
+            );
+          })}
       </div>
       <PassagePreview />
     </>

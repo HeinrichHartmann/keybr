@@ -220,13 +220,22 @@ export function FontPicker() {
     <>
       <ToolbarPicker
         label={locale.startsWith("de") ? "Schriftart" : "Font"}
+        help={
+          locale.startsWith("de")
+            ? "Schriftart für den Übungstext wählen."
+            : "Choose the font for the passage."
+        }
         value={name}
         icon={mdiFormatFont}
       >
         {(close) => <FontMenu state={state} onClose={close} />}
       </ToolbarPicker>
       <IconButton
-        title={boldLabel}
+        title={
+          locale.startsWith("de")
+            ? "Den gesamten Übungstext fett oder normal anzeigen."
+            : "Switch the whole passage between bold and regular text."
+        }
         aria-label={boldLabel}
         aria-pressed={bold}
         icon={<Icon shape={mdiFormatBold} />}
