@@ -2,12 +2,12 @@ name: Deploy to GitHub Pages
 
 # Fork-only workflow (not in upstream). Builds the static site
 # (packages/static-site) and publishes it to GitHub Pages on every push to
-# master. GitHub Pages serves *.data as application/octet-stream, so the
+# main. GitHub Pages serves *.data as application/octet-stream, so the
 # language model files need no extra content-type handling here.
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

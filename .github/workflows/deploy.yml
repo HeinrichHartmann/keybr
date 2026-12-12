@@ -1,0 +1,55 @@
+name: Deploy to keybr.heinrichhartmann.com
+
+# Fork-only workflow (not in upstream). Builds the static site and uploads it
+# to the private S3 bucket behind https://keybr.heinrichhartmann.com. AWS access
+# is by GitHub OIDC (no stored keys); the role trusts only this repository's
+# `main` branch. Provisioned by Cloud Admin, see docs/fork.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  BUCKET: keybr.heinrichhartmann.com
+  OUT: packages/static-site/build
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26.x"
+          cache: "npm"
+      - run: npm ci
+      - name: Build static site
+        run: npm run build-static -w @keybr/static-site -- --no-stats
+        env:
+          STATIC_SITE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: Check static references
+        run: npm run check-static -w @keybr/static-site
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-central-1
+      # Asset file names are content hashes, so they can be cached forever.
+      # S3 serves unknown extensions as binary/octet-stream, which the app
+      # rejects for the *.data model files, so their type is set explicitly.
+      - name: Upload
+        run: |
+          aws s3 sync "$OUT" "s3://$BUCKET" --delete --exclude "*.data" --exclude "*.html" --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync "$OUT" "s3://$BUCKET" --exclude "*" --include "*.html" --cache-control "no-cache"
+          aws s3 cp "$OUT" "s3://$BUCKET" --recursive --exclude "*" --include "*.data" --content-type application/octet-stream --cache-control "public,max-age=31536000,immutable"
+      - name: Invalidate CloudFront
+        if: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" --paths "/*"

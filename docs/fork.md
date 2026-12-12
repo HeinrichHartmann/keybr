@@ -333,3 +333,15 @@ npm run check-runtime -w @keybr/static-site
 ```
 
 Then review the copied components as described above.
+
+## Deployment to keybr.heinrichhartmann.com
+
+`.github/workflows/deploy.yml` builds the static site and uploads it to the
+private S3 bucket `keybr.heinrichhartmann.com` (CloudFront in front, HTTPS,
+`X-Robots-Tag: noindex`). It runs on every push to `main` and on manual
+dispatch (`gh workflow run deploy`). AWS access is by GitHub OIDC with no
+stored keys: the deploy role trusts only this repository's `main` branch. The
+infrastructure is owned by Cloud Admin (Crew), not by this repository. The
+repository variables `AWS_DEPLOY_ROLE_ARN` (role ARN, not a secret) and
+`CLOUDFRONT_DISTRIBUTION_ID` configure it. `main` is the default branch; the
+GitHub Pages workflow also runs on `main`.
