@@ -1,6 +1,7 @@
 // Converts the four gospels from the eBible.org USFM sources in
 // library/sources/bible/ (run `make fetch` first) into library/texts/*.md:
-// one paragraph per verse, with its verse reference (`numberedVerses`).
+// paragraphs of verses, one verse per line, with the verse range as reference
+// (`numberedVerses`, `lineBreaks: preserve`).
 //
 //   English  World English Bible      eng-web   en-matthew ... en-john
 //   German   Lutherbibel 1912         deu1912   de-matthew ... de-john
@@ -8,9 +9,11 @@
 //
 // Usage: node library/scripts/books-gospels.mjs
 //
-// The German and Latin sources have no paragraph markers (one per chapter),
-// so the verse is the unit everywhere. Text that continues after a paragraph
-// or poetry marker is joined to its verse. Footnotes, cross references,
+// Only the English source has paragraph markers (the German and Latin ones
+// have one per chapter), so the paragraph starts of the English text, by
+// chapter and verse, are used for all three editions. Short paragraphs are
+// merged with the next one and long ones are split between verses. Text that
+// continues after a paragraph or poetry marker stays with its verse. Footnotes, cross references,
 // Strong's numbers and the Glossa commentary are dropped. English becomes
 // plain ASCII, German keeps umlauts and the sharp s, and Latin is written
 // like the other Latin texts of the library: ASCII, "ae" and "oe" for the
@@ -81,8 +84,10 @@ const punctuation = new Map(
   }),
 );
 
-const ignored = /^(id|ide|h|toc[123]|mt\d?|ms\d?|mr|s\d?|sr|r|d|cl|cp|b|rem|sp)$/;
-const continuations = /^(p|m|mi|nb|pi\d?|q\d?|qa|qc|qm\d?|li\d?|pmo|pm|pmc|pmr|qr|cls)$/;
+const ignored =
+  /^(id|ide|h|toc[123]|mt\d?|ms\d?|mr|s\d?|sr|r|d|cl|cp|b|rem|sp)$/;
+const continuations =
+  /^(p|m|mi|nb|pi\d?|q\d?|qa|qc|qm\d?|li\d?|pmo|pm|pmc|pmr|qr|cls)$/;
 
 function clean(raw, script) {
   let text = raw
@@ -113,14 +118,15 @@ function clean(raw, script) {
   return text;
 }
 
-function convert(source, chapterLabel, script) {
+function convert(source, script) {
   const chapters = [];
   let verse = null;
+  let paragraph = false;
   const flush = () => {
     if (verse == null) return;
     const text = clean(verse.text, script);
     if (text !== "") {
-      chapters.at(-1).paragraphs.push(`${verse.ref}. ${text}`);
+      chapters.at(-1).verses.push({ ...verse, text });
     }
     verse = null;
   };
@@ -135,13 +141,17 @@ function convert(source, chapterLabel, script) {
       flush();
       const n = Number(value);
       if (n !== chapters.length + 1) throw new Error(`chapter ${value}`);
-      chapters.push({ title: `${chapterLabel} ${n}`, paragraphs: [] });
+      chapters.push({ number: n, verses: [] });
+      paragraph = true;
     } else if (marker === "v") {
       flush();
       const v = /^(\d+(?:-\d+)?)\s*(.*)$/.exec(value);
       if (v == null) throw new Error(`verse: ${line}`);
-      verse = { ref: v[1], text: v[2] };
+      const [start, end = start] = v[1].split("-").map(Number);
+      verse = { start, end, text: v[2], paragraph };
+      paragraph = false;
     } else if (continuations.test(marker)) {
+      if (/^(p|m|mi|nb|pi\d?|pmo|pm|pmc|pmr)$/.test(marker)) paragraph = true;
       if (verse != null) verse.text += ` ${value}`;
     } else if (!ignored.test(marker)) {
       throw new Error(`unexpected marker: ${line}`);
@@ -151,19 +161,66 @@ function convert(source, chapterLabel, script) {
   return chapters;
 }
 
-for (const edition of editions) {
-  for (const gospel of gospels) {
+const minimum = 100;
+const maximum = 520;
+
+/** Chapter number -> verse numbers where the English text starts a paragraph. */
+function paragraphStarts(chapters) {
+  return new Map(
+    chapters.map((c) => [
+      c.number,
+      c.verses.filter((v) => v.paragraph).map((v) => v.start),
+    ]),
+  );
+}
+
+function group(chapters, starts, chapterLabel) {
+  return chapters.map(({ number, verses }) => {
+    const breaks = starts.get(number) ?? [];
+    const groups = [];
+    let current = [];
+    const length = () => current.reduce((n, v) => n + v.text.length + 1, 0);
+    let previousEnd = 0;
+    for (const verse of verses) {
+      const starts = breaks.some((b) => b > previousEnd && b <= verse.start);
+      if (
+        current.length > 0 &&
+        ((starts && length() >= minimum) ||
+          length() + verse.text.length > maximum)
+      ) {
+        groups.push(current);
+        current = [];
+      }
+      current.push(verse);
+      previousEnd = verse.end;
+    }
+    if (current.length > 0) groups.push(current);
+    return {
+      title: `${chapterLabel} ${number}`,
+      paragraphs: groups.map((vs) => {
+        const first = vs[0].start;
+        const last = vs.at(-1).end;
+        const ref = first === last ? `${first}` : `${first}-${last}`;
+        return `${ref}. ${vs.map((v) => v.text).join("\n")}`;
+      }),
+    };
+  });
+}
+
+function read(edition, gospel) {
+  const file = join(
+    sources,
+    edition.archive,
+    `${gospel.code}${edition.archive}.usfm`,
+  );
+  return convert(readFileSync(file, "utf8"), edition.script);
+}
+
+for (const gospel of gospels) {
+  const starts = paragraphStarts(read(editions[0], gospel));
+  for (const edition of editions) {
     const id = edition.id(gospel);
-    const file = join(
-      sources,
-      edition.archive,
-      `${gospel.code}${edition.archive}.usfm`,
-    );
-    const chapters = convert(
-      readFileSync(file, "utf8"),
-      edition.chapter,
-      edition.script,
-    );
+    const chapters = group(read(edition, gospel), starts, edition.chapter);
     if (chapters.length !== gospel.chapters) {
       throw new Error(`${id}: ${chapters.length} chapters`);
     }
@@ -172,6 +229,7 @@ for (const edition of editions) {
     const next = {
       ...meta,
       numberedVerses: true,
+      lineBreaks: "preserve",
       source: `https://ebible.org/Scriptures/${edition.archive}_usfm.zip`,
       ...(edition.edition && {
         author: edition.edition,
@@ -179,7 +237,7 @@ for (const edition of editions) {
       }),
     };
     writeFileSync(path, renderText(next, chapters));
-    const verses = chapters.reduce((n, c) => n + c.paragraphs.length, 0);
-    console.log(`${id}: ${chapters.length} chapters, ${verses} verses`);
+    const count = chapters.reduce((n, c) => n + c.paragraphs.length, 0);
+    console.log(`${id}: ${chapters.length} chapters, ${count} paragraphs`);
   }
 }
