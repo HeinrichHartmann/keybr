@@ -14,7 +14,7 @@ upstream files.
   `packages/static-site/README.md`.
 - `.github/workflows/pages.yml` builds the static site and deploys it to
   GitHub Pages (https://heinrichhartmann.github.io/keybr/) on every push
-  to `master`. Upstream's `ci.yml` is untouched and also runs on the fork.
+  to `main`. Upstream's `ci.yml` is untouched and also runs on the fork.
 - `packages/page-practice/lib/practice/keyboard-visibility.tsx` (and its
   `.module.less`): the hover "×" that hides the practice keyboard and the
   "Show the keyboard" checkbox in the keyboard settings. Hiding switches to
@@ -266,7 +266,7 @@ After every upstream merge, review upstream changes to the sources, for
 example:
 
 ```shell
-git diff <previous-upstream-commit> origin/master -- \
+git diff <previous-upstream-commit> upstream/HEAD -- \
   packages/keybr-pages-browser/lib/loader/IntlLoader.tsx \
   packages/keybr-pages-browser/lib/themes \
   packages/keybr-pages-browser/lib/NavMenu.module.less
@@ -313,9 +313,14 @@ deploying, the build warns if it was not pushed.
 
 ## Merging upstream
 
+`origin` is this fork. Add the original repository once with
+`git remote add upstream https://github.com/aradzie/keybr.com.git`.
+
 ```shell
-git fetch origin
-git merge origin/master
+git switch main
+git fetch upstream
+git remote set-head upstream --auto
+git merge upstream/HEAD
 npm install            # regenerates package-lock.json if it conflicted
 npm run compile
 npm test
