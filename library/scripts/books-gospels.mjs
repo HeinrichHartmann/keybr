@@ -161,8 +161,8 @@ function convert(source, script) {
   return chapters;
 }
 
-const minimum = 100;
-const maximum = 520;
+const minimum = 260;
+const maximum = 620;
 
 /** Chapter number -> verse numbers where the English text starts a paragraph. */
 function paragraphStarts(chapters) {
@@ -194,7 +194,19 @@ function group(chapters, starts, chapterLabel) {
       current.push(verse);
       previousEnd = verse.end;
     }
-    if (current.length > 0) groups.push(current);
+    if (current.length > 0) {
+      const size = (g) => g.reduce((n, v) => n + v.text.length + 1, 0);
+      // A short last paragraph joins the previous one.
+      if (
+        groups.length > 0 &&
+        size(current) < 120 &&
+        size(groups.at(-1)) + size(current) <= maximum + 120
+      ) {
+        groups.at(-1).push(...current);
+      } else {
+        groups.push(current);
+      }
+    }
     return {
       title: `${chapterLabel} ${number}`,
       paragraphs: groups.map((vs) => {

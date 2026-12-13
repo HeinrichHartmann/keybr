@@ -26,16 +26,15 @@ But they had no child, because Elizabeth was barren, and they both were well adv
 according to the custom of the priest's office, his lot was to enter into the temple of the Lord and burn incense.
 The whole multitude of the people were praying outside at the hour of incense.
 
-11-14. An angel of the Lord appeared to him, standing on the right side of the altar of incense.
+11-16. An angel of the Lord appeared to him, standing on the right side of the altar of incense.
 Zacharias was troubled when he saw him, and fear fell upon him.
 But the angel said to him, "Don't be afraid, Zacharias, because your request has been heard. Your wife, Elizabeth, will bear you a son, and you shall call his name John.
 You will have joy and gladness, and many will rejoice at his birth.
-
-15-17. For he will be great in the sight of the Lord, and he will drink no wine nor strong drink. He will be filled with the Holy Spirit, even from his mother's womb.
+For he will be great in the sight of the Lord, and he will drink no wine nor strong drink. He will be filled with the Holy Spirit, even from his mother's womb.
 He will turn many of the children of Israel to the Lord their God.
-He will go before him in the spirit and power of Elijah, 'to turn the hearts of the fathers to the children,' and the disobedient to the wisdom of the just; to prepare a people prepared for the Lord."
 
-18. Zacharias said to the angel, "How can I be sure of this? For I am an old man, and my wife is well advanced in years."
+17-18. He will go before him in the spirit and power of Elijah, 'to turn the hearts of the fathers to the children,' and the disobedient to the wisdom of the just; to prepare a people prepared for the Lord."
+Zacharias said to the angel, "How can I be sure of this? For I am an old man, and my wife is well advanced in years."
 
 19-20. The angel answered him, "I am Gabriel, who stands in the presence of God. I was sent to speak to you and to bring you this good news.
 Behold, you will be silent and not able to speak until the day that these things will happen, because you didn't believe my words, which will be fulfilled in their proper time."
@@ -61,26 +60,24 @@ The angel answered her, "The Holy Spirit will come on you, and the power of the 
 Behold, Elizabeth your relative also has conceived a son in her old age; and this is the sixth month with her who was called barren.
 For nothing spoken by God is impossible."
 
-38. Mary said, "Behold, the servant of the Lord; let it be done to me according to your word." Then the angel departed from her.
-
-39-43. Mary arose in those days and went into the hill country with haste, into a city of Judah,
+38-43. Mary said, "Behold, the servant of the Lord; let it be done to me according to your word." Then the angel departed from her.
+Mary arose in those days and went into the hill country with haste, into a city of Judah,
 and entered into the house of Zacharias and greeted Elizabeth.
 When Elizabeth heard Mary's greeting, the baby leaped in her womb; and Elizabeth was filled with the Holy Spirit.
 She called out with a loud voice and said, "Blessed are you among women, and blessed is the fruit of your womb!
 Why am I so favored, that the mother of my Lord should come to me?
 
-44-45. For behold, when the voice of your greeting came into my ears, the baby leaped in my womb for joy!
+44-50. For behold, when the voice of your greeting came into my ears, the baby leaped in my womb for joy!
 Blessed is she who believed, for there will be a fulfillment of the things which have been spoken to her from the Lord!"
-
-46-52. Mary said, "My soul magnifies the Lord.
+Mary said, "My soul magnifies the Lord.
 My spirit has rejoiced in God my Savior,
 for he has looked at the humble state of his servant. For behold, from now on, all generations will call me blessed.
 For he who is mighty has done great things for me. Holy is his name.
 His mercy is for generations and generations on those who fear him.
-He has shown strength with his arm. He has scattered the proud in the imagination of their hearts.
-He has put down princes from their thrones, and has exalted the lowly.
 
-53-55. He has filled the hungry with good things. He has sent the rich away empty.
+51-55. He has shown strength with his arm. He has scattered the proud in the imagination of their hearts.
+He has put down princes from their thrones, and has exalted the lowly.
+He has filled the hungry with good things. He has sent the rich away empty.
 He has given help to Israel, his servant, that he might remember mercy,
 as he spoke to our fathers, to Abraham and his offspring forever."
 
@@ -90,29 +87,27 @@ Her neighbors and her relatives heard that the Lord had magnified his mercy towa
 On the eighth day, they came to circumcise the child; and they would have called him Zacharias, after the name of his father.
 His mother answered, "Not so; but he will be called John."
 
-61-62. They said to her, "There is no one among your relatives who is called by this name."
+61-66. They said to her, "There is no one among your relatives who is called by this name."
 They made signs to his father, what he would have him called.
-
-63-66. He asked for a writing tablet, and wrote, "His name is John." They all marveled.
+He asked for a writing tablet, and wrote, "His name is John." They all marveled.
 His mouth was opened immediately and his tongue freed, and he spoke, blessing God.
 Fear came on all who lived around them, and all these sayings were talked about throughout all the hill country of Judea.
 All who heard them laid them up in their heart, saying, "What then will this child be?" The hand of the Lord was with him.
 
-67-73. His father Zacharias was filled with the Holy Spirit, and prophesied, saying,
+67-74. His father Zacharias was filled with the Holy Spirit, and prophesied, saying,
 "Blessed be the Lord, the God of Israel, for he has visited and redeemed his people;
 and has raised up a horn of salvation for us in the house of his servant David
 (as he spoke by the mouth of his holy prophets who have been from of old),
 salvation from our enemies and from the hand of all who hate us;
 to show mercy toward our fathers, to remember his holy covenant,
 the oath which he swore to Abraham our father,
+to grant to us that we, being delivered out of the hand of our enemies, should serve him without fear,
 
-74-78. to grant to us that we, being delivered out of the hand of our enemies, should serve him without fear,
-in holiness and righteousness before him all the days of our life.
+75-79. in holiness and righteousness before him all the days of our life.
 And you, child, will be called a prophet of the Most High; for you will go before the face of the Lord to prepare his ways,
 to give knowledge of salvation to his people by the remission of their sins,
 because of the tender mercy of our God, by which the dawn from on high will visit us,
-
-79. to shine on those who sit in darkness and the shadow of death; to guide our feet into the way of peace."
+to shine on those who sit in darkness and the shadow of death; to guide our feet into the way of peace."
 
 80. The child was growing and becoming strong in spirit, and was in the desert until the day of his public appearance to Israel.
 
@@ -124,43 +119,40 @@ All went to enroll themselves, everyone to his own city.
 Joseph also went up from Galilee, out of the city of Nazareth, into Judea, to David's city, which is called Bethlehem, because he was of the house and family of David,
 to enroll himself with Mary, who was pledged to be married to him as wife, being pregnant.
 
-6-7. While they were there, the day had come for her to give birth.
+6-10. While they were there, the day had come for her to give birth.
 She gave birth to her firstborn son. She wrapped him in bands of cloth and laid him in a feeding trough, because there was no room for them in the inn.
-
-8-11. There were shepherds in the same country staying in the field, and keeping watch by night over their flock.
+There were shepherds in the same country staying in the field, and keeping watch by night over their flock.
 Behold, an angel of the Lord stood by them, and the glory of the Lord shone around them, and they were terrified.
 The angel said to them, "Don't be afraid, for behold, I bring you good news of great joy which will be to all the people.
-For there is born to you today, in David's city, a Savior, who is Christ the Lord.
 
-12-14. This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough."
+11-14. For there is born to you today, in David's city, a Savior, who is Christ the Lord.
+This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough."
 Suddenly, there was with the angel a multitude of the heavenly army praising God and saying,
 "Glory to God in the highest, on earth peace, good will toward men."
 
-15-18. When the angels went away from them into the sky, the shepherds said to one another, "Let's go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us."
+15-19. When the angels went away from them into the sky, the shepherds said to one another, "Let's go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us."
 They came with haste and found both Mary and Joseph, and the baby was lying in the feeding trough.
 When they saw it, they publicized widely the saying which was spoken to them about this child.
 All who heard it wondered at the things which were spoken to them by the shepherds.
+But Mary kept all these sayings, pondering them in her heart.
 
-19-20. But Mary kept all these sayings, pondering them in her heart.
-The shepherds returned, glorifying and praising God for all the things that they had heard and seen, just as it was told them.
-
-21. When eight days were fulfilled for the circumcision of the child, his name was called Jesus, which was given by the angel before he was conceived in the womb.
+20-21. The shepherds returned, glorifying and praising God for all the things that they had heard and seen, just as it was told them.
+When eight days were fulfilled for the circumcision of the child, his name was called Jesus, which was given by the angel before he was conceived in the womb.
 
 22-24. When the days of their purification according to the law of Moses were fulfilled, they brought him up to Jerusalem to present him to the Lord
 (as it is written in the law of the Lord, "Every male who opens the womb shall be called holy to the Lord"),
 and to offer a sacrifice according to that which is said in the law of the Lord, "A pair of turtledoves, or two young pigeons."
 
-25-28. Behold, there was a man in Jerusalem whose name was Simeon. This man was righteous and devout, looking for the consolation of Israel, and the Holy Spirit was on him.
+25-30. Behold, there was a man in Jerusalem whose name was Simeon. This man was righteous and devout, looking for the consolation of Israel, and the Holy Spirit was on him.
 It had been revealed to him by the Holy Spirit that he should not see death before he had seen the Lord's Christ.
 He came in the Spirit into the temple. When the parents brought in the child, Jesus, that they might do concerning him according to the custom of the law,
 then he received him into his arms and blessed God, and said,
-
-29-32. "Now you are releasing your servant, Master, according to your word, in peace;
+"Now you are releasing your servant, Master, according to your word, in peace;
 for my eyes have seen your salvation,
-which you have prepared before the face of all peoples;
-a light for revelation to the nations, and the glory of your people Israel."
 
-33-35. Joseph and his mother were marveling at the things which were spoken concerning him.
+31-35. which you have prepared before the face of all peoples;
+a light for revelation to the nations, and the glory of your people Israel."
+Joseph and his mother were marveling at the things which were spoken concerning him.
 Simeon blessed them, and said to Mary, his mother, "Behold, this child is appointed for the falling and the rising of many in Israel, and for a sign which is spoken against.
 Yes, a sword will pierce through your own soul, that the thoughts of many hearts may be revealed."
 
@@ -168,16 +160,15 @@ Yes, a sword will pierce through your own soul, that the thoughts of many hearts
 and she had been a widow for about eighty-four years), who didn't depart from the temple, worshiping with fastings and petitions night and day.
 Coming up at that very hour, she gave thanks to the Lord, and spoke of him to all those who were looking for redemption in Jerusalem.
 
-39-40. When they had accomplished all things that were according to the law of the Lord, they returned into Galilee, to their own city, Nazareth.
+39-43. When they had accomplished all things that were according to the law of the Lord, they returned into Galilee, to their own city, Nazareth.
 The child was growing, and was becoming strong in spirit, being filled with wisdom, and the grace of God was upon him.
-
-41-45. His parents went every year to Jerusalem at the feast of the Passover.
+His parents went every year to Jerusalem at the feast of the Passover.
 When he was twelve years old, they went up to Jerusalem according to the custom of the feast;
 and when they had fulfilled the days, as they were returning, the boy Jesus stayed behind in Jerusalem. Joseph and his mother didn't know it,
-but supposing him to be in the company, they went a day's journey; and they looked for him among their relatives and acquaintances.
-When they didn't find him, they returned to Jerusalem, looking for him.
 
-46-48. After three days they found him in the temple, sitting in the middle of the teachers, both listening to them and asking them questions.
+44-48. but supposing him to be in the company, they went a day's journey; and they looked for him among their relatives and acquaintances.
+When they didn't find him, they returned to Jerusalem, looking for him.
+After three days they found him in the temple, sitting in the middle of the teachers, both listening to them and asking them questions.
 All who heard him were amazed at his understanding and his answers.
 When they saw him, they were astonished; and his mother said to him, "Son, why have you treated us this way? Behold, your father and I were anxiously looking for you."
 
@@ -200,87 +191,80 @@ All flesh will see God's salvation.'"
 Therefore produce fruits worthy of repentance, and don't begin to say among yourselves, 'We have Abraham for our father;' for I tell you that God is able to raise up children to Abraham from these stones!
 Even now the ax also lies at the root of the trees. Every tree therefore that doesn't produce good fruit is cut down and thrown into the fire."
 
-10-11. The multitudes asked him, "What then must we do?"
+10-13. The multitudes asked him, "What then must we do?"
 He answered them, "He who has two coats, let him give to him who has none. He who has food, let him do likewise."
-
-12-13. Tax collectors also came to be baptized, and they said to him, "Teacher, what must we do?"
+Tax collectors also came to be baptized, and they said to him, "Teacher, what must we do?"
 He said to them, "Collect no more than that which is appointed to you."
 
-14. Soldiers also asked him, saying, "What about us? What must we do?" He said to them, "Extort from no one by violence, neither accuse anyone wrongfully. Be content with your wages."
-
-15-17. As the people were in expectation, and all men reasoned in their hearts concerning John, whether perhaps he was the Christ,
+14-16. Soldiers also asked him, saying, "What about us? What must we do?" He said to them, "Extort from no one by violence, neither accuse anyone wrongfully. Be content with your wages."
+As the people were in expectation, and all men reasoned in their hearts concerning John, whether perhaps he was the Christ,
 John answered them all, "I indeed baptize you with water, but he comes who is mightier than I, the strap of whose sandals I am not worthy to loosen. He will baptize you in the Holy Spirit and fire.
-His winnowing fan is in his hand, and he will thoroughly cleanse his threshing floor, and will gather the wheat into his barn; but he will burn up the chaff with unquenchable fire."
 
-18-20. Then with many other exhortations he preached good news to the people,
+17-20. His winnowing fan is in his hand, and he will thoroughly cleanse his threshing floor, and will gather the wheat into his barn; but he will burn up the chaff with unquenchable fire."
+Then with many other exhortations he preached good news to the people,
 but Herod the tetrarch, being reproved by him for Herodias, his brother's wife, and for all the evil things which Herod had done,
 added this also to them all, that he shut up John in prison.
 
 21-22. Now when all the people were baptized, Jesus also had been baptized and was praying. The sky was opened,
 and the Holy Spirit descended in a bodily form like a dove on him; and a voice came out of the sky, saying "You are my beloved Son. In you I am well pleased."
 
-23-27. Jesus himself, when he began to teach, was about thirty years old, being the son (as was supposed) of Joseph, the son of Heli,
+23-28. Jesus himself, when he began to teach, was about thirty years old, being the son (as was supposed) of Joseph, the son of Heli,
 the son of Matthat, the son of Levi, the son of Melchi, the son of Jannai, the son of Joseph,
 the son of Mattathias, the son of Amos, the son of Nahum, the son of Esli, the son of Naggai,
 the son of Maath, the son of Mattathias, the son of Semein, the son of Joseph, the son of Judah,
 the son of Joanan, the son of Rhesa, the son of Zerubbabel, the son of Shealtiel, the son of Neri,
+the son of Melchi, the son of Addi, the son of Cosam, the son of Elmodam, the son of Er,
 
-28-32. the son of Melchi, the son of Addi, the son of Cosam, the son of Elmodam, the son of Er,
-the son of Jose, the son of Eliezer, the son of Jorim, the son of Matthat, the son of Levi,
+29-34. the son of Jose, the son of Eliezer, the son of Jorim, the son of Matthat, the son of Levi,
 the son of Simeon, the son of Judah, the son of Joseph, the son of Jonan, the son of Eliakim,
 the son of Melea, the son of Menan, the son of Mattatha, the son of Nathan, the son of David,
 the son of Jesse, the son of Obed, the son of Boaz, the son of Salmon, the son of Nahshon,
-
-33-37. the son of Amminadab, the son of Aram, the son of Hezron, the son of Perez, the son of Judah,
+the son of Amminadab, the son of Aram, the son of Hezron, the son of Perez, the son of Judah,
 the son of Jacob, the son of Isaac, the son of Abraham, the son of Terah, the son of Nahor,
-the son of Serug, the son of Reu, the son of Peleg, the son of Eber, the son of Shelah,
+
+35-38. the son of Serug, the son of Reu, the son of Peleg, the son of Eber, the son of Shelah,
 the son of Cainan, the son of Arphaxad, the son of Shem, the son of Noah, the son of Lamech,
 the son of Methuselah, the son of Enoch, the son of Jared, the son of Mahalaleel, the son of Cainan,
-
-38. the son of Enos, the son of Seth, the son of Adam, the son of God.
+the son of Enos, the son of Seth, the son of Adam, the son of God.
 
 # Chapter 4
 
-1-2. Jesus, full of the Holy Spirit, returned from the Jordan and was led by the Spirit into the wilderness
+1-3. Jesus, full of the Holy Spirit, returned from the Jordan and was led by the Spirit into the wilderness
 for forty days, being tempted by the devil. He ate nothing in those days. Afterward, when they were completed, he was hungry.
+The devil said to him, "If you are the Son of God, command this stone to become bread."
 
-3-4. The devil said to him, "If you are the Son of God, command this stone to become bread."
-Jesus answered him, saying, "It is written, 'Man shall not live by bread alone, but by every word of God.'"
-
-5-7. The devil, leading him up on a high mountain, showed him all the kingdoms of the world in a moment of time.
+4-7. Jesus answered him, saying, "It is written, 'Man shall not live by bread alone, but by every word of God.'"
+The devil, leading him up on a high mountain, showed him all the kingdoms of the world in a moment of time.
 The devil said to him, "I will give you all this authority and their glory, for it has been delivered to me, and I give it to whomever I want.
 If you therefore will worship before me, it will all be yours."
 
-8. Jesus answered him, "Get behind me, Satan! For it is written, 'You shall worship the Lord your God, and you shall serve him only.'"
-
-9-10. He led him to Jerusalem and set him on the pinnacle of the temple, and said to him, "If you are the Son of God, cast yourself down from here,
+8-10. Jesus answered him, "Get behind me, Satan! For it is written, 'You shall worship the Lord your God, and you shall serve him only.'"
+He led him to Jerusalem and set him on the pinnacle of the temple, and said to him, "If you are the Son of God, cast yourself down from here,
 for it is written, 'He will put his angels in charge of you, to guard you;'
 
-11-12. and, 'On their hands they will bear you up, lest perhaps you dash your foot against a stone.'"
+11-13. and, 'On their hands they will bear you up, lest perhaps you dash your foot against a stone.'"
 Jesus answering, said to him, "It has been said, 'You shall not tempt the Lord your God.'"
+When the devil had completed every temptation, he departed from him until another time.
 
-13-15. When the devil had completed every temptation, he departed from him until another time.
-Jesus returned in the power of the Spirit into Galilee, and news about him spread through all the surrounding area.
+14-17. Jesus returned in the power of the Spirit into Galilee, and news about him spread through all the surrounding area.
 He taught in their synagogues, being glorified by all.
-
-16-18. He came to Nazareth, where he had been brought up. He entered, as was his custom, into the synagogue on the Sabbath day, and stood up to read.
+He came to Nazareth, where he had been brought up. He entered, as was his custom, into the synagogue on the Sabbath day, and stood up to read.
 The book of the prophet Isaiah was handed to him. He opened the book, and found the place where it was written,
-"The Spirit of the Lord is on me, because he has anointed me to preach good news to the poor. He has sent me to heal the broken hearted, to proclaim release to the captives, recovering of sight to the blind, to deliver those who are crushed,
 
-19-21. and to proclaim the acceptable year of the Lord."
-He closed the book, gave it back to the attendant, and sat down. The eyes of all in the synagogue were fastened on him.
+18-19. "The Spirit of the Lord is on me, because he has anointed me to preach good news to the poor. He has sent me to heal the broken hearted, to proclaim release to the captives, recovering of sight to the blind, to deliver those who are crushed,
+and to proclaim the acceptable year of the Lord."
+
+20-22. He closed the book, gave it back to the attendant, and sat down. The eyes of all in the synagogue were fastened on him.
 He began to tell them, "Today, this Scripture has been fulfilled in your hearing."
-
-22. All testified about him and wondered at the gracious words which proceeded out of his mouth; and they said, "Isn't this Joseph's son?"
+All testified about him and wondered at the gracious words which proceeded out of his mouth; and they said, "Isn't this Joseph's son?"
 
 23-26. He said to them, "Doubtless you will tell me this proverb, 'Physician, heal yourself! Whatever we have heard done at Capernaum, do also here in your hometown.'"
 He said, "Most certainly I tell you, no prophet is acceptable in his hometown.
 But truly I tell you, there were many widows in Israel in the days of Elijah, when the sky was shut up three years and six months, when a great famine came over all the land.
 Elijah was sent to none of them, except to Zarephath, in the land of Sidon, to a woman who was a widow.
 
-27. There were many lepers in Israel in the time of Elisha the prophet, yet not one of them was cleansed, except Naaman, the Syrian."
-
-28-30. They were all filled with wrath in the synagogue as they heard these things.
+27-30. There were many lepers in Israel in the time of Elisha the prophet, yet not one of them was cleansed, except Naaman, the Syrian."
+They were all filled with wrath in the synagogue as they heard these things.
 They rose up, threw him out of the city, and led him to the brow of the hill that their city was built on, that they might throw him off the cliff.
 But he, passing through the middle of them, went his way.
 
@@ -289,16 +273,14 @@ and they were astonished at his teaching, for his word was with authority.
 In the synagogue there was a man who had a spirit of an unclean demon; and he cried out with a loud voice,
 saying, "Ah! what have we to do with you, Jesus of Nazareth? Have you come to destroy us? I know who you are: the Holy One of God!"
 
-35. Jesus rebuked him, saying, "Be silent and come out of him!" When the demon had thrown him down in the middle of them, he came out of him, having done him no harm.
-
-36-37. Amazement came on all and they spoke together, one with another, saying, "What is this word? For with authority and power he commands the unclean spirits, and they come out!"
+35-37. Jesus rebuked him, saying, "Be silent and come out of him!" When the demon had thrown him down in the middle of them, he came out of him, having done him no harm.
+Amazement came on all and they spoke together, one with another, saying, "What is this word? For with authority and power he commands the unclean spirits, and they come out!"
 News about him went out into every place of the surrounding region.
 
-38-40. He rose up from the synagogue and entered into Simon's house. Simon's mother-in-law was afflicted with a great fever, and they begged him to help her.
+38-41. He rose up from the synagogue and entered into Simon's house. Simon's mother-in-law was afflicted with a great fever, and they begged him to help her.
 He stood over her and rebuked the fever, and it left her. Immediately she rose up and served them.
 When the sun was setting, all those who had any sick with various diseases brought them to him; and he laid his hands on every one of them, and healed them.
-
-41. Demons also came out of many, crying out and saying, "You are the Christ, the Son of God!" Rebuking them, he didn't allow them to speak, because they knew that he was the Christ.
+Demons also came out of many, crying out and saying, "You are the Christ, the Son of God!" Rebuking them, he didn't allow them to speak, because they knew that he was the Christ.
 
 42-44. When it was day, he departed and went into an uninhabited place and the multitudes looked for him, and came to him, and held on to him, so that he wouldn't go away from them.
 But he said to them, "I must preach the good news of God's Kingdom to the other cities also. For this reason I have been sent."
@@ -310,55 +292,48 @@ He was preaching in the synagogues of Galilee.
 He saw two boats standing by the lake, but the fishermen had gone out of them and were washing their nets.
 He entered into one of the boats, which was Simon's, and asked him to put out a little from the land. He sat down and taught the multitudes from the boat.
 
-4. When he had finished speaking, he said to Simon, "Put out into the deep and let down your nets for a catch."
-
-5-8. Simon answered him, "Master, we worked all night and caught nothing; but at your word I will let down the net."
+4-8. When he had finished speaking, he said to Simon, "Put out into the deep and let down your nets for a catch."
+Simon answered him, "Master, we worked all night and caught nothing; but at your word I will let down the net."
 When they had done this, they caught a great multitude of fish, and their net was breaking.
 They beckoned to their partners in the other boat, that they should come and help them. They came and filled both boats, so that they began to sink.
 But Simon Peter, when he saw it, fell down at Jesus' knees, saying, "Depart from me, for I am a sinful man, Lord."
 
-9-10. For he was amazed, and all who were with him, at the catch of fish which they had caught;
+9-11. For he was amazed, and all who were with him, at the catch of fish which they had caught;
 and so also were James and John, sons of Zebedee, who were partners with Simon. Jesus said to Simon, "Don't be afraid. From now on you will be catching people alive."
+When they had brought their boats to land, they left everything, and followed him.
 
-11-12. When they had brought their boats to land, they left everything, and followed him.
-While he was in one of the cities, behold, there was a man full of leprosy. When he saw Jesus, he fell on his face and begged him, saying, "Lord, if you want to, you can make me clean."
+12-13. While he was in one of the cities, behold, there was a man full of leprosy. When he saw Jesus, he fell on his face and begged him, saying, "Lord, if you want to, you can make me clean."
+He stretched out his hand and touched him, saying, "I want to. Be made clean." Immediately the leprosy left him.
 
-13. He stretched out his hand and touched him, saying, "I want to. Be made clean." Immediately the leprosy left him.
-
-14. He commanded him to tell no one, "But go your way and show yourself to the priest, and offer for your cleansing according to what Moses commanded, for a testimony to them."
-
-15-16. But the report concerning him spread much more, and great multitudes came together to hear and to be healed by him of their infirmities.
+14-16. He commanded him to tell no one, "But go your way and show yourself to the priest, and offer for your cleansing according to what Moses commanded, for a testimony to them."
+But the report concerning him spread much more, and great multitudes came together to hear and to be healed by him of their infirmities.
 But he withdrew himself into the desert and prayed.
 
-17-19. On one of those days, he was teaching; and there were Pharisees and teachers of the law sitting by who had come out of every village of Galilee, Judea, and Jerusalem. The power of the Lord was with him to heal them.
+17-20. On one of those days, he was teaching; and there were Pharisees and teachers of the law sitting by who had come out of every village of Galilee, Judea, and Jerusalem. The power of the Lord was with him to heal them.
 Behold, men brought a paralyzed man on a cot, and they sought to bring him in to lay before Jesus.
 Not finding a way to bring him in because of the multitude, they went up to the housetop and let him down through the tiles with his cot into the middle before Jesus.
+Seeing their faith, he said to him, "Man, your sins are forgiven you."
 
-20-21. Seeing their faith, he said to him, "Man, your sins are forgiven you."
-The scribes and the Pharisees began to reason, saying, "Who is this who speaks blasphemies? Who can forgive sins, but God alone?"
-
-22-24. But Jesus, perceiving their thoughts, answered them, "Why are you reasoning so in your hearts?
+21-24. The scribes and the Pharisees began to reason, saying, "Who is this who speaks blasphemies? Who can forgive sins, but God alone?"
+But Jesus, perceiving their thoughts, answered them, "Why are you reasoning so in your hearts?
 Which is easier to say, 'Your sins are forgiven you,' or to say, 'Arise and walk'?
 But that you may know that the Son of Man has authority on earth to forgive sins," he said to the paralyzed man, "I tell you, arise, take up your cot, and go to your house."
 
-25-26. Immediately he rose up before them, and took up that which he was laying on, and departed to his house, glorifying God.
+25-27. Immediately he rose up before them, and took up that which he was laying on, and departed to his house, glorifying God.
 Amazement took hold on all, and they glorified God. They were filled with fear, saying, "We have seen strange things today."
-
-27. After these things he went out and saw a tax collector named Levi sitting at the tax office, and said to him, "Follow me!"
+After these things he went out and saw a tax collector named Levi sitting at the tax office, and said to him, "Follow me!"
 
 28-30. He left everything, and rose up and followed him.
 Levi made a great feast for him in his house. There was a great crowd of tax collectors and others who were reclining with them.
 Their scribes and the Pharisees murmured against his disciples, saying, "Why do you eat and drink with the tax collectors and sinners?"
 
-31-32. Jesus answered them, "Those who are healthy have no need for a physician, but those who are sick do.
+31-33. Jesus answered them, "Those who are healthy have no need for a physician, but those who are sick do.
 I have not come to call the righteous, but sinners, to repentance."
+They said to him, "Why do John's disciples often fast and pray, likewise also the disciples of the Pharisees, but yours eat and drink?"
 
-33. They said to him, "Why do John's disciples often fast and pray, likewise also the disciples of the Pharisees, but yours eat and drink?"
-
-34-35. He said to them, "Can you make the friends of the bridegroom fast while the bridegroom is with them?
+34-39. He said to them, "Can you make the friends of the bridegroom fast while the bridegroom is with them?
 But the days will come when the bridegroom will be taken away from them. Then they will fast in those days."
-
-36-39. He also told a parable to them. "No one puts a piece from a new garment on an old garment, or else he will tear the new, and also the piece from the new will not match the old.
+He also told a parable to them. "No one puts a piece from a new garment on an old garment, or else he will tear the new, and also the piece from the new will not match the old.
 No one puts new wine into old wineskins, or else the new wine will burst the skins, and it will be spilled and the skins will be destroyed.
 But new wine must be put into fresh wineskins, and both are preserved.
 No man having drunk old wine immediately desires new, for he says, 'The old is better.'"
@@ -372,64 +347,59 @@ But some of the Pharisees said to them, "Why do you do that which is not lawful 
 how he entered into God's house, and took and ate the show bread, and gave also to those who were with him, which is not lawful to eat except for the priests alone?"
 He said to them, "The Son of Man is lord of the Sabbath."
 
-6-8. It also happened on another Sabbath that he entered into the synagogue and taught. There was a man there, and his right hand was withered.
+6-9. It also happened on another Sabbath that he entered into the synagogue and taught. There was a man there, and his right hand was withered.
 The scribes and the Pharisees watched him, to see whether he would heal on the Sabbath, that they might find an accusation against him.
 But he knew their thoughts; and he said to the man who had the withered hand, "Rise up and stand in the middle." He arose and stood.
+Then Jesus said to them, "I will ask you something: Is it lawful on the Sabbath to do good, or to do harm? To save a life, or to kill?"
 
-9-11. Then Jesus said to them, "I will ask you something: Is it lawful on the Sabbath to do good, or to do harm? To save a life, or to kill?"
-He looked around at them all, and said to the man, "Stretch out your hand." He did, and his hand was restored as sound as the other.
+10-15. He looked around at them all, and said to the man, "Stretch out your hand." He did, and his hand was restored as sound as the other.
 But they were filled with rage, and talked with one another about what they might do to Jesus.
-
-12-16. In these days, he went out to the mountain to pray, and he continued all night in prayer to God.
+In these days, he went out to the mountain to pray, and he continued all night in prayer to God.
 When it was day, he called his disciples, and from them he chose twelve, whom he also named apostles:
 Simon, whom he also named Peter; Andrew, his brother; James; John; Philip; Bartholomew;
 Matthew; Thomas; James the son of Alphaeus; Simon who was called the Zealot;
-Judas the son of James; and Judas Iscariot, who also became a traitor.
 
-17-19. He came down with them and stood on a level place, with a crowd of his disciples and a great number of the people from all Judea and Jerusalem and the sea coast of Tyre and Sidon, who came to hear him and to be healed of their diseases,
+16-19. Judas the son of James; and Judas Iscariot, who also became a traitor.
+He came down with them and stood on a level place, with a crowd of his disciples and a great number of the people from all Judea and Jerusalem and the sea coast of Tyre and Sidon, who came to hear him and to be healed of their diseases,
 as well as those who were troubled by unclean spirits; and they were being healed.
 All the multitude sought to touch him, for power came out of him and healed them all.
 
-20-23. He lifted up his eyes to his disciples, and said: "Blessed are you who are poor, for God's Kingdom is yours.
+20-24. He lifted up his eyes to his disciples, and said: "Blessed are you who are poor, for God's Kingdom is yours.
 Blessed are you who hunger now, for you will be filled. Blessed are you who weep now, for you will laugh.
 Blessed are you when men hate you, and when they exclude and mock you, and throw out your name as evil, for the Son of Man's sake.
 Rejoice in that day and leap for joy, for behold, your reward is great in heaven, for their fathers did the same thing to the prophets.
+"But woe to you who are rich! For you have received your consolation.
 
-24-26. "But woe to you who are rich! For you have received your consolation.
-Woe to you, you who are full now, for you will be hungry. Woe to you who laugh now, for you will mourn and weep.
+25-30. Woe to you, you who are full now, for you will be hungry. Woe to you who laugh now, for you will mourn and weep.
 Woe, when men speak well of you, for their fathers did the same thing to the false prophets.
-
-27-30. "But I tell you who hear: love your enemies, do good to those who hate you,
+"But I tell you who hear: love your enemies, do good to those who hate you,
 bless those who curse you, and pray for those who mistreat you.
 To him who strikes you on the cheek, offer also the other; and from him who takes away your cloak, don't withhold your coat also.
 Give to everyone who asks you, and don't ask him who takes away your goods to give them back again.
 
-31-34. "As you would like people to do to you, do exactly so to them.
+31-35. "As you would like people to do to you, do exactly so to them.
 "If you love those who love you, what credit is that to you? For even sinners love those who love them.
 If you do good to those who do good to you, what credit is that to you? For even sinners do the same.
 If you lend to those from whom you hope to receive, what credit is that to you? Even sinners lend to sinners, to receive back as much.
+But love your enemies, and do good, and lend, expecting nothing back; and your reward will be great, and you will be children of the Most High; for he is kind toward the unthankful and evil.
 
-35-37. But love your enemies, and do good, and lend, expecting nothing back; and your reward will be great, and you will be children of the Most High; for he is kind toward the unthankful and evil.
-"Therefore be merciful, even as your Father is also merciful.
+36-38. "Therefore be merciful, even as your Father is also merciful.
 Don't judge, and you won't be judged. Don't condemn, and you won't be condemned. Set free, and you will be set free.
+"Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you."
 
-38. "Give, and it will be given to you: good measure, pressed down, shaken together, and running over, will be given to you. For with the same measure you measure it will be measured back to you."
-
-39-41. He spoke a parable to them. "Can the blind guide the blind? Won't they both fall into a pit?
+39-42. He spoke a parable to them. "Can the blind guide the blind? Won't they both fall into a pit?
 A disciple is not above his teacher, but everyone when he is fully trained will be like his teacher.
 Why do you see the speck of chaff that is in your brother's eye, but don't consider the beam that is in your own eye?
-
-42. Or how can you tell your brother, 'Brother, let me remove the speck of chaff that is in your eye,' when you yourself don't see the beam that is in your own eye? You hypocrite! First remove the beam from your own eye, and then you can see clearly to remove the speck of chaff that is in your brother's eye.
+Or how can you tell your brother, 'Brother, let me remove the speck of chaff that is in your eye,' when you yourself don't see the beam that is in your own eye? You hypocrite! First remove the beam from your own eye, and then you can see clearly to remove the speck of chaff that is in your brother's eye.
 
 43-45. "For there is no good tree that produces rotten fruit, nor again a rotten tree that produces good fruit.
 For each tree is known by its own fruit. For people don't gather figs from thorns, nor do they gather grapes from a bramble bush.
 The good man out of the good treasure of his heart brings out that which is good, and the evil man out of the evil treasure of his heart brings out that which is evil, for out of the abundance of the heart, his mouth speaks.
 
-46-48. "Why do you call me, 'Lord, Lord,' and don't do the things which I say?
+46-49. "Why do you call me, 'Lord, Lord,' and don't do the things which I say?
 Everyone who comes to me, and hears my words and does them, I will show you who he is like.
 He is like a man building a house, who dug and went deep and laid a foundation on the rock. When a flood arose, the stream broke against that house, and could not shake it, because it was founded on the rock.
-
-49. But he who hears and doesn't do, is like a man who built a house on the earth without a foundation, against which the stream broke, and immediately it fell; and the ruin of that house was great."
+But he who hears and doesn't do, is like a man who built a house on the earth without a foundation, against which the stream broke, and immediately it fell; and the ruin of that house was great."
 
 # Chapter 7
 
@@ -446,16 +416,15 @@ For I also am a man placed under authority, having under myself soldiers. I tell
 9-10. When Jesus heard these things, he marveled at him, and turned and said to the multitude who followed him, "I tell you, I have not found such great faith, no, not in Israel."
 Those who were sent, returning to the house, found that the servant who had been sick was well.
 
-11-14. Soon afterwards, he went to a city called Nain. Many of his disciples, along with a great multitude, went with him.
+11-15. Soon afterwards, he went to a city called Nain. Many of his disciples, along with a great multitude, went with him.
 Now when he came near to the gate of the city, behold, one who was dead was carried out, the only born son of his mother, and she was a widow. Many people of the city were with her.
 When the Lord saw her, he had compassion on her and said to her, "Don't cry."
 He came near and touched the coffin, and the bearers stood still. He said, "Young man, I tell you, arise!"
+He who was dead sat up and began to speak. Then he gave him to his mother.
 
-15-17. He who was dead sat up and began to speak. Then he gave him to his mother.
-Fear took hold of all, and they glorified God, saying, "A great prophet has arisen among us!" and, "God has visited his people!"
+16-20. Fear took hold of all, and they glorified God, saying, "A great prophet has arisen among us!" and, "God has visited his people!"
 This report went out concerning him in the whole of Judea and in all the surrounding region.
-
-18-20. The disciples of John told him about all these things.
+The disciples of John told him about all these things.
 John, calling to himself two of his disciples, sent them to Jesus, saying, "Are you the one who is coming, or should we look for another?"
 When the men had come to him, they said, "John the Baptizer has sent us to you, saying, 'Are you he who comes, or should we look for another?'"
 
@@ -468,9 +437,8 @@ But what did you go out to see? A man clothed in soft clothing? Behold, those wh
 But what did you go out to see? A prophet? Yes, I tell you, and much more than a prophet.
 This is he of whom it is written, 'Behold, I send my messenger before your face, who will prepare your way before you.'
 
-28. "For I tell you, among those who are born of women there is not a greater prophet than John the Baptizer; yet he who is least in God's Kingdom is greater than he."
-
-29-30. When all the people and the tax collectors heard this, they declared God to be just, having been baptized with John's baptism.
+28-30. "For I tell you, among those who are born of women there is not a greater prophet than John the Baptizer; yet he who is least in God's Kingdom is greater than he."
+When all the people and the tax collectors heard this, they declared God to be just, having been baptized with John's baptism.
 But the Pharisees and the lawyers rejected the counsel of God, not being baptized by him themselves.
 
 31-35. "To what then should I compare the people of this generation? What are they like?
@@ -483,23 +451,21 @@ Wisdom is justified by all her children."
 Behold, a woman in the city who was a sinner, when she knew that he was reclining in the Pharisee's house, brought an alabaster jar of ointment.
 Standing behind at his feet weeping, she began to wet his feet with her tears, and she wiped them with the hair of her head, kissed his feet, and anointed them with the ointment.
 
-39. Now when the Pharisee who had invited him saw it, he said to himself, "This man, if he were a prophet, would have perceived who and what kind of woman this is who touches him, that she is a sinner."
+39-40. Now when the Pharisee who had invited him saw it, he said to himself, "This man, if he were a prophet, would have perceived who and what kind of woman this is who touches him, that she is a sinner."
+Jesus answered him, "Simon, I have something to tell you." He said, "Teacher, say on."
 
-40-42. Jesus answered him, "Simon, I have something to tell you." He said, "Teacher, say on."
-"A certain lender had two debtors. The one owed five hundred denarii, and the other fifty.
+41-43. "A certain lender had two debtors. The one owed five hundred denarii, and the other fifty.
 When they couldn't pay, he forgave them both. Which of them therefore will love him most?"
+Simon answered, "He, I suppose, to whom he forgave the most." He said to him, "You have judged correctly."
 
-43. Simon answered, "He, I suppose, to whom he forgave the most." He said to him, "You have judged correctly."
-
-44-47. Turning to the woman, he said to Simon, "Do you see this woman? I entered into your house, and you gave me no water for my feet, but she has wet my feet with her tears, and wiped them with the hair of her head.
+44-48. Turning to the woman, he said to Simon, "Do you see this woman? I entered into your house, and you gave me no water for my feet, but she has wet my feet with her tears, and wiped them with the hair of her head.
 You gave me no kiss, but she, since the time I came in, has not ceased to kiss my feet.
 You didn't anoint my head with oil, but she has anointed my feet with ointment.
 Therefore I tell you, her sins, which are many, are forgiven, for she loved much. But one to whom little is forgiven, loves little."
+He said to her, "Your sins are forgiven."
 
-48-49. He said to her, "Your sins are forgiven."
-Those who sat at the table with him began to say to themselves, "Who is this who even forgives sins?"
-
-50. He said to the woman, "Your faith has saved you. Go in peace."
+49-50. Those who sat at the table with him began to say to themselves, "Who is this who even forgives sins?"
+He said to the woman, "Your faith has saved you. Go in peace."
 
 # Chapter 8
 
@@ -513,10 +479,9 @@ Some seed fell on the rock, and as soon as it grew, it withered away, because it
 Some fell amid the thorns, and the thorns grew with it and choked it.
 Some fell into the good ground and grew and produced one hundred times as much fruit." As he said these things, he called out, "He who has ears to hear, let him hear!"
 
-9-10. Then his disciples asked him, "What does this parable mean?"
+9-13. Then his disciples asked him, "What does this parable mean?"
 He said, "To you it is given to know the mysteries of God's Kingdom, but to the rest it is given in parables, that 'seeing they may not see, and hearing they may not understand.'
-
-11-13. "Now the parable is this: The seed is the word of God.
+"Now the parable is this: The seed is the word of God.
 Those along the road are those who hear; then the devil comes and takes away the word from their heart, that they may not believe and be saved.
 Those on the rock are they who, when they hear, receive the word with joy; but these have no root. They believe for a while, then fall away in time of temptation.
 
@@ -527,52 +492,47 @@ Those in the good ground, these are those who with an honest and good heart, hav
 For nothing is hidden that will not be revealed, nor anything secret that will not be known and come to light.
 Be careful therefore how you hear. For whoever has, to him will be given; and whoever doesn't have, from him will be taken away even that which he thinks he has."
 
-19-20. His mother and brothers came to him, and they could not come near him for the crowd.
+19-21. His mother and brothers came to him, and they could not come near him for the crowd.
 Some people told him, "Your mother and your brothers stand outside, desiring to see you."
+But he answered them, "My mother and my brothers are these who hear the word of God and do it."
 
-21-23. But he answered them, "My mother and my brothers are these who hear the word of God and do it."
-Now on one of those days, he entered into a boat, himself and his disciples, and he said to them, "Let's go over to the other side of the lake." So they launched out.
+22-24. Now on one of those days, he entered into a boat, himself and his disciples, and he said to them, "Let's go over to the other side of the lake." So they launched out.
 But as they sailed, he fell asleep. A wind storm came down on the lake, and they were taking on dangerous amounts of water.
+They came to him and awoke him, saying, "Master, Master, we are dying!" He awoke and rebuked the wind and the raging of the water; then they ceased, and it was calm.
 
-24-25. They came to him and awoke him, saying, "Master, Master, we are dying!" He awoke and rebuked the wind and the raging of the water; then they ceased, and it was calm.
-He said to them, "Where is your faith?" Being afraid, they marveled, saying to one another, "Who is this then, that he commands even the winds and the water, and they obey him?"
-
-26-28. Then they arrived at the country of the Gadarenes, which is opposite Galilee.
+25-28. He said to them, "Where is your faith?" Being afraid, they marveled, saying to one another, "Who is this then, that he commands even the winds and the water, and they obey him?"
+Then they arrived at the country of the Gadarenes, which is opposite Galilee.
 When Jesus stepped ashore, a certain man out of the city who had demons for a long time met him. He wore no clothes, and didn't live in a house, but in the tombs.
 When he saw Jesus, he cried out and fell down before him, and with a loud voice said, "What do I have to do with you, Jesus, you Son of the Most High God? I beg you, don't torment me!"
 
-29. For Jesus was commanding the unclean spirit to come out of the man. For the unclean spirit had often seized the man. He was kept under guard and bound with chains and fetters. Breaking the bonds apart, he was driven by the demon into the desert.
+29-30. For Jesus was commanding the unclean spirit to come out of the man. For the unclean spirit had often seized the man. He was kept under guard and bound with chains and fetters. Breaking the bonds apart, he was driven by the demon into the desert.
+Jesus asked him, "What is your name?" He said, "Legion," for many demons had entered into him.
 
-30-31. Jesus asked him, "What is your name?" He said, "Legion," for many demons had entered into him.
-They begged him that he would not command them to go into the abyss.
-
-32-33. Now there was there a herd of many pigs feeding on the mountain, and they begged him that he would allow them to enter into those. Then he allowed them.
+31-33. They begged him that he would not command them to go into the abyss.
+Now there was there a herd of many pigs feeding on the mountain, and they begged him that he would allow them to enter into those. Then he allowed them.
 The demons came out of the man and entered into the pigs, and the herd rushed down the steep bank into the lake and were drowned.
 
-34. When those who fed them saw what had happened, they fled and told it in the city and in the country.
-
-35-37. People went out to see what had happened. They came to Jesus and found the man from whom the demons had gone out, sitting at Jesus' feet, clothed and in his right mind; and they were afraid.
+34-37. When those who fed them saw what had happened, they fled and told it in the city and in the country.
+People went out to see what had happened. They came to Jesus and found the man from whom the demons had gone out, sitting at Jesus' feet, clothed and in his right mind; and they were afraid.
 Those who saw it told them how he who had been possessed by demons was healed.
 All the people of the surrounding country of the Gadarenes asked him to depart from them, for they were very much afraid. Then he entered into the boat and returned.
 
 38-39. But the man from whom the demons had gone out begged him that he might go with him, but Jesus sent him away, saying,
 "Return to your house, and declare what great things God has done for you." He went his way, proclaiming throughout the whole city what great things Jesus had done for him.
 
-40-43. When Jesus returned, the multitude welcomed him, for they were all waiting for him.
+40-44. When Jesus returned, the multitude welcomed him, for they were all waiting for him.
 Behold, a man named Jairus came. He was a ruler of the synagogue. He fell down at Jesus' feet and begged him to come into his house,
 for he had an only born daughter, about twelve years of age, and she was dying. But as he went, the multitudes pressed against him.
 A woman who had a flow of blood for twelve years, who had spent all her living on physicians and could not be healed by any,
+came behind him and touched the fringe of his cloak. Immediately the flow of her blood stopped.
 
-44-45. came behind him and touched the fringe of his cloak. Immediately the flow of her blood stopped.
-Jesus said, "Who touched me?" When all denied it, Peter and those with him said, "Master, the multitudes press and jostle you, and you say, 'Who touched me?'"
-
-46-48. But Jesus said, "Someone did touch me, for I perceived that power has gone out of me."
+45-48. Jesus said, "Who touched me?" When all denied it, Peter and those with him said, "Master, the multitudes press and jostle you, and you say, 'Who touched me?'"
+But Jesus said, "Someone did touch me, for I perceived that power has gone out of me."
 When the woman saw that she was not hidden, she came trembling; and falling down before him declared to him in the presence of all the people the reason why she had touched him, and how she was healed immediately.
 He said to her, "Daughter, cheer up. Your faith has made you well. Go in peace."
 
-49. While he still spoke, one from the ruler of the synagogue's house came, saying to him, "Your daughter is dead. Don't trouble the Teacher."
-
-50-52. But Jesus hearing it, answered him, "Don't be afraid. Only believe, and she will be healed."
+49-52. While he still spoke, one from the ruler of the synagogue's house came, saying to him, "Your daughter is dead. Don't trouble the Teacher."
+But Jesus hearing it, answered him, "Don't be afraid. Only believe, and she will be healed."
 When he came to the house, he didn't allow anyone to enter in, except Peter, John, James, the father of the child, and her mother.
 All were weeping and mourning her, but he said, "Don't weep. She isn't dead, but sleeping."
 
@@ -594,33 +554,29 @@ Now Herod the tetrarch heard of all that was done by him; and he was very perple
 and by some that Elijah had appeared, and by others that one of the old prophets had risen again.
 Herod said, "I beheaded John, but who is this about whom I hear such things?" He sought to see him.
 
-10. The apostles, when they had returned, told him what things they had done. He took them and withdrew apart to a desert region of a city called Bethsaida.
-
-11-12. But the multitudes, perceiving it, followed him. He welcomed them, spoke to them of God's Kingdom, and he cured those who needed healing.
+10-12. The apostles, when they had returned, told him what things they had done. He took them and withdrew apart to a desert region of a city called Bethsaida.
+But the multitudes, perceiving it, followed him. He welcomed them, spoke to them of God's Kingdom, and he cured those who needed healing.
 The day began to wear away; and the twelve came and said to him, "Send the multitude away, that they may go into the surrounding villages and farms and lodge and get food, for we are here in a deserted place."
 
-13. But he said to them, "You give them something to eat." They said, "We have no more than five loaves and two fish, unless we should go and buy food for all these people."
-
-14. For they were about five thousand men. He said to his disciples, "Make them sit down in groups of about fifty each."
+13-14. But he said to them, "You give them something to eat." They said, "We have no more than five loaves and two fish, unless we should go and buy food for all these people."
+For they were about five thousand men. He said to his disciples, "Make them sit down in groups of about fifty each."
 
 15-17. They did so, and made them all sit down.
 He took the five loaves and the two fish, and looking up to the sky, he blessed them, broke them, and gave them to the disciples to set before the multitude.
 They ate and were all filled. They gathered up twelve baskets of broken pieces that were left over.
 
-18. As he was praying alone, the disciples were near him, and he asked them, "Who do the multitudes say that I am?"
+18-20. As he was praying alone, the disciples were near him, and he asked them, "Who do the multitudes say that I am?"
+They answered, "'John the Baptizer,' but others say, 'Elijah,' and others, that one of the old prophets has risen again."
+He said to them, "But who do you say that I am?" Peter answered, "The Christ of God."
 
-19. They answered, "'John the Baptizer,' but others say, 'Elijah,' and others, that one of the old prophets has risen again."
-
-20-22. He said to them, "But who do you say that I am?" Peter answered, "The Christ of God."
-But he warned them and commanded them to tell this to no one,
+21-25. But he warned them and commanded them to tell this to no one,
 saying, "The Son of Man must suffer many things, and be rejected by the elders, chief priests, and scribes, and be killed, and the third day be raised up."
-
-23-26. He said to all, "If anyone desires to come after me, let him deny himself, take up his cross, and follow me.
+He said to all, "If anyone desires to come after me, let him deny himself, take up his cross, and follow me.
 For whoever desires to save his life will lose it, but whoever will lose his life for my sake will save it.
 For what does it profit a man if he gains the whole world, and loses or forfeits his own self?
-For whoever will be ashamed of me and of my words, of him will the Son of Man be ashamed when he comes in his glory, and the glory of the Father, and of the holy angels.
 
-27. But I tell you the truth: There are some of those who stand here who will in no way taste of death until they see God's Kingdom."
+26-27. For whoever will be ashamed of me and of my words, of him will the Son of Man be ashamed when he comes in his glory, and the glory of the Father, and of the holy angels.
+But I tell you the truth: There are some of those who stand here who will in no way taste of death until they see God's Kingdom."
 
 28-31. About eight days after these sayings, he took with him Peter, John, and James, and went up onto the mountain to pray.
 As he was praying, the appearance of his face was altered, and his clothing became white and dazzling.
@@ -639,58 +595,51 @@ Behold, a man from the crowd called out, saying, "Teacher, I beg you to look at 
 Behold, a spirit takes him, he suddenly cries out, and it convulses him so that he foams; and it hardly departs from him, bruising him severely.
 I begged your disciples to cast it out, and they couldn't."
 
-41. Jesus answered, "Faithless and perverse generation, how long shall I be with you and bear with you? Bring your son here."
-
-42-43. While he was still coming, the demon threw him down and convulsed him violently. But Jesus rebuked the unclean spirit, healed the boy, and gave him back to his father.
+41-43. Jesus answered, "Faithless and perverse generation, how long shall I be with you and bear with you? Bring your son here."
+While he was still coming, the demon threw him down and convulsed him violently. But Jesus rebuked the unclean spirit, healed the boy, and gave him back to his father.
 They were all astonished at the majesty of God. But while all were marveling at all the things which Jesus did, he said to his disciples,
 
-44-45. "Let these words sink into your ears, for the Son of Man will be delivered up into the hands of men."
+44-48. "Let these words sink into your ears, for the Son of Man will be delivered up into the hands of men."
 But they didn't understand this saying. It was concealed from them, that they should not perceive it, and they were afraid to ask him about this saying.
-
-46-48. An argument arose among them about which of them was the greatest.
+An argument arose among them about which of them was the greatest.
 Jesus, perceiving the reasoning of their hearts, took a little child, and set him by his side,
 and said to them, "Whoever receives this little child in my name receives me. Whoever receives me receives him who sent me. For whoever is least among you all, this one will be great."
 
-49. John answered, "Master, we saw someone casting out demons in your name, and we forbade him, because he doesn't follow with us."
-
-50-53. Jesus said to him, "Don't forbid him, for he who is not against us is for us."
+49-53. John answered, "Master, we saw someone casting out demons in your name, and we forbade him, because he doesn't follow with us."
+Jesus said to him, "Don't forbid him, for he who is not against us is for us."
 It came to pass, when the days were near that he should be taken up, he intently set his face to go to Jerusalem
 and sent messengers before his face. They went and entered into a village of the Samaritans, so as to prepare for him.
 They didn't receive him, because he was traveling with his face set toward Jerusalem.
 
-54. When his disciples, James and John, saw this, they said, "Lord, do you want us to command fire to come down from the sky and destroy them, just as Elijah did?"
-
-55-56. But he turned and rebuked them, "You don't know of what kind of spirit you are.
+54-56. When his disciples, James and John, saw this, they said, "Lord, do you want us to command fire to come down from the sky and destroy them, just as Elijah did?"
+But he turned and rebuked them, "You don't know of what kind of spirit you are.
 For the Son of Man didn't come to destroy men's lives, but to save them." They went to another village.
 
-57-58. As they went on the way, a certain man said to him, "I want to follow you wherever you go, Lord."
+57-59. As they went on the way, a certain man said to him, "I want to follow you wherever you go, Lord."
 Jesus said to him, "The foxes have holes and the birds of the sky have nests, but the Son of Man has no place to lay his head."
+He said to another, "Follow me!" But he said, "Lord, allow me first to go and bury my father."
 
-59-60. He said to another, "Follow me!" But he said, "Lord, allow me first to go and bury my father."
-But Jesus said to him, "Leave the dead to bury their own dead, but you go and announce God's Kingdom."
-
-61. Another also said, "I want to follow you, Lord, but first allow me to say good-bye to those who are at my house."
-
-62. But Jesus said to him, "No one, having put his hand to the plow and looking back, is fit for God's Kingdom."
+60-62. But Jesus said to him, "Leave the dead to bury their own dead, but you go and announce God's Kingdom."
+Another also said, "I want to follow you, Lord, but first allow me to say good-bye to those who are at my house."
+But Jesus said to him, "No one, having put his hand to the plow and looking back, is fit for God's Kingdom."
 
 # Chapter 10
 
-1-4. Now after these things, the Lord also appointed seventy others, and sent them two by two ahead of him into every city and place where he was about to come.
+1-6. Now after these things, the Lord also appointed seventy others, and sent them two by two ahead of him into every city and place where he was about to come.
 Then he said to them, "The harvest is indeed plentiful, but the laborers are few. Pray therefore to the Lord of the harvest, that he may send out laborers into his harvest.
 Go your ways. Behold, I send you out as lambs among wolves.
 Carry no purse, nor wallet, nor sandals. Greet no one on the way.
-
-5-9. Into whatever house you enter, first say, 'Peace be to this house.'
+Into whatever house you enter, first say, 'Peace be to this house.'
 If a son of peace is there, your peace will rest on him; but if not, it will return to you.
-Remain in that same house, eating and drinking the things they give, for the laborer is worthy of his wages. Don't go from house to house.
+
+7-11. Remain in that same house, eating and drinking the things they give, for the laborer is worthy of his wages. Don't go from house to house.
 Into whatever city you enter and they receive you, eat the things that are set before you.
 Heal the sick who are there and tell them, 'God's Kingdom has come near to you.'
-
-10-12. But into whatever city you enter and they don't receive you, go out into its streets and say,
+But into whatever city you enter and they don't receive you, go out into its streets and say,
 'Even the dust from your city that clings to us, we wipe off against you. Nevertheless know this, that God's Kingdom has come near to you.'
-I tell you, it will be more tolerable in that day for Sodom than for that city.
 
-13-16. "Woe to you, Chorazin! Woe to you, Bethsaida! For if the mighty works had been done in Tyre and Sidon which were done in you, they would have repented long ago, sitting in sackcloth and ashes.
+12-16. I tell you, it will be more tolerable in that day for Sodom than for that city.
+"Woe to you, Chorazin! Woe to you, Bethsaida! For if the mighty works had been done in Tyre and Sidon which were done in you, they would have repented long ago, sitting in sackcloth and ashes.
 But it will be more tolerable for Tyre and Sidon in the judgment than for you.
 You, Capernaum, who are exalted to heaven, will be brought down to Hades.
 Whoever listens to you listens to me, and whoever rejects you rejects me. Whoever rejects me rejects him who sent me."
@@ -702,25 +651,22 @@ Nevertheless, don't rejoice in this, that the spirits are subject to you, but re
 
 21. In that same hour, Jesus rejoiced in the Holy Spirit, and said, "I thank you, O Father, Lord of heaven and earth, that you have hidden these things from the wise and understanding, and revealed them to little children. Yes, Father, for so it was well-pleasing in your sight."
 
-22. Turning to the disciples, he said, "All things have been delivered to me by my Father. No one knows who the Son is, except the Father, and who the Father is, except the Son, and he to whomever the Son desires to reveal him."
-
-23-24. Turning to the disciples, he said privately, "Blessed are the eyes which see the things that you see,
+22-24. Turning to the disciples, he said, "All things have been delivered to me by my Father. No one knows who the Son is, except the Father, and who the Father is, except the Son, and he to whomever the Son desires to reveal him."
+Turning to the disciples, he said privately, "Blessed are the eyes which see the things that you see,
 for I tell you that many prophets and kings desired to see the things which you see, and didn't see them, and to hear the things which you hear, and didn't hear them."
 
-25. Behold, a certain lawyer stood up and tested him, saying, "Teacher, what shall I do to inherit eternal life?"
-
-26-27. He said to him, "What is written in the law? How do you read it?"
+25-27. Behold, a certain lawyer stood up and tested him, saying, "Teacher, what shall I do to inherit eternal life?"
+He said to him, "What is written in the law? How do you read it?"
 He answered, "You shall love the Lord your God with all your heart, with all your soul, with all your strength, and with all your mind; and your neighbor as yourself."
 
-28-29. He said to him, "You have answered correctly. Do this, and you will live."
+28-32. He said to him, "You have answered correctly. Do this, and you will live."
 But he, desiring to justify himself, asked Jesus, "Who is my neighbor?"
-
-30-33. Jesus answered, "A certain man was going down from Jerusalem to Jericho, and he fell among robbers, who both stripped him and beat him, and departed, leaving him half dead.
+Jesus answered, "A certain man was going down from Jerusalem to Jericho, and he fell among robbers, who both stripped him and beat him, and departed, leaving him half dead.
 By chance a certain priest was going down that way. When he saw him, he passed by on the other side.
 In the same way a Levite also, when he came to the place and saw him, passed by on the other side.
-But a certain Samaritan, as he traveled, came where he was. When he saw him, he was moved with compassion,
 
-34-36. came to him, and bound up his wounds, pouring on oil and wine. He set him on his own animal, brought him to an inn, and took care of him.
+33-36. But a certain Samaritan, as he traveled, came where he was. When he saw him, he was moved with compassion,
+came to him, and bound up his wounds, pouring on oil and wine. He set him on his own animal, brought him to an inn, and took care of him.
 On the next day, when he departed, he took out two denarii, gave them to the host, and said to him, 'Take care of him. Whatever you spend beyond that, I will repay you when I return.'
 Now which of these three do you think seemed to be a neighbor to him who fell among the robbers?"
 
@@ -734,35 +680,31 @@ but one thing is needed. Mary has chosen the good part, which will not be taken 
 
 # Chapter 11
 
-1. When he finished praying in a certain place, one of his disciples said to him, "Lord, teach us to pray, just as John also taught his disciples."
-
-2-4. He said to them, "When you pray, say, 'Our Father in heaven, may your name be kept holy. May your Kingdom come. May your will be done on earth, as it is in heaven.
+1-4. When he finished praying in a certain place, one of his disciples said to him, "Lord, teach us to pray, just as John also taught his disciples."
+He said to them, "When you pray, say, 'Our Father in heaven, may your name be kept holy. May your Kingdom come. May your will be done on earth, as it is in heaven.
 Give us day by day our daily bread.
 Forgive us our sins, for we ourselves also forgive everyone who is indebted to us. Bring us not into temptation, but deliver us from the evil one.'"
 
-5-7. He said to them, "Which of you, if you go to a friend at midnight and tell him, 'Friend, lend me three loaves of bread,
+5-8. He said to them, "Which of you, if you go to a friend at midnight and tell him, 'Friend, lend me three loaves of bread,
 for a friend of mine has come to me from a journey, and I have nothing to set before him,'
 and he from within will answer and say, 'Don't bother me. The door is now shut, and my children are with me in bed. I can't get up and give it to you'?
+I tell you, although he will not rise and give it to him because he is his friend, yet because of his persistence, he will get up and give him as many as he needs.
 
-8. I tell you, although he will not rise and give it to him because he is his friend, yet because of his persistence, he will get up and give him as many as he needs.
-
-9-10. "I tell you, keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you.
+9-13. "I tell you, keep asking, and it will be given you. Keep seeking, and you will find. Keep knocking, and it will be opened to you.
 For everyone who asks receives. He who seeks finds. To him who knocks it will be opened.
-
-11-13. "Which of you fathers, if your son asks for bread, will give him a stone? Or if he asks for a fish, he won't give him a snake instead of a fish, will he?
+"Which of you fathers, if your son asks for bread, will give him a stone? Or if he asks for a fish, he won't give him a snake instead of a fish, will he?
 Or if he asks for an egg, he won't give him a scorpion, will he?
 If you then, being evil, know how to give good gifts to your children, how much more will your heavenly Father give the Holy Spirit to those who ask him?"
 
-14-17. He was casting out a demon, and it was mute. When the demon had gone out, the mute man spoke; and the multitudes marveled.
+14-18. He was casting out a demon, and it was mute. When the demon had gone out, the mute man spoke; and the multitudes marveled.
 But some of them said, "He casts out demons by Beelzebul, the prince of the demons."
 Others, testing him, sought from him a sign from heaven.
 But he, knowing their thoughts, said to them, "Every kingdom divided against itself is brought to desolation. A house divided against itself falls.
+If Satan also is divided against himself, how will his kingdom stand? For you say that I cast out demons by Beelzebul.
 
-18-20. If Satan also is divided against himself, how will his kingdom stand? For you say that I cast out demons by Beelzebul.
-But if I cast out demons by Beelzebul, by whom do your children cast them out? Therefore they will be your judges.
+19-22. But if I cast out demons by Beelzebul, by whom do your children cast them out? Therefore they will be your judges.
 But if I by God's finger cast out demons, then God's Kingdom has come to you.
-
-21-22. "When the strong man, fully armed, guards his own dwelling, his goods are safe.
+"When the strong man, fully armed, guards his own dwelling, his goods are safe.
 But when someone stronger attacks him and overcomes him, he takes from him his whole armor in which he trusted, and divides his plunder.
 
 23-26. "He who is not with me is against me. He who doesn't gather with me scatters.
@@ -770,40 +712,38 @@ The unclean spirit, when he has gone out of the man, passes through dry places, 
 When he returns, he finds it swept and put in order.
 Then he goes and takes seven other spirits more evil than himself, and they enter in and dwell there. The last state of that man becomes worse than the first."
 
-27. It came to pass, as he said these things, a certain woman out of the multitude lifted up her voice and said to him, "Blessed is the womb that bore you, and the breasts which nursed you!"
+27-28. It came to pass, as he said these things, a certain woman out of the multitude lifted up her voice and said to him, "Blessed is the womb that bore you, and the breasts which nursed you!"
+But he said, "On the contrary, blessed are those who hear the word of God, and keep it."
 
-28-30. But he said, "On the contrary, blessed are those who hear the word of God, and keep it."
-When the multitudes were gathering together to him, he began to say, "This is an evil generation. It seeks after a sign. No sign will be given to it but the sign of Jonah the prophet.
+29-31. When the multitudes were gathering together to him, he began to say, "This is an evil generation. It seeks after a sign. No sign will be given to it but the sign of Jonah the prophet.
 For even as Jonah became a sign to the Ninevites, so the Son of Man will also be to this generation.
+The Queen of the South will rise up in the judgment with the men of this generation and will condemn them, for she came from the ends of the earth to hear the wisdom of Solomon; and behold, one greater than Solomon is here.
 
-31-32. The Queen of the South will rise up in the judgment with the men of this generation and will condemn them, for she came from the ends of the earth to hear the wisdom of Solomon; and behold, one greater than Solomon is here.
-The men of Nineveh will stand up in the judgment with this generation, and will condemn it, for they repented at the preaching of Jonah; and behold, one greater than Jonah is here.
-
-33-36. "No one, when he has lit a lamp, puts it in a cellar or under a basket, but on a stand, that those who come in may see the light.
+32-35. The men of Nineveh will stand up in the judgment with this generation, and will condemn it, for they repented at the preaching of Jonah; and behold, one greater than Jonah is here.
+"No one, when he has lit a lamp, puts it in a cellar or under a basket, but on a stand, that those who come in may see the light.
 The lamp of the body is the eye. Therefore when your eye is good, your whole body is also full of light; but when it is evil, your body also is full of darkness.
 Therefore see whether the light that is in you isn't darkness.
-If therefore your whole body is full of light, having no part dark, it will be wholly full of light, as when the lamp with its bright shining gives you light."
 
-37-41. Now as he spoke, a certain Pharisee asked him to dine with him. He went in and sat at the table.
+36-40. If therefore your whole body is full of light, having no part dark, it will be wholly full of light, as when the lamp with its bright shining gives you light."
+Now as he spoke, a certain Pharisee asked him to dine with him. He went in and sat at the table.
 When the Pharisee saw it, he marveled that he had not first washed himself before dinner.
 The Lord said to him, "Now you Pharisees cleanse the outside of the cup and of the platter, but your inward part is full of extortion and wickedness.
 You foolish ones, didn't he who made the outside make the inside also?
-But give for gifts to the needy those things which are within, and behold, all things will be clean to you.
 
-42-44. But woe to you Pharisees! For you tithe mint and rue and every herb, but you bypass justice and God's love. You ought to have done these, and not to have left the other undone.
+41-44. But give for gifts to the needy those things which are within, and behold, all things will be clean to you.
+But woe to you Pharisees! For you tithe mint and rue and every herb, but you bypass justice and God's love. You ought to have done these, and not to have left the other undone.
 Woe to you Pharisees! For you love the best seats in the synagogues and the greetings in the marketplaces.
 Woe to you, scribes and Pharisees, hypocrites! For you are like hidden graves, and the men who walk over them don't know it."
 
-45-48. One of the lawyers answered him, "Teacher, in saying this you insult us also."
+45-49. One of the lawyers answered him, "Teacher, in saying this you insult us also."
 He said, "Woe to you lawyers also! For you load men with burdens that are difficult to carry, and you yourselves won't even lift one finger to help carry those burdens.
 Woe to you! For you build the tombs of the prophets, and your fathers killed them.
 So you testify and consent to the works of your fathers. For they killed them, and you build their tombs.
+Therefore also the wisdom of God said, 'I will send to them prophets and apostles; and some of them they will kill and persecute,
 
-49-51. Therefore also the wisdom of God said, 'I will send to them prophets and apostles; and some of them they will kill and persecute,
-that the blood of all the prophets, which was shed from the foundation of the world, may be required of this generation,
+50-52. that the blood of all the prophets, which was shed from the foundation of the world, may be required of this generation,
 from the blood of Abel to the blood of Zachariah, who perished between the altar and the sanctuary.' Yes, I tell you, it will be required of this generation.
-
-52. Woe to you lawyers! For you took away the key of knowledge. You didn't enter in yourselves, and those who were entering in, you hindered."
+Woe to you lawyers! For you took away the key of knowledge. You didn't enter in yourselves, and those who were entering in, you hindered."
 
 53-54. As he said these things to them, the scribes and the Pharisees began to be terribly angry, and to draw many things out of him,
 lying in wait for him, and seeking to catch him in something he might say, that they might accuse him.
@@ -814,21 +754,19 @@ lying in wait for him, and seeking to catch him in something he might say, that 
 But there is nothing covered up that will not be revealed, nor hidden that will not be known.
 Therefore whatever you have said in the darkness will be heard in the light. What you have spoken in the ear in the inner rooms will be proclaimed on the housetops.
 
-4-5. "I tell you, my friends, don't be afraid of those who kill the body, and after that have no more that they can do.
+4-7. "I tell you, my friends, don't be afraid of those who kill the body, and after that have no more that they can do.
 But I will warn you whom you should fear. Fear him who after he has killed, has power to cast into Gehenna. Yes, I tell you, fear him.
-
-6-7. "Aren't five sparrows sold for two assaria coins ? Not one of them is forgotten by God.
+"Aren't five sparrows sold for two assaria coins ? Not one of them is forgotten by God.
 But the very hairs of your head are all counted. Therefore don't be afraid. You are of more value than many sparrows.
 
-8-11. "I tell you, everyone who confesses me before men, the Son of Man will also confess before the angels of God;
+8-12. "I tell you, everyone who confesses me before men, the Son of Man will also confess before the angels of God;
 but he who denies me in the presence of men will be denied in the presence of God's angels.
 Everyone who speaks a word against the Son of Man will be forgiven, but those who blaspheme against the Holy Spirit will not be forgiven.
 When they bring you before the synagogues, the rulers, and the authorities, don't be anxious how or what you will answer or what you will say;
+for the Holy Spirit will teach you in that same hour what you must say."
 
-12-13. for the Holy Spirit will teach you in that same hour what you must say."
-One of the multitude said to him, "Teacher, tell my brother to divide the inheritance with me."
-
-14-15. But he said to him, "Man, who made me a judge or an arbitrator over you?"
+13-15. One of the multitude said to him, "Teacher, tell my brother to divide the inheritance with me."
+But he said to him, "Man, who made me a judge or an arbitrator over you?"
 He said to them, "Beware! Keep yourselves from covetousness, for a man's life doesn't consist of the abundance of the things which he possesses."
 
 16-19. He spoke a parable to them, saying, "The ground of a certain rich man produced abundantly.
@@ -836,35 +774,32 @@ He reasoned within himself, saying, 'What will I do, because I don't have room t
 He said, 'This is what I will do. I will pull down my barns, build bigger ones, and there I will store all my grain and my goods.
 I will tell my soul, "Soul, you have many goods laid up for many years. Take your ease, eat, drink, and be merry."'
 
-20-21. "But God said to him, 'You foolish one, tonight your soul is required of you. The things which you have prepared - whose will they be?'
+20-25. "But God said to him, 'You foolish one, tonight your soul is required of you. The things which you have prepared - whose will they be?'
 So is he who lays up treasure for himself, and is not rich toward God."
-
-22-26. He said to his disciples, "Therefore I tell you, don't be anxious for your life, what you will eat, nor yet for your body, what you will wear.
+He said to his disciples, "Therefore I tell you, don't be anxious for your life, what you will eat, nor yet for your body, what you will wear.
 Life is more than food, and the body is more than clothing.
 Consider the ravens: they don't sow, they don't reap, they have no warehouse or barn, and God feeds them. How much more valuable are you than birds!
 Which of you by being anxious can add a cubit to his height?
-If then you aren't able to do even the least things, why are you anxious about the rest?
 
-27-28. Consider the lilies, how they grow. They don't toil, neither do they spin; yet I tell you, even Solomon in all his glory was not arrayed like one of these.
+26-28. If then you aren't able to do even the least things, why are you anxious about the rest?
+Consider the lilies, how they grow. They don't toil, neither do they spin; yet I tell you, even Solomon in all his glory was not arrayed like one of these.
 But if this is how God clothes the grass in the field, which today exists and tomorrow is cast into the oven, how much more will he clothe you, O you of little faith?
 
-29-31. "Don't seek what you will eat or what you will drink; neither be anxious.
+29-34. "Don't seek what you will eat or what you will drink; neither be anxious.
 For the nations of the world seek after all of these things, but your Father knows that you need these things.
 But seek God's Kingdom, and all these things will be added to you.
-
-32-34. "Don't be afraid, little flock, for it is your Father's good pleasure to give you the Kingdom.
+"Don't be afraid, little flock, for it is your Father's good pleasure to give you the Kingdom.
 Sell what you have and give gifts to the needy. Make for yourselves purses which don't grow old, a treasure in the heavens that doesn't fail, where no thief approaches and no moth destroys.
 For where your treasure is, there will your heart be also.
 
-35-38. "Let your waist be dressed and your lamps burning.
+35-39. "Let your waist be dressed and your lamps burning.
 Be like men watching for their lord when he returns from the wedding feast, that when he comes and knocks, they may immediately open to him.
 Blessed are those servants whom the lord will find watching when he comes. Most certainly I tell you that he will dress himself, make them recline, and will come and serve them.
 They will be blessed if he comes in the second or third watch and finds them so.
+But know this, that if the master of the house had known in what hour the thief was coming, he would have watched and not allowed his house to be broken into.
 
-39-40. But know this, that if the master of the house had known in what hour the thief was coming, he would have watched and not allowed his house to be broken into.
-Therefore be ready also, for the Son of Man is coming in an hour that you don't expect him."
-
-41-44. Peter said to him, "Lord, are you telling this parable to us, or to everybody?"
+40-44. Therefore be ready also, for the Son of Man is coming in an hour that you don't expect him."
+Peter said to him, "Lord, are you telling this parable to us, or to everybody?"
 The Lord said, "Who then is the faithful and wise steward, whom his lord will set over his household, to give them their portion of food at the right times?
 Blessed is that servant whom his lord will find doing so when he comes.
 Truly I tell you that he will set him over all that he has.
@@ -873,16 +808,14 @@ Truly I tell you that he will set him over all that he has.
 then the lord of that servant will come in a day when he isn't expecting him and in an hour that he doesn't know, and will cut him in two, and place his portion with the unfaithful.
 That servant who knew his lord's will, and didn't prepare nor do what he wanted, will be beaten with many stripes,
 
-48. but he who didn't know, and did things worthy of stripes, will be beaten with few stripes. To whomever much is given, of him will much be required; and to whom much was entrusted, of him more will be asked.
-
-49-52. "I came to throw fire on the earth. I wish it were already kindled.
+48-52. but he who didn't know, and did things worthy of stripes, will be beaten with few stripes. To whomever much is given, of him will much be required; and to whom much was entrusted, of him more will be asked.
+"I came to throw fire on the earth. I wish it were already kindled.
 But I have a baptism to be baptized with, and how distressed I am until it is accomplished!
 Do you think that I have come to give peace on the earth? I tell you, no, but rather division.
 For from now on, there will be five in one house divided, three against two, and two against three.
 
-53. They will be divided, father against son, and son against father; mother against daughter, and daughter against her mother; mother-in-law against her daughter-in-law, and daughter-in-law against her mother-in-law."
-
-54-56. He said to the multitudes also, "When you see a cloud rising from the west, immediately you say, 'A shower is coming,' and so it happens.
+53-56. They will be divided, father against son, and son against father; mother against daughter, and daughter against her mother; mother-in-law against her daughter-in-law, and daughter-in-law against her mother-in-law."
+He said to the multitudes also, "When you see a cloud rising from the west, immediately you say, 'A shower is coming,' and so it happens.
 When a south wind blows, you say, 'There will be a scorching heat,' and it happens.
 You hypocrites! You know how to interpret the appearance of the earth and the sky, but how is it that you don't interpret this time?
 
@@ -892,50 +825,46 @@ I tell you, you will by no means get out of there until you have paid the very l
 
 # Chapter 13
 
-1-4. Now there were some present at the same time who told him about the Galileans whose blood Pilate had mixed with their sacrifices.
+1-5. Now there were some present at the same time who told him about the Galileans whose blood Pilate had mixed with their sacrifices.
 Jesus answered them, "Do you think that these Galileans were worse sinners than all the other Galileans, because they suffered such things?
 I tell you, no, but unless you repent, you will all perish in the same way.
 Or those eighteen on whom the tower in Siloam fell and killed them - do you think that they were worse offenders than all the men who dwell in Jerusalem?
+I tell you, no, but, unless you repent, you will all perish in the same way."
 
-5-8. I tell you, no, but, unless you repent, you will all perish in the same way."
-He spoke this parable. "A certain man had a fig tree planted in his vineyard, and he came seeking fruit on it and found none.
+6-9. He spoke this parable. "A certain man had a fig tree planted in his vineyard, and he came seeking fruit on it and found none.
 He said to the vine dresser, 'Behold, these three years I have come looking for fruit on this fig tree, and found none. Cut it down! Why does it waste the soil?'
 He answered, 'Lord, leave it alone this year also, until I dig around it and fertilize it.
+If it bears fruit, fine; but if not, after that, you can cut it down.'"
 
-9-13. If it bears fruit, fine; but if not, after that, you can cut it down.'"
-He was teaching in one of the synagogues on the Sabbath day.
+10-13. He was teaching in one of the synagogues on the Sabbath day.
 Behold, there was a woman who had a spirit of infirmity eighteen years. She was bent over and could in no way straighten herself up.
 When Jesus saw her, he called her and said to her, "Woman, you are freed from your infirmity."
 He laid his hands on her, and immediately she stood up straight and glorified God.
 
-14. The ruler of the synagogue, being indignant because Jesus had healed on the Sabbath, said to the multitude, "There are six days in which men ought to work. Therefore come on those days and be healed, and not on the Sabbath day!"
-
-15-16. Therefore the Lord answered him, "You hypocrites! Doesn't each one of you free his ox or his donkey from the stall on the Sabbath and lead him away to water?
+14-16. The ruler of the synagogue, being indignant because Jesus had healed on the Sabbath, said to the multitude, "There are six days in which men ought to work. Therefore come on those days and be healed, and not on the Sabbath day!"
+Therefore the Lord answered him, "You hypocrites! Doesn't each one of you free his ox or his donkey from the stall on the Sabbath and lead him away to water?
 Ought not this woman, being a daughter of Abraham whom Satan had bound eighteen long years, be freed from this bondage on the Sabbath day?"
 
-17. As he said these things, all his adversaries were disappointed; and all the multitude rejoiced for all the glorious things that were done by him.
-
-18-19. He said, "What is God's Kingdom like? To what shall I compare it?
+17-19. As he said these things, all his adversaries were disappointed; and all the multitude rejoiced for all the glorious things that were done by him.
+He said, "What is God's Kingdom like? To what shall I compare it?
 It is like a grain of mustard seed which a man took and put in his own garden. It grew and became a large tree, and the birds of the sky live in its branches."
 
-20-21. Again he said, "To what shall I compare God's Kingdom?
+20-23. Again he said, "To what shall I compare God's Kingdom?
 It is like yeast, which a woman took and hid in three measures of flour, until it was all leavened."
-
-22-23. He went on his way through cities and villages, teaching, and traveling on to Jerusalem.
+He went on his way through cities and villages, teaching, and traveling on to Jerusalem.
 One said to him, "Lord, are they few who are saved?" He said to them,
 
-24-26. "Strive to enter in by the narrow door, for many, I tell you, will seek to enter in and will not be able.
+24-27. "Strive to enter in by the narrow door, for many, I tell you, will seek to enter in and will not be able.
 When once the master of the house has risen up and has shut the door, and you begin to stand outside and to knock at the door, saying, 'Lord, Lord, open to us!' then he will answer and tell you, 'I don't know you or where you come from.'
 Then you will begin to say, 'We ate and drank in your presence, and you taught in our streets.'
+He will say, 'I tell you, I don't know where you come from. Depart from me, all you workers of iniquity.'
 
-27-30. He will say, 'I tell you, I don't know where you come from. Depart from me, all you workers of iniquity.'
-There will be weeping and gnashing of teeth when you see Abraham, Isaac, Jacob, and all the prophets in God's Kingdom, and yourselves being thrown outside.
+28-30. There will be weeping and gnashing of teeth when you see Abraham, Isaac, Jacob, and all the prophets in God's Kingdom, and yourselves being thrown outside.
 They will come from the east, west, north, and south, and will sit down in God's Kingdom.
 Behold, there are some who are last who will be first, and there are some who are first who will be last."
 
-31. On that same day, some Pharisees came, saying to him, "Get out of here and go away, for Herod wants to kill you."
-
-32-33. He said to them, "Go and tell that fox, 'Behold, I cast out demons and perform cures today and tomorrow, and the third day I complete my mission.
+31-33. On that same day, some Pharisees came, saying to him, "Get out of here and go away, for Herod wants to kill you."
+He said to them, "Go and tell that fox, 'Behold, I cast out demons and perform cures today and tomorrow, and the third day I complete my mission.
 Nevertheless I must go on my way today and tomorrow and the next day, for it can't be that a prophet would perish outside of Jerusalem.'
 
 34-35. "Jerusalem, Jerusalem, the city that kills the prophets and stones those who are sent to her! How often I wanted to gather your children together, like a hen gathers her own brood under her wings, and you refused!
@@ -947,93 +876,87 @@ Behold, your house is left to you desolate. I tell you, you will not see me unti
 Behold, a certain man who had dropsy was in front of him.
 Jesus, answering, spoke to the lawyers and Pharisees, saying, "Is it lawful to heal on the Sabbath?"
 
-4-5. But they were silent. He took him, and healed him, and let him go.
+4-8. But they were silent. He took him, and healed him, and let him go.
 He answered them, "Which of you, if your son or an ox fell into a well, wouldn't immediately pull him out on a Sabbath day?"
-
-6-9. They couldn't answer him regarding these things.
+They couldn't answer him regarding these things.
 He spoke a parable to those who were invited, when he noticed how they chose the best seats, and said to them,
 "When you are invited by anyone to a wedding feast, don't sit in the best seat, since perhaps someone more honorable than you might be invited by him,
-and he who invited both of you would come and tell you, 'Make room for this person.' Then you would begin, with shame, to take the lowest place.
 
-10-11. But when you are invited, go and sit in the lowest place, so that when he who invited you comes, he may tell you, 'Friend, move up higher.' Then you will be honored in the presence of all who sit at the table with you.
+9-11. and he who invited both of you would come and tell you, 'Make room for this person.' Then you would begin, with shame, to take the lowest place.
+But when you are invited, go and sit in the lowest place, so that when he who invited you comes, he may tell you, 'Friend, move up higher.' Then you will be honored in the presence of all who sit at the table with you.
 For everyone who exalts himself will be humbled, and whoever humbles himself will be exalted."
 
 12-14. He also said to the one who had invited him, "When you make a dinner or a supper, don't call your friends, nor your brothers, nor your kinsmen, nor rich neighbors, or perhaps they might also return the favor, and pay you back.
 But when you make a feast, ask the poor, the maimed, the lame, or the blind;
 and you will be blessed, because they don't have the resources to repay you. For you will be repaid in the resurrection of the righteous."
 
-15. When one of those who sat at the table with him heard these things, he said to him, "Blessed is he who will feast in God's Kingdom!"
-
-16-18. But he said to him, "A certain man made a great supper, and he invited many people.
+15-18. When one of those who sat at the table with him heard these things, he said to him, "Blessed is he who will feast in God's Kingdom!"
+But he said to him, "A certain man made a great supper, and he invited many people.
 He sent out his servant at supper time to tell those who were invited, 'Come, for everything is ready now.'
 They all as one began to make excuses. "The first said to him, 'I have bought a field, and I must go and see it. Please have me excused.'
 
-19. "Another said, 'I have bought five yoke of oxen, and I must go try them out. Please have me excused.'
-
-20-21. "Another said, 'I have married a wife, and therefore I can't come.'
+19-21. "Another said, 'I have bought five yoke of oxen, and I must go try them out. Please have me excused.'
+"Another said, 'I have married a wife, and therefore I can't come.'
 "That servant came, and told his lord these things. Then the master of the house, being angry, said to his servant, 'Go out quickly into the streets and lanes of the city, and bring in the poor, maimed, blind, and lame.'
 
 22-24. "The servant said, 'Lord, it is done as you commanded, and there is still room.'
 "The lord said to the servant, 'Go out into the highways and hedges, and compel them to come in, that my house may be filled.
 For I tell you that none of those men who were invited will taste of my supper. For many are called, but few are chosen. '"
 
-25-28. Now great multitudes were going with him. He turned and said to them,
+25-30. Now great multitudes were going with him. He turned and said to them,
 "If anyone comes to me, and doesn't disregard his own father, mother, wife, children, brothers, and sisters, yes, and his own life also, he can't be my disciple.
 Whoever doesn't bear his own cross and come after me, can't be my disciple.
 For which of you, desiring to build a tower, doesn't first sit down and count the cost, to see if he has enough to complete it?
-
-29-32. Or perhaps, when he has laid a foundation and isn't able to finish, everyone who sees begins to mock him,
+Or perhaps, when he has laid a foundation and isn't able to finish, everyone who sees begins to mock him,
 saying, 'This man began to build and wasn't able to finish.'
-Or what king, as he goes to encounter another king in war, will not sit down first and consider whether he is able with ten thousand to meet him who comes against him with twenty thousand?
-Or else, while the other is yet a great way off, he sends an envoy and asks for conditions of peace.
 
-33-35. So therefore, whoever of you who doesn't renounce all that he has, he can't be my disciple.
-"Salt is good, but if the salt becomes flat and tasteless, with what do you season it?
+31-33. Or what king, as he goes to encounter another king in war, will not sit down first and consider whether he is able with ten thousand to meet him who comes against him with twenty thousand?
+Or else, while the other is yet a great way off, he sends an envoy and asks for conditions of peace.
+So therefore, whoever of you who doesn't renounce all that he has, he can't be my disciple.
+
+34-35. "Salt is good, but if the salt becomes flat and tasteless, with what do you season it?
 It is fit neither for the soil nor for the manure pile. It is thrown out. He who has ears to hear, let him hear."
 
 # Chapter 15
 
-1-2. Now all the tax collectors and sinners were coming close to him to hear him.
+1-6. Now all the tax collectors and sinners were coming close to him to hear him.
 The Pharisees and the scribes murmured, saying, "This man welcomes sinners, and eats with them."
-
-3-6. He told them this parable:
+He told them this parable:
 "Which of you men, if you had one hundred sheep and lost one of them, wouldn't leave the ninety-nine in the wilderness and go after the one that was lost, until he found it?
 When he has found it, he carries it on his shoulders, rejoicing.
 When he comes home, he calls together his friends and his neighbors, saying to them, 'Rejoice with me, for I have found my sheep which was lost!'
 
-7. I tell you that even so there will be more joy in heaven over one sinner who repents, than over ninety-nine righteous people who need no repentance.
-
-8-10. "Or what woman, if she had ten drachma coins, if she lost one drachma coin, wouldn't light a lamp, sweep the house, and seek diligently until she found it?
+7-10. I tell you that even so there will be more joy in heaven over one sinner who repents, than over ninety-nine righteous people who need no repentance.
+"Or what woman, if she had ten drachma coins, if she lost one drachma coin, wouldn't light a lamp, sweep the house, and seek diligently until she found it?
 When she has found it, she calls together her friends and neighbors, saying, 'Rejoice with me, for I have found the drachma which I had lost!'
 Even so, I tell you, there is joy in the presence of the angels of God over one sinner repenting."
 
-11-14. He said, "A certain man had two sons.
+11-16. He said, "A certain man had two sons.
 The younger of them said to his father, 'Father, give me my share of your property.' So he divided his livelihood between them.
 Not many days after, the younger son gathered all of this together and traveled into a far country. There he wasted his property with riotous living.
 When he had spent all of it, there arose a severe famine in that country, and he began to be in need.
-
-15-18. He went and joined himself to one of the citizens of that country, and he sent him into his fields to feed pigs.
+He went and joined himself to one of the citizens of that country, and he sent him into his fields to feed pigs.
 He wanted to fill his belly with the pods that the pigs ate, but no one gave him any.
-But when he came to himself, he said, 'How many hired servants of my father's have bread enough to spare, and I'm dying with hunger!
-I will get up and go to my father, and will tell him, "Father, I have sinned against heaven and in your sight.
 
-19-21. I am no more worthy to be called your son. Make me as one of your hired servants."'
-"He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him.
+17-19. But when he came to himself, he said, 'How many hired servants of my father's have bread enough to spare, and I'm dying with hunger!
+I will get up and go to my father, and will tell him, "Father, I have sinned against heaven and in your sight.
+I am no more worthy to be called your son. Make me as one of your hired servants."'
+
+20-21. "He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him.
 The son said to him, 'Father, I have sinned against heaven and in your sight. I am no longer worthy to be called your son.'
 
 22-24. "But the father said to his servants, 'Bring out the best robe and put it on him. Put a ring on his hand and sandals on his feet.
 Bring the fattened calf, kill it, and let's eat and celebrate;
 for this, my son, was dead and is alive again. He was lost and is found.' Then they began to celebrate.
 
-25-28. "Now his elder son was in the field. As he came near to the house, he heard music and dancing.
+25-29. "Now his elder son was in the field. As he came near to the house, he heard music and dancing.
 He called one of the servants to him and asked what was going on.
 He said to him, 'Your brother has come, and your father has killed the fattened calf, because he has received him back safe and healthy.'
 But he was angry and would not go in. Therefore his father came out and begged him.
+But he answered his father, 'Behold, these many years I have served you, and I never disobeyed a commandment of yours, but you never gave me a goat, that I might celebrate with my friends.
 
-29-30. But he answered his father, 'Behold, these many years I have served you, and I never disobeyed a commandment of yours, but you never gave me a goat, that I might celebrate with my friends.
-But when this your son came, who has devoured your living with prostitutes, you killed the fattened calf for him.'
-
-31-32. "He said to him, 'Son, you are always with me, and all that is mine is yours.
+30-32. But when this your son came, who has devoured your living with prostitutes, you killed the fattened calf for him.'
+"He said to him, 'Son, you are always with me, and all that is mine is yours.
 But it was appropriate to celebrate and be glad, for this, your brother, was dead, and is alive again. He was lost, and is found.'"
 
 # Chapter 16
@@ -1046,9 +969,8 @@ I know what I will do, so that when I am removed from management, they may recei
 Calling each one of his lord's debtors to him, he said to the first, 'How much do you owe to my lord?'
 He said, 'A hundred batos of oil.' He said to him, 'Take your bill, and sit down quickly and write fifty.'
 
-7. Then he said to another, 'How much do you owe?' He said, 'A hundred cors of wheat.' He said to him, 'Take your bill, and write eighty.'
-
-8-10. "His lord commended the dishonest manager because he had done wisely, for the children of this world are, in their own generation, wiser than the children of the light.
+7-10. Then he said to another, 'How much do you owe?' He said, 'A hundred cors of wheat.' He said to him, 'Take your bill, and write eighty.'
+"His lord commended the dishonest manager because he had done wisely, for the children of this world are, in their own generation, wiser than the children of the light.
 I tell you, make for yourselves friends by means of unrighteous mammon, so that when you fail, they may receive you into the eternal tents.
 He who is faithful in a very little is faithful also in much. He who is dishonest in a very little is also dishonest in much.
 
@@ -1059,10 +981,9 @@ No servant can serve two masters, for either he will hate the one and love the o
 14-15. The Pharisees, who were lovers of money, also heard all these things, and they scoffed at him.
 He said to them, "You are those who justify yourselves in the sight of men, but God knows your hearts. For that which is exalted among men is an abomination in the sight of God.
 
-16-17. "The law and the prophets were until John. From that time the Good News of God's Kingdom is preached, and everyone is forcing his way into it.
+16-18. "The law and the prophets were until John. From that time the Good News of God's Kingdom is preached, and everyone is forcing his way into it.
 But it is easier for heaven and earth to pass away than for one tiny stroke of a pen in the law to fall.
-
-18. "Everyone who divorces his wife and marries another commits adultery. He who marries one who is divorced from a husband commits adultery.
+"Everyone who divorces his wife and marries another commits adultery. He who marries one who is divorced from a husband commits adultery.
 
 19-23. "Now there was a certain rich man, and he was clothed in purple and fine linen, living in luxury every day.
 A certain beggar, named Lazarus, was taken to his gate, full of sores,
@@ -1070,18 +991,16 @@ and desiring to be fed with the crumbs that fell from the rich man's table. Yes,
 The beggar died, and he was carried away by the angels to Abraham's bosom. The rich man also died and was buried.
 In Hades, he lifted up his eyes, being in torment, and saw Abraham far off, and Lazarus at his bosom.
 
-24. He cried and said, 'Father Abraham, have mercy on me, and send Lazarus, that he may dip the tip of his finger in water and cool my tongue! For I am in anguish in this flame.'
-
-25-26. "But Abraham said, 'Son, remember that you, in your lifetime, received your good things, and Lazarus, in the same way, bad things. But here he is now comforted and you are in anguish.
+24-26. He cried and said, 'Father Abraham, have mercy on me, and send Lazarus, that he may dip the tip of his finger in water and cool my tongue! For I am in anguish in this flame.'
+"But Abraham said, 'Son, remember that you, in your lifetime, received your good things, and Lazarus, in the same way, bad things. But here he is now comforted and you are in anguish.
 Besides all this, between us and you there is a great gulf fixed, that those who want to pass from here to you are not able, and that no one may cross over from there to us.'
 
-27-28. "He said, 'I ask you therefore, father, that you would send him to my father's house -
+27-29. "He said, 'I ask you therefore, father, that you would send him to my father's house -
 for I have five brothers - that he may testify to them, so they won't also come into this place of torment.'
+"But Abraham said to him, 'They have Moses and the prophets. Let them listen to them.'
 
-29-30. "But Abraham said to him, 'They have Moses and the prophets. Let them listen to them.'
-"He said, 'No, father Abraham, but if one goes to them from the dead, they will repent.'
-
-31. "He said to him, 'If they don't listen to Moses and the prophets, neither will they be persuaded if one rises from the dead.'"
+30-31. "He said, 'No, father Abraham, but if one goes to them from the dead, they will repent.'
+"He said to him, 'If they don't listen to Moses and the prophets, neither will they be persuaded if one rises from the dead.'"
 
 # Chapter 17
 
@@ -1090,15 +1009,14 @@ It would be better for him if a millstone were hung around his neck, and he were
 Be careful. If your brother sins against you, rebuke him. If he repents, forgive him.
 If he sins against you seven times in the day, and seven times returns, saying, 'I repent,' you shall forgive him."
 
-5-7. The apostles said to the Lord, "Increase our faith."
+5-9. The apostles said to the Lord, "Increase our faith."
 The Lord said, "If you had faith like a grain of mustard seed, you would tell this sycamore tree, 'Be uprooted and be planted in the sea,' and it would obey you.
 But who is there among you, having a servant plowing or keeping sheep, that will say when he comes in from the field, 'Come immediately and sit down at the table'?
-
-8-10. Wouldn't he rather tell him, 'Prepare my supper, clothe yourself properly, and serve me while I eat and drink. Afterward you shall eat and drink'?
+Wouldn't he rather tell him, 'Prepare my supper, clothe yourself properly, and serve me while I eat and drink. Afterward you shall eat and drink'?
 Does he thank that servant because he did the things that were commanded? I think not.
-Even so you also, when you have done all the things that are commanded you, say, 'We are unworthy servants. We have done our duty.'"
 
-11-13. As he was on his way to Jerusalem, he was passing along the borders of Samaria and Galilee.
+10-13. Even so you also, when you have done all the things that are commanded you, say, 'We are unworthy servants. We have done our duty.'"
+As he was on his way to Jerusalem, he was passing along the borders of Samaria and Galilee.
 As he entered into a certain village, ten men who were lepers met him, who stood at a distance.
 They lifted up their voices, saying, "Jesus, Master, have mercy on us!"
 
@@ -1106,31 +1024,30 @@ They lifted up their voices, saying, "Jesus, Master, have mercy on us!"
 One of them, when he saw that he was healed, turned back, glorifying God with a loud voice.
 He fell on his face at Jesus' feet, giving him thanks; and he was a Samaritan.
 
-17-19. Jesus answered, "Weren't the ten cleansed? But where are the nine?
+17-21. Jesus answered, "Weren't the ten cleansed? But where are the nine?
 Were there none found who returned to give glory to God, except this foreigner?"
 Then he said to him, "Get up, and go your way. Your faith has healed you."
-
-20-21. Being asked by the Pharisees when God's Kingdom would come, he answered them, "God's Kingdom doesn't come with observation;
+Being asked by the Pharisees when God's Kingdom would come, he answered them, "God's Kingdom doesn't come with observation;
 neither will they say, 'Look, here!' or, 'Look, there!' for behold, God's Kingdom is within you."
 
-22-25. He said to the disciples, "The days will come when you will desire to see one of the days of the Son of Man, and you will not see it.
+22-26. He said to the disciples, "The days will come when you will desire to see one of the days of the Son of Man, and you will not see it.
 They will tell you, 'Look, here!' or 'Look, there!' Don't go away or follow after them,
 for as the lightning, when it flashes out of one part under the sky, shines to another part under the sky, so will the Son of Man be in his day.
 But first, he must suffer many things and be rejected by this generation.
+As it was in the days of Noah, even so it will also be in the days of the Son of Man.
 
-26-29. As it was in the days of Noah, even so it will also be in the days of the Son of Man.
-They ate, they drank, they married, and they were given in marriage until the day that Noah entered into the ship, and the flood came and destroyed them all.
+27-31. They ate, they drank, they married, and they were given in marriage until the day that Noah entered into the ship, and the flood came and destroyed them all.
 Likewise, even as it was in the days of Lot: they ate, they drank, they bought, they sold, they planted, they built;
 but in the day that Lot went out from Sodom, it rained fire and sulfur from the sky and destroyed them all.
-
-30-34. It will be the same way in the day that the Son of Man is revealed.
+It will be the same way in the day that the Son of Man is revealed.
 In that day, he who will be on the housetop and his goods in the house, let him not go down to take them away. Let him who is in the field likewise not turn back.
-Remember Lot's wife!
+
+32-35. Remember Lot's wife!
 Whoever seeks to save his life loses it, but whoever loses his life preserves it.
 I tell you, in that night there will be two people in one bed. One will be taken and the other will be left.
+There will be two grinding grain together. One will be taken and the other will be left."
 
-35-37. There will be two grinding grain together. One will be taken and the other will be left."
-They, answering, asked him, "Where, Lord?" He said to them, "Where the body is, there the vultures will also be gathered together."
+37. They, answering, asked him, "Where, Lord?" He said to them, "Where the body is, there the vultures will also be gathered together."
 
 # Chapter 18
 
@@ -1144,15 +1061,14 @@ yet because this widow bothers me, I will defend her, or else she will wear me o
 Won't God avenge his chosen ones who are crying out to him day and night, and yet he exercises patience with them?
 I tell you that he will avenge them quickly. Nevertheless, when the Son of Man comes, will he find faith on the earth?"
 
-9-12. He also spoke this parable to certain people who were convinced of their own righteousness, and who despised all others:
+9-13. He also spoke this parable to certain people who were convinced of their own righteousness, and who despised all others:
 "Two men went up into the temple to pray; one was a Pharisee, and the other was a tax collector.
 The Pharisee stood and prayed by himself like this: 'God, I thank you that I am not like the rest of men: extortionists, unrighteous, adulterers, or even like this tax collector.
 I fast twice a week. I give tithes of all that I get.'
+But the tax collector, standing far away, wouldn't even lift up his eyes to heaven, but beat his chest, saying, 'God, be merciful to me, a sinner!'
 
-13-14. But the tax collector, standing far away, wouldn't even lift up his eyes to heaven, but beat his chest, saying, 'God, be merciful to me, a sinner!'
-I tell you, this man went down to his house justified rather than the other; for everyone who exalts himself will be humbled, but he who humbles himself will be exalted."
-
-15-17. They were also bringing their babies to him, that he might touch them. But when the disciples saw it, they rebuked them.
+14-17. I tell you, this man went down to his house justified rather than the other; for everyone who exalts himself will be humbled, but he who humbles himself will be exalted."
+They were also bringing their babies to him, that he might touch them. But when the disciples saw it, they rebuked them.
 Jesus summoned them, saying, "Allow the little children to come to me, and don't hinder them, for God's Kingdom belongs to such as these.
 Most certainly, I tell you, whoever doesn't receive God's Kingdom like a little child, he will in no way enter into it."
 
@@ -1160,17 +1076,16 @@ Most certainly, I tell you, whoever doesn't receive God's Kingdom like a little 
 Jesus asked him, "Why do you call me good? No one is good, except one: God.
 You know the commandments: 'Don't commit adultery,' 'Don't murder,' 'Don't steal,' 'Don't give false testimony,' 'Honor your father and your mother.'"
 
-21-22. He said, "I have observed all these things from my youth up."
+21-23. He said, "I have observed all these things from my youth up."
 When Jesus heard these things, he said to him, "You still lack one thing. Sell all that you have and distribute it to the poor. Then you will have treasure in heaven; then come, follow me."
+But when he heard these things, he became very sad, for he was very rich.
 
-23-25. But when he heard these things, he became very sad, for he was very rich.
-Jesus, seeing that he became very sad, said, "How hard it is for those who have riches to enter into God's Kingdom!
+24-26. Jesus, seeing that he became very sad, said, "How hard it is for those who have riches to enter into God's Kingdom!
 For it is easier for a camel to enter in through a needle's eye than for a rich man to enter into God's Kingdom."
+Those who heard it said, "Then who can be saved?"
 
-26-27. Those who heard it said, "Then who can be saved?"
-But he said, "The things which are impossible with men are possible with God."
-
-28-30. Peter said, "Look, we have left everything and followed you."
+27-30. But he said, "The things which are impossible with men are possible with God."
+Peter said, "Look, we have left everything and followed you."
 He said to them, "Most certainly I tell you, there is no one who has left house, or wife, or brothers, or parents, or children, for God's Kingdom's sake,
 who will not receive many times more in this time, and in the world to come, eternal life."
 
@@ -1178,33 +1093,30 @@ who will not receive many times more in this time, and in the world to come, ete
 For he will be delivered up to the Gentiles, will be mocked, treated shamefully, and spit on.
 They will scourge and kill him. On the third day, he will rise again."
 
-34. They understood none of these things. This saying was hidden from them, and they didn't understand the things that were said.
-
-35-39. As he came near Jericho, a certain blind man sat by the road, begging.
+34-39. They understood none of these things. This saying was hidden from them, and they didn't understand the things that were said.
+As he came near Jericho, a certain blind man sat by the road, begging.
 Hearing a multitude going by, he asked what this meant.
 They told him that Jesus of Nazareth was passing by.
 He cried out, "Jesus, you son of David, have mercy on me!"
 Those who led the way rebuked him, that he should be quiet; but he cried out all the more, "You son of David, have mercy on me!"
 
-40-41. Standing still, Jesus commanded him to be brought to him. When he had come near, he asked him,
+40-43. Standing still, Jesus commanded him to be brought to him. When he had come near, he asked him,
 "What do you want me to do?" He said, "Lord, that I may see again."
-
-42-43. Jesus said to him, "Receive your sight. Your faith has healed you."
+Jesus said to him, "Receive your sight. Your faith has healed you."
 Immediately he received his sight and followed him, glorifying God. All the people, when they saw it, praised God.
 
 # Chapter 19
 
-1-6. He entered and was passing through Jericho.
+1-7. He entered and was passing through Jericho.
 There was a man named Zacchaeus. He was a chief tax collector, and he was rich.
 He was trying to see who Jesus was, and couldn't because of the crowd, because he was short.
 He ran on ahead and climbed up into a sycamore tree to see him, for he was going to pass that way.
 When Jesus came to the place, he looked up and saw him, and said to him, "Zacchaeus, hurry and come down, for today I must stay at your house."
 He hurried, came down, and received him joyfully.
+When they saw it, they all murmured, saying, "He has gone in to lodge with a man who is a sinner."
 
-7-8. When they saw it, they all murmured, saying, "He has gone in to lodge with a man who is a sinner."
-Zacchaeus stood and said to the Lord, "Behold, Lord, half of my goods I give to the poor. If I have wrongfully exacted anything of anyone, I restore four times as much."
-
-9-10. Jesus said to him, "Today, salvation has come to this house, because he also is a son of Abraham.
+8-10. Zacchaeus stood and said to the Lord, "Behold, Lord, half of my goods I give to the poor. If I have wrongfully exacted anything of anyone, I restore four times as much."
+Jesus said to him, "Today, salvation has come to this house, because he also is a son of Abraham.
 For the Son of Man came to seek and to save that which was lost."
 
 11-14. As they heard these things, he went on and told a parable, because he was near Jerusalem, and they supposed that God's Kingdom would be revealed immediately.
@@ -1215,15 +1127,13 @@ But his citizens hated him, and sent an envoy after him, saying, 'We don't want 
 15-16. "When he had come back again, having received the kingdom, he commanded these servants, to whom he had given the money, to be called to him, that he might know what they had gained by conducting business.
 The first came before him, saying, 'Lord, your mina has made ten more minas.'
 
-17. "He said to him, 'Well done, you good servant! Because you were found faithful with very little, you shall have authority over ten cities.'
-
-18-19. "The second came, saying, 'Your mina, Lord, has made five minas.'
+17-19. "He said to him, 'Well done, you good servant! Because you were found faithful with very little, you shall have authority over ten cities.'
+"The second came, saying, 'Your mina, Lord, has made five minas.'
 "So he said to him, 'And you are to be over five cities.'
 
-20-21. Another came, saying, 'Lord, behold, your mina, which I kept laid away in a handkerchief,
+20-24. Another came, saying, 'Lord, behold, your mina, which I kept laid away in a handkerchief,
 for I feared you, because you are an exacting man. You take up that which you didn't lay down, and reap that which you didn't sow.'
-
-22-24. "He said to him, 'Out of your own mouth I will judge you, you wicked servant! You knew that I am an exacting man, taking up that which I didn't lay down and reaping that which I didn't sow.
+"He said to him, 'Out of your own mouth I will judge you, you wicked servant! You knew that I am an exacting man, taking up that which I didn't lay down and reaping that which I didn't sow.
 Then why didn't you deposit my money in the bank, and at my coming, I might have earned interest on it?'
 He said to those who stood by, 'Take the mina away from him and give it to him who has the ten minas.'
 
@@ -1245,15 +1155,14 @@ As he went, they spread their cloaks on the road.
 37-38. As he was now getting near, at the descent of the Mount of Olives, the whole multitude of the disciples began to rejoice and praise God with a loud voice for all the mighty works which they had seen,
 saying, "Blessed is the King who comes in the name of the Lord! Peace in heaven, and glory in the highest!"
 
-39-40. Some of the Pharisees from the multitude said to him, "Teacher, rebuke your disciples!"
+39-43. Some of the Pharisees from the multitude said to him, "Teacher, rebuke your disciples!"
 He answered them, "I tell you that if these were silent, the stones would cry out."
-
-41-44. When he came near, he saw the city and wept over it,
+When he came near, he saw the city and wept over it,
 saying, "If you, even you, had known today the things which belong to your peace! But now, they are hidden from your eyes.
 For the days will come on you when your enemies will throw up a barricade against you, surround you, hem you in on every side,
-and will dash you and your children within you to the ground. They will not leave in you one stone on another, because you didn't know the time of your visitation."
 
-45-46. He entered into the temple and began to drive out those who bought and sold in it,
+44-46. and will dash you and your children within you to the ground. They will not leave in you one stone on another, because you didn't know the time of your visitation."
+He entered into the temple and began to drive out those who bought and sold in it,
 saying to them, "It is written, 'My house is a house of prayer,' but you have made it a 'den of robbers'!"
 
 47-48. He was teaching daily in the temple, but the chief priests, the scribes, and the leading men among the people sought to destroy him.
@@ -1261,66 +1170,61 @@ They couldn't find what they might do, for all the people hung on to every word 
 
 # Chapter 20
 
-1-2. On one of those days, as he was teaching the people in the temple and preaching the Good News, the priests and scribes came to him with the elders.
+1-4. On one of those days, as he was teaching the people in the temple and preaching the Good News, the priests and scribes came to him with the elders.
 They asked him, "Tell us: by what authority do you do these things? Or who is giving you this authority?"
-
-3-4. He answered them, "I also will ask you one question. Tell me:
+He answered them, "I also will ask you one question. Tell me:
 the baptism of John, was it from heaven, or from men?"
 
 5-7. They reasoned with themselves, saying, "If we say, 'From heaven,' he will say, 'Why didn't you believe him?'
 But if we say, 'From men,' all the people will stone us, for they are persuaded that John was a prophet."
 They answered that they didn't know where it was from.
 
-8-11. Jesus said to them, "Neither will I tell you by what authority I do these things."
+8-12. Jesus said to them, "Neither will I tell you by what authority I do these things."
 He began to tell the people this parable: "A man planted a vineyard and rented it out to some farmers, and went into another country for a long time.
 At the proper season, he sent a servant to the farmers to collect his share of the fruit of the vineyard. But the farmers beat him and sent him away empty.
 He sent yet another servant, and they also beat him and treated him shamefully, and sent him away empty.
+He sent yet a third, and they also wounded him and threw him out.
 
-12-13. He sent yet a third, and they also wounded him and threw him out.
-The lord of the vineyard said, 'What shall I do? I will send my beloved son. It may be that seeing him, they will respect him.'
-
-14-16. "But when the farmers saw him, they reasoned among themselves, saying, 'This is the heir. Come, let's kill him, that the inheritance may be ours.'
+13-16. The lord of the vineyard said, 'What shall I do? I will send my beloved son. It may be that seeing him, they will respect him.'
+"But when the farmers saw him, they reasoned among themselves, saying, 'This is the heir. Come, let's kill him, that the inheritance may be ours.'
 Then they threw him out of the vineyard and killed him. What therefore will the lord of the vineyard do to them?
 He will come and destroy these farmers, and will give the vineyard to others." When they heard that, they said, "May that never be!"
 
-17-18. But he looked at them and said, "Then what is this that is written, 'The stone which the builders rejected was made the chief cornerstone'?
+17-20. But he looked at them and said, "Then what is this that is written, 'The stone which the builders rejected was made the chief cornerstone'?
 Everyone who falls on that stone will be broken to pieces, but it will crush whomever it falls on to dust."
-
-19-21. The chief priests and the scribes sought to lay hands on him that very hour, but they feared the people - for they knew he had spoken this parable against them.
+The chief priests and the scribes sought to lay hands on him that very hour, but they feared the people - for they knew he had spoken this parable against them.
 They watched him and sent out spies, who pretended to be righteous, that they might trap him in something he said, so as to deliver him up to the power and authority of the governor.
-They asked him, "Teacher, we know that you say and teach what is right, and aren't partial to anyone, but truly teach the way of God.
 
-22-24. Is it lawful for us to pay taxes to Caesar, or not?"
+21-24. They asked him, "Teacher, we know that you say and teach what is right, and aren't partial to anyone, but truly teach the way of God.
+Is it lawful for us to pay taxes to Caesar, or not?"
 But he perceived their craftiness, and said to them, "Why do you test me?
 Show me a denarius. Whose image and inscription are on it?" They answered, "Caesar's."
 
-25. He said to them, "Then give to Caesar the things that are Caesar's, and to God the things that are God's."
-
-26-30. They weren't able to trap him in his words before the people. They marveled at his answer and were silent.
+25-30. He said to them, "Then give to Caesar the things that are Caesar's, and to God the things that are God's."
+They weren't able to trap him in his words before the people. They marveled at his answer and were silent.
 Some of the Sadducees came to him, those who deny that there is a resurrection.
 They asked him, "Teacher, Moses wrote to us that if a man's brother dies having a wife, and he is childless, his brother should take the wife and raise up children for his brother.
 There were therefore seven brothers. The first took a wife, and died childless.
 The second took her as wife, and he died childless.
 
-31-33. The third took her, and likewise the seven all left no children, and died.
+31-36. The third took her, and likewise the seven all left no children, and died.
 Afterward the woman also died.
 Therefore in the resurrection whose wife of them will she be? For the seven had her as a wife."
-
-34-37. Jesus said to them, "The children of this age marry and are given in marriage.
+Jesus said to them, "The children of this age marry and are given in marriage.
 But those who are considered worthy to attain to that age and the resurrection from the dead neither marry nor are given in marriage.
 For they can't die any more, for they are like the angels and are children of God, being children of the resurrection.
-But that the dead are raised, even Moses showed at the bush, when he called the Lord 'The God of Abraham, the God of Isaac, and the God of Jacob.'
 
-38-40. Now he is not the God of the dead, but of the living, for all are alive to him."
+37-40. But that the dead are raised, even Moses showed at the bush, when he called the Lord 'The God of Abraham, the God of Isaac, and the God of Jacob.'
+Now he is not the God of the dead, but of the living, for all are alive to him."
 Some of the scribes answered, "Teacher, you speak well."
 They didn't dare to ask him any more questions.
 
-41-43. He said to them, "Why do they say that the Christ is David's son?
+41-44. He said to them, "Why do they say that the Christ is David's son?
 David himself says in the book of Psalms, 'The Lord said to my Lord, "Sit at my right hand,
 until I make your enemies the footstool of your feet."'
+"David therefore calls him Lord, so how is he his son?"
 
-44-47. "David therefore calls him Lord, so how is he his son?"
-In the hearing of all the people, he said to his disciples,
+45-47. In the hearing of all the people, he said to his disciples,
 "Beware of those scribes who like to walk in long robes, and love greetings in the marketplaces, the best seats in the synagogues, and the best places at feasts;
 who devour widows' houses, and for a pretense make long prayers. These will receive greater condemnation."
 
@@ -1331,10 +1235,9 @@ He saw a certain poor widow casting in two small brass coins.
 He said, "Truly I tell you, this poor widow put in more than all of them,
 for all these put in gifts for God from their abundance, but she, out of her poverty, put in all that she had to live on."
 
-5-6. As some were talking about the temple and how it was decorated with beautiful stones and gifts, he said,
+5-7. As some were talking about the temple and how it was decorated with beautiful stones and gifts, he said,
 "As for these things which you see, the days will come in which there will not be left here one stone on another that will not be thrown down."
-
-7. They asked him, "Teacher, so when will these things be? What is the sign that these things are about to happen?"
+They asked him, "Teacher, so when will these things be? What is the sign that these things are about to happen?"
 
 8-9. He said, "Watch out that you don't get led astray, for many will come in my name, saying, 'I am he ,' and, 'The time is at hand.' Therefore don't follow them.
 When you hear of wars and disturbances, don't be terrified, for these things must happen first, but the end won't come immediately."
@@ -1350,20 +1253,19 @@ You will be handed over even by parents, brothers, relatives, and friends. They 
 You will be hated by all men for my name's sake.
 And not a hair of your head will perish.
 
-19-22. "By your endurance you will win your lives.
+19-23. "By your endurance you will win your lives.
 "But when you see Jerusalem surrounded by armies, then know that its desolation is at hand.
 Then let those who are in Judea flee to the mountains. Let those who are in the middle of her depart. Let those who are in the country not enter therein.
 For these are days of vengeance, that all things which are written may be fulfilled.
+Woe to those who are pregnant and to those who nurse infants in those days! For there will be great distress in the land and wrath to this people.
 
-23-24. Woe to those who are pregnant and to those who nurse infants in those days! For there will be great distress in the land and wrath to this people.
-They will fall by the edge of the sword, and will be led captive into all the nations. Jerusalem will be trampled down by the Gentiles until the times of the Gentiles are fulfilled.
-
-25-28. "There will be signs in the sun, moon, and stars; and on the earth anxiety of nations, in perplexity for the roaring of the sea and the waves;
+24-27. They will fall by the edge of the sword, and will be led captive into all the nations. Jerusalem will be trampled down by the Gentiles until the times of the Gentiles are fulfilled.
+"There will be signs in the sun, moon, and stars; and on the earth anxiety of nations, in perplexity for the roaring of the sea and the waves;
 men fainting for fear and for expectation of the things which are coming on the world, for the powers of the heavens will be shaken.
 Then they will see the Son of Man coming in a cloud with power and great glory.
-But when these things begin to happen, look up and lift up your heads, because your redemption is near."
 
-29-33. He told them a parable. "See the fig tree and all the trees.
+28-33. But when these things begin to happen, look up and lift up your heads, because your redemption is near."
+He told them a parable. "See the fig tree and all the trees.
 When they are already budding, you see it and know by your own selves that the summer is already near.
 Even so you also, when you see these things happening, know that God's Kingdom is near.
 Most certainly I tell you, this generation will not pass away until all things are accomplished.
@@ -1378,53 +1280,47 @@ All the people came early in the morning to him in the temple to hear him.
 
 # Chapter 22
 
-1-2. Now the feast of unleavened bread, which is called the Passover, was approaching.
+1-6. Now the feast of unleavened bread, which is called the Passover, was approaching.
 The chief priests and the scribes sought how they might put him to death, for they feared the people.
-
-3-6. Satan entered into Judas, who was also called Iscariot, who was counted with the twelve.
+Satan entered into Judas, who was also called Iscariot, who was counted with the twelve.
 He went away and talked with the chief priests and captains about how he might deliver him to them.
 They were glad, and agreed to give him money.
 He consented and sought an opportunity to deliver him to them in the absence of the multitude.
 
-7-8. The day of unleavened bread came, on which the Passover must be sacrificed.
+7-12. The day of unleavened bread came, on which the Passover must be sacrificed.
 Jesus sent Peter and John, saying, "Go and prepare the Passover for us, that we may eat."
-
-9-12. They said to him, "Where do you want us to prepare?"
+They said to him, "Where do you want us to prepare?"
 He said to them, "Behold, when you have entered into the city, a man carrying a pitcher of water will meet you. Follow him into the house which he enters.
 Tell the master of the house, 'The Teacher says to you, "Where is the guest room, where I may eat the Passover with my disciples?"'
 He will show you a large, furnished upper room. Make preparations there."
 
-13-17. They went, found things as Jesus had told them, and they prepared the Passover.
+13-18. They went, found things as Jesus had told them, and they prepared the Passover.
 When the hour had come, he sat down with the twelve apostles.
 He said to them, "I have earnestly desired to eat this Passover with you before I suffer,
 for I tell you, I will no longer by any means eat of it until it is fulfilled in God's Kingdom."
 He received a cup, and when he had given thanks, he said, "Take this and share it among yourselves,
-
-18. for I tell you, I will not drink at all again from the fruit of the vine, until God's Kingdom comes."
+for I tell you, I will not drink at all again from the fruit of the vine, until God's Kingdom comes."
 
 19-22. He took bread, and when he had given thanks, he broke and gave it to them, saying, "This is my body which is given for you. Do this in memory of me."
 Likewise, he took the cup after supper, saying, "This cup is the new covenant in my blood, which is poured out for you.
 But behold, the hand of him who betrays me is with me on the table.
 The Son of Man indeed goes as it has been determined, but woe to that man through whom he is betrayed!"
 
-23-26. They began to question among themselves which of them it was who would do this thing.
+23-27. They began to question among themselves which of them it was who would do this thing.
 A dispute also arose among them, which of them was considered to be greatest.
 He said to them, "The kings of the nations lord it over them, and those who have authority over them are called 'benefactors.'
 But not so with you. Rather, the one who is greater among you, let him become as the younger, and one who is governing, as one who serves.
+For who is greater, one who sits at the table, or one who serves? Isn't it he who sits at the table? But I am among you as one who serves.
 
-27. For who is greater, one who sits at the table, or one who serves? Isn't it he who sits at the table? But I am among you as one who serves.
-
-28-30. "But you are those who have continued with me in my trials.
+28-32. "But you are those who have continued with me in my trials.
 I confer on you a kingdom, even as my Father conferred on me,
 that you may eat and drink at my table in my Kingdom. You will sit on thrones, judging the twelve tribes of Israel."
-
-31-32. The Lord said, "Simon, Simon, behold, Satan asked to have all of you, that he might sift you as wheat,
+The Lord said, "Simon, Simon, behold, Satan asked to have all of you, that he might sift you as wheat,
 but I prayed for you, that your faith wouldn't fail. You, when once you have turned again, establish your brothers."
 
-33-34. He said to him, "Lord, I am ready to go with you both to prison and to death!"
+33-35. He said to him, "Lord, I am ready to go with you both to prison and to death!"
 He said, "I tell you, Peter, the rooster will by no means crow today until you deny that you know me three times."
-
-35. He said to them, "When I sent you out without purse, bag, and sandals, did you lack anything?" They said, "Nothing."
+He said to them, "When I sent you out without purse, bag, and sandals, did you lack anything?" They said, "Nothing."
 
 36-37. Then he said to them, "But now, whoever has a purse, let him take it, and likewise a bag. Whoever has none, let him sell his cloak, and buy a sword.
 For I tell you that this which is written must still be fulfilled in me: 'He was counted with transgressors.' For that which concerns me is being fulfilled."
@@ -1433,22 +1329,19 @@ For I tell you that this which is written must still be fulfilled in me: 'He was
 He came out and went, as his custom was, to the Mount of Olives. His disciples also followed him.
 When he was at the place, he said to them, "Pray that you don't enter into temptation."
 
-41-42. He was withdrawn from them about a stone's throw, and he knelt down and prayed,
+41-44. He was withdrawn from them about a stone's throw, and he knelt down and prayed,
 saying, "Father, if you are willing, remove this cup from me. Nevertheless, not my will, but yours, be done."
-
-43-44. An angel from heaven appeared to him, strengthening him.
+An angel from heaven appeared to him, strengthening him.
 Being in agony, he prayed more earnestly. His sweat became like great drops of blood falling down on the ground.
 
-45-46. When he rose up from his prayer, he came to the disciples and found them sleeping because of grief,
+45-48. When he rose up from his prayer, he came to the disciples and found them sleeping because of grief,
 and said to them, "Why do you sleep? Rise and pray that you may not enter into temptation."
-
-47-48. While he was still speaking, a crowd appeared. He who was called Judas, one of the twelve, was leading them. He came near to Jesus to kiss him.
+While he was still speaking, a crowd appeared. He who was called Judas, one of the twelve, was leading them. He came near to Jesus to kiss him.
 But Jesus said to him, "Judas, do you betray the Son of Man with a kiss?"
 
-49-50. When those who were around him saw what was about to happen, they said to him, "Lord, shall we strike with the sword?"
+49-53. When those who were around him saw what was about to happen, they said to him, "Lord, shall we strike with the sword?"
 A certain one of them struck the servant of the high priest, and cut off his right ear.
-
-51-53. But Jesus answered, "Let me at least do this" - and he touched his ear and healed him.
+But Jesus answered, "Let me at least do this" - and he touched his ear and healed him.
 Jesus said to the chief priests, captains of the temple, and elders, who had come against him, "Have you come out as against a robber, with swords and clubs?
 When I was with you in the temple daily, you didn't stretch out your hands against me. But this is your hour, and the power of darkness."
 
@@ -1456,58 +1349,51 @@ When I was with you in the temple daily, you didn't stretch out your hands again
 When they had kindled a fire in the middle of the courtyard and had sat down together, Peter sat among them.
 A certain servant girl saw him as he sat in the light, and looking intently at him, said, "This man also was with him."
 
-57-58. He denied Jesus, saying, "Woman, I don't know him."
+57-59. He denied Jesus, saying, "Woman, I don't know him."
 After a little while someone else saw him and said, "You also are one of them!" But Peter answered, "Man, I am not!"
-
-59. After about one hour passed, another confidently affirmed, saying, "Truly this man also was with him, for he is a Galilean!"
+After about one hour passed, another confidently affirmed, saying, "Truly this man also was with him, for he is a Galilean!"
 
 60-62. But Peter said, "Man, I don't know what you are talking about!" Immediately, while he was still speaking, a rooster crowed.
 The Lord turned and looked at Peter. Then Peter remembered the Lord's word, how he said to him, "Before the rooster crows you will deny me three times."
 He went out, and wept bitterly.
 
-63-65. The men who held Jesus mocked him and beat him.
+63-67. The men who held Jesus mocked him and beat him.
 Having blindfolded him, they struck him on the face and asked him, "Prophesy! Who is the one who struck you?"
 They spoke many other things against him, insulting him.
-
-66-67. As soon as it was day, the assembly of the elders of the people were gathered together, both chief priests and scribes, and they led him away into their council, saying,
+As soon as it was day, the assembly of the elders of the people were gathered together, both chief priests and scribes, and they led him away into their council, saying,
 "If you are the Christ, tell us." But he said to them, "If I tell you, you won't believe,
 
-68-69. and if I ask, you will in no way answer me or let me go.
+68-71. and if I ask, you will in no way answer me or let me go.
 From now on, the Son of Man will be seated at the right hand of the power of God."
-
-70-71. They all said, "Are you then the Son of God?" He said to them, "You say it, because I am."
+They all said, "Are you then the Son of God?" He said to them, "You say it, because I am."
 They said, "Why do we need any more witness? For we ourselves have heard from his own mouth!"
 
 # Chapter 23
 
-1-2. The whole company of them rose up and brought him before Pilate.
+1-3. The whole company of them rose up and brought him before Pilate.
 They began to accuse him, saying, "We found this man perverting the nation, forbidding paying taxes to Caesar, and saying that he himself is Christ, a king."
+Pilate asked him, "Are you the King of the Jews?" He answered him, "So you say."
 
-3-4. Pilate asked him, "Are you the King of the Jews?" He answered him, "So you say."
-Pilate said to the chief priests and the multitudes, "I find no basis for a charge against this man."
-
-5. But they insisted, saying, "He stirs up the people, teaching throughout all Judea, beginning from Galilee even to this place."
-
-6-7. But when Pilate heard Galilee mentioned, he asked if the man was a Galilean.
+4-7. Pilate said to the chief priests and the multitudes, "I find no basis for a charge against this man."
+But they insisted, saying, "He stirs up the people, teaching throughout all Judea, beginning from Galilee even to this place."
+But when Pilate heard Galilee mentioned, he asked if the man was a Galilean.
 When he found out that he was in Herod's jurisdiction, he sent him to Herod, who was also in Jerusalem during those days.
 
-8-11. Now when Herod saw Jesus, he was exceedingly glad, for he had wanted to see him for a long time, because he had heard many things about him. He hoped to see some miracle done by him.
+8-12. Now when Herod saw Jesus, he was exceedingly glad, for he had wanted to see him for a long time, because he had heard many things about him. He hoped to see some miracle done by him.
 He questioned him with many words, but he gave no answers.
 The chief priests and the scribes stood, vehemently accusing him.
 Herod with his soldiers humiliated him and mocked him. Dressing him in luxurious clothing, they sent him back to Pilate.
-
-12. Herod and Pilate became friends with each other that very day, for before that they were enemies with each other.
+Herod and Pilate became friends with each other that very day, for before that they were enemies with each other.
 
 13-16. Pilate called together the chief priests, the rulers, and the people,
 and said to them, "You brought this man to me as one that perverts the people, and behold, having examined him before you, I found no basis for a charge against this man concerning those things of which you accuse him.
 Neither has Herod, for I sent you to him, and see, nothing worthy of death has been done by him.
 I will therefore chastise him and release him."
 
-17-19. Now he had to release one prisoner to them at the feast.
+17-21. Now he had to release one prisoner to them at the feast.
 But they all cried out together, saying, "Away with this man! Release to us Barabbas!" -
 one who was thrown into prison for a certain revolt in the city, and for murder.
-
-20-21. Then Pilate spoke to them again, wanting to release Jesus,
+Then Pilate spoke to them again, wanting to release Jesus,
 but they shouted, saying, "Crucify! Crucify him!"
 
 22-25. He said to them the third time, "Why? What evil has this man done? I have found no capital crime in him. I will therefore chastise him and release him."
@@ -1515,27 +1401,23 @@ But they were urgent with loud voices, asking that he might be crucified. Their 
 Pilate decreed that what they asked for should be done.
 He released him who had been thrown into prison for insurrection and murder, for whom they asked, but he delivered Jesus up to their will.
 
-26-29. When they led him away, they grabbed one Simon of Cyrene, coming from the country, and laid the cross on him to carry it after Jesus.
+26-30. When they led him away, they grabbed one Simon of Cyrene, coming from the country, and laid the cross on him to carry it after Jesus.
 A great multitude of the people followed him, including women who also mourned and lamented him.
 But Jesus, turning to them, said, "Daughters of Jerusalem, don't weep for me, but weep for yourselves and for your children.
 For behold, the days are coming in which they will say, 'Blessed are the barren, the wombs that never bore, and the breasts that never nursed.'
+Then they will begin to tell the mountains, 'Fall on us!' and tell the hills, 'Cover us.'
 
-30-31. Then they will begin to tell the mountains, 'Fall on us!' and tell the hills, 'Cover us.'
-For if they do these things in the green tree, what will be done in the dry?"
-
-32-33. There were also others, two criminals, led with him to be put to death.
+31-33. For if they do these things in the green tree, what will be done in the dry?"
+There were also others, two criminals, led with him to be put to death.
 When they came to the place that is called "The Skull", they crucified him there with the criminals, one on the right and the other on the left.
 
-34. Jesus said, "Father, forgive them, for they don't know what they are doing." Dividing his garments among them, they cast lots.
+34-35. Jesus said, "Father, forgive them, for they don't know what they are doing." Dividing his garments among them, they cast lots.
+The people stood watching. The rulers with them also scoffed at him, saying, "He saved others. Let him save himself, if this is the Christ of God, his chosen one!"
 
-35. The people stood watching. The rulers with them also scoffed at him, saying, "He saved others. Let him save himself, if this is the Christ of God, his chosen one!"
-
-36-37. The soldiers also mocked him, coming to him and offering him vinegar,
+36-39. The soldiers also mocked him, coming to him and offering him vinegar,
 and saying, "If you are the King of the Jews, save yourself!"
-
-38. An inscription was also written over him in letters of Greek, Latin, and Hebrew: "THIS IS THE KING OF THE JEWS."
-
-39. One of the criminals who was hanged insulted him, saying, "If you are the Christ, save yourself and us!"
+An inscription was also written over him in letters of Greek, Latin, and Hebrew: "THIS IS THE KING OF THE JEWS."
+One of the criminals who was hanged insulted him, saying, "If you are the Christ, save yourself and us!"
 
 40-42. But the other answered, and rebuking him said, "Don't you even fear God, seeing you are under the same condemnation?
 And we indeed justly, for we receive the due reward for our deeds, but this man has done nothing wrong."
@@ -1550,13 +1432,12 @@ Jesus, crying with a loud voice, said, "Father, into your hands I commit my spir
 All the multitudes that came together to see this, when they saw the things that were done, returned home beating their chests.
 All his acquaintances and the women who followed with him from Galilee stood at a distance, watching these things.
 
-50-54. Behold, there was a man named Joseph, who was a member of the council, a good and righteous man
+50-56. Behold, there was a man named Joseph, who was a member of the council, a good and righteous man
 (he had not consented to their counsel and deed), from Arimathaea, a city of the Jews, who was also waiting for God's Kingdom.
 This man went to Pilate, and asked for Jesus' body.
 He took it down and wrapped it in a linen cloth, and laid him in a tomb that was cut in stone, where no one had ever been laid.
 It was the day of the Preparation, and the Sabbath was drawing near.
-
-55-56. The women who had come with him out of Galilee followed after, and saw the tomb and how his body was laid.
+The women who had come with him out of Galilee followed after, and saw the tomb and how his body was laid.
 They returned and prepared spices and ointments. On the Sabbath they rested according to the commandment.
 
 # Chapter 24
@@ -1567,50 +1448,46 @@ They entered in, and didn't find the Lord Jesus' body.
 While they were greatly perplexed about this, behold, two men stood by them in dazzling clothing.
 Becoming terrified, they bowed their faces down to the earth. The men said to them, "Why do you seek the living among the dead?
 
-6-7. He isn't here, but is risen. Remember what he told you when he was still in Galilee,
+6-11. He isn't here, but is risen. Remember what he told you when he was still in Galilee,
 saying that the Son of Man must be delivered up into the hands of sinful men and be crucified, and the third day rise again?"
-
-8-12. They remembered his words,
+They remembered his words,
 returned from the tomb, and told all these things to the eleven and to all the rest.
 Now they were Mary Magdalene, Joanna, and Mary the mother of James. The other women with them told these things to the apostles.
 These words seemed to them to be nonsense, and they didn't believe them.
-But Peter got up and ran to the tomb. Stooping and looking in, he saw the strips of linen lying by themselves, and he departed to his home, wondering what had happened.
 
-13-17. Behold, two of them were going that very day to a village named Emmaus, which was sixty stadia from Jerusalem.
+12-17. But Peter got up and ran to the tomb. Stooping and looking in, he saw the strips of linen lying by themselves, and he departed to his home, wondering what had happened.
+Behold, two of them were going that very day to a village named Emmaus, which was sixty stadia from Jerusalem.
 They talked with each other about all of these things which had happened.
 While they talked and questioned together, Jesus himself came near, and went with them.
 But their eyes were kept from recognizing him.
 He said to them, "What are you talking about as you walk, and are sad?"
 
-18. One of them, named Cleopas, answered him, "Are you the only stranger in Jerusalem who doesn't know the things which have happened there in these days?"
+18-19. One of them, named Cleopas, answered him, "Are you the only stranger in Jerusalem who doesn't know the things which have happened there in these days?"
+He said to them, "What things?" They said to him, "The things concerning Jesus the Nazarene, who was a prophet mighty in deed and word before God and all the people;
 
-19. He said to them, "What things?" They said to him, "The things concerning Jesus the Nazarene, who was a prophet mighty in deed and word before God and all the people;
-
-20-23. and how the chief priests and our rulers delivered him up to be condemned to death, and crucified him.
+20-24. and how the chief priests and our rulers delivered him up to be condemned to death, and crucified him.
 But we were hoping that it was he who would redeem Israel. Yes, and besides all this, it is now the third day since these things happened.
 Also, certain women of our company amazed us, having arrived early at the tomb;
 and when they didn't find his body, they came saying that they had also seen a vision of angels, who said that he was alive.
+Some of us went to the tomb and found it just like the women had said, but they didn't see him."
 
-24-27. Some of us went to the tomb and found it just like the women had said, but they didn't see him."
-He said to them, "Foolish people, and slow of heart to believe in all that the prophets have spoken!
+25-27. He said to them, "Foolish people, and slow of heart to believe in all that the prophets have spoken!
 Didn't the Christ have to suffer these things and to enter into his glory?"
 Beginning from Moses and from all the prophets, he explained to them in all the Scriptures the things concerning himself.
 
-28-29. They came near to the village where they were going, and he acted like he would go further.
+28-32. They came near to the village where they were going, and he acted like he would go further.
 They urged him, saying, "Stay with us, for it is almost evening, and the day is almost over." He went in to stay with them.
-
-30-33. When he had sat down at the table with them, he took the bread and gave thanks. Breaking it, he gave it to them.
+When he had sat down at the table with them, he took the bread and gave thanks. Breaking it, he gave it to them.
 Their eyes were opened and they recognized him; then he vanished out of their sight.
 They said to one another, "Weren't our hearts burning within us while he spoke to us along the way, and while he opened the Scriptures to us?"
-They rose up that very hour, returned to Jerusalem, and found the eleven gathered together, and those who were with them,
 
-34-35. saying, "The Lord is risen indeed, and has appeared to Simon!"
+33-35. They rose up that very hour, returned to Jerusalem, and found the eleven gathered together, and those who were with them,
+saying, "The Lord is risen indeed, and has appeared to Simon!"
 They related the things that happened along the way, and how he was recognized by them in the breaking of the bread.
 
-36-37. As they said these things, Jesus himself stood among them, and said to them, "Peace be to you."
+36-41. As they said these things, Jesus himself stood among them, and said to them, "Peace be to you."
 But they were terrified and filled with fear, and supposed that they had seen a spirit.
-
-38-41. He said to them, "Why are you troubled? Why do doubts arise in your hearts?
+He said to them, "Why are you troubled? Why do doubts arise in your hearts?
 See my hands and my feet, that it is truly me. Touch me and see, for a spirit doesn't have flesh and bones, as you see that I have."
 When he had said this, he showed them his hands and his feet.
 While they still didn't believe for joy, and wondered, he said to them, "Do you have anything here to eat?"

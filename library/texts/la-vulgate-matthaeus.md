@@ -12,15 +12,15 @@ source: https://ebible.org/Scriptures/latVUC_usfm.zip
 
 # Caput 1
 
-1-6. Liber generationis Iesu Christi filii David, filii Abraham.
+1-7. Liber generationis Iesu Christi filii David, filii Abraham.
 Abraham genuit Isaac. Isaac autem genuit Iacob. Iacob autem genuit Iudam, et fratres eius.
 Iudas autem genuit Phares, et Zaram de Thamar. Phares autem genuit Esron. Esron autem genuit Aram.
 Aram autem genuit Aminadab. Aminadab autem genuit Naasson. Naasson autem genuit Salmon.
 Salmon autem genuit Booz de Rahab. Booz autem genuit Obed ex Ruth. Obed autem genuit Iesse. Iesse autem genuit David regem.
 David autem rex genuit Salomonem ex ea quae fuit Uriae.
+Salomon autem genuit Roboam. Roboam autem genuit Abiam. Abias autem genuit Asa.
 
-7-11. Salomon autem genuit Roboam. Roboam autem genuit Abiam. Abias autem genuit Asa.
-Asa autem genuit Iosophat. Iosophat autem genuit Ioram. Ioram autem genuit Oziam.
+8-11. Asa autem genuit Iosophat. Iosophat autem genuit Ioram. Ioram autem genuit Oziam.
 Ozias autem genuit Ioatham. Ioatham autem genuit Achaz. Achaz autem genuit Ezechiam.
 Ezechias autem genuit Manassen. Manasses autem genuit Amon. Amon autem genuit Iosiam.
 Iosias autem genuit Iechoniam, et fratres eius in transmigratione Babylonis.
@@ -31,51 +31,45 @@ Azor autem genuit Sadoc. Sadoc autem genuit Achim. Achim autem genuit Eliud.
 Eliud autem genuit Eleazar. Eleazar autem genuit Mathan. Mathan autem genuit Iacob.
 Iacob autem genuit Ioseph virum Mariae, de qua natus est Iesus, qui vocatur Christus.
 
-17. Omnes itaque generationes ab Abraham usque ad David, generationes quatuordecim: et a David usque ad transmigrationem Babylonis, generationes quatuordecim: et a transmigratione Babylonis usque ad Christum, generationes quatuordecim.
-
-18-20. Christi autem generatio sic erat: cum esset desponsata mater eius Maria Ioseph, antequam convenirent inventa est in utero habens de Spiritu Sancto.
+17-19. Omnes itaque generationes ab Abraham usque ad David, generationes quatuordecim: et a David usque ad transmigrationem Babylonis, generationes quatuordecim: et a transmigratione Babylonis usque ad Christum, generationes quatuordecim.
+Christi autem generatio sic erat: cum esset desponsata mater eius Maria Ioseph, antequam convenirent inventa est in utero habens de Spiritu Sancto.
 Ioseph autem vir eius cum esset iustus, et nollet eam traducere, voluit occulte dimittere eam.
-Haec autem eo cogitante, ecce angelus Domini apparuit in somnis ei, dicens: Ioseph, fili David, noli timere accipere Mariam coniugem tuam: quod enim in ea natum est, de Spiritu Sancto est.
 
-21. Pariet autem filium: et vocabis nomen eius Iesum: ipse enim salvum faciet populum suum a peccatis eorum.
+20-21. Haec autem eo cogitante, ecce angelus Domini apparuit in somnis ei, dicens: Ioseph, fili David, noli timere accipere Mariam coniugem tuam: quod enim in ea natum est, de Spiritu Sancto est.
+Pariet autem filium: et vocabis nomen eius Iesum: ipse enim salvum faciet populum suum a peccatis eorum.
 
-22-23. Hoc autem totum factum est, ut adimpleretur quod dictum est a Domino per prophetam dicentem:
+22-25. Hoc autem totum factum est, ut adimpleretur quod dictum est a Domino per prophetam dicentem:
 Ecce virgo in utero habebit, et pariet filium: et vocabunt nomen eius Emmanuel, quod est interpretatum Nobiscum Deus.
-
-24-25. Exsurgens autem Ioseph a somno, fecit sicut praecepit ei angelus Domini, et accepit coniugem suam.
+Exsurgens autem Ioseph a somno, fecit sicut praecepit ei angelus Domini, et accepit coniugem suam.
 Et non cognoscebat eam donec peperit filium suum primogenitum: et vocavit nomen eius Iesum.
 
 # Caput 2
 
-1-5. Cum ergo natus esset Iesus in Bethlehem Iuda in diebus Herodis regis, ecce magi ab oriente venerunt Ierosolymam,
+1-6. Cum ergo natus esset Iesus in Bethlehem Iuda in diebus Herodis regis, ecce magi ab oriente venerunt Ierosolymam,
 dicentes: Ubi est qui natus est rex Iudaeorum? vidimus enim stellam eius in oriente, et venimus adorare eum.
 Audiens autem Herodes rex, turbatus est, et omnis Ierosolyma cum illo.
 Et congregans omnes principes sacerdotum, et scribas populi, sciscitabatur ab eis ubi Christus nasceretur.
 At illi dixerunt: In Bethlehem Iudae: sic enim scriptum est per prophetam:
+Et tu Bethlehem terra Iuda, nequaquam minima es in principibus Iuda: ex te enim exiet dux, qui regat populum meum Israel.
 
-6. Et tu Bethlehem terra Iuda, nequaquam minima es in principibus Iuda: ex te enim exiet dux, qui regat populum meum Israel.
-
-7-8. Tunc Herodes clam vocatis magis diligenter didicit ab eis tempus stellae, quae apparuit eis:
+7-11. Tunc Herodes clam vocatis magis diligenter didicit ab eis tempus stellae, quae apparuit eis:
 et mittens illos in Bethlehem, dixit: Ite, et interrogate diligenter de puero: et cum inveneritis, renuntiate mihi, ut et ego veniens adorem eum.
-
-9-12. Qui cum audissent regem, abierunt, et ecce stella, quam viderant in oriente, antecedebat eos, usque dum veniens staret supra, ubi erat puer.
+Qui cum audissent regem, abierunt, et ecce stella, quam viderant in oriente, antecedebat eos, usque dum veniens staret supra, ubi erat puer.
 Videntes autem stellam gavisi sunt gaudio magno valde.
 Et intrantes domum, invenerunt puerum cum Maria matre eius, et procidentes adoraverunt eum: et apertis thesauris suis obtulerunt ei munera, aurum, thus, et myrrham.
-Et responso accepto in somnis ne redirent ad Herodem, per aliam viam reversi sunt in regionem suam.
 
-13. Qui cum recessissent, ecce angelus Domini apparuit in somnis Ioseph, dicens: Surge, et accipe puerum, et matrem eius, et fuge in Aegyptum, et esto ibi usque dum dicam tibi. Futurum est enim ut Herodes quaerat puerum ad perdendum eum.
+12-13. Et responso accepto in somnis ne redirent ad Herodem, per aliam viam reversi sunt in regionem suam.
+Qui cum recessissent, ecce angelus Domini apparuit in somnis Ioseph, dicens: Surge, et accipe puerum, et matrem eius, et fuge in Aegyptum, et esto ibi usque dum dicam tibi. Futurum est enim ut Herodes quaerat puerum ad perdendum eum.
 
-14-15. Qui consurgens accepit puerum et matrem eius nocte, et secessit in Aegyptum:
+14-18. Qui consurgens accepit puerum et matrem eius nocte, et secessit in Aegyptum:
 et erat ibi usque ad obitum Herodis: ut adimpleretur quod dictum est a Domino per prophetam dicentem: Ex Aegypto vocavi filium meum.
-
-16-18. Tunc Herodes videns quoniam illusus esset a magis, iratus est valde, et mittens occidit omnes pueros, qui erant in Bethlehem, et in omnibus finibus eius, a bimatu et infra secundum tempus, quod exquisierat a magis.
+Tunc Herodes videns quoniam illusus esset a magis, iratus est valde, et mittens occidit omnes pueros, qui erant in Bethlehem, et in omnibus finibus eius, a bimatu et infra secundum tempus, quod exquisierat a magis.
 Tunc adimpletum est quod dictum est per Ieremiam prophetam dicentem:
 Vox in Rama audita est ploratus, et ululatus multus: Rachel plorans filios suos, et noluit consolari, quia non sunt.
 
-19-20. Defuncto autem Herode, ecce angelus Domini apparuit in somnis Ioseph in Aegypto,
+19-23. Defuncto autem Herode, ecce angelus Domini apparuit in somnis Ioseph in Aegypto,
 dicens: Surge, et accipe puerum, et matrem eius, et vade in terram Israel: defuncti sunt enim qui quaerebant animam pueri.
-
-21-23. Qui consurgens, accepit puerum, et matrem eius, et venit in terram Israel.
+Qui consurgens, accepit puerum, et matrem eius, et venit in terram Israel.
 Audiens autem quod Archelaus regnaret in Iudaea pro Herode patre suo, timuit illo ire: et admonitus in somnis, secessit in partes Galilaeae.
 Et veniens habitavit in civitate quae vocatur Nazareth: ut adimpleretur quod dictum est per prophetas: Quoniam Nazaraeus vocabitur.
 
@@ -97,30 +91,27 @@ Iam enim securis ad radicem arborum posita est. Omnis ergo arbor, quae non facit
 11-12. Ego quidem baptizo vos in aqua in poenitentiam: qui autem post me venturus est, fortior me est, cuius non sum dignus calceamenta portare: ipse vos baptizabit in Spiritu Sancto, et igni.
 Cuius ventilabrum in manu sua: et permundabit aream suam: et congregabit triticum suum in horreum, paleas autem comburet igni inextinguibili.
 
-13-14. Tunc venit Iesus a Galilaea in Iordanem ad Ioannem, ut baptizaretur ab eo.
+13-15. Tunc venit Iesus a Galilaea in Iordanem ad Ioannem, ut baptizaretur ab eo.
 Ioannes autem prohibebat eum, dicens: Ego a te debeo baptizari, et tu venis ad me?
-
-15. Respondens autem Iesus, dixit ei: Sine modo: sic enim decet nos implere omnem iustitiam. Tunc dimisit eum.
+Respondens autem Iesus, dixit ei: Sine modo: sic enim decet nos implere omnem iustitiam. Tunc dimisit eum.
 
 16-17. Baptizatus autem Iesus, confestim ascendit de aqua, et ecce aperti sunt ei caeli: et vidit Spiritum Dei descendentem sicut columbam, et venientem super se.
 Et ecce vox de caelis dicens: Hic est Filius meus dilectus, in quo mihi complacui.
 
 # Caput 4
 
-1-3. Tunc Iesus ductus est in desertum a Spiritu, ut tentaretur a diabolo.
+1-4. Tunc Iesus ductus est in desertum a Spiritu, ut tentaretur a diabolo.
 Et cum ieiunasset quadraginta diebus, et quadraginta noctibus, postea esuriit.
 Et accedens tentator dixit ei: Si Filius Dei es, dic ut lapides isti panes fiant.
+Qui respondens dixit: Scriptum est: Non in solo pane vivit homo, sed in omni verbo, quod procedit de ore Dei.
 
-4. Qui respondens dixit: Scriptum est: Non in solo pane vivit homo, sed in omni verbo, quod procedit de ore Dei.
-
-5-6. Tunc assumpsit eum diabolus in sanctam civitatem, et statuit eum super pinnaculum templi,
+5-7. Tunc assumpsit eum diabolus in sanctam civitatem, et statuit eum super pinnaculum templi,
 et dixit ei: Si Filius Dei es, mitte te deorsum. Scriptum est enim: Quia angelis suis mandavit de te, et in manibus tollent te, ne forte offendas ad lapidem pedem tuum.
+Ait illi Iesus: Rursum scriptum est: Non tentabis Dominum Deum tuum.
 
-7-9. Ait illi Iesus: Rursum scriptum est: Non tentabis Dominum Deum tuum.
-Iterum assumpsit eum diabolus in montem excelsum valde: et ostendit ei omnia regna mundi, et gloriam eorum,
+8-10. Iterum assumpsit eum diabolus in montem excelsum valde: et ostendit ei omnia regna mundi, et gloriam eorum,
 et dixit ei: Haec omnia tibi dabo, si cadens adoraveris me.
-
-10. Tunc dicit ei Iesus: Vade Satana: Scriptum est enim: Dominum Deum tuum adorabis, et illi soli servies.
+Tunc dicit ei Iesus: Vade Satana: Scriptum est enim: Dominum Deum tuum adorabis, et illi soli servies.
 
 11-16. Tunc reliquit eum diabolus: et ecce angeli accesserunt, et ministrabant ei.
 Cum autem audisset Iesus quod Ioannes traditus esset, secessit in Galilaeam:
@@ -129,9 +120,8 @@ ut adimpleretur quod dictum est per Isaiam prophetam:
 Terra Zabulon, et terra Nephthalim, via maris trans Iordanem, Galilaea gentium:
 populus, qui sedebat in tenebris, vidit lucem magnam: et sedentibus in regione umbrae mortis, lux orta est eis.
 
-17. Exinde coepit Iesus praedicare, et dicere: Poenitentiam agite: appropinquavit enim regnum caelorum.
-
-18-19. Ambulans autem Iesus iuxta mare Galilaeae, vidit duos fratres, Simonem, qui vocatur Petrus, et Andream fratrem eius, mittentes rete in mare (erant enim piscatores),
+17-19. Exinde coepit Iesus praedicare, et dicere: Poenitentiam agite: appropinquavit enim regnum caelorum.
+Ambulans autem Iesus iuxta mare Galilaeae, vidit duos fratres, Simonem, qui vocatur Petrus, et Andream fratrem eius, mittentes rete in mare (erant enim piscatores),
 et ait illis: Venite post me, et faciam vos fieri piscatores hominum.
 
 20-22. At illi continuo relictis retibus secuti sunt eum.
@@ -144,7 +134,7 @@ et secutae sunt eum turbae multae de Galilaea, et Decapoli, et de Ierosolymis, e
 
 # Caput 5
 
-1-9. Videns autem Iesus turbas, ascendit in montem, et cum sedisset, accesserunt ad eum discipuli eius,
+1-10. Videns autem Iesus turbas, ascendit in montem, et cum sedisset, accesserunt ad eum discipuli eius,
 et aperiens os suum docebat eos dicens:
 Beati pauperes spiritu: quoniam ipsorum est regnum caelorum.
 Beati mites: quoniam ipsi possidebunt terram.
@@ -153,22 +143,20 @@ Beati qui esuriunt et sitiunt iustitiam: quoniam ipsi saturabuntur.
 Beati misericordes: quoniam ipsi misericordiam consequentur.
 Beati mundo corde: quoniam ipsi Deum videbunt.
 Beati pacifici: quoniam filii Dei vocabuntur.
+Beati qui persecutionem patiuntur propter iustitiam: quoniam ipsorum est regnum caelorum.
 
-10-12. Beati qui persecutionem patiuntur propter iustitiam: quoniam ipsorum est regnum caelorum.
-Beati estis cum maledixerint vobis, et persecuti vos fuerint, et dixerint omne malum adversum vos mentientes, propter me:
+11-13. Beati estis cum maledixerint vobis, et persecuti vos fuerint, et dixerint omne malum adversum vos mentientes, propter me:
 gaudete, et exsultate, quoniam merces vestra copiosa est in caelis. Sic enim persecuti sunt prophetas, qui fuerunt ante vos.
-
-13. Vos estis sal terrae. Quod si sal evanuerit, in quo salietur? ad nihilum valet ultra, nisi ut mittatur foras, et conculcetur ab hominibus.
+Vos estis sal terrae. Quod si sal evanuerit, in quo salietur? ad nihilum valet ultra, nisi ut mittatur foras, et conculcetur ab hominibus.
 
 14-16. Vos estis lux mundi. Non potest civitas abscondi supra montem posita,
 neque accendunt lucernam, et ponunt eam sub modio, sed super candelabrum, ut luceat omnibus qui in domo sunt.
 Sic luceat lux vestra coram hominibus: ut videant opera vestra bona, et glorificent Patrem vestrum, qui in caelis est.
 
-17-19. Nolite putare quoniam veni solvere legem aut prophetas: non veni solvere, sed adimplere.
+17-20. Nolite putare quoniam veni solvere legem aut prophetas: non veni solvere, sed adimplere.
 Amen quippe dico vobis, donec transeat caelum et terra, iota unum aut unus apex non praeteribit a lege, donec omnia fiant.
 Qui ergo solverit unum de mandatis istis minimis, et docuerit sic homines, minimus vocabitur in regno caelorum: qui autem fecerit et docuerit, hic magnus vocabitur in regno caelorum.
-
-20. Dico enim vobis, quia nisi abundaverit iustitia vestra plus quam scribarum et pharisaeorum, non intrabitis in regnum caelorum.
+Dico enim vobis, quia nisi abundaverit iustitia vestra plus quam scribarum et pharisaeorum, non intrabitis in regnum caelorum.
 
 21-22. Audistis quia dictum est antiquis: Non occides: qui autem occiderit, reus erit iudicio.
 Ego autem dico vobis: quia omnis qui irascitur fratri suo, reus erit iudicio. Qui autem dixerit fratri suo, raca: reus erit concilio. Qui autem dixerit, fatue: reus erit gehennae ignis.
@@ -183,27 +171,25 @@ Ego autem dico vobis: quia omnis qui viderit mulierem ad concupiscendum eam, iam
 Quod si oculus tuus dexter scandalizat te, erue eum, et proiice abs te: expedit enim tibi ut pereat unum membrorum tuorum, quam totum corpus tuum mittatur in gehennam.
 Et si dextra manus tua scandalizat te, abscide eam, et proiice abs te: expedit enim tibi ut pereat unum membrorum tuorum, quam totum corpus tuum eat in gehennam.
 
-31-32. Dictum est autem: Quicumque dimiserit uxorem suam, det ei libellum repudii.
+31-36. Dictum est autem: Quicumque dimiserit uxorem suam, det ei libellum repudii.
 Ego autem dico vobis: quia omnis qui dimiserit uxorem suam, excepta fornicationis causa, facit eam moechari: et qui dimissam duxerit, adulterat.
-
-33-37. Iterum audistis quia dictum est antiquis: Non periurabis: reddes autem Domino iuramenta tua.
+Iterum audistis quia dictum est antiquis: Non periurabis: reddes autem Domino iuramenta tua.
 Ego autem dico vobis, non iurare omnino, neque per caelum, quia thronus Dei est:
 neque per terram, quia scabellum est pedum eius: neque per Ierosolymam, quia civitas est magni regis:
 neque per caput tuum iuraveris, quia non potes unum capillum album facere, aut nigrum.
-Sit autem sermo vester, est, est: non, non: quod autem his abundantius est, a malo est.
 
-38-42. Audistis quia dictum est: Oculum pro oculo, et dentem pro dente.
+37-42. Sit autem sermo vester, est, est: non, non: quod autem his abundantius est, a malo est.
+Audistis quia dictum est: Oculum pro oculo, et dentem pro dente.
 Ego autem dico vobis, non resistere malo: sed si quis te percusserit in dexteram maxillam tuam, praebe illi et alteram:
 et ei, qui vult tecum iudicio contendere, et tunicam tuam tollere, dimitte ei et pallium:
 et quicumque te angariaverit mille passus, vade cum illo et alia duo.
 Qui petit a te, da ei: et volenti mutuari a te, ne avertaris.
 
-43-46. Audistis quia dictum est: Diliges proximum tuum, et odio habebis inimicum tuum.
+43-48. Audistis quia dictum est: Diliges proximum tuum, et odio habebis inimicum tuum.
 Ego autem dico vobis: diligite inimicos vestros, benefacite his qui oderunt vos, et orate pro persequentibus et calumniantibus vos:
 ut sitis filii Patris vestri, qui in caelis est: qui solem suum oriri facit super bonos et malos: et pluit super iustos et iniustos.
 Si enim diligitis eos qui vos diligunt, quam mercedem habebitis? nonne et publicani hoc faciunt?
-
-47-48. Et si salutaveritis fratres vestros tantum, quid amplius facitis? nonne et ethnici hoc faciunt?
+Et si salutaveritis fratres vestros tantum, quid amplius facitis? nonne et ethnici hoc faciunt?
 Estote ergo vos perfecti, sicut et Pater vester caelestis perfectus est.
 
 # Caput 6
@@ -213,18 +199,17 @@ Cum ergo facis eleemosynam, noli tuba canere ante te, sicut hypocritae faciunt i
 Te autem faciente eleemosynam, nesciat sinistra tua quid faciat dextera tua:
 ut sit eleemosyna tua in abscondito, et Pater tuus, qui videt in abscondito, reddet tibi.
 
-5-8. Et cum oratis, non eritis sicut hypocritae qui amant in synagogis et in angulis platearum stantes orare, ut videantur ab hominibus: amen dico vobis, receperunt mercedem suam.
+5-9. Et cum oratis, non eritis sicut hypocritae qui amant in synagogis et in angulis platearum stantes orare, ut videantur ab hominibus: amen dico vobis, receperunt mercedem suam.
 Tu autem cum oraveris, intra in cubiculum tuum, et clauso ostio, ora Patrem tuum in abscondito: et Pater tuus, qui videt in abscondito, reddet tibi.
 Orantes autem, nolite multum loqui, sicut ethnici, putant enim quod in multiloquio suo exaudiantur.
 Nolite ergo assimilari eis: scit enim Pater vester, quid opus sit vobis, antequam petatis eum.
+Sic ergo vos orabitis: Pater noster, qui es in caelis, sanctificetur nomen tuum.
 
-9-13. Sic ergo vos orabitis: Pater noster, qui es in caelis, sanctificetur nomen tuum.
-Adveniat regnum tuum; fiat voluntas tua, sicut in caelo et in terra.
+10-15. Adveniat regnum tuum; fiat voluntas tua, sicut in caelo et in terra.
 Panem nostrum supersubstantialem da nobis hodie,
 et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris.
 Et ne nos inducas in tentationem, sed libera nos a malo. Amen.
-
-14-15. Si enim dimiseritis hominibus peccata eorum: dimittet et vobis Pater vester caelestis delicta vestra.
+Si enim dimiseritis hominibus peccata eorum: dimittet et vobis Pater vester caelestis delicta vestra.
 Si autem non dimiseritis hominibus: nec Pater vester dimittet vobis peccata vestra.
 
 16-18. Cum autem ieiunatis, nolite fieri sicut hypocritae, tristes. Exterminant enim facies suas, ut appareant hominibus ieiunantes. Amen dico vobis, quia receperunt mercedem suam.
@@ -235,14 +220,13 @@ ne videaris hominibus ieiunans, sed Patri tuo, qui est in abscondito: et Pater t
 Thesaurizate autem vobis thesauros in caelo, ubi neque aerugo, neque tinea demolitur, et ubi fures non effodiunt, nec furantur.
 Ubi enim est thesaurus tuus, ibi est et cor tuum.
 
-22-23. Lucerna corporis tui est oculus tuus. Si oculus tuus fuerit simplex, totum corpus tuum lucidum erit.
+22-25. Lucerna corporis tui est oculus tuus. Si oculus tuus fuerit simplex, totum corpus tuum lucidum erit.
 Si autem oculus tuus fuerit nequam, totum corpus tuum tenebrosum erit. Si ergo lumen, quod in te est, tenebrae sunt: ipsae tenebrae quantae erunt?
-
-24-26. Nemo potest duobus dominis servire: aut enim unum odio habebit, et alterum diliget: aut unum sustinebit, et alterum contemnet. Non potestis Deo servire et mammonae.
+Nemo potest duobus dominis servire: aut enim unum odio habebit, et alterum diliget: aut unum sustinebit, et alterum contemnet. Non potestis Deo servire et mammonae.
 Ideo dico vobis, ne solliciti sitis animae vestrae quid manducetis, neque corpori vestro quid induamini. Nonne anima plus est quam esca, et corpus plus quam vestimentum?
-Respicite volatilia caeli, quoniam non serunt, neque metunt, neque congregant in horrea: et Pater vester caelestis pascit illa. Nonne vos magis pluris estis illis?
 
-27-30. Quis autem vestrum cogitans potest adiicere ad staturam suam cubitum unum?
+26-30. Respicite volatilia caeli, quoniam non serunt, neque metunt, neque congregant in horrea: et Pater vester caelestis pascit illa. Nonne vos magis pluris estis illis?
+Quis autem vestrum cogitans potest adiicere ad staturam suam cubitum unum?
 Et de vestimento quid solliciti estis? Considerate lilia agri quomodo crescunt: non laborant, neque nent.
 Dico autem vobis, quoniam nec Salomon in omni gloria sua coopertus est sicut unum ex istis.
 Si autem foenum agri, quod hodie est, et cras in clibanum mittitur, Deus sic vestit, quanto magis vos modicae fidei?
@@ -260,17 +244,15 @@ Quid autem vides festucam in oculo fratris tui, et trabem in oculo tuo non vides
 aut quomodo dicis fratri tuo: Sine eiiciam festucam de oculo tuo, et ecce trabs est in oculo tuo?
 Hypocrita, eiice primum trabem de oculo tuo, et tunc videbis eiicere festucam de oculo fratris tui.
 
-6. Nolite dare sanctum canibus: neque mittatis margaritas vestras ante porcos, ne forte conculcent eas pedibus suis, et conversi dirumpant vos.
-
-7-11. Petite, et dabitur vobis: quaerite, et invenietis: pulsate, et aperietur vobis.
+6-11. Nolite dare sanctum canibus: neque mittatis margaritas vestras ante porcos, ne forte conculcent eas pedibus suis, et conversi dirumpant vos.
+Petite, et dabitur vobis: quaerite, et invenietis: pulsate, et aperietur vobis.
 Omnis enim qui petit, accipit: et qui quaerit, invenit: et pulsanti aperietur.
 Aut quis est ex vobis homo, quem si petierit filius suus panem, numquid lapidem porriget ei?
 aut si piscem petierit, numquid serpentem porriget ei?
 Si ergo vos, cum sitis mali, nostis bona data dare filiis vestris: quanto magis Pater vester, qui in caelis est, dabit bona petentibus se?
 
-12. Omnia ergo quaecumque vultis ut faciant vobis homines, et vos facite illis. Haec est enim lex, et prophetae.
-
-13-14. Intrate per angustam portam: quia lata porta, et spatiosa via est, quae ducit ad perditionem, et multi sunt qui intrant per eam.
+12-14. Omnia ergo quaecumque vultis ut faciant vobis homines, et vos facite illis. Haec est enim lex, et prophetae.
+Intrate per angustam portam: quia lata porta, et spatiosa via est, quae ducit ad perditionem, et multi sunt qui intrant per eam.
 Quam angusta porta, et arcta via est, quae ducit ad vitam: et pauci sunt qui inveniunt eam !
 
 15-20. Attendite a falsis prophetis, qui veniunt ad vos in vestimentis ovium, intrinsecus autem sunt lupi rapaces:
@@ -294,16 +276,14 @@ Erat enim docens eos sicut potestatem habens, et non sicut scribae eorum, et pha
 
 # Caput 8
 
-1-2. Cum autem descendisset de monte, secutae sunt eum turbae multae:
+1-4. Cum autem descendisset de monte, secutae sunt eum turbae multae:
 et ecce leprosus veniens, adorabat eum, dicens: Domine, si vis, potes me mundare.
-
-3-4. Et extendens Iesus manum, tetigit eum, dicens: Volo: mundare. Et confestim mundata est lepra eius.
+Et extendens Iesus manum, tetigit eum, dicens: Volo: mundare. Et confestim mundata est lepra eius.
 Et ait illi Iesus: Vide, nemini dixeris: sed vade, ostende te sacerdoti, et offer munus, quod praecepit Moyses, in testimonium illis.
 
-5-6. Cum autem introisset Capharnaum, accessit ad eum centurio, rogans eum,
+5-9. Cum autem introisset Capharnaum, accessit ad eum centurio, rogans eum,
 et dicens: Domine, puer meus iacet in domo paralyticus, et male torquetur.
-
-7-9. Et ait illi Iesus: Ego veniam, et curabo eum.
+Et ait illi Iesus: Ego veniam, et curabo eum.
 Et respondens centurio, ait: Domine, non sum dignus ut intres sub tectum meum: sed tantum dic verbo, et sanabitur puer meus.
 Nam et ego homo sum sub potestate constitutus, habens sub me milites, et dico huic: Vade, et vadit: et alii: Veni, et venit: et servo meo: Fac hoc, et facit.
 
@@ -317,79 +297,69 @@ et tetigit manum eius, et dimisit eam febris, et surrexit, et ministrabat eis.
 Vespere autem facto, obtulerunt ei multos daemonia habentes: et eiiciebat spiritus verbo, et omnes male habentes curavit:
 ut adimpleretur quod dictum est per Isaiam prophetam, dicentem: Ipse infirmitates nostras accepit: et aegrotationes nostras portavit.
 
-18-19. Videns autem Iesus turbas multas circum se, iussit ire trans fretum.
+18-21. Videns autem Iesus turbas multas circum se, iussit ire trans fretum.
 Et accedens unus scriba, ait illi: Magister, sequar te, quocumque ieris.
+Et dicit ei Iesus: Vulpes foveas habent, et volucres caeli nidos; Filius autem hominis non habet ubi caput reclinet.
+Alius autem de discipulis eius ait illi: Domine, permitte me primum ire, et sepelire patrem meum.
 
-20. Et dicit ei Iesus: Vulpes foveas habent, et volucres caeli nidos; Filius autem hominis non habet ubi caput reclinet.
-
-21-22. Alius autem de discipulis eius ait illi: Domine, permitte me primum ire, et sepelire patrem meum.
-Iesus autem ait illi: Sequere me, et dimitte mortuos sepelire mortuos suos.
-
-23-25. Et ascendente eo in naviculam, secuti sunt eum discipuli eius:
+22-25. Iesus autem ait illi: Sequere me, et dimitte mortuos sepelire mortuos suos.
+Et ascendente eo in naviculam, secuti sunt eum discipuli eius:
 et ecce motus magnus factus est in mari, ita ut navicula operiretur fluctibus: ipse vero dormiebat.
 Et accesserunt ad eum discipuli eius, et suscitaverunt eum, dicentes: Domine, salva nos: perimus.
 
-26. Et dicit eis Iesus: Quid timidi estis, modicae fidei? Tunc surgens imperavit ventis, et mari, et facta est tranquillitas magna.
-
-27-31. Porro homines mirati sunt, dicentes: Qualis est hic, quia venti et mare obediunt ei?
+26-30. Et dicit eis Iesus: Quid timidi estis, modicae fidei? Tunc surgens imperavit ventis, et mari, et facta est tranquillitas magna.
+Porro homines mirati sunt, dicentes: Qualis est hic, quia venti et mare obediunt ei?
 Et cum venisset trans fretum in regionem Gerasenorum, occurrerunt ei duo habentes daemonia, de monumentis exeuntes, saevi nimis, ita ut nemo posset transire per viam illam.
 Et ecce clamaverunt, dicentes: Quid nobis et tibi, Iesu fili Dei? Venisti huc ante tempus torquere nos?
 Erat autem non longe ab illis grex multorum porcorum pascens.
-Daemones autem rogabant eum, dicentes: Si eiicis nos hinc, mitte nos in gregem porcorum.
 
-32. Et ait illis: Ite. At illi exeuntes abierunt in porcos, et ecce impetu abiit totus grex per praeceps in mare: et mortui sunt in aquis.
-
-33-34. Pastores autem fugerunt: et venientes in civitatem, nuntiaverunt omnia, et de eis qui daemonia habuerant.
+31-34. Daemones autem rogabant eum, dicentes: Si eiicis nos hinc, mitte nos in gregem porcorum.
+Et ait illis: Ite. At illi exeuntes abierunt in porcos, et ecce impetu abiit totus grex per praeceps in mare: et mortui sunt in aquis.
+Pastores autem fugerunt: et venientes in civitatem, nuntiaverunt omnia, et de eis qui daemonia habuerant.
 Et ecce tota civitas exiit obviam Iesu: et viso eo, rogabant ut transiret a finibus eorum.
 
 # Caput 9
 
-1-2. Et ascendens in naviculam, transfretavit, et venit in civitatem suam.
+1-3. Et ascendens in naviculam, transfretavit, et venit in civitatem suam.
 Et ecce offerebant ei paralyticum iacentem in lecto. Et videns Iesus fidem illorum, dixit paralytico: Confide fili, remittuntur tibi peccata tua.
+Et ecce quidam de scribis dixerunt intra se: Hic blasphemat.
 
-3-6. Et ecce quidam de scribis dixerunt intra se: Hic blasphemat.
-Et cum vidisset Iesus cogitationes eorum, dixit: Ut quid cogitatis mala in cordibus vestris?
+4-6. Et cum vidisset Iesus cogitationes eorum, dixit: Ut quid cogitatis mala in cordibus vestris?
 Quid est facilius dicere: Dimittuntur tibi peccata tua: an dicere: Surge, et ambula?
 Ut autem sciatis, quia Filius hominis habet potestatem in terra dimittendi peccata, tunc ait paralytico: Surge, tolle lectum tuum, et vade in domum tuam.
 
-7-8. Et surrexit, et abiit in domum suam.
+7-11. Et surrexit, et abiit in domum suam.
 Videntes autem turbae timuerunt, et glorificaverunt Deum, qui dedit potestatem talem hominibus.
-
-9-11. Et, cum transiret inde Iesus, vidit hominem sedentem in telonio, Matthaeum nomine. Et ait illi: Sequere me. Et surgens, secutus est eum.
+Et, cum transiret inde Iesus, vidit hominem sedentem in telonio, Matthaeum nomine. Et ait illi: Sequere me. Et surgens, secutus est eum.
 Et factum est, discumbente eo in domo, ecce multi publicani et peccatores venientes, discumbebant cum Iesu, et discipulis eius.
 Et videntes pharisaei, dicebant discipulis eius: Quare cum publicanis et peccatoribus manducat magister vester?
 
-12-13. At Iesus audiens, ait: Non est opus valentibus medicus, sed male habentibus.
+12-14. At Iesus audiens, ait: Non est opus valentibus medicus, sed male habentibus.
 Euntes autem discite quid est: Misericordiam volo, et non sacrificium. Non enim veni vocare iustos, sed peccatores.
-
-14. Tunc accesserunt ad eum discipuli Ioannis, dicentes: Quare nos, et pharisaei, ieiunamus frequenter: discipuli autem tui non ieiunant?
+Tunc accesserunt ad eum discipuli Ioannis, dicentes: Quare nos, et pharisaei, ieiunamus frequenter: discipuli autem tui non ieiunant?
 
 15-17. Et ait illis Iesus: Numquid possunt filii sponsi lugere, quamdiu cum illis est sponsus? Venient autem dies cum auferetur ab eis sponsus: et tunc ieiunabunt.
 Nemo autem immittit commissuram panni rudis in vestimentum vetus: tollit enim plenitudinem eius a vestimento, et peior scissura fit.
 Neque mittunt vinum novum in utres veteres: alioquin rumpuntur utres, et vinum effunditur, et utres pereunt. Sed vinum novum in utres novos mittunt: et ambo conservantur.
 
-18. Haec illo loquente ad eos, ecce princeps unus accessit, et adorabat eum, dicens: Domine, filia mea modo defuncta est: sed veni, impone manum tuam super eam, et vivet.
-
-19-21. Et surgens Iesus, sequebatur eum, et discipuli eius.
+18-21. Haec illo loquente ad eos, ecce princeps unus accessit, et adorabat eum, dicens: Domine, filia mea modo defuncta est: sed veni, impone manum tuam super eam, et vivet.
+Et surgens Iesus, sequebatur eum, et discipuli eius.
 Et ecce mulier, quae sanguinis fluxum patiebatur duodecim annis, accessit retro, et tetigit fimbriam vestimenti eius.
 Dicebat enim intra se: Si tetigero tantum vestimentum eius, salva ero.
 
-22. At Iesus conversus, et videns eam, dixit: Confide, filia, fides tua te salvam fecit. Et salva facta est mulier ex illa hora.
-
-23-24. Et cum venisset Iesus in domum principis, et vidisset tibicines et turbam tumultuantem, dicebat:
+22-24. At Iesus conversus, et videns eam, dixit: Confide, filia, fides tua te salvam fecit. Et salva facta est mulier ex illa hora.
+Et cum venisset Iesus in domum principis, et vidisset tibicines et turbam tumultuantem, dicebat:
 Recedite: non est enim mortua puella, sed dormit. Et deridebant eum.
 
-25-26. Et cum eiecta esset turba, intravit: et tenuit manum eius, et surrexit puella.
+25-28. Et cum eiecta esset turba, intravit: et tenuit manum eius, et surrexit puella.
 Et exiit fama haec in universam terram illam.
-
-27-28. Et transeunte inde Iesu, secuti sunt eum duo caeci, clamantes, et dicentes: Miserere nostri, fili David.
+Et transeunte inde Iesu, secuti sunt eum duo caeci, clamantes, et dicentes: Miserere nostri, fili David.
 Cum autem venisset domum, accesserunt ad eum caeci. Et dicit eis Iesus: Creditis quia hoc possum facere vobis? Dicunt ei: Utique, Domine.
 
-29-31. Tunc tetigit oculos eorum, dicens: Secundum fidem vestram, fiat vobis.
+29-33. Tunc tetigit oculos eorum, dicens: Secundum fidem vestram, fiat vobis.
 Et aperti sunt oculi eorum: et comminatus est illis Iesus, dicens: Videte ne quis sciat.
 Illi autem exeuntes, diffamaverunt eum in tota terra illa.
-
-32-33. Egressis autem illis, ecce obtulerunt ei hominem mutum, daemonium habentem.
+Egressis autem illis, ecce obtulerunt ei hominem mutum, daemonium habentem.
 Et eiecto daemonio, locutus est mutus, et miratae sunt turbae, dicentes: Numquam apparuit sic in Israel.
 
 34-38. Pharisaei autem dicebant: In principe daemoniorum eiicit daemones.
@@ -405,18 +375,17 @@ Duodecim autem Apostolorum nomina sunt haec. Primus, Simon, qui dicitur Petrus: 
 Iacobus Zebedaei, et Ioannes frater eius, Philippus, et Bartholomaeus, Thomas, et Matthaeus publicanus, Iacobus Alphaei, et Thaddaeus,
 Simon Chananaeus, et Iudas Iscariotes, qui et tradidit eum.
 
-5-9. Hos duodecim misit Iesus, praecipiens eis, dicens: In viam gentium ne abieritis, et in civitates Samaritanorum ne intraveritis:
+5-10. Hos duodecim misit Iesus, praecipiens eis, dicens: In viam gentium ne abieritis, et in civitates Samaritanorum ne intraveritis:
 sed potius ite ad oves quae perierunt domus Israel.
 Euntes autem praedicate, dicentes: Quia appropinquavit regnum caelorum.
 Infirmos curate, mortuos suscitate, leprosos mundate, daemones eiicite: gratis accepistis, gratis date.
 Nolite possidere aurum, neque argentum, neque pecuniam in zonis vestris:
+non peram in via, neque duas tunicas, neque calceamenta, neque virgam: dignus enim est operarius cibo suo.
 
-10-13. non peram in via, neque duas tunicas, neque calceamenta, neque virgam: dignus enim est operarius cibo suo.
-In quamcumque autem civitatem aut castellum intraveritis, interrogate, quis in ea dignus sit: et ibi manete donec exeatis.
+11-15. In quamcumque autem civitatem aut castellum intraveritis, interrogate, quis in ea dignus sit: et ibi manete donec exeatis.
 Intrantes autem in domum, salutate eam, dicentes: Pax huic domui.
 Et siquidem fuerit domus illa digna, veniet pax vestra super eam: si autem non fuerit digna, pax vestra revertetur ad vos.
-
-14-15. Et quicumque non receperit vos, neque audierit sermones vestros: exeunte foras de domo, vel civitate, excutite pulverem de pedibus vestris.
+Et quicumque non receperit vos, neque audierit sermones vestros: exeunte foras de domo, vel civitate, excutite pulverem de pedibus vestris.
 Amen dico vobis: Tolerabilius erit terrae Sodomorum et Gomorrhaeorum in die iudicii, quam illi civitati.
 
 16-20. Ecce ego mitto vos sicut oves in medio luporum. Estote ergo prudentes sicut serpentes, et simplices sicut columbae.
@@ -429,12 +398,11 @@ non enim vos estis qui loquimini, sed Spiritus Patris vestri, qui loquitur in vo
 et eritis odio omnibus propter nomen meum: qui autem perseveraverit usque in finem, hic salvus erit.
 Cum autem persequentur vos in civitate ista, fugite in aliam. Amen dico vobis, non consummabitis civitates Israel, donec veniat Filius hominis.
 
-24-27. Non est discipulus super magistrum, nec servus super dominum suum:
+24-28. Non est discipulus super magistrum, nec servus super dominum suum:
 sufficit discipulo ut sit sicut magister eius, et servo, sicut dominus eius. Si patremfamilias Beelzebub vocaverunt, quanto magis domesticos eius?
 Ne ergo timueritis eos. Nihil enim est opertum, quod non revelabitur: et occultum, quod non scietur.
 Quod dico vobis in tenebris, dicite in lumine: et quod in aure auditis, praedicate super tecta.
-
-28. Et nolite timere eos qui occidunt corpus, animam autem non possunt occidere: sed potius timete eum, qui potest et animam et corpus perdere in gehennam.
+Et nolite timere eos qui occidunt corpus, animam autem non possunt occidere: sed potius timete eum, qui potest et animam et corpus perdere in gehennam.
 
 29-33. Nonne duo passeres asse veneunt? et unus ex illis non cadet super terram sine Patre vestro.
 Vestri autem capilli capitis omnes numerati sunt.
@@ -455,21 +423,19 @@ Et quicumque potum dederit uni ex minimis istis calicem aquae frigidae tantum in
 
 # Caput 11
 
-1. Et factum est, cum consummasset Iesus, praecipiens duodecim discipulis suis, transiit inde ut doceret, et praedicaret in civitatibus eorum.
-
-2-3. Ioannes autem cum audisset in vinculis opera Christi, mittens duos de discipulis suis,
+1-3. Et factum est, cum consummasset Iesus, praecipiens duodecim discipulis suis, transiit inde ut doceret, et praedicaret in civitatibus eorum.
+Ioannes autem cum audisset in vinculis opera Christi, mittens duos de discipulis suis,
 ait illi: Tu es, qui venturus es, an alium exspectamus?
 
-4-6. Et respondens Iesus ait illis: Euntes renuntiate Ioanni quae audistis, et vidistis.
+4-9. Et respondens Iesus ait illis: Euntes renuntiate Ioanni quae audistis, et vidistis.
 Caeci vident, claudi ambulant, leprosi mundantur, surdi audiunt, mortui resurgunt, pauperes evangelizantur:
 et beatus est, qui non fuerit scandalizatus in me.
-
-7-10. Illis autem abeuntibus, coepit Iesus dicere ad turbas de Ioanne: Quid existis in desertum videre? arundinem vento agitatam?
+Illis autem abeuntibus, coepit Iesus dicere ad turbas de Ioanne: Quid existis in desertum videre? arundinem vento agitatam?
 Sed quid existis videre? hominem mollibus vestitum? Ecce qui mollibus vestiuntur, in domibus regum sunt.
 Sed quid existis videre? prophetam? Etiam dico vobis, et plus quam prophetam.
-Hic est enim de quo scriptum est: Ecce ego mitto angelum meum ante faciem tuam, qui praeparabit viam tuam ante te.
 
-11-15. Amen dico vobis, non surrexit inter natos mulierum maior Ioanne Baptista: qui autem minor est in regno caelorum, maior est illo.
+10-15. Hic est enim de quo scriptum est: Ecce ego mitto angelum meum ante faciem tuam, qui praeparabit viam tuam ante te.
+Amen dico vobis, non surrexit inter natos mulierum maior Ioanne Baptista: qui autem minor est in regno caelorum, maior est illo.
 A diebus autem Ioannis Baptistae usque nunc, regnum caelorum vim patitur, et violenti rapiunt illud.
 Omnes enim prophetae et lex usque ad Ioannem prophetaverunt:
 et si vultis recipere, ipse est Elias, qui venturus est.
@@ -480,14 +446,13 @@ dicunt: Cecinimus vobis, et non saltastis: lamentavimus, et non planxistis.
 Venit enim Ioannes neque manducans, neque bibens, et dicunt: Daemonium habet.
 Venit Filius hominis manducans, et bibens, et dicunt: Ecce homo vorax, et potator vini, publicanorum et peccatorum amicus. Et iustificata est sapientia a filiis suis.
 
-20-22. Tunc coepit exprobrare civitatibus, in quibus factae sunt plurimae virtutes eius, quia non egissent poenitentiam:
+20-23. Tunc coepit exprobrare civitatibus, in quibus factae sunt plurimae virtutes eius, quia non egissent poenitentiam:
 Vae tibi Corozain, vae tibi Bethsaida: quia, si in Tyro et Sidone factae essent virtutes quae factae sunt in vobis, olim in cilicio et cinere poenitentiam egissent.
 Verumtamen dico vobis: Tyro et Sidoni remissius erit in die iudicii, quam vobis.
+Et tu Capharnaum, numquid usque in caelum exaltaberis? usque in infernum descendes, quia si in Sodomis factae fuissent virtutes quae factae sunt in te, forte mansissent usque in hanc diem.
 
-23-24. Et tu Capharnaum, numquid usque in caelum exaltaberis? usque in infernum descendes, quia si in Sodomis factae fuissent virtutes quae factae sunt in te, forte mansissent usque in hanc diem.
-Verumtamen dico vobis, quia terrae Sodomorum remissius erit in die iudicii, quam tibi.
-
-25-27. In illo tempore respondens Iesus dixit: Confiteor tibi, Pater, Domine caeli et terrae, quia abscondisti haec a sapientibus, et prudentibus, et revelasti ea parvulis.
+24-27. Verumtamen dico vobis, quia terrae Sodomorum remissius erit in die iudicii, quam tibi.
+In illo tempore respondens Iesus dixit: Confiteor tibi, Pater, Domine caeli et terrae, quia abscondisti haec a sapientibus, et prudentibus, et revelasti ea parvulis.
 Ita Pater: quoniam sic fuit placitum ante te.
 Omnia mihi tradita sunt a Patre meo. Et nemo novit Filium, nisi Pater: neque Patrem quis novit, nisi Filius, et cui voluerit Filius revelare.
 
@@ -497,16 +462,15 @@ Iugum enim meum suave est, et onus meum leve.
 
 # Caput 12
 
-1-2. In illo tempore abiit Iesus per sata sabbato: discipuli autem eius esurientes coeperunt vellere spicas, et manducare.
+1-6. In illo tempore abiit Iesus per sata sabbato: discipuli autem eius esurientes coeperunt vellere spicas, et manducare.
 Pharisaei autem videntes, dixerunt ei: Ecce discipuli tui faciunt quod non licet facere sabbatis.
-
-3-7. At ille dixit eis: Non legistis quid fecerit David, quando esuriit, et qui cum eo erant:
+At ille dixit eis: Non legistis quid fecerit David, quando esuriit, et qui cum eo erant:
 quomodo intravit in domum Dei, et panes propositionis comedit, quos non licebat ei edere, neque his qui cum eo erant, nisi solis sacerdotibus?
 aut non legistis in lege quia sabbatis sacerdotes in templo sabbatum violant, et sine crimine sunt?
 Dico autem vobis, quia templo maior est hic.
-Si autem sciretis, quid est: Misericordiam volo, et non sacrificium: numquam condemnassetis innocentes:
 
-8-10. dominus enim est Filius hominis etiam sabbati.
+7-10. Si autem sciretis, quid est: Misericordiam volo, et non sacrificium: numquam condemnassetis innocentes:
+dominus enim est Filius hominis etiam sabbati.
 Et cum inde transisset, venit in synagogam eorum.
 Et ecce homo manum habens aridam, et interrogabant eum, dicentes: Si licet sabbatis curare? ut accusarent eum.
 
@@ -515,24 +479,23 @@ Quanto magis melior est homo ove? itaque licet sabbatis benefacere.
 Tunc ait homini: Extende manum tuam. Et extendit, et restituta est sanitati sicut altera.
 Exeuntes autem pharisaei, consilium faciebant adversus eum, quomodo perderent eum.
 
-15-20. Iesus autem sciens recessit inde: et secuti sunt eum multi, et curavit eos omnes:
+15-21. Iesus autem sciens recessit inde: et secuti sunt eum multi, et curavit eos omnes:
 et praecepit eis ne manifestum eum facerent.
 Ut adimpleretur quod dictum est per Isaiam prophetam, dicentem:
 Ecce puer meus, quem elegi, dilectus meus, in quo bene complacuit animae meae. Ponam spiritum meum super eum, et iudicium gentibus nuntiabit.
 Non contendet, neque clamabit, neque audiet aliquis in plateis vocem eius:
 arundinem quassatam non confringet, et linum fumigans non extinguet, donec eiiciat ad victoriam iudicium:
+et in nomine eius gentes sperabunt.
 
-21-24. et in nomine eius gentes sperabunt.
-Tunc oblatus est ei daemonium habens, caecus, et mutus, et curavit eum ita ut loqueretur, et videret.
+22-24. Tunc oblatus est ei daemonium habens, caecus, et mutus, et curavit eum ita ut loqueretur, et videret.
 Et stupebant omnes turbae, et dicebant: Numquid hic est filius David?
 Pharisaei autem audientes, dixerunt: Hic non eiicit daemones nisi in Beelzebub principe daemoniorum.
 
-25-28. Iesus autem sciens cogitationes eorum, dixit eis: Omne regnum divisum contra se desolabitur: et omnis civitas vel domus divisa contra se, non stabit.
+25-29. Iesus autem sciens cogitationes eorum, dixit eis: Omne regnum divisum contra se desolabitur: et omnis civitas vel domus divisa contra se, non stabit.
 Et si Satanas Satanam eiicit, adversus se divisus est: quomodo ergo stabit regnum eius?
 Et si ego in Beelzebub eiicio daemones, filii vestri in quo eiiciunt? ideo ipsi iudices vestri erunt.
 Si autem ego in Spiritu Dei eiicio daemones, igitur pervenit in vos regnum Dei.
-
-29. Aut quomodo potest quisquam intrare in domum fortis, et vasa eius diripere, nisi prius alligaverit fortem? et tunc domum illius diripiet.
+Aut quomodo potest quisquam intrare in domum fortis, et vasa eius diripere, nisi prius alligaverit fortem? et tunc domum illius diripiet.
 
 30-32. Qui non est mecum, contra me est; et qui non congregat mihi, spargit.
 Ideo dico vobis: Omne peccatum et blasphemia remittetur hominibus, Spiritus autem blasphemia non remittetur.
@@ -544,55 +507,50 @@ Bonus homo de bono thesauro profert bona: et malus homo de malo thesauro profert
 Dico autem vobis quoniam omne verbum otiosum, quod locuti fuerint homines, reddent rationem de eo in die iudicii.
 Ex verbis enim tuis iustificaberis et ex verbis tuis condemnaberis.
 
-38. Tunc responderunt ei quidam de scribis et pharisaeis, dicentes: Magister, volumus a te signum videre.
-
-39-41. Qui respondens ait illis: Generatio mala et adultera signum quaerit: et signum non dabitur ei, nisi signum Ionae prophetae.
+38-41. Tunc responderunt ei quidam de scribis et pharisaeis, dicentes: Magister, volumus a te signum videre.
+Qui respondens ait illis: Generatio mala et adultera signum quaerit: et signum non dabitur ei, nisi signum Ionae prophetae.
 Sicut enim fuit Ionas in ventre ceti tribus diebus, et tribus noctibus, sic erit Filius hominis in corde terrae tribus diebus et tribus noctibus.
 Viri Ninivitae surgent in iudicio cum generatione ista, et condemnabunt eam: quia poenitentiam egerunt in praedicatione Ionae, et ecce plus quam Ionas hic.
 
-42. Regina austri surget in iudicio cum generatione ista, et condemnabit eam: quia venit a finibus terrae audire sapientiam Salomonis, et ecce plus quam Salomon hic.
-
-43-45. Cum autem immundus spiritus exierit ab homine, ambulat per loca arida, quaerens requiem, et non invenit.
+42-45. Regina austri surget in iudicio cum generatione ista, et condemnabit eam: quia venit a finibus terrae audire sapientiam Salomonis, et ecce plus quam Salomon hic.
+Cum autem immundus spiritus exierit ab homine, ambulat per loca arida, quaerens requiem, et non invenit.
 Tunc dicit: Revertar in domum meam, unde exivi. Et veniens invenit eam vacantem, scopis mundatam, et ornatam.
 Tunc vadit, et assumit septem alios spiritus secum nequiores se, et intrantes habitant ibi: et fiunt novissima hominis illius peiora prioribus. Sic erit et generationi huic pessimae.
 
-46-47. Adhuc eo loquente ad turbas, ecce mater eius et fratres stabant foris, quaerentes loqui ei.
+46-50. Adhuc eo loquente ad turbas, ecce mater eius et fratres stabant foris, quaerentes loqui ei.
 Dixit autem ei quidam: Ecce mater tua, et fratres tui foris stant quaerentes te.
-
-48-50. At ipse respondens dicenti sibi, ait: Quae est mater mea, et qui sunt fratres mei?
+At ipse respondens dicenti sibi, ait: Quae est mater mea, et qui sunt fratres mei?
 Et extendens manum in discipulos suos, dixit: Ecce mater mea, et fratres mei.
 Quicumque enim fecerit voluntatem Patris mei, qui in caelis est, ipse meus frater, et soror, et mater est.
 
 # Caput 13
 
-1-5. In illo die exiens Iesus de domo, sedebat secus mare.
+1-7. In illo die exiens Iesus de domo, sedebat secus mare.
 Et congregatae sunt ad eum turbae multae, ita ut naviculam ascendens sederet: et omnis turba stabat in littore,
 et locutus est eis multa in parabolis, dicens: Ecce exiit qui seminat, seminare.
 Et dum seminat, quaedam ceciderunt secus viam, et venerunt volucres caeli, et comederunt ea.
 Alia autem ceciderunt in petrosa, ubi non habebant terram multam: et continuo exorta sunt, quia non habebant altitudinem terrae:
-
-6-9. sole autem orto aestuaverunt; et quia non habebant radicem, aruerunt.
+sole autem orto aestuaverunt; et quia non habebant radicem, aruerunt.
 Alia autem ceciderunt in spinas: et creverunt spinae, et suffocaverunt ea.
-Alia autem ceciderunt in terram bonam: et dabant fructum, aliud centesimum, aliud sexagesimum, aliud trigesimum.
-Qui habet aures audiendi, audiat.
 
-10-14. Et accedentes discipuli dixerunt ei: Quare in parabolis loqueris eis?
+8-13. Alia autem ceciderunt in terram bonam: et dabant fructum, aliud centesimum, aliud sexagesimum, aliud trigesimum.
+Qui habet aures audiendi, audiat.
+Et accedentes discipuli dixerunt ei: Quare in parabolis loqueris eis?
 Qui respondens, ait illis: Quia vobis datum est nosse mysteria regni caelorum: illis autem non est datum.
 Qui enim habet, dabitur ei, et abundabit: qui autem non habet, et quod habet auferetur ab eo.
 Ideo in parabolis loquor eis: quia videntes non vident, et audientes non audiunt, neque intelligunt.
-Et adimpletur in eis prophetia Isaiae, dicentis: Auditu audietis, et non intelligetis: et videntes videbitis, et non videbitis.
 
-15. Incrassatum est enim cor populi huius, et auribus graviter audierunt, et oculos suos clauserunt: nequando videant oculis, et auribus audiant, et corde intelligant, et convertantur, et sanem eos.
+14-15. Et adimpletur in eis prophetia Isaiae, dicentis: Auditu audietis, et non intelligetis: et videntes videbitis, et non videbitis.
+Incrassatum est enim cor populi huius, et auribus graviter audierunt, et oculos suos clauserunt: nequando videant oculis, et auribus audiant, et corde intelligant, et convertantur, et sanem eos.
 
-16-17. Vestri autem beati oculi quia vident, et aures vestrae quia audiunt.
+16-20. Vestri autem beati oculi quia vident, et aures vestrae quia audiunt.
 Amen quippe dico vobis, quia multi prophetae et iusti cupierunt videre quae videtis, et non viderunt: et audire quae auditis, et non audierunt.
-
-18-21. Vos ergo audite parabolam seminantis.
+Vos ergo audite parabolam seminantis.
 Omnis qui audit verbum regni, et non intelligit, venit malus, et rapit quod seminatum est in corde eius: hic est qui secus viam seminatus est.
 Qui autem super petrosa seminatus est, hic est qui verbum audit, et continuo cum gaudio accipit illud:
-non habet autem in se radicem, sed est temporalis: facta autem tribulatione et persecutione propter verbum, continuo scandalizatur.
 
-22-23. Qui autem seminatus est in spinis, hic est qui verbum audit, et sollicitudo saeculi istius, et fallacia divitiarum suffocat verbum, et sine fructu efficitur.
+21-23. non habet autem in se radicem, sed est temporalis: facta autem tribulatione et persecutione propter verbum, continuo scandalizatur.
+Qui autem seminatus est in spinis, hic est qui verbum audit, et sollicitudo saeculi istius, et fallacia divitiarum suffocat verbum, et sine fructu efficitur.
 Qui vero in terram bonam seminatus est, hic est qui audit verbum, et intelligit, et fructum affert, et facit aliud quidem centesimum, aliud autem sexagesimum, aliud vero trigesimum.
 
 24-27. Aliam parabolam proposuit illis, dicens: Simile factum est regnum caelorum homini, qui seminavit bonum semen in agro suo:
@@ -607,112 +565,100 @@ Sinite utraque crescere usque ad messem, et in tempore messis dicam messoribus: 
 31-32. Aliam parabolam proposuit eis dicens: Simile est regnum caelorum grano sinapis, quod accipiens homo seminavit in agro suo:
 quod minimum quidem est omnibus seminibus: cum autem creverit, maius est omnibus oleribus, et fit arbor, ita ut volucres caeli veniant, et habitent in ramis eius.
 
-33. Aliam parabolam locutus est eis: Simile est regnum caelorum fermento, quod acceptum mulier abscondit in farinae satis tribus, donec fermentatum est totum.
-
-34-35. Haec omnia locutus est Iesus in parabolis ad turbas: et sine parabolis non loquebatur eis:
+33-35. Aliam parabolam locutus est eis: Simile est regnum caelorum fermento, quod acceptum mulier abscondit in farinae satis tribus, donec fermentatum est totum.
+Haec omnia locutus est Iesus in parabolis ad turbas: et sine parabolis non loquebatur eis:
 ut impleretur quod dictum erat per prophetam dicentem: Aperiam in parabolis os meum; eructabo abscondita a constitutione mundi.
 
-36. Tunc, dimissis turbis, venit in domum: et accesserunt ad eum discipuli eius, dicentes: Edissere nobis parabolam zizaniorum agri.
-
-37-41. Qui respondens ait illis: Qui seminat bonum semen, est Filius hominis.
+36-41. Tunc, dimissis turbis, venit in domum: et accesserunt ad eum discipuli eius, dicentes: Edissere nobis parabolam zizaniorum agri.
+Qui respondens ait illis: Qui seminat bonum semen, est Filius hominis.
 Ager autem est mundus. Bonum vero semen, hi sunt filii regnum. Zizania autem, filii sunt nequam.
 Inimicus autem, qui seminavit ea, est diabolus. Messis vero, consummatio saeculi est. Messores autem, angeli sunt.
 Sicut ergo colliguntur zizania, et igni comburuntur: sic erit in consummatione saeculi.
 Mittet Filius hominis angelos suos, et colligent de regno eius omnia scandala, et eos qui faciunt iniquitatem:
 
-42-43. et mittent eos in caminum ignis. Ibi erit fletus et stridor dentium.
+42-44. et mittent eos in caminum ignis. Ibi erit fletus et stridor dentium.
 Tunc iusti fulgebunt sicut sol in regno Patris eorum. Qui habet aures audiendi, audiat.
+Simile est regnum caelorum thesauro abscondito in agro: quem qui invenit homo, abscondit, et prae gaudio illius vadit, et vendit universa quae habet, et emit agrum illum.
 
-44. Simile est regnum caelorum thesauro abscondito in agro: quem qui invenit homo, abscondit, et prae gaudio illius vadit, et vendit universa quae habet, et emit agrum illum.
-
-45-46. Iterum simile est regnum caelorum homini negotiatori, quaerenti bonas margaritas.
+45-51. Iterum simile est regnum caelorum homini negotiatori, quaerenti bonas margaritas.
 Inventa autem una pretiosa margarita, abiit, et vendidit omnia quae habuit, et emit eam.
-
-47-51. Iterum simile est regnum caelorum sagenae missae in mare, et ex omni genere piscium congreganti.
+Iterum simile est regnum caelorum sagenae missae in mare, et ex omni genere piscium congreganti.
 Quam, cum impleta esset, educentes, et secus littus sedentes, elegerunt bonis in vasa, malos autem foras miserunt.
 Sic erit in consummatione saeculi: exibunt angeli, et separabunt malos de medio iustorum,
 et mittent eos in caminum ignis: ibi erit fletus, et stridor dentium.
 Intellexistis haec omnia? Dicunt ei: Etiam.
 
-52. Ait illis: Ideo omnis scriba doctus in regno caelorum, similis est homini patrifamilias, qui profert de thesauro suo nova et vetera.
-
-53-57. Et factum est, cum consummasset Iesus parabolas istas, transiit inde.
+52-56. Ait illis: Ideo omnis scriba doctus in regno caelorum, similis est homini patrifamilias, qui profert de thesauro suo nova et vetera.
+Et factum est, cum consummasset Iesus parabolas istas, transiit inde.
 Et veniens in patriam suam, docebat eos in synagogis eorum, ita ut mirarentur, et dicerent: Unde huic sapientia haec, et virtutes?
 Nonne hic est fabri filius? nonne mater eius dicitur Maria, et fratres eius, Iacobus, et Ioseph, et Simon, et Iudas?
 et sorores eius, nonne omnes apud nos sunt? unde ergo huic omnia ista?
-Et scandalizabantur in eo. Iesus autem dixit eis: Non est propheta sine honore, nisi in patria sua, et in domo sua.
 
-58. Et non fecit ibi virtutes multas propter incredulitatem illorum.
+57-58. Et scandalizabantur in eo. Iesus autem dixit eis: Non est propheta sine honore, nisi in patria sua, et in domo sua.
+Et non fecit ibi virtutes multas propter incredulitatem illorum.
 
 # Caput 14
 
-1-6. In illo tempore audivit Herodes tetrarcha famam Iesu:
+1-7. In illo tempore audivit Herodes tetrarcha famam Iesu:
 et ait pueris suis: Hic est Ioannes Baptista: ipse surrexit a mortuis, et ideo virtutes operantur in eo.
 Herodes enim tenuit Ioannem, et alligavit eum: et posuit in carcerem propter Herodiadem uxorem fratris sui.
 Dicebat enim illi Ioannes: Non licet tibi habere eam.
 Et volens illum occidere, timuit populum: quia sicut prophetam eum habebant.
 Die autem natalis Herodis saltavit filia Herodiadis in medio, et placuit Herodi:
+unde cum iuramento pollicitus est ei dare quodcumque postulasset ab eo.
 
-7-8. unde cum iuramento pollicitus est ei dare quodcumque postulasset ab eo.
-At illa praemonita a matre sua: Da mihi, inquit, hic in disco caput Ioannis Baptistae.
-
-9-13. Et contristatus est rex: propter iuramentum autem, et eos qui pariter recumbebant, iussit dari.
+8-13. At illa praemonita a matre sua: Da mihi, inquit, hic in disco caput Ioannis Baptistae.
+Et contristatus est rex: propter iuramentum autem, et eos qui pariter recumbebant, iussit dari.
 Misitque et decollavit Ioannem in carcere.
 Et allatum est caput eius in disco, et datum est puellae, et attulit matri suae.
 Et accedentes discipuli eius, tulerunt corpus eius, et sepelierunt illud: et venientes nuntiaverunt Iesu.
 Quod cum audisset Iesus, secessit inde in navicula, in locum desertum seorsum: et cum audissent turbae, secutae sunt eum pedestres de civitatibus.
 
-14-15. Et exiens vidit turbam multam, et misertus est eis, et curavit languidos eorum.
+14-16. Et exiens vidit turbam multam, et misertus est eis, et curavit languidos eorum.
 Vespere autem facto, accesserunt ad eum discipuli eius, dicentes: Desertus est locus, et hora iam praeteriit: dimitte turbas, ut euntes in castella, emant sibi escas.
+Iesus autem dixit eis: Non habent necesse ire: date illis vos manducare.
 
-16-17. Iesus autem dixit eis: Non habent necesse ire: date illis vos manducare.
-Responderunt ei: Non habemus hic nisi quinque panes et duos pisces.
-
-18-21. Qui ait eis: Afferte mihi illos huc.
+17-21. Responderunt ei: Non habemus hic nisi quinque panes et duos pisces.
+Qui ait eis: Afferte mihi illos huc.
 Et cum iussisset turbam discumbere super foenum, acceptis quinque panibus et duobus piscibus, aspiciens in caelum benedixit, et fregit, et dedit discipulis panes, discipuli autem turbis.
 Et manducaverunt omnes, et saturati sunt. Et tulerunt reliquias, duodecim cophinos fragmentorum plenos.
 Manducantium autem fuit numerus quinque millia virorum, exceptis mulieribus et parvulis.
 
-22-26. Et statim compulit Iesus discipulos ascendere in naviculam, et praecedere eum trans fretum, donec dimitteret turbas.
+22-27. Et statim compulit Iesus discipulos ascendere in naviculam, et praecedere eum trans fretum, donec dimitteret turbas.
 Et dimissa turba, ascendit in montem solus orare. Vespere autem facto solus erat ibi:
 navicula autem in medio mari iactabatur fluctibus: erat enim contrarius ventus.
 Quarta enim vigilia noctis, venit ad eos ambulans super mare.
 Et videntes eum super mare ambulantem, turbati sunt, dicentes: Quia phantasma est. Et prae timore clamaverunt.
+Statimque Iesus locutus est eis, dicens: Habete fiduciam: ego sum, nolite timere.
 
-27-28. Statimque Iesus locutus est eis, dicens: Habete fiduciam: ego sum, nolite timere.
-Respondens autem Petrus, dixit: Domine, si tu es, iube me ad te venire super aquas.
-
-29-30. At ipse ait: Veni. Et descendens Petrus de navicula, ambulabat super aquam ut veniret ad Iesum.
+28-30. Respondens autem Petrus, dixit: Domine, si tu es, iube me ad te venire super aquas.
+At ipse ait: Veni. Et descendens Petrus de navicula, ambulabat super aquam ut veniret ad Iesum.
 Videns vero ventum validum, timuit: et cum coepisset mergi, clamavit dicens: Domine, salvum me fac.
 
-31-33. Et continuo Iesus extendens manum, apprehendit eum: et ait illi: Modicae fidei, quare dubitasti?
+31-36. Et continuo Iesus extendens manum, apprehendit eum: et ait illi: Modicae fidei, quare dubitasti?
 Et cum ascendissent in naviculam, cessavit ventus.
 Qui autem in navicula erant, venerunt, et adoraverunt eum, dicentes: Vere Filius Dei es.
-
-34-36. Et cum transfretassent, venerunt in terram Genesar.
+Et cum transfretassent, venerunt in terram Genesar.
 Et cum cognovissent eum viri loci illius, miserunt in universam regionem illam, et obtulerunt ei omnes male habentes:
 et rogabant eum ut vel fimbriam vestimenti eius tangerent. Et quicumque tetigerunt, salvi facti sunt.
 
 # Caput 15
 
-1-2. Tunc accesserunt ad eum ab Ierosolymis scribae et pharisaei, dicentes:
+1-6. Tunc accesserunt ad eum ab Ierosolymis scribae et pharisaei, dicentes:
 Quare discipuli tui transgrediuntur traditionem seniorum? non enim lavant manus suas cum panem manducant.
-
-3-7. Ipse autem respondens ait illis: Quare et vos transgredimini mandatum Dei propter traditionem vestram? Nam Deus dixit:
+Ipse autem respondens ait illis: Quare et vos transgredimini mandatum Dei propter traditionem vestram? Nam Deus dixit:
 Honora patrem, et matrem: et, Qui maledixerit patri, vel matri, morte moriatur.
 Vos autem dicitis: Quicumque dixerit patri, vel matri: Munus, quodcumque est ex me, tibi proderit:
 et non honorificabit patrem suum, aut matrem suam: et irritum fecistis mandatum Dei propter traditionem vestram.
-Hypocritae, bene prophetavit de vobis Isaias, dicens:
 
-8-9. Populus hic labiis me honorat: cor autem eorum longe est a me.
+7-11. Hypocritae, bene prophetavit de vobis Isaias, dicens:
+Populus hic labiis me honorat: cor autem eorum longe est a me.
 Sine causa autem colunt me, docentes doctrinas et mandata hominum.
-
-10-11. Et convocatis ad se turbis, dixit eis: Audite, et intelligite.
+Et convocatis ad se turbis, dixit eis: Audite, et intelligite.
 Non quod intrat in os, coinquinat hominem: sed quod procedit ex ore, hoc coinquinat hominem.
 
-12. Tunc accedentes discipuli eius, dixerunt ei: Scis quia pharisaei audito verbo hoc, scandalizati sunt?
-
-13-14. At ille respondens ait: Omnis plantatio, quam non plantavit Pater meus caelestis, eradicabitur.
+12-14. Tunc accedentes discipuli eius, dixerunt ei: Scis quia pharisaei audito verbo hoc, scandalizati sunt?
+At ille respondens ait: Omnis plantatio, quam non plantavit Pater meus caelestis, eradicabitur.
 Sinite illos: caeci sunt, et duces caecorum; caecus autem si caeco ducatum praestet, ambo in foveam cadunt.
 
 15-20. Respondens autem Petrus dixit ei: Edissere nobis parabolam istam.
@@ -722,29 +668,25 @@ Quae autem procedunt de ore, de corde exeunt, et ea coinquinant hominem:
 de corde enim exeunt cogitationes malae, homicidia, adulteria, fornicationes, furta, falsa testimonia, blasphemiae:
 haec sunt, quae coinquinant hominem. Non lotis autem manibus manducare, non coinquinat hominem.
 
-21-22. Et egressus inde Iesus secessit in partes Tyri et Sidonis.
+21-23. Et egressus inde Iesus secessit in partes Tyri et Sidonis.
 Et ecce mulier chananaea a finibus illis egressa clamavit, dicens ei: Miserere mei, Domine fili David: filia mea male a daemonio vexatur.
+Qui non respondit ei verbum. Et accedentes discipuli eius rogabant eum dicentes: Dimitte eam: quia clamat post nos.
 
-23. Qui non respondit ei verbum. Et accedentes discipuli eius rogabant eum dicentes: Dimitte eam: quia clamat post nos.
-
-24-25. Ipse autem respondens ait: Non sum missus nisi ad oves, quae perierunt domus Israel.
+24-27. Ipse autem respondens ait: Non sum missus nisi ad oves, quae perierunt domus Israel.
 At illa venit, et adoravit eum, dicens: Domine, adiuva me.
-
-26-27. Qui respondens ait: Non est bonum sumere panem filiorum, et mittere canibus.
+Qui respondens ait: Non est bonum sumere panem filiorum, et mittere canibus.
 At illa dixit: Etiam Domine: nam et catelli edunt de micis quae cadunt de mensa dominorum suorum.
 
-28. Tunc respondens Iesus, ait illi: O mulier, magna est fides tua: fiat tibi sicut vis. Et sanata est filia eius ex illa hora.
-
-29-31. Et cum transisset inde Iesus, venit secus mare Galilaeae: et ascendens in montem, sedebat ibi.
+28-31. Tunc respondens Iesus, ait illi: O mulier, magna est fides tua: fiat tibi sicut vis. Et sanata est filia eius ex illa hora.
+Et cum transisset inde Iesus, venit secus mare Galilaeae: et ascendens in montem, sedebat ibi.
 Et accesserunt ad eum turbae multae, habentes secum mutos, caecos, claudos, debiles, et alios multos: et proiecerunt eos ad pedes eius, et curavit eos,
 ita ut turbae mirarentur, videntes mutos loquentes, claudos ambulantes, caecos videntes: et magnificabant Deum Israel.
 
-32. Iesus autem, convocatis discipulis suis, dixit: Misereor turbae, quia triduo iam perseverant mecum, et non habent quod manducent: et dimittere eos ieiunos nolo, ne deficiant in via.
+32-33. Iesus autem, convocatis discipulis suis, dixit: Misereor turbae, quia triduo iam perseverant mecum, et non habent quod manducent: et dimittere eos ieiunos nolo, ne deficiant in via.
+Et dicunt ei discipuli: Unde ergo nobis in deserto panes tantos, ut saturemus turbam tantam?
 
-33-34. Et dicunt ei discipuli: Unde ergo nobis in deserto panes tantos, ut saturemus turbam tantam?
-Et ait illis Iesus: Quot habetis panes? At illi dixerunt: Septem, et paucos pisciculos.
-
-35-39. Et praecepit turbae ut discumberent super terram.
+34-39. Et ait illis Iesus: Quot habetis panes? At illi dixerunt: Septem, et paucos pisciculos.
+Et praecepit turbae ut discumberent super terram.
 Et accipiens septem panes, et pisces, et gratias agens, fregit, et dedit discipulis suis, et discipuli dederunt populo.
 Et comederunt omnes, et saturati sunt. Et quod superfuit de fragmentis, tulerunt septem sportas plenas.
 Erant autem qui manducaverunt quatuor millia hominum, extra parvulos et mulieres.
@@ -757,40 +699,35 @@ At ille respondens, ait illis: Facto vespere dicitis: Serenum erit, rubicundum e
 Et mane: Hodie tempestas, rutilat enim triste caelum.
 Faciem ergo caeli diiudicare nostis: signa autem temporum non potestis scire? Generatio mala et adultera signum quaerit: et signum non dabitur ei, nisi signum Ionae prophetae. Et relictis illis, abiit.
 
-5-6. Et cum venissent discipuli eius trans fretum, obliti sunt panes accipere.
+5-11. Et cum venissent discipuli eius trans fretum, obliti sunt panes accipere.
 Qui dixit illis: Intuemini, et cavete a fermento pharisaeorum et sadducaeorum.
-
-7-11. At illi cogitabant intra se dicentes: Quia panes non accepimus.
+At illi cogitabant intra se dicentes: Quia panes non accepimus.
 Sciens autem Iesus, dixit: Quid cogitatis intra vos modicae fidei, quia panes non habetis?
 Nondum intelligitis, neque recordamini quinque panum in quinque millia hominum, et quot cophinos sumpsistis?
 neque septem panum in quatuor millia hominum, et quot sportas sumpsistis?
 Quare non intelligitis, quia non de pane dixi vobis: Cavete a fermento pharisaeorum et sadducaeorum?
 
-12. Tunc intellexerunt quia non dixerit cavendum a fermento panum, sed a doctrina pharisaeorum et sadducaeorum.
+12-14. Tunc intellexerunt quia non dixerit cavendum a fermento panum, sed a doctrina pharisaeorum et sadducaeorum.
+Venit autem Iesus in partes Caesareae Philippi: et interrogabat discipulos suos, dicens: Quem dicunt homines esse Filium hominis?
+At illi dixerunt: Alii Ioannem Baptistam, alii autem Eliam, alii vero Ieremiam, aut unum ex prophetis.
 
-13. Venit autem Iesus in partes Caesareae Philippi: et interrogabat discipulos suos, dicens: Quem dicunt homines esse Filium hominis?
-
-14. At illi dixerunt: Alii Ioannem Baptistam, alii autem Eliam, alii vero Ieremiam, aut unum ex prophetis.
-
-15-16. Dicit illis Iesus: Vos autem, quem me esse dicitis?
+15-19. Dicit illis Iesus: Vos autem, quem me esse dicitis?
 Respondens Simon Petrus dixit: Tu es Christus, Filius Dei vivi.
-
-17-20. Respondens autem Iesus, dixit ei: Beatus es Simon Bar Iona: quia caro et sanguis non revelavit tibi, sed Pater meus, qui in caelis est.
+Respondens autem Iesus, dixit ei: Beatus es Simon Bar Iona: quia caro et sanguis non revelavit tibi, sed Pater meus, qui in caelis est.
 Et ego dico tibi, quia tu es Petrus, et super hanc petram aedificabo Ecclesiam meam, et portae inferi non praevalebunt adversus eam.
 Et tibi dabo claves regni caelorum. Et quodcumque ligaveris super terram, erit ligatum et in caelis: et quodcumque solveris super terram, erit solutum et in caelis.
-Tunc praecepit discipulis suis ut nemini dicerent quia ipse esset Iesus Christus.
 
-21. Exinde coepit Iesus ostendere discipulis suis, quia oporteret eum ire Ierosolymam, et multa pati a senioribus, et scribis, et principibus sacerdotum, et occidi, et tertia die resurgere.
+20-21. Tunc praecepit discipulis suis ut nemini dicerent quia ipse esset Iesus Christus.
+Exinde coepit Iesus ostendere discipulis suis, quia oporteret eum ire Ierosolymam, et multa pati a senioribus, et scribis, et principibus sacerdotum, et occidi, et tertia die resurgere.
 
-22-23. Et assumens eum Petrus, coepit increpare illum dicens: Absit a te, Domine: non erit tibi hoc.
+22-26. Et assumens eum Petrus, coepit increpare illum dicens: Absit a te, Domine: non erit tibi hoc.
 Qui conversus, dixit Petro: Vade post me Satana, scandalum es mihi: quia non sapis ea quae Dei sunt, sed ea quae hominum.
-
-24-27. Tunc Iesus dixit discipulis suis: Si quis vult post me venire, abneget semetipsum, et tollat crucem suam, et sequatur me.
+Tunc Iesus dixit discipulis suis: Si quis vult post me venire, abneget semetipsum, et tollat crucem suam, et sequatur me.
 Qui enim voluerit animam suam salvam facere, perdet eam: qui autem perdiderit animam suam propter me, inveniet eam.
 Quid enim prodest homini, si mundum universum lucretur, animae vero suae detrimentum patiatur? aut quam dabit homo commutationem pro anima sua?
-Filius enim hominis venturus est in gloria Patris sui cum angelis suis: et tunc reddet unicuique secundum opera eius.
 
-28. Amen dico vobis, sunt quidam de hic stantibus, qui non gustabunt mortem, donec videant Filium hominis venientem in regno suo.
+27-28. Filius enim hominis venturus est in gloria Patris sui cum angelis suis: et tunc reddet unicuique secundum opera eius.
+Amen dico vobis, sunt quidam de hic stantibus, qui non gustabunt mortem, donec videant Filium hominis venientem in regno suo.
 
 # Caput 17
 
@@ -798,19 +735,16 @@ Filius enim hominis venturus est in gloria Patris sui cum angelis suis: et tunc 
 et transfiguratus est ante eos. Et resplenduit facies eius sicut sol: vestimenta autem eius facta sunt alba sicut nix.
 Et ecce apparuerunt illis Moyses et Elias cum eo loquentes.
 
-4. Respondens autem Petrus, dixit ad Iesum: Domine, bonum est nos hic esse: si vis, faciamus tria tabernacula, tibi unum, Moysi unum, et Eliae unum.
+4-5. Respondens autem Petrus, dixit ad Iesum: Domine, bonum est nos hic esse: si vis, faciamus tria tabernacula, tibi unum, Moysi unum, et Eliae unum.
+Adhuc eo loquente, ecce nubes lucida obumbravit eos. Et ecce vox de nube, dicens: Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.
 
-5. Adhuc eo loquente, ecce nubes lucida obumbravit eos. Et ecce vox de nube, dicens: Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.
-
-6-8. Et audientes discipuli ceciderunt in faciem suam, et timuerunt valde.
+6-9. Et audientes discipuli ceciderunt in faciem suam, et timuerunt valde.
 Et accessit Iesus, et tetigit eos: dixitque eis: Surgite, et nolite timere.
 Levantes autem oculos suos, neminem viderunt, nisi solum Iesum.
+Et descendentibus illis de monte, praecepit eis Iesus, dicens: Nemini dixeritis visionem, donec Filius hominis a mortuis resurgat.
 
-9. Et descendentibus illis de monte, praecepit eis Iesus, dicens: Nemini dixeritis visionem, donec Filius hominis a mortuis resurgat.
-
-10. Et interrogaverunt eum discipuli, dicentes: Quid ergo scribae dicunt, quod Eliam oporteat primum venire?
-
-11-13. At ille respondens, ait eis: Elias quidem venturus est, et restituet omnia.
+10-13. Et interrogaverunt eum discipuli, dicentes: Quid ergo scribae dicunt, quod Eliam oporteat primum venire?
+At ille respondens, ait eis: Elias quidem venturus est, et restituet omnia.
 Dico autem vobis, quia Elias iam venit, et non cognoverunt eum, sed fecerunt in eo quaecumque voluerunt. Sic et Filius hominis passurus est ab eis.
 Tunc intellexerunt discipuli, quia de Ioanne Baptista dixisset eis.
 
@@ -818,40 +752,35 @@ Tunc intellexerunt discipuli, quia de Ioanne Baptista dixisset eis.
 Et obtuli eum discipulis tuis, et non potuerunt curare eum.
 Respondens autem Iesus, ait: O generatio incredula, et perversa, quousque ero vobiscum? usquequo patiar vos? Afferte huc illum ad me.
 
-17-18. Et increpavit illum Iesus, et exiit ab eo daemonium, et curatus est puer ex illa hora.
+17-19. Et increpavit illum Iesus, et exiit ab eo daemonium, et curatus est puer ex illa hora.
 Tunc accesserunt discipuli ad Iesum secreto, et dixerunt: Quare nos non potuimus eiicere illum?
+Dixit illis Iesus: Propter incredulitatem vestram. Amen quippe dico vobis, si habueritis fidem sicut granum sinapis, dicetis monti huic: Transi hinc illuc, et transibit, et nihil impossibile erit vobis.
 
-19. Dixit illis Iesus: Propter incredulitatem vestram. Amen quippe dico vobis, si habueritis fidem sicut granum sinapis, dicetis monti huic: Transi hinc illuc, et transibit, et nihil impossibile erit vobis.
-
-20-21. Hoc autem genus non eiicitur nisi per orationem et ieiunium.
+20-23. Hoc autem genus non eiicitur nisi per orationem et ieiunium.
 Conversantibus autem eis in Galilaea, dixit illis Iesus: Filius hominis tradendus est in manus hominum:
-
-22-23. et occident eum, et tertia die resurget. Et contristati sunt vehementer.
+et occident eum, et tertia die resurget. Et contristati sunt vehementer.
 Et cum venissent Capharnaum, accesserunt qui didrachma accipiebant ad Petrum, et dixerunt ei: Magister vester non solvit didrachma?
 
-24-25. Ait: Etiam. Et cum intrasset in domum, praevenit eum Iesus, dicens: Quid tibi videtur Simon? reges terrae a quibus accipiunt tributum vel censum? a filiis suis, an ab alienis?
+24-26. Ait: Etiam. Et cum intrasset in domum, praevenit eum Iesus, dicens: Quid tibi videtur Simon? reges terrae a quibus accipiunt tributum vel censum? a filiis suis, an ab alienis?
 Et ille dixit: Ab alienis. Dixit illi Iesus: Ergo liberi sunt filii.
-
-26. Ut autem non scandalizemus eos, vade ad mare, et mitte hamum: et eum piscem, qui primus ascenderit, tolle: et aperto ore eius, invenies staterem: illum sumens, da eis pro me et te.
+Ut autem non scandalizemus eos, vade ad mare, et mitte hamum: et eum piscem, qui primus ascenderit, tolle: et aperto ore eius, invenies staterem: illum sumens, da eis pro me et te.
 
 # Caput 18
 
-1-5. In illa hora accesserunt discipuli ad Iesum, dicentes: Quis, putas, maior est in regno caelorum?
+1-6. In illa hora accesserunt discipuli ad Iesum, dicentes: Quis, putas, maior est in regno caelorum?
 Et advocans Iesus parvulum, statuit eum in medio eorum,
 et dixit: Amen dico vobis, nisi conversi fueritis, et efficiamini sicut parvuli, non intrabitis in regnum caelorum.
 Quicumque ergo humiliaverit se sicut parvulus iste, hic est maior in regno caelorum.
 Et qui susceperit unum parvulum talem in nomine meo, me suscipit:
+qui autem scandalizaverit unum de pusillis istis, qui in me credunt, expedit ei ut suspendatur mola asinaria in collo eius, et demergatur in profundum maris.
 
-6. qui autem scandalizaverit unum de pusillis istis, qui in me credunt, expedit ei ut suspendatur mola asinaria in collo eius, et demergatur in profundum maris.
-
-7-9. Vae mundo a scandalis ! Necesse est enim ut veniant scandala: verumtamen vae homini illi, per quem scandalum venit.
+7-10. Vae mundo a scandalis ! Necesse est enim ut veniant scandala: verumtamen vae homini illi, per quem scandalum venit.
 Si autem manus tua, vel pes tuus scandalizat te, abscide eum, et proiice abs te: bonum tibi est ad vitam ingredi debilem, vel claudum, quam duas manus vel duos pedes habentem mitti in ignem aeternum.
 Et si oculus tuus scandalizat te, erue eum, et proiice abs te: bonum tibi est cum uno oculo in vitam intrare, quam duos oculos habentem mitti in gehennam ignis.
+Videte ne contemnatis unum ex his pusillis: dico enim vobis, quia angeli eorum in caelis semper vident faciem Patris mei, qui in caelis est.
 
-10-11. Videte ne contemnatis unum ex his pusillis: dico enim vobis, quia angeli eorum in caelis semper vident faciem Patris mei, qui in caelis est.
-Venit enim Filius hominis salvare quod perierat.
-
-12-14. Quid vobis videtur? si fuerint alicui centum oves, et erravit una ex eis: nonne relinquit nonaginta novem in montibus, et vadit quaerere eam quae erravit?
+11-14. Venit enim Filius hominis salvare quod perierat.
+Quid vobis videtur? si fuerint alicui centum oves, et erravit una ex eis: nonne relinquit nonaginta novem in montibus, et vadit quaerere eam quae erravit?
 Et si contigerit ut inveniat eam: amen dico vobis, quia gaudet super eam magis quam super nonaginta novem, quae non erraverunt.
 Sic non est voluntas ante Patrem vestrum, qui in caelis est, ut pereat unus de pusillis istis.
 
@@ -860,35 +789,32 @@ Si autem te non audierit, adhibe tecum adhuc unum, vel duos, ut in ore duorum, v
 Quod si non audierit eos: dic ecclesiae. Si autem ecclesiam non audierit, sit tibi sicut ethnicus et publicanus.
 Amen dico vobis, quaecumque alligaveritis super terram, erunt ligata et in caelo: et quaecumque solveritis super terram, erunt soluta et in caelo.
 
-19-20. Iterum dico vobis, quia si duo ex vobis consenserint super terram, de omni re quamcumque petierint, fiet illis a Patre meo, qui in caelis est.
+19-21. Iterum dico vobis, quia si duo ex vobis consenserint super terram, de omni re quamcumque petierint, fiet illis a Patre meo, qui in caelis est.
 Ubi enim sunt duo vel tres congregati in nomine meo, ibi sum in medio eorum.
+Tunc accedens Petrus ad eum, dixit: Domine, quoties peccabit in me frater meus, et dimittam ei? usque septies?
 
-21. Tunc accedens Petrus ad eum, dixit: Domine, quoties peccabit in me frater meus, et dimittam ei? usque septies?
-
-22-26. Dicit illi Iesus: Non dico tibi usque septies: sed usque septuagies septies.
+22-27. Dicit illi Iesus: Non dico tibi usque septies: sed usque septuagies septies.
 Ideo assimilatum est regnum caelorum homini regi, qui voluit rationem ponere cum servis suis.
 Et cum coepisset rationem ponere, oblatus est ei unus, qui debebat ei decem millia talenta.
 Cum autem non haberet unde redderet, iussit eum dominus eius venundari, et uxorem eius, et filios, et omnia quae habebat, et reddi.
 Procidens autem servus ille, orabat eum, dicens: Patientiam habe in me, et omnia reddam tibi.
+Misertus autem dominus servi illius, dimisit eum, et debitum dimisit ei.
 
-27-28. Misertus autem dominus servi illius, dimisit eum, et debitum dimisit ei.
-Egressus autem servus ille invenit unum de conservis suis, qui debebat ei centum denarios: et tenens suffocavit eum, dicens: Redde quod debes.
-
-29-33. Et procidens conservus eius, rogabat eum, dicens: Patientiam habe in me, et omnia reddam tibi.
+28-32. Egressus autem servus ille invenit unum de conservis suis, qui debebat ei centum denarios: et tenens suffocavit eum, dicens: Redde quod debes.
+Et procidens conservus eius, rogabat eum, dicens: Patientiam habe in me, et omnia reddam tibi.
 Ille autem noluit: sed abiit, et misit eum in carcerem donec redderet debitum.
 Videntes autem conservi eius quae fiebant, contristati sunt valde: et venerunt, et narraverunt domino suo omnia quae facta fuerant.
 Tunc vocavit illum dominus suus: et ait illi: Serve nequam, omne debitum dimisi tibi quoniam rogasti me:
-nonne ergo oportuit et te misereri conservi tui, sicut et ego tui misertus sum?
 
-34-35. Et iratus dominus eius tradidit eum tortoribus, quoadusque redderet universum debitum.
+33-35. nonne ergo oportuit et te misereri conservi tui, sicut et ego tui misertus sum?
+Et iratus dominus eius tradidit eum tortoribus, quoadusque redderet universum debitum.
 Sic et Pater meus caelestis faciet vobis, si non remiseritis unusquisque fratri suo de cordibus vestris.
 
 # Caput 19
 
-1-2. Et factum est, cum consummasset Iesus sermones istos, migravit a Galilaea, et venit in fines Iudaeae trans Iordanem,
+1-3. Et factum est, cum consummasset Iesus sermones istos, migravit a Galilaea, et venit in fines Iudaeae trans Iordanem,
 et secutae sunt eum turbae multae, et curavit eos ibi.
-
-3. Et accesserunt ad eum pharisaei tentantes eum, et dicentes: Si licet homini dimittere uxorem suam, quacumque ex causa?
+Et accesserunt ad eum pharisaei tentantes eum, et dicentes: Si licet homini dimittere uxorem suam, quacumque ex causa?
 
 4-6. Qui respondens, ait eis: Non legistis, quia qui fecit hominem ab initio, masculum et feminam fecit eos? Et dixit:
 Propter hoc dimittet homo patrem, et matrem, et adhaerebit uxori suae, et erunt duo in carne una.
@@ -902,50 +828,44 @@ Dico autem vobis, quia quicumque dimiserit uxorem suam, nisi ob fornicationem, e
 Qui dixit illis: Non omnes capiunt verbum istud, sed quibus datum est.
 Sunt enim eunuchi, qui de matris utero sic nati sunt: et sunt eunuchi, qui facti sunt ab hominibus: et sunt eunuchi, qui seipsos castraverunt propter regnum caelorum. Qui potest capere capiat.
 
-13-15. Tunc oblati sunt ei parvuli, ut manus eis imponeret, et oraret. Discipuli autem increpabant eos.
+13-16. Tunc oblati sunt ei parvuli, ut manus eis imponeret, et oraret. Discipuli autem increpabant eos.
 Iesus vero ait eis: Sinite parvulos, et nolite eos prohibere ad me venire: talium est enim regnum caelorum.
 Et cum imposuisset eis manus, abiit inde.
+Et ecce unus accedens, ait illi: Magister bone, quid boni faciam ut habeam vitam aeternam?
 
-16-17. Et ecce unus accedens, ait illi: Magister bone, quid boni faciam ut habeam vitam aeternam?
-Qui dixit ei: Quid me interrogas de bono? Unus est bonus, Deus. Si autem vis ad vitam ingredi, serva mandata.
+17-19. Qui dixit ei: Quid me interrogas de bono? Unus est bonus, Deus. Si autem vis ad vitam ingredi, serva mandata.
+Dicit illi: Quae? Iesus autem dixit: Non homicidium facies; non adulterabis; non facies furtum; non falsum testimonium dices;
+honora patrem tuum, et matrem tuam, et diliges proximum tuum sicut teipsum.
 
-18. Dicit illi: Quae? Iesus autem dixit: Non homicidium facies; non adulterabis; non facies furtum; non falsum testimonium dices;
-
-19-20. honora patrem tuum, et matrem tuam, et diliges proximum tuum sicut teipsum.
-Dicit illi adolescens: Omnia haec custodivi a iuventute mea: quid adhuc mihi deest?
-
-21-22. Ait illi Iesus: Si vis perfectus esse, vade, vende quae habes, et da pauperibus, et habebis thesaurum in caelo: et veni, sequere me.
+20-22. Dicit illi adolescens: Omnia haec custodivi a iuventute mea: quid adhuc mihi deest?
+Ait illi Iesus: Si vis perfectus esse, vade, vende quae habes, et da pauperibus, et habebis thesaurum in caelo: et veni, sequere me.
 Cum audisset autem adolescens verbum, abiit tristis: erat enim habens multas possessiones.
 
-23-24. Iesus autem dixit discipulis suis: Amen dico vobis, quia dives difficile intrabit in regnum caelorum.
+23-25. Iesus autem dixit discipulis suis: Amen dico vobis, quia dives difficile intrabit in regnum caelorum.
 Et iterum dico vobis: Facilius est camelum per foramen acus transire, quam divitem intrare in regnum caelorum.
+Auditis autem his, discipuli mirabantur valde, dicentes: Quis ergo poterit salvus esse?
 
-25-26. Auditis autem his, discipuli mirabantur valde, dicentes: Quis ergo poterit salvus esse?
-Aspiciens autem Iesus, dixit illis: Apud homines hoc impossibile est: apud Deum autem omnia possibilia sunt.
-
-27. Tunc respondens Petrus, dixit ei: Ecce nos reliquimus omnia, et secuti sumus te: quid ergo erit nobis?
-
-28-30. Iesus autem dixit illis: Amen dico vobis, quod vos, qui secuti estis me, in regeneratione cum sederit Filius hominis in sede maiestatis suae, sedebitis et vos super sedes duodecim, iudicantes duodecim tribus Israel.
+26-30. Aspiciens autem Iesus, dixit illis: Apud homines hoc impossibile est: apud Deum autem omnia possibilia sunt.
+Tunc respondens Petrus, dixit ei: Ecce nos reliquimus omnia, et secuti sumus te: quid ergo erit nobis?
+Iesus autem dixit illis: Amen dico vobis, quod vos, qui secuti estis me, in regeneratione cum sederit Filius hominis in sede maiestatis suae, sedebitis et vos super sedes duodecim, iudicantes duodecim tribus Israel.
 Et omnis qui reliquerit domum, vel fratres, aut sorores, aut patrem, aut matrem, aut uxorem, aut filios, aut agros propter nomen meum, centuplum accipiet, et vitam aeternam possidebit.
 Multi autem erunt primi novissimi, et novissimi primi.
 
 # Caput 20
 
-1-5. Simile est regnum caelorum homini patrifamilias, qui exiit primo mane conducere operarios in vineam suam.
+1-6. Simile est regnum caelorum homini patrifamilias, qui exiit primo mane conducere operarios in vineam suam.
 Conventione autem facta cum operariis ex denario diurno, misit eos in vineam suam.
 Et egressus circa horam tertiam, vidit alios stantes in foro otiosos,
 et dixit illis: Ite et vos in vineam meam, et quod iustum fuerit dabo vobis.
 Illi autem abierunt. Iterum autem exiit circa sextam et nonam horam: et fecit similiter.
+Circa undecimam vero exiit, et invenit alios stantes, et dicit illis: Quid hic statis tota die otiosi?
 
-6. Circa undecimam vero exiit, et invenit alios stantes, et dicit illis: Quid hic statis tota die otiosi?
-
-7-11. Dicunt ei: Quia nemo nos conduxit. Dicit illis: Ite et vos in vineam meam.
+7-12. Dicunt ei: Quia nemo nos conduxit. Dicit illis: Ite et vos in vineam meam.
 Cum sero autem factum esset, dicit dominus vineae procuratori suo: Voca operarios, et redde illis mercedem incipiens a novissimis usque ad primos.
 Cum venissent ergo qui circa undecimam horam venerant, acceperunt singulos denarios.
 Venientes autem et primi, arbitrati sunt quod plus essent accepturi: acceperunt autem et ipsi singulos denarios.
 Et accipientes murmurabant adversus patremfamilias,
-
-12. dicentes: Hi novissimi una hora fecerunt, et pares illos nobis fecisti, qui portavimus pondus diei, et aestus.
+dicentes: Hi novissimi una hora fecerunt, et pares illos nobis fecisti, qui portavimus pondus diei, et aestus.
 
 13-16. At ille respondens uni eorum, dixit: Amice, non facio tibi iniuriam: nonne ex denario convenisti mecum?
 Tolle quod tuum est, et vade: volo autem et huic novissimo dare sicut et tibi.
@@ -956,14 +876,12 @@ Sic erunt novissimi primi, et primi novissimi. Multi enim sunt vocati, pauci ver
 Ecce ascendimus Ierosolymam, et Filius hominis tradetur principibus sacerdotum, et scribis, et condemnabunt eum morte,
 et tradent eum gentibus ad illudendum, et flagellandum, et crucifigendum, et tertia die resurget.
 
-20-21. Tunc accessit ad eum mater filiorum Zebedaei cum filiis suis, adorans et petens aliquid ab eo.
+20-22. Tunc accessit ad eum mater filiorum Zebedaei cum filiis suis, adorans et petens aliquid ab eo.
 Qui dixit ei: Quid vis? Ait illi: Dic ut sedeant hi duo filii mei, unus ad dexteram tuam, et unus ad sinistram in regno tuo.
+Respondens autem Iesus, dixit: Nescitis quid petatis. Potestis bibere calicem, quem ego bibiturus sum? Dicunt ei: Possumus.
 
-22. Respondens autem Iesus, dixit: Nescitis quid petatis. Potestis bibere calicem, quem ego bibiturus sum? Dicunt ei: Possumus.
-
-23. Ait illis: Calicem quidem meum bibetis: sedere autem ad dexteram meam vel sinistram non est meum dare vobis, sed quibus paratum est a Patre meo.
-
-24-28. Et audientes decem, indignati sunt de duobus fratribus.
+23-28. Ait illis: Calicem quidem meum bibetis: sedere autem ad dexteram meam vel sinistram non est meum dare vobis, sed quibus paratum est a Patre meo.
+Et audientes decem, indignati sunt de duobus fratribus.
 Iesus autem vocavit eos ad se, et ait: Scitis quia principes gentium dominantur eorum: et qui maiores sunt, potestatem exercent in eos.
 Non ita erit inter vos: sed quicumque voluerit inter vos maior fieri, sit vester minister:
 et qui voluerit inter vos primus esse, erit vester servus.
@@ -973,10 +891,9 @@ Sicut Filius hominis non venit ministrari, sed ministrare, et dare animam suam r
 et ecce duo caeci sedentes secus viam audierunt quia Iesus transiret: et clamaverunt, dicentes: Domine, miserere nostri, fili David.
 Turba autem increpabat eos ut tacerent. At illi magis clamabant, dicentes: Domine, miserere nostri, fili David.
 
-32-33. Et stetit Iesus, et vocavit eos, et ait: Quid vultis ut faciam vobis?
+32-34. Et stetit Iesus, et vocavit eos, et ait: Quid vultis ut faciam vobis?
 Dicunt illi: Domine, ut aperiantur oculi nostri.
-
-34. Misertus autem eorum Iesus, tetigit oculos eorum. Et confestim viderunt, et secuti sunt eum.
+Misertus autem eorum Iesus, tetigit oculos eorum. Et confestim viderunt, et secuti sunt eum.
 
 # Caput 21
 
@@ -984,15 +901,14 @@ Dicunt illi: Domine, ut aperiantur oculi nostri.
 dicens eis: Ite in castellum, quod contra vos est, et statim invenietis asinam alligatam, et pullum cum ea: solvite, et adducite mihi:
 et si quis vobis aliquid dixerit, dicite quia Dominus his opus habet: et confestim dimittet eos.
 
-4-5. Hoc autem totum factum est, ut adimpleretur quod dictum est per prophetam dicentem:
+4-8. Hoc autem totum factum est, ut adimpleretur quod dictum est per prophetam dicentem:
 Dicite filiae Sion: Ecce rex tuus venit tibi mansuetus, sedens super asinam, et pullum filium subiugalis.
-
-6-9. Euntes autem discipuli fecerunt sicut praecepit illis Iesus.
+Euntes autem discipuli fecerunt sicut praecepit illis Iesus.
 Et adduxerunt asinam, et pullum: et imposuerunt super eos vestimenta sua, et eum desuper sedere fecerunt.
 Plurima autem turba straverunt vestimenta sua in via: alii autem caedebant ramos de arboribus, et sternebant in via:
-turbae autem, quae praecedebant, et quae sequebantur, clamabant, dicentes: Hosanna filio David: benedictus, qui venit in nomine Domini: hosanna in altissimis.
 
-10-11. Et cum intrasset Ierosolymam, commota est universa civitas, dicens: Quis est hic?
+9-11. turbae autem, quae praecedebant, et quae sequebantur, clamabant, dicentes: Hosanna filio David: benedictus, qui venit in nomine Domini: hosanna in altissimis.
+Et cum intrasset Ierosolymam, commota est universa civitas, dicens: Quis est hic?
 Populi autem dicebant: Hic est Iesus propheta a Nazareth Galilaeae.
 
 12-13. Et intravit Iesus in templum Dei, et eiiciebat omnes vendentes et ementes in templo, et mensas numulariorum, et cathedras vendentium columbas evertit:
@@ -1010,9 +926,8 @@ Et videns fici arborem unam secus viam, venit ad eam: et nihil invenit in ea nis
 Respondens autem Iesus, ait eis: Amen dico vobis, si habueritis fidem, et non haesitaveritis, non solum de ficulnea facietis, sed et si monti huic dixeritis: Tolle, et iacta te in mare, fiet.
 Et omnia quaecumque petieritis in oratione credentes, accipietis.
 
-23. Et cum venisset in templum, accesserunt ad eum docentem principes sacerdotum, et seniores populi, dicentes: In qua potestate haec facis? et quis tibi dedit hanc potestatem?
-
-24-25. Respondens Iesus dixit eis: Interrogabo vos et ego unum sermonem: quem si dixeritis mihi, et ego vobis dicam in qua potestate haec facio.
+23-25. Et cum venisset in templum, accesserunt ad eum docentem principes sacerdotum, et seniores populi, dicentes: In qua potestate haec facis? et quis tibi dedit hanc potestatem?
+Respondens Iesus dixit eis: Interrogabo vos et ego unum sermonem: quem si dixeritis mihi, et ego vobis dicam in qua potestate haec facio.
 Baptismus Ioannis unde erat? e caelo, an ex hominibus? At illi cogitabant inter se, dicentes:
 
 26-27. Si dixerimus, e caelo, dicet nobis: Quare ergo non credidistis illi? Si autem dixerimus, ex hominibus, timemus turbam: omnes enim habebant Ioannem sicut prophetam.
@@ -1023,26 +938,23 @@ Ille autem respondens, ait: Nolo. Postea autem, poenitentia motus, abiit.
 Accedens autem ad alterum, dixit similiter. At ille respondens, ait: Eo, domine, et non ivit:
 quis ex duobus fecit voluntatem patris? Dicunt ei: Primus. Dicit illis Iesus: Amen dico vobis, quia publicani et meretrices praecedent vos in regnum Dei.
 
-32. Venit enim ad vos Ioannes in via iustitiae, et non credidistis ei: publicani autem et meretrices crediderunt ei: vos autem videntes nec poenitentiam habuistis postea, ut crederetis ei.
-
-33-36. Aliam parabolam audite: Homo erat paterfamilias, qui plantavit vineam, et sepem circumdedit ei, et fodit in ea torcular, et aedificavit turrim, et locavit eam agricolis, et peregre profectus est.
+32-35. Venit enim ad vos Ioannes in via iustitiae, et non credidistis ei: publicani autem et meretrices crediderunt ei: vos autem videntes nec poenitentiam habuistis postea, ut crederetis ei.
+Aliam parabolam audite: Homo erat paterfamilias, qui plantavit vineam, et sepem circumdedit ei, et fodit in ea torcular, et aedificavit turrim, et locavit eam agricolis, et peregre profectus est.
 Cum autem tempus fructuum appropinquasset, misit servos suos ad agricolas, ut acciperent fructus eius.
 Et agricolae, apprehensis servis eius, alium ceciderunt, alium occiderunt, alium vero lapidaverunt.
-Iterum misit alios servos plures prioribus, et fecerunt illis similiter.
 
-37-40. Novissime autem misit ad eos filium suum, dicens: Verebuntur filium meum.
+36-40. Iterum misit alios servos plures prioribus, et fecerunt illis similiter.
+Novissime autem misit ad eos filium suum, dicens: Verebuntur filium meum.
 Agricolae autem videntes filium dixerunt intra se: Hic est haeres, venite, occidamus eum, et habebimus haereditatem eius.
 Et apprehensum eum eiecerunt extra vineam, et occiderunt.
 Cum ergo venerit dominus vineae, quid faciet agricolis illis?
 
-41. Aiunt illi: Malos male perdet: et vineam suam locabit aliis agricolis, qui reddant ei fructum temporibus suis.
+41-42. Aiunt illi: Malos male perdet: et vineam suam locabit aliis agricolis, qui reddant ei fructum temporibus suis.
+Dicit illis Iesus: Numquam legistis in Scripturis: Lapidem quem reprobaverunt aedificantes, hic factus est in caput anguli: a Domino factum est istud, et est mirabile in oculis nostris?
 
-42. Dicit illis Iesus: Numquam legistis in Scripturis: Lapidem quem reprobaverunt aedificantes, hic factus est in caput anguli: a Domino factum est istud, et est mirabile in oculis nostris?
-
-43-44. Ideo dico vobis, quia auferetur a vobis regnum Dei, et dabitur genti facienti fructus eius.
+43-46. Ideo dico vobis, quia auferetur a vobis regnum Dei, et dabitur genti facienti fructus eius.
 Et qui ceciderit super lapidem istum, confringetur: super quem vero ceciderit, conteret eum.
-
-45-46. Et cum audissent principes sacerdotum et pharisaei parabolas eius, cognoverunt quod de ipsis diceret.
+Et cum audissent principes sacerdotum et pharisaei parabolas eius, cognoverunt quod de ipsis diceret.
 Et quaerentes eum tenere, timuerunt turbas: quoniam sicut prophetam eum habebant.
 
 # Caput 22
@@ -1054,9 +966,8 @@ Iterum misit alios servos, dicens: Dicite invitatis: Ecce prandium meum paravi, 
 Illi autem neglexerunt: et abierunt, alius in villam suam, alius vero ad negotiationem suam:
 reliqui vero tenuerunt servos eius, et contumeliis affectos occiderunt.
 
-7. Rex autem cum audisset, iratus est: et missis exercitibus suis, perdidit homicidas illos, et civitatem illorum succendit.
-
-8-10. Tunc ait servis suis: Nuptiae quidem paratae sunt, sed qui invitati erant, non fuerunt digni:
+7-10. Rex autem cum audisset, iratus est: et missis exercitibus suis, perdidit homicidas illos, et civitatem illorum succendit.
+Tunc ait servis suis: Nuptiae quidem paratae sunt, sed qui invitati erant, non fuerunt digni:
 ite ergo ad exitus viarum, et quoscumque inveneritis, vocate ad nuptias.
 Et egressi servi eius in vias, congregaverunt omnes quos invenerunt, malos et bonos: et impletae sunt nuptiae discumbentium.
 
@@ -1069,39 +980,36 @@ Multi enim sunt vocati, pauci vero electi.
 Et mittunt ei discipulos suos cum Herodianis, dicentes: Magister, scimus quia verax es, et viam Dei in veritate doces, et non est tibi cura de aliquo: non enim respicis personam hominum:
 dic ergo nobis quid tibi videtur, licet censum dare Caesari, an non?
 
-18-19. Cognita autem Iesus nequitia eorum, ait: Quid me tentatis, hypocritae?
+18-21. Cognita autem Iesus nequitia eorum, ait: Quid me tentatis, hypocritae?
 ostendite mihi numisma census. At illi obtulerunt ei denarium.
-
-20-21. Et ait illis Iesus: Cuius est imago haec, et superscriptio?
+Et ait illis Iesus: Cuius est imago haec, et superscriptio?
 Dicunt ei: Caesaris. Tunc ait illis: Reddite ergo quae sunt Caesaris, Caesari: et quae sunt Dei, Deo.
 
-22-27. Et audientes mirati sunt, et relicto eo abierunt.
+22-28. Et audientes mirati sunt, et relicto eo abierunt.
 In illo die accesserunt ad eum sadducaei, qui dicunt non esse resurrectionem: et interrogaverunt eum,
 dicentes: Magister, Moyses dixit: Si quis mortuus fuerit non habens filium, ut ducat frater eius uxorem illius, et suscitet semen fratri suo.
 Erant autem apud nos septem fratres: et primus, uxore ducta, defunctus est: et non habens semen, reliquit uxorem suam fratri suo.
 Similiter secundus, et tertius usque ad septimum.
 Novissime autem omnium et mulier defuncta est.
+In resurrectione ergo cuius erit de septem uxor? omnes enim habuerunt eam.
 
-28-32. In resurrectione ergo cuius erit de septem uxor? omnes enim habuerunt eam.
-Respondens autem Iesus, ait illis: Erratis nescientes Scripturas, neque virtutem Dei.
+29-32. Respondens autem Iesus, ait illis: Erratis nescientes Scripturas, neque virtutem Dei.
 In resurrectione enim neque nubent, neque nubentur: sed erunt sicut angeli Dei in caelo.
 De resurrectione autem mortuorum non legistis quod dictum est a Deo dicente vobis:
 Ego sum Deus Abraham, et Deus Isaac, et Deus Iacob? Non est Deus mortuorum, sed viventium.
 
-33-36. Et audientes turbae, mirabantur in doctrina eius.
+33-40. Et audientes turbae, mirabantur in doctrina eius.
 Pharisaei autem audientes quod silentium imposuisset sadducaeis, convenerunt in unum:
 et interrogavit eum unus ex eis legis doctor, tentans eum:
 Magister, quod est mandatum magnum in lege?
-
-37-40. Ait illi Iesus: Diliges Dominum Deum tuum ex toto corde tuo, et in tota anima tua, et in tota mente tua.
+Ait illi Iesus: Diliges Dominum Deum tuum ex toto corde tuo, et in tota anima tua, et in tota mente tua.
 Hoc est maximum, et primum mandatum.
 Secundum autem simile est huic: Diliges proximum tuum, sicut teipsum.
 In his duobus mandatis universa lex pendet, et prophetae.
 
-41-42. Congregatis autem pharisaeis, interrogavit eos Iesus,
+41-44. Congregatis autem pharisaeis, interrogavit eos Iesus,
 dicens: Quid vobis videtur de Christo? cuius filius est? Dicunt ei: David.
-
-43-44. Ait illis: Quomodo ergo David in spiritu vocat eum Dominum, dicens:
+Ait illis: Quomodo ergo David in spiritu vocat eum Dominum, dicens:
 Dixit Dominus Domino meo: Sede a dextris meis, donec ponam inimicos tuos scabellum pedum tuorum?
 
 45-46. Si ergo David vocat eum Dominum, quomodo filius eius est?
@@ -1109,63 +1017,58 @@ Et nemo poterat ei respondere verbum: neque ausus fuit quisquam ex illa die eum 
 
 # Caput 23
 
-1-5. Tunc Iesus locutus est ad turbas, et ad discipulos suos,
+1-7. Tunc Iesus locutus est ad turbas, et ad discipulos suos,
 dicens: Super cathedram Moysi sederunt scribae et pharisaei.
 Omnia ergo quaecumque dixerint vobis, servate, et facite: secundum opera vero eorum nolite facere: dicunt enim, et non faciunt.
 Alligant enim onera gravia, et importabilia, et imponunt in humeros hominum: digito autem suo nolunt ea movere.
 Omnia vero opera sua faciunt ut videantur ab hominibus: dilatant enim phylacteria sua, et magnificant fimbrias.
-
-6-12. Amant autem primos recubitus in coenis, et primas cathedras in synagogis,
+Amant autem primos recubitus in coenis, et primas cathedras in synagogis,
 et salutationes in foro, et vocari ab hominibus Rabbi.
-Vos autem nolite vocari Rabbi: unus est enim magister vester, omnes autem vos fratres estis.
+
+8-12. Vos autem nolite vocari Rabbi: unus est enim magister vester, omnes autem vos fratres estis.
 Et patrem nolite vocare vobis super terram: unus est enim pater vester qui in caelis est.
 Nec vocemini magistri: quia magister vester unus est, Christus.
 Qui maior est vestrum, erit minister vester.
 Qui autem se exaltaverit, humiliabitur: et qui se humiliaverit, exaltabitur.
 
-13. Vae autem vobis scribae et pharisaei hypocritae, quia clauditis regnum caelorum ante homines ! vos enim non intratis, nec introeuntes sinitis intrare.
-
-14-15. Vae vobis scribae et pharisaei hypocritae, quia comeditis domos viduarum, orationes longas orantes ! propter hoc amplius accipietis iudicium.
+13-15. Vae autem vobis scribae et pharisaei hypocritae, quia clauditis regnum caelorum ante homines ! vos enim non intratis, nec introeuntes sinitis intrare.
+Vae vobis scribae et pharisaei hypocritae, quia comeditis domos viduarum, orationes longas orantes ! propter hoc amplius accipietis iudicium.
 Vae vobis scribae et pharisaei hypocritae, quia circuitis mare, et aridam, ut faciatis unum proselytum, et cum fuerit factus, facitis eum filium gehennae duplo quam vos.
 
-16-20. Vae vobis duces caeci, qui dicitis: Quicumque iuraverit per templum, nihil est: qui autem iuraverit in auro templi, debet.
+16-22. Vae vobis duces caeci, qui dicitis: Quicumque iuraverit per templum, nihil est: qui autem iuraverit in auro templi, debet.
 Stulti et caeci: quid enim maius est? aurum, an templum, quod sanctificat aurum?
 Et quicumque iuraverit in altari, nihil est: quicumque autem iuraverit in dono, quod est super illud, debet.
 Caeci: quid enim maius est, donum, an altare, quod sanctificat donum?
 Qui ergo iurat in altari, iurat in eo, et in omnibus quae super illud sunt.
-
-21-22. Et quicumque iuraverit in templo, iurat in illo, et in eo qui habitat in ipso:
+Et quicumque iuraverit in templo, iurat in illo, et in eo qui habitat in ipso:
 et qui iurat in caelo, iurat in throno Dei, et in eo qui sedet super eum.
 
 23-24. Vae vobis scribae et pharisaei hypocritae, qui decimatis mentham, et anethum, et cyminum, et reliquistis quae graviora sunt legis, iudicium, et misericordiam, et fidem ! haec oportuit facere, et illa non omittere.
 Duces caeci, excolantes culicem, camelum autem glutientes.
 
-25-26. Vae vobis scribae et pharisaei hypocritae, quia mundatis quod deforis est calicis et paropsidis; intus autem pleni estis rapina et immunditia !
+25-28. Vae vobis scribae et pharisaei hypocritae, quia mundatis quod deforis est calicis et paropsidis; intus autem pleni estis rapina et immunditia !
 Pharisaee caece, munda prius quod intus est calicis, et paropsidis, ut fiat id, quod deforis est, mundum.
-
-27-28. Vae vobis scribae et pharisaei hypocritae, quia similes estis sepulchris dealbatis, quae a foris parent hominibus speciosa, intus vero pleni sunt ossibus mortuorum, et omni spurcitia !
+Vae vobis scribae et pharisaei hypocritae, quia similes estis sepulchris dealbatis, quae a foris parent hominibus speciosa, intus vero pleni sunt ossibus mortuorum, et omni spurcitia !
 Sic et vos a foris quidem paretis hominibus iusti: intus autem pleni estis hypocrisi et iniquitate.
 
-29-33. Vae vobis scribae et pharisaei hypocritae, qui aedificatis sepulchra prophetarum, et ornatis monumenta iustorum,
+29-34. Vae vobis scribae et pharisaei hypocritae, qui aedificatis sepulchra prophetarum, et ornatis monumenta iustorum,
 et dicitis: Si fuissemus in diebus patrum nostrorum, non essemus socii eorum in sanguine prophetarum !
 itaque testimonio estis vobismetipsis, quia filii estis eorum, qui prophetas occiderunt.
 Et vos implete mensuram patrum vestrorum.
 Serpentes, genimina viperarum, quomodo fugietis a iudicio gehennae?
+Ideo ecce ego mitto ad vos prophetas, et sapientes, et scribas, et ex illis occidetis, et crucifigetis, et ex eis flagellabitis in synagogis vestris, et persequemini de civitate in civitatem:
 
-34-36. Ideo ecce ego mitto ad vos prophetas, et sapientes, et scribas, et ex illis occidetis, et crucifigetis, et ex eis flagellabitis in synagogis vestris, et persequemini de civitate in civitatem:
-ut veniat super vos omnis sanguis iustus, qui effusus est super terram, a sanguine Abel iusti usque ad sanguinem Zachariae, filii Barachiae, quem occidistis inter templum et altare.
+35-39. ut veniat super vos omnis sanguis iustus, qui effusus est super terram, a sanguine Abel iusti usque ad sanguinem Zachariae, filii Barachiae, quem occidistis inter templum et altare.
 Amen dico vobis, venient haec omnia super generationem istam.
-
-37-39. Ierusalem, Ierusalem, quae occidis prophetas, et lapidas eos, qui ad te missi sunt, quoties volui congregare filios tuos, quemadmodum gallina congregat pullos suos sub alas, et noluisti?
+Ierusalem, Ierusalem, quae occidis prophetas, et lapidas eos, qui ad te missi sunt, quoties volui congregare filios tuos, quemadmodum gallina congregat pullos suos sub alas, et noluisti?
 Ecce relinquetur vobis domus vestra deserta.
 Dico enim vobis, non me videbitis amodo, donec dicatis: Benedictus, qui venit in nomine Domini.
 
 # Caput 24
 
-1-2. Et egressus Iesus de templo, ibat. Et accesserunt discipuli eius, ut ostenderent ei aedificationes templi.
+1-3. Et egressus Iesus de templo, ibat. Et accesserunt discipuli eius, ut ostenderent ei aedificationes templi.
 Ipse autem respondens dixit illis: Videtis haec omnia? amen dico vobis, non relinquetur hic lapis super lapidem, qui non destruatur.
-
-3. Sedente autem eo super montem Oliveti, accesserunt ad eum discipuli secreto, dicentes: Dic nobis, quando haec erunt? et quod signum adventus tui, et consummationis saeculi?
+Sedente autem eo super montem Oliveti, accesserunt ad eum discipuli secreto, dicentes: Dic nobis, quando haec erunt? et quod signum adventus tui, et consummationis saeculi?
 
 4-8. Et respondens Iesus, dixit eis: Videte ne quis vos seducat:
 multi enim venient in nomine meo, dicentes: Ego sum Christus: et multos seducent.
@@ -1180,20 +1083,18 @@ Et quoniam abundavit iniquitas, refrigescet caritas multorum:
 qui autem perseveraverit usque in finem, hic salvus erit.
 Et praedicabitur hoc Evangelium regni in universo orbe, in testimonium omnibus gentibus: et tunc veniet consummatio.
 
-15-21. Cum ergo videritis abominationem desolationis, quae dicta est a Daniele propheta, stantem in loco sancto, qui legit, intelligat:
+15-22. Cum ergo videritis abominationem desolationis, quae dicta est a Daniele propheta, stantem in loco sancto, qui legit, intelligat:
 tunc qui in Iudaea sunt, fugiant ad montes:
 et qui in tecto, non descendat tollere aliquid de domo sua:
 et qui in agro, non revertatur tollere tunicam suam.
 Vae autem praegnantibus et nutrientibus in illis diebus !
 Orate autem ut non fiat fuga vestra in hieme, vel sabbato:
 erit enim tunc tribulatio magna, qualis non fuit ab initio mundi usque modo, neque fiet.
+Et nisi breviati fuissent dies illi, non fieret salva omnis caro: sed propter electos breviabuntur dies illi.
 
-22. Et nisi breviati fuissent dies illi, non fieret salva omnis caro: sed propter electos breviabuntur dies illi.
-
-23-24. Tunc si quis vobis dixerit: Ecce hic est Christus, aut illic: nolite credere.
+23-28. Tunc si quis vobis dixerit: Ecce hic est Christus, aut illic: nolite credere.
 Surgent enim pseudochristi, et pseudoprophetae: et dabunt signa magna, et prodigia, ita ut in errorem inducantur (si fieri potest) etiam electi.
-
-25-28. Ecce praedixi vobis.
+Ecce praedixi vobis.
 Si ergo dixerint vobis: Ecce in deserto est, nolite exire; Ecce in penetralibus, nolite credere.
 Sicut enim fulgur exit ab oriente, et paret usque in occidentem: ita erit et adventus Filii hominis.
 Ubicumque fuerit corpus, illic congregabuntur et aquilae.
@@ -1207,38 +1108,37 @@ ita et vos cum videritis haec omnia, scitote quia prope est, in ianuis.
 Amen dico vobis, quia non praeteribit generatio haec, donec omnia haec fiant.
 Caelum et terra transibunt, verba autem mea non praeteribunt.
 
-36-41. De die autem illa et hora nemo scit, neque angeli caelorum, nisi solus Pater.
+36-42. De die autem illa et hora nemo scit, neque angeli caelorum, nisi solus Pater.
 Sicut autem in diebus Noe, ita erit et adventus Filii hominis:
 sicut enim erant in diebus ante diluvium comedentes et bibentes, nubentes et nuptum tradentes, usque ad eum diem, quo intravit Noe in arcam,
 et non cognoverunt donec venit diluvium, et tulit omnes: ita erit et adventus Filii hominis.
 Tunc duo erunt in agro: unus assumetur, et unus relinquetur.
 Duae molentes in mola: una assumetur, et una relinquetur.
+Vigilate ergo, quia nescitis qua hora Dominus vester venturus sit.
 
-42-44. Vigilate ergo, quia nescitis qua hora Dominus vester venturus sit.
-Illud autem scitote, quoniam si sciret paterfamilias qua hora fur venturus esset, vigilaret utique, et non sineret perfodi domum suam.
+43-48. Illud autem scitote, quoniam si sciret paterfamilias qua hora fur venturus esset, vigilaret utique, et non sineret perfodi domum suam.
 Ideo et vos estote parati: quia qua nescitis hora Filius hominis venturus est.
-
-45-50. Quis, putas, est fidelis servus, et prudens, quem constituit dominus suus super familiam suam ut det illis cibum in tempore?
+Quis, putas, est fidelis servus, et prudens, quem constituit dominus suus super familiam suam ut det illis cibum in tempore?
 Beatus ille servus, quem cum venerit dominus eius, invenerit sic facientem.
 Amen dico vobis, quoniam super omnia bona sua constituet eum.
 Si autem dixerit malus servus ille in corde suo: Moram fecit dominus meus venire:
-et coeperit percutere conservos suos, manducet autem et bibat cum ebriosis:
-veniet dominus servi illius in die qua non sperat, et hora qua ignorat:
 
-51. et dividet eum, partemque eius ponet cum hypocritis: illic erit fletus et stridor dentium.
+49-51. et coeperit percutere conservos suos, manducet autem et bibat cum ebriosis:
+veniet dominus servi illius in die qua non sperat, et hora qua ignorat:
+et dividet eum, partemque eius ponet cum hypocritis: illic erit fletus et stridor dentium.
 
 # Caput 25
 
-1-7. Tunc simile erit regnum caelorum decem virginibus: quae accipientes lampades suas exierunt obviam sponso et sponsae.
+1-8. Tunc simile erit regnum caelorum decem virginibus: quae accipientes lampades suas exierunt obviam sponso et sponsae.
 Quinque autem ex eis erant fatuae, et quinque prudentes:
 sed quinque fatuae, acceptis lampadibus, non sumpserunt oleum secum:
 prudentes vero acceperunt oleum in vasis suis cum lampadibus.
 Moram autem faciente sponso, dormitaverunt omnes et dormierunt.
 Media autem nocte clamor factus est: Ecce sponsus venit, exite obviam ei.
 Tunc surrexerunt omnes virgines illae, et ornaverunt lampades suas.
+Fatuae autem sapientibus dixerunt: Date nobis de oleo vestro, quia lampades nostrae extinguuntur.
 
-8-13. Fatuae autem sapientibus dixerunt: Date nobis de oleo vestro, quia lampades nostrae extinguuntur.
-Responderunt prudentes, dicentes: Ne forte non sufficiat nobis, et vobis, ite potius ad vendentes, et emite vobis.
+9-13. Responderunt prudentes, dicentes: Ne forte non sufficiat nobis, et vobis, ite potius ad vendentes, et emite vobis.
 Dum autem irent emere, venit sponsus: et quae paratae erant, intraverunt cum eo ad nuptias, et clausa est ianua.
 Novissime vero veniunt et reliquae virgines, dicentes: Domine, domine, aperi nobis.
 At ille respondens, ait: Amen dico vobis, nescio vos.
@@ -1250,16 +1150,13 @@ Abiit autem qui quinque talenta acceperat, et operatus est in eis, et lucratus e
 Similiter et qui duo acceperat, lucratus est alia duo.
 Qui autem unum acceperat, abiens fodit in terram, et abscondit pecuniam domini sui.
 
-19-20. Post multum vero temporis venit dominus servorum illorum, et posuit rationem cum eis.
+19-21. Post multum vero temporis venit dominus servorum illorum, et posuit rationem cum eis.
 Et accedens qui quinque talenta acceperat, obtulit alia quinque talenta, dicens: Domine, quinque talenta tradidisti mihi, ecce alia quinque superlucratus sum.
+Ait illi dominus eius: Euge serve bone, et fidelis: quia super pauca fuisti fidelis, super multa te constituam; intra in gaudium domini tui.
 
-21. Ait illi dominus eius: Euge serve bone, et fidelis: quia super pauca fuisti fidelis, super multa te constituam; intra in gaudium domini tui.
-
-22. Accessit autem et qui duo talenta acceperat, et ait: Domine, duo talenta tradidisti mihi, ecce alia duo lucratus sum.
-
-23. Ait illi dominus eius: Euge serve bone, et fidelis: quia super pauca fuisti fidelis, super multa te constituam; intra in gaudium domini tui.
-
-24-25. Accedens autem et qui unum talentum acceperat, ait: Domine, scio quia homo durus es; metis ubi non seminasti, et congregas ubi non sparsisti:
+22-25. Accessit autem et qui duo talenta acceperat, et ait: Domine, duo talenta tradidisti mihi, ecce alia duo lucratus sum.
+Ait illi dominus eius: Euge serve bone, et fidelis: quia super pauca fuisti fidelis, super multa te constituam; intra in gaudium domini tui.
+Accedens autem et qui unum talentum acceperat, ait: Domine, scio quia homo durus es; metis ubi non seminasti, et congregas ubi non sparsisti:
 et timens abii, et abscondi talentum tuum in terra: ecce habes quod tuum est.
 
 26-30. Respondens autem dominus eius, dixit ei: Serve male, et piger, sciebas quia meto ubi non semino, et congrego ubi non sparsi:
@@ -1268,12 +1165,11 @@ Tollite itaque ab eo talentum, et date ei qui habet decem talenta:
 omni enim habenti dabitur, et abundabit: ei autem qui non habet, et quod videtur habere, auferetur ab eo.
 Et inutilem servum eiicite in tenebras exteriores: illic erit fletus, et stridor dentium.
 
-31-34. Cum autem venerit Filius hominis in maiestate sua, et omnes angeli cum eo, tunc sedebit super sedem maiestatis suae:
+31-36. Cum autem venerit Filius hominis in maiestate sua, et omnes angeli cum eo, tunc sedebit super sedem maiestatis suae:
 et congregabuntur ante eum omnes gentes, et separabit eos ab invicem, sicut pastor segregat oves ab haedis:
 et statuet oves quidem a dextris suis, haedos autem a sinistris.
 Tunc dicet rex his qui a dextris eius erunt: Venite benedicti Patris mei, possidete paratum vobis regnum a constitutione mundi:
-
-35-36. esurivi enim, et dedistis mihi manducare: sitivi, et dedistis mihi bibere: hospes eram, et collegistis me:
+esurivi enim, et dedistis mihi manducare: sitivi, et dedistis mihi bibere: hospes eram, et collegistis me:
 nudus, et cooperuistis me: infirmus, et visitastis me: in carcere eram, et venistis ad me.
 
 37-39. Tunc respondebunt ei iusti, dicentes: Domine, quando te vidimus esurientem, et pavimus te: sitientem, et dedimus tibi potum?
@@ -1285,17 +1181,15 @@ Tunc dicet et his qui a sinistris erunt: Discedite a me maledicti in ignem aeter
 esurivi enim, et non dedistis mihi manducare: sitivi, et non desistis mihi potum:
 hospes eram, et non collegistis me: nudus, et non cooperuistis me: infirmus, et in carcere, et non visitastis me.
 
-44. Tunc respondebunt ei et ipsi, dicentes: Domine, quando te vidimus esurientem, aut sitientem, aut hospitem, aut nudum, aut infirmum, aut in carcere, et non ministravimus tibi?
-
-45-46. Tunc respondebit illis, dicens: Amen dico vobis: Quamdiu non fecistis uni de minoribus his, nec mihi fecistis.
+44-46. Tunc respondebunt ei et ipsi, dicentes: Domine, quando te vidimus esurientem, aut sitientem, aut hospitem, aut nudum, aut infirmum, aut in carcere, et non ministravimus tibi?
+Tunc respondebit illis, dicens: Amen dico vobis: Quamdiu non fecistis uni de minoribus his, nec mihi fecistis.
 Et ibunt hi in supplicium aeternum: iusti autem in vitam aeternam.
 
 # Caput 26
 
-1-2. Et factum est: cum consummasset Iesus sermones hos omnes, dixit discipulis suis:
+1-5. Et factum est: cum consummasset Iesus sermones hos omnes, dixit discipulis suis:
 Scitis quia post biduum Pascha fiet, et Filius hominis tradetur ut crucifigatur.
-
-3-5. Tunc congregati sunt principes sacerdotum, et seniores populi, in atrium principis sacerdotum, qui dicebatur Caiphas:
+Tunc congregati sunt principes sacerdotum, et seniores populi, in atrium principis sacerdotum, qui dicebatur Caiphas:
 et consilium fecerunt ut Iesum dolo tenerent, et occiderent.
 Dicebant autem: Non in die festo, ne forte tumultus fieret in populo.
 
@@ -1309,15 +1203,13 @@ Nam semper pauperes habetis vobiscum: me autem non semper habetis.
 Mittens enim haec unguentum hoc in corpus meum, ad sepeliendum me fecit.
 Amen dico vobis, ubicumque praedicatum fuerit hoc Evangelium in toto mundo, dicetur et quod haec fecit in memoriam eius.
 
-14-16. Tunc abiit unus de duodecim, qui dicebatur Iudas Iscariotes, ad principes sacerdotum:
+14-17. Tunc abiit unus de duodecim, qui dicebatur Iudas Iscariotes, ad principes sacerdotum:
 et ait illis: Quid vultis mihi dare, et ego vobis eum tradam? At illi constituerunt ei triginta argenteos.
 Et exinde quaerebat opportunitatem ut eum traderet.
+Prima autem die azymorum accesserunt discipuli ad Iesum, dicentes: Ubi vis paremus tibi comedere Pascha?
 
-17. Prima autem die azymorum accesserunt discipuli ad Iesum, dicentes: Ubi vis paremus tibi comedere Pascha?
-
-18. At Iesus dixit: Ite in civitatem ad quemdam, et dicite ei: Magister dicit: Tempus meum prope est, apud te facio Pascha cum discipulis meis.
-
-19-21. Et fecerunt discipuli sicut constituit illis Iesus, et paraverunt Pascha.
+18-21. At Iesus dixit: Ite in civitatem ad quemdam, et dicite ei: Magister dicit: Tempus meum prope est, apud te facio Pascha cum discipulis meis.
+Et fecerunt discipuli sicut constituit illis Iesus, et paraverunt Pascha.
 Vespere autem facto, discumbebat cum duodecim discipulis suis.
 Et edentibus illis, dixit: Amen dico vobis, quia unus vestrum me traditurus est.
 
@@ -1325,34 +1217,29 @@ Et edentibus illis, dixit: Amen dico vobis, quia unus vestrum me traditurus est.
 At ipse respondens, ait: Qui intingit mecum manum in paropside, hic me tradet.
 Filius quidem hominis vadit, sicut scriptum est de illo: vae autem homini illi, per quem Filius hominis tradetur ! bonum erat ei, si natus non fuisset homo ille.
 
-25-28. Respondens autem Iudas, qui tradidit eum, dixit: Numquid ego sum Rabbi? Ait illi: Tu dixisti.
+25-29. Respondens autem Iudas, qui tradidit eum, dixit: Numquid ego sum Rabbi? Ait illi: Tu dixisti.
 Coenantibus autem eis, accepit Iesus panem, et benedixit, ac fregit, deditque discipulis suis, et ait: Accipite, et comedite: hoc est corpus meum.
 Et accipiens calicem, gratias egit: et dedit illis, dicens: Bibite ex hoc omnes.
 Hic est enim sanguis meus novi testamenti, qui pro multis effundetur in remissionem peccatorum.
+Dico autem vobis: non bibam amodo de hoc genimine vitis usque in diem illum, cum illud bibam vobiscum novum in regno Patris mei.
 
-29. Dico autem vobis: non bibam amodo de hoc genimine vitis usque in diem illum, cum illud bibam vobiscum novum in regno Patris mei.
-
-30-32. Et hymno dicto, exierunt in montem Oliveti.
+30-33. Et hymno dicto, exierunt in montem Oliveti.
 Tunc dicit illis Iesus: Omnes vos scandalum patiemini in me in ista nocte. Scriptum est enim: Percutiam pastorem, et dispergentur oves gregis.
 Postquam autem resurrexero, praecedam vos in Galilaeam.
+Respondens autem Petrus, ait illi: Et si omnes scandalizati fuerint in te, ego numquam scandalizabor.
 
-33. Respondens autem Petrus, ait illi: Et si omnes scandalizati fuerint in te, ego numquam scandalizabor.
-
-34-35. Ait illi Iesus: Amen dico tibi, quia in hac nocte, antequam gallus cantet, ter me negabis.
+34-38. Ait illi Iesus: Amen dico tibi, quia in hac nocte, antequam gallus cantet, ter me negabis.
 Ait illi Petrus: Etiamsi oportuerit me mori tecum, non te negabo. Similiter et omnes discipuli dixerunt.
-
-36-38. Tunc venit Iesus cum illis in villam, quae dicitur Gethsemani, et dixit discipulis suis: Sedete hic donec vadam illuc, et orem.
+Tunc venit Iesus cum illis in villam, quae dicitur Gethsemani, et dixit discipulis suis: Sedete hic donec vadam illuc, et orem.
 Et assumpto Petro, et duobus filiis Zebedaei, coepit contristari et moestus esse.
 Tunc ait illis: Tristis est anima mea usque ad mortem: sustinete hic, et vigilate mecum.
 
-39. Et progressus pusillum, procidit in faciem suam, orans, et dicens: Pater mi, si possibile est, transeat a me calix iste: verumtamen non sicut ego volo, sed sicut tu.
-
-40-41. Et venit ad discipulos suos, et invenit eos dormientes, et dicit Petro: Sic non potuistis una hora vigilare mecum?
+39-41. Et progressus pusillum, procidit in faciem suam, orans, et dicens: Pater mi, si possibile est, transeat a me calix iste: verumtamen non sicut ego volo, sed sicut tu.
+Et venit ad discipulos suos, et invenit eos dormientes, et dicit Petro: Sic non potuistis una hora vigilare mecum?
 Vigilate, et orate ut non intretis in tentationem. Spiritus quidem promptus est, caro autem infirma.
 
-42. Iterum secundo abiit, et oravit, dicens: Pater mi, si non potest hic calix transire nisi bibam illum, fiat voluntas tua.
-
-43-46. Et venit iterum, et invenit eos dormientes: erant enim oculi eorum gravati.
+42-46. Iterum secundo abiit, et oravit, dicens: Pater mi, si non potest hic calix transire nisi bibam illum, fiat voluntas tua.
+Et venit iterum, et invenit eos dormientes: erant enim oculi eorum gravati.
 Et relictis illis, iterum abiit, et oravit tertio, eumdem sermonem dicens.
 Tunc venit ad discipulos suos, et dicit illis: Dormite iam, et requiescite: ecce appropinquavit hora, et Filius hominis tradetur in manus peccatorum.
 Surgite, eamus: ecce appropinquavit qui me tradet.
@@ -1361,65 +1248,56 @@ Surgite, eamus: ecce appropinquavit qui me tradet.
 Qui autem tradidit eum, dedit illis signum, dicens: Quemcumque osculatus fuero, ipse est, tenete eum.
 Et confestim accedens ad Iesum, dixit: Ave Rabbi. Et osculatus est eum.
 
-50. Dixitque illi Iesus: Amice, ad quid venisti? Tunc accesserunt, et manus iniecerunt in Iesum, et tenuerunt eum.
-
-51. Et ecce unus ex his qui erant cum Iesu, extendens manum, exemit gladium suum, et percutiens servum principis sacerdotum amputavit auriculam eius.
-
-52-54. Tunc ait illi Iesus: Converte gladium tuum in locum suum: omnes enim, qui acceperint gladium, gladio peribunt.
+50-54. Dixitque illi Iesus: Amice, ad quid venisti? Tunc accesserunt, et manus iniecerunt in Iesum, et tenuerunt eum.
+Et ecce unus ex his qui erant cum Iesu, extendens manum, exemit gladium suum, et percutiens servum principis sacerdotum amputavit auriculam eius.
+Tunc ait illi Iesus: Converte gladium tuum in locum suum: omnes enim, qui acceperint gladium, gladio peribunt.
 An putas, quia non possum rogare patrem meum, et exhibebit mihi modo plusquam duodecim legiones angelorum?
 Quomodo ergo implebuntur Scripturae, quia sic oportet fieri?
 
 55-56. In illa hora dixit Iesus turbis: Tamquam ad latronem existis cum gladiis et fustibus comprehendere me: quotidie apud vos sedebam docens in templo, et non me tenuistis.
 Hoc autem totum factum est, ut adimplerentur Scripturae prophetarum. Tunc discipuli omnes, relicto eo, fugerunt.
 
-57-58. At illi tenentes Iesum, duxerunt ad Caipham principem sacerdotum, ubi scribae et seniores convenerant.
+57-61. At illi tenentes Iesum, duxerunt ad Caipham principem sacerdotum, ubi scribae et seniores convenerant.
 Petrus autem sequebatur eum a longe, usque in atrium principis sacerdotum. Et ingressus intro, sedebat cum ministris, ut videret finem.
-
-59-61. Principes autem sacerdotum, et omne concilium, quaerebant falsum testimonium contra Iesum, ut eum morti traderent:
+Principes autem sacerdotum, et omne concilium, quaerebant falsum testimonium contra Iesum, ut eum morti traderent:
 et non invenerunt, cum multi falsi testes accessissent. Novissime autem venerunt duo falsi testes,
 et dixerunt: Hic dixit: Possum destruere templum Dei, et post triduum reaedificare illud.
 
-62-63. Et surgens princeps sacerdotum, ait illi: Nihil respondes ad ea, quae isti adversum te testificantur?
+62-64. Et surgens princeps sacerdotum, ait illi: Nihil respondes ad ea, quae isti adversum te testificantur?
 Iesus autem tacebat. Et princeps sacerdotum ait illi: Adiuro te per Deum vivum, ut dicas nobis si tu es Christus Filius Dei.
+Dicit illi Iesus: Tu dixisti. Verumtamen dico vobis, amodo videbitis Filium hominis sedentem a dextris virtutis Dei, et venientem in nubibus caeli.
 
-64. Dicit illi Iesus: Tu dixisti. Verumtamen dico vobis, amodo videbitis Filium hominis sedentem a dextris virtutis Dei, et venientem in nubibus caeli.
-
-65-66. Tunc princeps sacerdotum scidit vestimenta sua, dicens: Blasphemavit: quid adhuc egemus testibus? ecce nunc audistis blasphemiam:
+65-68. Tunc princeps sacerdotum scidit vestimenta sua, dicens: Blasphemavit: quid adhuc egemus testibus? ecce nunc audistis blasphemiam:
 quid vobis videtur? At illi respondentes dixerunt: Reus est mortis.
-
-67-68. Tunc exspuerunt in faciem eius, et colaphis eum ceciderunt, alii autem palmas in faciem eius dederunt,
+Tunc exspuerunt in faciem eius, et colaphis eum ceciderunt, alii autem palmas in faciem eius dederunt,
 dicentes: Prophetiza nobis Christe, quis est qui te percussit?
 
-69. Petrus vero sedebat foris in atrio: et accessit ad eum una ancilla, dicens: Et tu cum Iesu Galilaeo eras.
-
-70-71. At ille negavit coram omnibus, dicens: Nescio quid dicis.
+69-71. Petrus vero sedebat foris in atrio: et accessit ad eum una ancilla, dicens: Et tu cum Iesu Galilaeo eras.
+At ille negavit coram omnibus, dicens: Nescio quid dicis.
 Exeunte autem illo ianuam, vidit eum alia ancilla, et ait his qui erant ibi: Et hic erat cum Iesu Nazareno.
 
-72-73. Et iterum negavit cum iuramento: Quia non novi hominem.
+72-74. Et iterum negavit cum iuramento: Quia non novi hominem.
 Et post pusillum accesserunt qui stabant, et dixerunt Petro: Vere et tu ex illis es: nam et loquela tua manifestum te facit.
+Tunc coepit detestari et iurare quia non novisset hominem. Et continuo gallus cantavit.
 
-74-75. Tunc coepit detestari et iurare quia non novisset hominem. Et continuo gallus cantavit.
-Et recordatus est Petrus verbi Iesu, quod dixerat: Priusquam gallus cantet, ter me negabis. Et egressus foras, flevit amare.
+75. Et recordatus est Petrus verbi Iesu, quod dixerat: Priusquam gallus cantet, ter me negabis. Et egressus foras, flevit amare.
 
 # Caput 27
 
-1-2. Mane autem facto, consilium inierunt omnes principes sacerdotum et seniores populi adversus Iesum, ut eum morti traderent.
+1-4. Mane autem facto, consilium inierunt omnes principes sacerdotum et seniores populi adversus Iesum, ut eum morti traderent.
 Et vinctum adduxerunt eum, et tradiderunt Pontio Pilato praesidi.
-
-3-4. Tunc videns Iudas, qui eum tradidit, quod damnatus esset, poenitentia ductus, retulit triginta argenteos principibus sacerdotum, et senioribus,
+Tunc videns Iudas, qui eum tradidit, quod damnatus esset, poenitentia ductus, retulit triginta argenteos principibus sacerdotum, et senioribus,
 dicens: Peccavi, tradens sanguinem iustum. At illi dixerunt: Quid ad nos? tu videris.
 
-5-8. Et proiectis argenteis in templo, recessit: et abiens laqueo se suspendit.
+5-10. Et proiectis argenteis in templo, recessit: et abiens laqueo se suspendit.
 Principes autem sacerdotum, acceptis argenteis, dixerunt: Non licet eos mittere in corbonam: quia pretium sanguinis est.
 Consilio autem inito, emerunt ex illis agrum figuli, in sepulturam peregrinorum.
 Propter hoc vocatus est ager ille, Haceldama, hoc est, Ager sanguinis, usque in hodiernum diem.
-
-9-10. Tunc impletum est quod dictum est per Ieremiam prophetam, dicentem: Et acceperunt triginta argenteos pretium appretiati, quem appretiaverunt a filiis Israel:
+Tunc impletum est quod dictum est per Ieremiam prophetam, dicentem: Et acceperunt triginta argenteos pretium appretiati, quem appretiaverunt a filiis Israel:
 et dederunt eos in agrum figuli, sicut constituit mihi Dominus.
 
-11. Iesus autem stetit ante praesidem, et interrogavit eum praeses, dicens: Tu es rex Iudaeorum? Dicit illi Iesus: Tu dicis.
-
-12-13. Et cum accusaretur a principibus sacerdotum et senioribus, nihil respondit.
+11-13. Iesus autem stetit ante praesidem, et interrogavit eum praeses, dicens: Tu es rex Iudaeorum? Dicit illi Iesus: Tu dicis.
+Et cum accusaretur a principibus sacerdotum et senioribus, nihil respondit.
 Tunc dicit illi Pilatus: Non audis quanta adversum te dicunt testimonia?
 
 14-18. Et non respondit ei ad ullum verbum, ita ut miraretur praeses vehementer.
@@ -1428,35 +1306,31 @@ habebat autem tunc vinctum insignem, qui dicebatur Barrabas.
 Congregatis ergo illis, dixit Pilatus: Quem vultis dimittam vobis: Barabbam, an Iesum, qui dicitur Christus?
 Sciebat enim quod per invidiam tradidissent eum.
 
-19. Sedente autem illo pro tribunali, misit ad eum uxor eius, dicens: Nihil tibi, et iusto illi: multa enim passa sum hodie per visum propter eum.
-
-20-21. Principes autem sacerdotum et seniores persuaserunt populis ut peterent Barabbam, Iesum vero perderent.
+19-21. Sedente autem illo pro tribunali, misit ad eum uxor eius, dicens: Nihil tibi, et iusto illi: multa enim passa sum hodie per visum propter eum.
+Principes autem sacerdotum et seniores persuaserunt populis ut peterent Barabbam, Iesum vero perderent.
 Respondens autem praeses, ait illis: Quem vultis vobis de duobus dimitti? At illi dixerunt: Barabbam.
 
-22-23. Dicit illis Pilatus: Quid igitur faciam de Iesu, qui dicitur Christus?
+22-24. Dicit illis Pilatus: Quid igitur faciam de Iesu, qui dicitur Christus?
 Dicunt omnes: Crucifigatur. Ait illis praeses: Quid enim mali fecit? At illi magis clamabant dicentes: Crucifigatur.
+Videns autem Pilatus quia nihil proficeret, sed magis tumultus fieret: accepta aqua, lavit manus coram populo, dicens: Innocens ego sum a sanguine iusti huius: vos videritis.
 
-24. Videns autem Pilatus quia nihil proficeret, sed magis tumultus fieret: accepta aqua, lavit manus coram populo, dicens: Innocens ego sum a sanguine iusti huius: vos videritis.
-
-25-26. Et respondens universus populus, dixit: Sanguis eius super nos, et super filios nostros.
+25-30. Et respondens universus populus, dixit: Sanguis eius super nos, et super filios nostros.
 Tunc dimisit illis Barabbam: Iesum autem flagellatum tradidit eis ut crucifigeretur.
-
-27-31. Tunc milites praesidis suscipientes Iesum in praetorium, congregaverunt ad eum universam cohortem:
+Tunc milites praesidis suscipientes Iesum in praetorium, congregaverunt ad eum universam cohortem:
 et exuentes eum, chlamydem coccineam circumdederunt ei,
 et plectentes coronam de spinis, posuerunt super caput eius, et arundinem in dextera eius. Et genu flexo ante eum, illudebant ei, dicentes: Ave rex Iudaeorum.
 Et exspuentes in eum, acceperunt arundinem, et percutiebant caput eius.
-Et postquam illuserunt ei, exuerunt eum chlamyde, et induerunt eum vestimentis eius, et duxerunt eum ut crucifigerent.
 
-32-36. Exeuntes autem invenerunt hominem Cyrenaeum, nomine Simonem: hunc angariaverunt ut tolleret crucem eius.
+31-36. Et postquam illuserunt ei, exuerunt eum chlamyde, et induerunt eum vestimentis eius, et duxerunt eum ut crucifigerent.
+Exeuntes autem invenerunt hominem Cyrenaeum, nomine Simonem: hunc angariaverunt ut tolleret crucem eius.
 Et venerunt in locum qui dicitur Golgotha, quod est Calvariae locus.
 Et dederunt ei vinum bibere cum felle mistum. Et cum gustasset, noluit bibere.
 Postquam autem crucifixerunt eum, diviserunt vestimenta eius, sortem mittentes: ut impleretur quod dictum est per prophetam dicentem: Diviserunt sibi vestimenta mea, et super vestem meam miserunt sortem.
 Et sedentes servabant eum.
 
-37-38. Et imposuerunt super caput eius causam ipsius scriptam: Hic est Iesus rex Iudaeorum.
+37-40. Et imposuerunt super caput eius causam ipsius scriptam: Hic est Iesus rex Iudaeorum.
 Tunc crucifixi sunt cum eo duo latrones: unus a dextris, et unus a sinistris.
-
-39-40. Praetereuntes autem blasphemabant eum moventes capita sua,
+Praetereuntes autem blasphemabant eum moventes capita sua,
 et dicentes: Vah ! qui destruis templum Dei, et in triduo illud reaedificas: salva temetipsum: si Filius Dei es, descende de cruce.
 
 41-44. Similiter et principes sacerdotum illudentes cum scribis et senioribus dicebant:
@@ -1464,21 +1338,19 @@ Alios salvos fecit, seipsum non potest salvum facere: si rex Israel est, descend
 confidit in Deo: liberet nunc, si vult eum: dixit enim: Quia Filius Dei sum.
 Idipsum autem et latrones, qui crucifixi erant cum eo, improperabant ei.
 
-45-46. A sexta autem hora tenebrae factae sunt super universam terram usque ad horam nonam.
+45-47. A sexta autem hora tenebrae factae sunt super universam terram usque ad horam nonam.
 Et circa horam nonam clamavit Iesus voce magna, dicens: Eli, Eli, lamma sabacthani? hoc est: Deus meus, Deus meus, ut quid dereliquisti me?
+Quidam autem illic stantes, et audientes, dicebant: Eliam vocat iste.
 
-47-49. Quidam autem illic stantes, et audientes, dicebant: Eliam vocat iste.
-Et continuo currens unus ex eis, acceptam spongiam implevit aceto, et imposuit arundini, et dabat ei bibere.
+48-53. Et continuo currens unus ex eis, acceptam spongiam implevit aceto, et imposuit arundini, et dabat ei bibere.
 Ceteri vero dicebant: Sine, videamus an veniat Elias liberans eum.
-
-50-53. Iesus autem iterum clamans voce magna, emisit spiritum.
+Iesus autem iterum clamans voce magna, emisit spiritum.
 Et ecce velum templi scissum est in duas partes a summo usque deorsum: et terra mota est, et petrae scissae sunt,
 et monumenta aperta sunt: et multa corpora sanctorum, qui dormierant, surrexerunt.
 Et exeuntes de monumentis post resurrectionem eius, venerunt in sanctam civitatem, et apparuerunt multis.
 
-54. Centurio autem, et qui cum eo erant, custodientes Iesum, viso terraemotu, et his quae fiebant, timuerunt valde, dicentes: Vere Filius Dei erat iste.
-
-55-56. Erant autem ibi mulieres multae a longe, quae secutae erant Iesum a Galilaea, ministrantes ei:
+54-56. Centurio autem, et qui cum eo erant, custodientes Iesum, viso terraemotu, et his quae fiebant, timuerunt valde, dicentes: Vere Filius Dei erat iste.
+Erant autem ibi mulieres multae a longe, quae secutae erant Iesum a Galilaea, ministrantes ei:
 inter quas erat Maria Magdalene, et Maria Iacobi, et Ioseph mater, et mater filiorum Zebedaei.
 
 57-61. Cum autem sero factum esset, venit quidam homo dives ab Arimathaea, nomine Ioseph, qui et ipse discipulus erat Iesu:
@@ -1496,27 +1368,25 @@ Illi autem abeuntes, munierunt sepulchrum, signantes lapidem, cum custodibus.
 
 # Caput 28
 
-1-5. Vespere autem sabbati, quae lucescit in prima sabbati, venit Maria Magdalene, et altera Maria, videre sepulchrum.
+1-6. Vespere autem sabbati, quae lucescit in prima sabbati, venit Maria Magdalene, et altera Maria, videre sepulchrum.
 Et ecce terraemotus factus est magnus. Angelus enim Domini descendit de caelo: et accedens revolvit lapidem, et sedebat super eum:
 erat autem aspectus eius sicut fulgur: et vestimentum eius sicut nix.
 Prae timore autem eius exterriti sunt custodes, et facti sunt velut mortui.
 Respondens autem angelus dixit mulieribus: Nolite timere vos: scio enim, quod Iesum, qui crucifixus est, quaeritis.
+Non est hic: surrexit enim, sicut dixit: venite, et videte locum ubi positus erat Dominus.
 
-6-7. Non est hic: surrexit enim, sicut dixit: venite, et videte locum ubi positus erat Dominus.
-Et cito euntes, dicite discipulis eius quia surrexit: et ecce praecedit vos in Galilaeam: ibi eum videbitis: ecce praedixi vobis.
-
-8-9. Et exierunt cito de monumento cum timore et gaudio magno, currentes nuntiare discipulis eius.
+7-9. Et cito euntes, dicite discipulis eius quia surrexit: et ecce praecedit vos in Galilaeam: ibi eum videbitis: ecce praedixi vobis.
+Et exierunt cito de monumento cum timore et gaudio magno, currentes nuntiare discipulis eius.
 Et ecce Iesus occurrit illis, dicens: Avete. Illae autem accesserunt, et tenuerunt pedes eius, et adoraverunt eum.
 
-10. Tunc ait illis Iesus: Nolite timere: ite, nuntiare fratribus meis ut eant in Galilaeam; ibi me videbunt.
-
-11-15. Quae cum abiissent, ecce quidam de custodibus venerunt in civitatem, et nuntiaverunt principibus sacerdotum omnia quae facta fuerant.
+10-14. Tunc ait illis Iesus: Nolite timere: ite, nuntiare fratribus meis ut eant in Galilaeam; ibi me videbunt.
+Quae cum abiissent, ecce quidam de custodibus venerunt in civitatem, et nuntiaverunt principibus sacerdotum omnia quae facta fuerant.
 Et congregati cum senioribus consilio accepto, pecuniam copiosam dederunt militibus,
 dicentes: Dicite quia discipuli eius nocte venerunt, et furati sunt eum, nobis dormientibus.
 Et si hoc auditum fuerit a praeside, nos suadebimus ei, et securos vos faciemus.
-At illi, accepta pecunia, fecerunt sicut erant edocti. Et divulgatum est verbum istud apud Iudaeos, usque in hodiernum diem.
 
-16-20. Undecim autem discipuli abierunt in Galilaeam in montem ubi constituerat illis Iesus.
+15-20. At illi, accepta pecunia, fecerunt sicut erant edocti. Et divulgatum est verbum istud apud Iudaeos, usque in hodiernum diem.
+Undecim autem discipuli abierunt in Galilaeam in montem ubi constituerat illis Iesus.
 Et videntes eum adoraverunt: quidam autem dubitaverunt.
 Et accedens Iesus locutus est eis, dicens: Data est mihi omnis potestas in caelo et in terra:
 euntes ergo docete omnes gentes: baptizantes eos in nomine Patris, et Filii, et Spiritus Sancti:
