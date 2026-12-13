@@ -161,8 +161,46 @@ function convert(source, script) {
   return chapters;
 }
 
-const minimum = 260;
-const maximum = 620;
+// Line and passage sizes like the Psalms, which have lines of about 40
+// characters and passages of up to five lines.
+const lineTarget = 60;
+const lineMaximum = 75;
+const minimumLines = 3;
+const maximumLines = 6;
+
+/** Splits a verse into sense lines at punctuation, or else between words. */
+export function senseLines(text) {
+  const parts = text.split(/(?<=[,;:.?!])\s+/);
+  const lines = [];
+  let line = "";
+  const push = (part) => {
+    if (line !== "" && line.length + 1 + part.length > lineTarget) {
+      lines.push(line);
+      line = part;
+    } else {
+      line = line === "" ? part : `${line} ${part}`;
+    }
+  };
+  for (const part of parts) {
+    if (part.length <= lineMaximum) {
+      push(part);
+      continue;
+    }
+    // A long clause: break it between words.
+    let chunk = "";
+    for (const word of part.split(" ")) {
+      if (chunk !== "" && chunk.length + 1 + word.length > lineTarget) {
+        push(chunk);
+        chunk = word;
+      } else {
+        chunk = chunk === "" ? word : `${chunk} ${word}`;
+      }
+    }
+    if (chunk !== "") push(chunk);
+  }
+  if (line !== "") lines.push(line);
+  return lines;
+}
 
 /** Chapter number -> verse numbers where the English text starts a paragraph. */
 function paragraphStarts(chapters) {
@@ -179,14 +217,26 @@ function group(chapters, starts, chapterLabel) {
     const breaks = starts.get(number) ?? [];
     const groups = [];
     let current = [];
-    const length = () => current.reduce((n, v) => n + v.text.length + 1, 0);
+    const count = (g) => g.reduce((n, v) => n + v.lines.length, 0);
     let previousEnd = 0;
-    for (const verse of verses) {
-      const starts = breaks.some((b) => b > previousEnd && b <= verse.start);
+    // A verse longer than a passage is split into passages of its own.
+    const parts = verses.flatMap((verse) => {
+      const lines = senseLines(verse.text);
+      const chunks = [];
+      for (let i = 0; i < lines.length; i += maximumLines) {
+        chunks.push({ ...verse, lines: lines.slice(i, i + maximumLines) });
+      }
+      return chunks.map((chunk, i) => ({ ...chunk, continued: i > 0 }));
+    });
+    for (const verse of parts) {
+      const { lines } = verse;
+      const begins =
+        !verse.continued &&
+        breaks.some((b) => b > previousEnd && b <= verse.start);
       if (
         current.length > 0 &&
-        ((starts && length() >= minimum) ||
-          length() + verse.text.length > maximum)
+        ((begins && count(current) >= minimumLines) ||
+          count(current) + lines.length > maximumLines)
       ) {
         groups.push(current);
         current = [];
@@ -195,14 +245,14 @@ function group(chapters, starts, chapterLabel) {
       previousEnd = verse.end;
     }
     if (current.length > 0) {
-      const size = (g) => g.reduce((n, v) => n + v.text.length + 1, 0);
-      // A short last paragraph joins the previous one.
+      // A short last passage joins the previous one if that stays small.
+      const last = groups.at(-1);
       if (
-        groups.length > 0 &&
-        size(current) < 120 &&
-        size(groups.at(-1)) + size(current) <= maximum + 120
+        last != null &&
+        count(current) < minimumLines &&
+        count(last) + count(current) <= maximumLines
       ) {
-        groups.at(-1).push(...current);
+        last.push(...current);
       } else {
         groups.push(current);
       }
@@ -213,7 +263,7 @@ function group(chapters, starts, chapterLabel) {
         const first = vs[0].start;
         const last = vs.at(-1).end;
         const ref = first === last ? `${first}` : `${first}-${last}`;
-        return `${ref}. ${vs.map((v) => v.text).join("\n")}`;
+        return `${ref}. ${vs.flatMap((v) => v.lines).join("\n")}`;
       }),
     };
   });
