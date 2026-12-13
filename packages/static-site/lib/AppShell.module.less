@@ -112,7 +112,46 @@
   }
 }
 
+.guide {
+  position: fixed;
+  z-index: 5;
+  box-sizing: border-box;
+  inline-size: min(22rem, calc(100vi - 1rem));
+  max-block-size: 55dvb;
+  padding: 1rem;
+  border: var(--separator-border);
+  border-radius: 0.6rem;
+  overflow: auto;
+  color: var(--text-color);
+  background: var(--background-color);
+  box-shadow: 0 0.35rem 1.5rem rgb(0 0 0 / 35%);
+
+  h2 {
+    margin-block: 0.4rem;
+  }
+  footer {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.guideRing {
+  position: fixed;
+  z-index: 4;
+  box-sizing: border-box;
+  border: 3px solid white;
+  border-radius: 0.5rem;
+  box-shadow:
+    0 0 0 2px #184fa5,
+    0 0 0 200vmax rgb(0 0 0 / 42%);
+  pointer-events: none;
+}
+
 .body[data-faded]:has([data-practice-passage] textarea:focus) {
+  .guide,
+  .guideRing {
+    visibility: hidden;
+  }
   .nav,
   .helpButton,
   [role="toolbar"] {

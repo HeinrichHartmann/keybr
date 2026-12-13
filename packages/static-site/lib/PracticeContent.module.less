@@ -22,9 +22,25 @@
   font: inherit;
 }
 
+.share {
+  position: relative;
+  summary {
+    cursor: pointer;
+  }
+  label {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 2;
+    padding: 0.6rem;
+    border: var(--separator-border);
+    background: var(--background-color);
+  }
+}
+
 [data-faded]:has([data-practice-passage] textarea:focus),
 section:has([data-focus-band]) {
   .crumbs,
+  .share,
   .chapter {
     visibility: hidden;
   }

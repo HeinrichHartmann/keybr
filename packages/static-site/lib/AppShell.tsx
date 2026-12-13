@@ -28,11 +28,13 @@ import {
 import { AppearanceWorkspace, useAppearance } from "./AppearanceWorkspace.tsx";
 import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
+import { GettingStarted } from "./GettingStarted.tsx";
 import { KeyboardHelp } from "./KeyboardHelp.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
 const handsFreeProp = booleanProp("prefs.practice.handsFree", true);
+const seenGuide = booleanProp("static-site.guide.seen", false);
 
 function ThemePicker() {
   const { color } = useTheme();
@@ -41,6 +43,7 @@ function ThemePicker() {
   return (
     <select
       className={styles.themePicker}
+      data-guide-target="theme"
       aria-label={de ? "Design" : "Theme"}
       title={de ? "Ein Farbdesign auswählen." : "Choose a color theme."}
       value={workspace.custom ? "custom" : color}
@@ -80,6 +83,9 @@ export function AppShell({
     Preferences.get(handsFreeProp),
   );
   const [faded, setFaded] = useState(false);
+  const [guide, setGuide] = useState<number | null>(() =>
+    Preferences.get(seenGuide) ? null : 0,
+  );
   const wasOpen = useRef(false);
   const de = useIntl().locale.startsWith("de");
   const label = de ? "Darstellung" : "Appearance";
@@ -188,7 +194,20 @@ export function AppShell({
         <PortalContainer />
         <Toaster />
       </div>
-      <KeyboardHelp typingTest={!section && pathname === "/typing-test"} />
+      {guide != null && !section && (
+        <GettingStarted
+          step={guide}
+          move={setGuide}
+          close={() => {
+            Preferences.set(seenGuide, true);
+            setGuide(null);
+          }}
+        />
+      )}
+      <KeyboardHelp
+        typingTest={!section && pathname === "/typing-test"}
+        onGuide={() => setGuide(0)}
+      />
     </div>
   );
 }

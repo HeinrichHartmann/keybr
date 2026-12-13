@@ -19,7 +19,8 @@ block, keeping its lines aligned. An explicit size is respected unless the
 current verse needs to shrink to fit. Practice metrics are off by default.
 
 The comma and lowercase toolbar buttons change what you need to type, not
-what you see. **Skip punctuation** moves the caret past punctuation and
+what you see. Both start enabled in a new browser session. Changes stay in
+the current tab through navigation and reloads. **Skip punctuation** moves the caret past punctuation and
 parenthetical notes. Type `Mara will` for `Mara (the tempter) will`.
 Standalone punctuation can still be typed. If the entire passage is a note,
 Space or Enter continues. **Accept lowercase for capital letters** lets
@@ -33,12 +34,30 @@ each text. An unfinished lesson is offered again on return.
 
 The language selector in the navigation switches a whole setup at once: UI
 language, typing language, keyboard layout and book (also for the typing
-test). The setups (English, German) are listed in `lib/language-setups.ts`;
+test). The setups (English, German, Latin) are listed in `lib/language-setups.ts`;
 add an entry there to offer another language. On a first visit the setup
 matching the browser language is applied. The settings dialog stays available
 for fine-grained changes and is independent of the selector.
 
 ## Library
+
+Copy the address bar during library practice, or choose **Share** beside the
+title. Both show the current passage and preset theme. Moving to another
+passage updates the address without adding a Back-button step. Custom theme settings
+stay on your device. You can also append a fragment to the site's address:
+
+| Destination | Fragment |
+| --- | --- |
+| German lessons | `#/de` |
+| O du fröhliche, second stanza, Modern Classic Dark | `#/de?book=de-song-o-du-froehliche&verse=2&theme=modern-classic` |
+| Psalm 23 in German | `#/de?book=de-psalms&chapter=psalm-23` |
+| Shakespeare's Sonnet 18 | `#/en?book=en-shakespeare-sonnet-18` |
+
+`chapter` is the catalog chapter ID. `verse` is the printed verse number,
+or the one-based stanza or paragraph within that chapter. Omit either to
+start at the first chapter or its first passage. Opening a passage link
+starts there even if the recipient previously bookmarked a different verse.
+The first-visit guide leaves the selected passage in place; reopen it from `?`.
 
 The Library (German: Bibliothek) is the sidebar entry for texts, organized in
 collections. `docs/fork.md` tracks the fork's implementation.

@@ -36,6 +36,8 @@ import {
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
 import { PracticeContent } from "./PracticeContent.tsx";
+import { SessionMatching } from "./SessionMatching.tsx";
+import { BookPracticeRoute, SharedPractice } from "./SharedPractice.tsx";
 import { Title } from "./Title.tsx";
 import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
@@ -77,18 +79,20 @@ export function App({
             <IntlLoader>
               <PageDataContext.Provider value={stablePageData}>
                 <SettingsLoader>
-                  <ThemeProvider>
-                    <FirstVisitLanguage />
-                    <PageDataContext.Provider value={pageData}>
-                      <PracticeHistory>
-                        <PageRoutes
-                          pages={pages}
-                          buildInfo={buildInfo}
-                          stablePageData={stablePageData}
-                        />
-                      </PracticeHistory>
-                    </PageDataContext.Provider>
-                  </ThemeProvider>
+                  <SessionMatching>
+                    <ThemeProvider>
+                      <FirstVisitLanguage />
+                      <PageDataContext.Provider value={pageData}>
+                        <PracticeHistory>
+                          <PageRoutes
+                            pages={pages}
+                            buildInfo={buildInfo}
+                            stablePageData={stablePageData}
+                          />
+                        </PracticeHistory>
+                      </PageDataContext.Provider>
+                    </ThemeProvider>
+                  </SessionMatching>
                 </SettingsLoader>
               </PageDataContext.Provider>
             </IntlLoader>
@@ -133,6 +137,9 @@ function PageRoutes({
     <HashRouter>
       <AppShell buildInfo={buildInfo}>
         <Routes>
+          {["share", ...setupIds].map((slug) => (
+            <Route key={slug} path={`/${slug}`} element={<SharedPractice />} />
+          ))}
           <Route
             path="/preferences"
             element={
@@ -154,7 +161,14 @@ function PageRoutes({
               <CustomTextPage practice={pages.customPractice} />,
             )}
           />
-          <Route path="/books" element={practice(LessonType.BOOKS)} />
+          <Route
+            path="/books"
+            element={
+              <BookPracticeRoute>
+                {practice(LessonType.BOOKS)}
+              </BookPracticeRoute>
+            }
+          />
           <Route
             path="/books/pick/poetry/goethe"
             element={<Navigate to="/books/pick/poetry" replace={true} />}

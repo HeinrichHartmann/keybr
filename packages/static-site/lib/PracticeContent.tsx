@@ -1,15 +1,25 @@
 import { KeyboardOptions } from "@keybr/keyboard";
-import { lessonProps, LessonType } from "@keybr/lesson";
+import { lessonProps, LessonType, type ReadingPosition } from "@keybr/lesson";
 import { type PracticeFrame } from "@keybr/page-practice";
 import { SettingsContext, useSettings } from "@keybr/settings";
-import { type ComponentType, useMemo, useState } from "react";
+import { useTheme } from "@keybr/themes";
+import {
+  type ComponentType,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { useIntl } from "react-intl";
-import { Link, Navigate, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { useAppearance } from "./AppearanceWorkspace.tsx";
 import { bookmarks } from "./bookmarks.ts";
 import { ChapterJump } from "./ChapterJump.tsx";
 import { collectionPath, findEntry } from "./collections.ts";
+import { findSetup } from "./language-setups.ts";
 import { openBook, selectBook, selectedBook } from "./library.ts";
 import * as styles from "./PracticeContent.module.less";
+import { BookSession } from "./SharedPractice.tsx";
 import { getShellStrings } from "./strings.ts";
 
 export function PracticeContent({
@@ -92,7 +102,7 @@ export function PracticeContent({
 
 /** The breadcrumbs return to the library; chapter jumps stay within the book. */
 function readingFrame(
-  book: { readonly id: string },
+  book: { readonly id: string; readonly language: { readonly id: string } },
   locale: string,
   onChapter: (paragraphIndex: number) => void,
 ): PracticeFrame {
@@ -100,6 +110,14 @@ function readingFrame(
   const entry = findEntry(book.id);
   const chapters = entry?.chapters ?? [];
   return {
+    passageAction: (position) => (
+      <SharePassage
+        book={book.id}
+        language={book.language.id}
+        chapter={chapters[position.chapter - 1]?.id}
+        position={position}
+      />
+    ),
     jumpToChapter: (chapter) => onChapter(chapters[chapter - 1].paragraphIndex),
     context: (
       <nav className={styles.crumbs} aria-label={strings.libraryLocation}>
@@ -118,4 +136,56 @@ function readingFrame(
       <ChapterJump chapters={chapters} onChapter={onChapter} />
     ),
   };
+}
+
+function SharePassage({
+  book,
+  language,
+  chapter,
+  position,
+}: {
+  book: string;
+  language: string;
+  chapter?: string;
+  position: ReadingPosition;
+}) {
+  const { color } = useTheme();
+  const { workspace } = useAppearance();
+  const de = useIntl().locale.startsWith("de");
+  const session = useContext(BookSession);
+  const { search, state } = useLocation();
+  const navigate = useNavigate();
+  const params = new URLSearchParams({ book });
+  if (findSetup(language)) params.set("lang", language);
+  if (chapter) params.set("chapter", chapter);
+  params.set("verse", String(position.number).split("-")[0]);
+  if (!workspace.custom) params.set("theme", color);
+  const url = new URL(window.location.href);
+  const passageSearch = `?${params}`;
+  url.hash = `/books${passageSearch}`;
+  useEffect(() => {
+    if (session && search !== passageSearch)
+      void navigate(
+        { pathname: "/books", search: passageSearch },
+        {
+          replace: true,
+          state: { ...state, bookSession: session },
+        },
+      );
+  }, [session, search, passageSearch, navigate, state]);
+  const label = de ? "Link zum Abschnitt" : "Passage link";
+  return (
+    <details className={styles.share}>
+      <summary>{de ? "Teilen" : "Share"}</summary>
+      <label>
+        {label}
+        <input
+          aria-label={label}
+          readOnly={true}
+          value={url.href}
+          onFocus={(event) => event.currentTarget.select()}
+        />
+      </label>
+    </details>
+  );
 }

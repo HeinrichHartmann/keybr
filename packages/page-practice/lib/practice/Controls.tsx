@@ -12,7 +12,6 @@ import {
   mdiComma,
   mdiFormatLetterCaseLower,
   mdiFormatLetterCaseUpper,
-  mdiHelpCircleOutline,
   mdiKeyboardOutline,
   mdiRepeat,
   mdiRepeatOff,
@@ -79,7 +78,6 @@ export function Controls({
   onResetLesson,
   onPreviousLesson,
   onSkipLesson,
-  onHelp,
 }: {
   view: View;
   onChangeView: (view: View) => void;
@@ -89,7 +87,6 @@ export function Controls({
   onResetLesson: () => void;
   onPreviousLesson: (() => void) | null;
   onSkipLesson: () => void;
-  onHelp: () => void;
 }) {
   const { locale, formatMessage } = useIntl();
   const s = locale.startsWith("de") ? labels.de : labels.en;
@@ -160,7 +157,7 @@ export function Controls({
         />
       </div>
       {frame.toolbar}
-      <div className={styles.group}>
+      <div className={styles.group} data-guide-target="modes">
         <IconButton
           title={
             de
@@ -286,14 +283,6 @@ export function Controls({
             onClick={() => setView("settings")}
           />
         )}
-        <IconButton
-          icon={<Icon shape={mdiHelpCircleOutline} />}
-          title={formatMessage({
-            id: "practice.widget.showTour.description",
-            defaultMessage: "Show a guided tour with help slides.",
-          })}
-          onClick={onHelp}
-        />
       </div>
       <div className={styles.actions}>
         <IconButton

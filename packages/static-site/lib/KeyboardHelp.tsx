@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import * as styles from "./AppShell.module.less";
 
-export function KeyboardHelp({ typingTest }: { typingTest: boolean }) {
+export function KeyboardHelp({
+  typingTest,
+  onGuide,
+}: {
+  typingTest: boolean;
+  onGuide: () => void;
+}) {
   const de = useIntl().locale.startsWith("de");
   const label = de ? "Tastenkürzel" : "Keyboard shortcuts";
   const dialog = useRef<HTMLDialogElement>(null);
@@ -153,6 +159,15 @@ export function KeyboardHelp({ typingTest }: { typingTest: boolean }) {
             </div>
           ))}
         </dl>
+        <button
+          type="button"
+          onClick={() => {
+            dialog.current?.close();
+            onGuide();
+          }}
+        >
+          {de ? "Einführung öffnen" : "Open quick guide"}
+        </button>
         <button type="button" onClick={() => dialog.current?.close()}>
           {de ? "Schließen" : "Close"}
         </button>

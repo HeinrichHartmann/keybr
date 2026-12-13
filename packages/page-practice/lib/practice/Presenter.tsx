@@ -39,7 +39,6 @@ import {
 } from "./keyboard-visibility.tsx";
 import { DeferredKeyboardPresenter } from "./KeyboardPresenter.tsx";
 import { PracticePassage } from "./PracticePassage.tsx";
-import { PracticeTour } from "./PracticeTour.tsx";
 import { type LessonState } from "./state/index.ts";
 import * as studio from "./Studio.module.less";
 
@@ -65,7 +64,6 @@ type State = {
   } | null;
   readonly focusBand: boolean;
   readonly view: View;
-  readonly tour: boolean;
   readonly focus: boolean;
 };
 
@@ -76,14 +74,13 @@ export class Presenter extends PureComponent<Props, State> {
     finished: null,
     focusBand: false,
     view: Preferences.get(propView),
-    tour: false,
     focus: false,
   };
 
   override render() {
     const {
       props: { state, lines, depressedKeys },
-      state: { tour, focus, focusBand },
+      state: { focus, focusBand },
       handleResetLesson,
       handleSkipLesson,
       handleKeyDown,
@@ -93,8 +90,6 @@ export class Presenter extends PureComponent<Props, State> {
       handleBlur,
       handleChangeView,
       handleHideKeyboard,
-      handleHelp,
-      handleTourClose,
     } = this;
     const view = focusBand ? View.Bare : this.state.view;
     const finished =
@@ -111,7 +106,7 @@ export class Presenter extends PureComponent<Props, State> {
         state={state}
         position={passage?.position}
         view={view}
-        focus={tour || focus}
+        focus={focus}
         depressedKeys={depressedKeys}
         toggledKeys={ModifierState.modifiers}
         onHideKeyboard={handleHideKeyboard}
@@ -132,7 +127,6 @@ export class Presenter extends PureComponent<Props, State> {
               this.props.onPreviousLesson && this.handlePreviousLesson
             }
             onSkipLesson={handleSkipLesson}
-            onHelp={handleHelp}
           />
         }
         textInput={
@@ -180,7 +174,6 @@ export class Presenter extends PureComponent<Props, State> {
             focusRef={this.focusRef}
             settings={this.props.display}
             lines={finished?.lines ?? lines}
-            demo={tour}
             onFocus={handleFocus}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
@@ -188,7 +181,6 @@ export class Presenter extends PureComponent<Props, State> {
             onInput={handleInput}
           />
         }
-        tour={tour && <PracticeTour onClose={handleTourClose} />}
       />
     );
   }
@@ -269,34 +261,6 @@ export class Presenter extends PureComponent<Props, State> {
   handleHideKeyboard = () => {
     this.handleChangeView(practiceView(false, hasStatistics(this.state.view)));
   };
-
-  handleHelp = () => {
-    this.setState(
-      {
-        view: View.Normal,
-        focusBand: false,
-        finished: null,
-        tour: true,
-      },
-      () => {
-        this.props.onResetLesson();
-        this.focusRef.current?.blur();
-      },
-    );
-  };
-
-  handleTourClose = () => {
-    this.setState(
-      {
-        view: Preferences.get(propView),
-        tour: false,
-      },
-      () => {
-        this.props.onResetLesson();
-        this.focusRef.current?.focus();
-      },
-    );
-  };
 }
 
 function PassageCaption({
@@ -359,7 +323,6 @@ function PracticeLayout({
   onHideKeyboard,
   controls,
   textInput,
-  tour,
 }: {
   readonly state: LessonState;
   readonly position?: ReadingPosition;
@@ -370,7 +333,6 @@ function PracticeLayout({
   readonly onHideKeyboard: () => void;
   readonly controls: ReactNode;
   readonly textInput: ReactNode;
-  readonly tour: ReactNode;
 }) {
   const frame = useContext(PracticeFrameContext);
   const readingPosition = position ?? frame.readingPosition;
@@ -391,7 +353,16 @@ function PracticeLayout({
         </>
       }
       context={frame.context}
-      titleActions={frame.titleActions}
+      titleActions={
+        readingPosition && frame.passageAction ? (
+          <>
+            {frame.titleActions}
+            {frame.passageAction(readingPosition)}
+          </>
+        ) : (
+          frame.titleActions
+        )
+      }
       toolbar={controls}
       includesAppearanceTool={true}
       bottomBar={
@@ -428,7 +399,6 @@ function PracticeLayout({
           </div>
         )}
       </div>
-      {tour}
     </ScreenFrame>
   );
 }

@@ -39,7 +39,7 @@ import {
 type Controls = {
   workspace: Workspace;
   palette: CustomTheme | null;
-  select: (id: string) => void;
+  select: (id: string, base?: Settings) => void;
   customize: () => void;
   editPalette: (value: CustomTheme) => void;
 };
@@ -149,7 +149,7 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
       },
     });
   }
-  function select(id: string) {
+  function select(id: string, base = settings) {
     if (id === "custom" && !workspace.draft) {
       capture(settings, remote, true);
       return;
@@ -157,7 +157,7 @@ export function AppearanceWorkspace({ children }: { children: ReactNode }) {
     const draft = workspace.draft;
     const custom = id === "custom";
     const next = withTheme(
-      settings,
+      base,
       custom ? new Settings(draft!.values) : preset(id),
     );
     const typewriter = isTypewriter(id) && fonts.remoteAvailable;

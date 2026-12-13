@@ -11,6 +11,7 @@ import { createContext, type ReactNode } from "react";
 export type PracticeFrame = {
   readonly title?: ReactNode;
   readonly titleActions?: ReactNode;
+  readonly passageAction?: (position: ReadingPosition) => ReactNode;
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly fontPicker?: ReactNode;

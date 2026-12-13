@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { Book, libraryEntries } from "@keybr/content";
-import { lessonProps } from "@keybr/lesson";
+import { lessonProps, matchingProps, practiceMatching } from "@keybr/lesson";
 import { type PracticeFrame } from "@keybr/page-practice";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { FakePhoneticModel } from "@keybr/phonetic-model";
@@ -8,7 +8,7 @@ import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
 import { useSettings } from "@keybr/settings";
 import { cleanup, render, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentType } from "react";
+import { type ComponentType, useState } from "react";
 import { equal, isNotNull, isNull } from "rich-assert";
 import { App } from "./App.tsx";
 import { bookmarks } from "./bookmarks.ts";
@@ -58,6 +58,7 @@ test.beforeEach(() => {
     })() as MediaQueryList;
   };
   localStorage.clear();
+  sessionStorage.clear();
 });
 
 test.afterEach(() => {
@@ -345,6 +346,120 @@ test("first visit applies the setup of the browser language", async () => {
   });
 
   r.unmount();
+});
+
+test("a shared passage overrides the browser language and old bookmark without losing the theme", async () => {
+  const book = Book.ALL.get("de-song-o-du-froehliche");
+  const position = {
+    book,
+    paragraphIndex: 1,
+    wordIndex: 4,
+    wordList: ["a", "b", "c", "d"],
+  };
+  bookmarks.save(position);
+  window.location.hash =
+    "#/de?book=de-song-o-du-froehliche&verse=2&theme=modern-classic";
+  const r = render(<App pages={pages} initial={() => "en"} />);
+  await r.findByRole("heading", { name: book.title });
+  await waitFor(() => equal(document.documentElement.lang, "de"));
+  equal(window.location.hash, "#/books");
+  equal(document.documentElement.getAttribute("data-color"), "modern-classic");
+  equal(bookmarks.restore(position), 0);
+  await waitFor(() => {
+    const saved = JSON.parse(localStorage.getItem("settings") ?? "{}");
+    equal(saved["lesson.books.paragraphIndex"], 1);
+    equal(saved["keyboard.language"], "de");
+  });
+  const guide = within(
+    await r.findByRole("complementary", { name: "Kurze Einführung" }),
+  );
+  await userEvent.click(guide.getByRole("button", { name: "Weiter" }));
+  await guide.findByRole("heading", { name: "Lesestoff finden" });
+  await userEvent.click(guide.getByRole("button", { name: "Überspringen" }));
+  equal(window.location.hash, "#/books");
+  r.unmount();
+  const again = render(<App pages={pages} initial={() => "de"} />);
+  await again.findByRole("heading", { name: book.title });
+  isNull(again.queryByRole("complementary", { name: "Kurze Einführung" }));
+});
+
+test("the address follows the live passage without restarting practice or adding history", async () => {
+  function Reader({ passageAction }: PracticeFrame) {
+    const { settings } = useSettings();
+    const [verse, setVerse] = useState(
+      () => settings.get(lessonProps.books.paragraphIndex) + 1,
+    );
+    return (
+      <>
+        {passageAction?.({
+          chapter: 1,
+          chapters: 1,
+          number: verse,
+          total: 3,
+          unit: "stanza",
+        })}
+        <button onClick={() => setVerse(verse + 1)}>Advance {verse}</button>
+      </>
+    );
+  }
+  const props = { pages: { ...pages, practice: Reader }, initial: () => "en" };
+  window.location.hash =
+    "#/de?book=de-song-o-du-froehliche&verse=1&theme=modern-classic";
+  const r = render(<App {...props} />);
+  const next = await r.findByRole("button", { name: "Advance 1" });
+  await waitFor(() => equal(window.location.hash.startsWith("#/books?"), true));
+  const length = window.history.length;
+  await userEvent.click(next);
+  const fragment =
+    "#/books?book=de-song-o-du-froehliche&lang=de&chapter=o-du-frohliche&verse=2&theme=modern-classic";
+  await waitFor(() => equal(window.location.hash, fragment));
+  equal(r.getByRole("button", { name: "Advance 2" }), next);
+  equal(window.history.length, length);
+  r.unmount();
+  const reopened = render(<App {...props} />);
+  await reopened.findByRole("button", { name: "Advance 2" });
+  await waitFor(() => equal(window.location.hash, fragment));
+});
+
+test("matching defaults reset for a new tab session, not a reload", async () => {
+  function Matching() {
+    const { settings, updateSettings } = useSettings();
+    const { skipPunctuation, acceptLowercase, showCapitals } =
+      practiceMatching(settings);
+    return (
+      <button
+        onClick={() =>
+          updateSettings(
+            settings
+              .set(matchingProps.skipPunctuation, false)
+              .set(matchingProps.acceptLowercase, false),
+          )
+        }
+      >
+        {[skipPunctuation, acceptLowercase, showCapitals].map(String).join("/")}
+      </button>
+    );
+  }
+  const open = () =>
+    render(
+      <App pages={{ ...pages, practice: Matching }} initial={() => "en"} />,
+    );
+  window.location.hash = "#/guided";
+  localStorage.setItem(
+    "settings",
+    '{"practice.skipPunctuation":false,"practice.acceptLowercase":false,"practice.showCapitals":true}',
+  );
+  const r = open();
+  await userEvent.click(
+    await r.findByRole("button", { name: "true/true/false" }),
+  );
+  await r.findByRole("button", { name: "false/false/false" });
+  r.unmount();
+  const reload = open();
+  await reload.findByRole("button", { name: "false/false/false" });
+  reload.unmount();
+  sessionStorage.clear();
+  await open().findByRole("button", { name: "true/true/false" });
 });
 
 test("a stored choice leaves the settings unchanged", async () => {
