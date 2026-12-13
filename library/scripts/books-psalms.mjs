@@ -2,7 +2,7 @@
 // node scripts/books-psalms.mjs <eng-web PSA> <deu1912 PSA> <latVUC PSA>
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { renderText, textsDir } from "./texts.js";
+import { renderText, textsDir } from "../../packages/static-site/scripts/texts.js";
 
 const editions = [
   ["en", "The Psalms", "World English Bible Classic", "eng-web", "Psalm", 2461],

@@ -43,19 +43,24 @@ upstream files.
   applies only while the typing font setting is still the one it was chosen
   on, and only for Latin typing languages. To offer another font, add it to
   `remoteFonts` in `fonts.ts` (the family name must exist on Google Fonts).
-- `packages/static-site/texts/`: the flat source of the library texts, one
+- `library/`: the text library at the repository root (see `library/README.md`
+  for the list of texts). `library/sources/` (git-ignored, filled by `make
+  fetch`, pinned by `library/sources.lock`) holds the original downloads;
+  `library/scripts/` the converters that produce the texts; the `Makefile`
+  has `fetch`, `texts`, `check` and `readme` targets.
+- `library/texts/`: the flat source of the library texts, one
   Markdown file per text with YAML front matter (`id`, `title`, `language`,
   `author`, optional `edition`, `collection`, `source`). The `collection` field
   is a logical path such as `songs/christmas`; the file layout does not
   define collections. See `packages/static-site/README.md`.
   `scripts/build-books.js` generates the content and catalog from it, and
-  `scripts/build-book-covers.js` (with a test) renders the cover images
+  `packages/static-site/scripts/build-book-covers.js` (with a test) renders the cover images
   `packages/keybr-content/assets/cover-image-de-*.jpg`, which are original
   illustrations. The generated files are committed. The former books
   "Weihnachtslieder" and "Gedichte" by Goethe (public-domain German texts, in
   modern spelling) are now the collections `songs/christmas` and
   `poetry`. Their legacy IDs still resolve. The legacy text directories
-  `packages/static-site/songbook/` and `goethe/` are superseded by `texts/`;
+  `packages/static-site/songbook/` and `goethe/` are superseded by `library/texts/`;
   their sources are recorded in the `source` fields.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
@@ -202,36 +207,23 @@ instead of copying it, so a change there applies to the static app too.
   `en-wizard-of-oz`, `en-peter-pan`, `en-wind-in-the-willows`,
   `en-looking-glass`, `en-treasure-island`, `en-gospel-of-buddha`,
   `en-tao-te-ching` and `en-meditations`.
-  The four gospels (Matthew, Mark, Luke, John) were added in English (World
-  English Bible) and German (Luther Bible 1912), both public domain, from
-  eBible.org USFM files through `packages/static-site/scripts/books-bible.mjs`
-  (ids `en-matthew` ... `de-john`; German paragraphs are split at verse
-  boundaries because the source has no paragraph markers). Their covers come
-  from `packages/static-site/scripts/cover-gospels.mjs` (original drawings,
-  macOS: needs Chrome and `sips`).
+  The four gospels (Matthew, Mark, Luke, John) are in English (World English
+  Bible), German (Luther Bible 1912) and Latin (Clementine Vulgate 1598), all
+  public domain, converted from the eBible.org USFM files by
+  `library/scripts/books-gospels.mjs` (ids `en-matthew` ... `de-john`,
+  `la-vulgate-matthaeus` ...). Every verse is one paragraph with its verse
+  reference (`numberedVerses`): only the English source has paragraph markers,
+  so the verse is the unit in all three. Footnotes, Strong's numbers and the
+  Glossa commentary are dropped; Latin is ASCII with `ae`/`oe` and `i` for
+  `j`. Their covers come from `library/scripts/cover-gospels.mjs` (original
+  drawings, macOS: needs Chrome and `sips`).
 
-- Latin typing language (`la`, English US layout, selected in Settings ->
-  Language, not part of the quick switch): `Language.LA` in
-  `packages/keybr-keyboard/lib/language.ts` (alphabet without k and z, which
-  have no data), plus a `case` in `packages/keybr-content-words/lib/load.ts`
-  and `packages/keybr-phonetic-model-loader/lib/assets.ts`. New files:
-  `keybr-generators/dictionaries/dictionary-la.csv.gz` (word counts from the
-  two books), generated `keybr-phonetic-model/assets/model-la.data` and
-  `keybr-content-words/lib/data/words-la.json` (`npm run generate-languages` in
-  `keybr-generators`; restore `model-br.data` afterwards with `git checkout`,
-  because the generator rewrites it). Texts: Caesar's De bello Gallico
-  (Gutenberg) and Ovid's Metamorphoses (The Latin Library), public domain,
-  normalized to ASCII (no macrons, j->i, v kept) by
-  `packages/static-site/scripts/books-latin.mjs`; covers from
-  `scripts/cover-latin.mjs`. Marcus Aurelius is not included: no clean Latin
-  edition was found.
   More Latin texts (Cicero De senectute and De amicitia, Seneca De brevitate
   vitae and Epistulae morales I-IV, Sallust Bellum Catilinae, Caesar De bello
-  civili, Tacitus Germania, Vergil Aeneis, Horace Carmina, the four Vulgate
-  gospels, selections from Newton's Principia) come from The Latin Library
-  through `scripts/books-latin-library.mjs` (Markdown sources `texts/la-*.md`;
+  civili, Tacitus Germania, Vergil Aeneis, Horace Carmina, selections from Newton's Principia) come from The Latin Library
+  through `library/scripts/books-latin-library.mjs` (Markdown sources `library/texts/la-*.md`;
   numbers, notes and footers removed, ASCII only; the Latin Library spells
-  some texts with u for v). Covers: `scripts/cover-latin.mjs`. The Latin word
+  some texts with u for v). Covers: `library/scripts/cover-latin.mjs`. The Latin word
   list and phonetic model are still built only from Caesar and Ovid.
 
 No other upstream file is edited. In particular `webpack.config.js`,

@@ -29,3 +29,6 @@ sandbox/
 
 # Custom scripts
 deploy.sh
+
+# Library sources are downloaded by `make fetch`
+library/sources/

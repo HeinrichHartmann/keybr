@@ -6,7 +6,7 @@
 // Keep jointly translated verses together, with the original references.
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { renderText } from "./texts.js";
+import { renderText } from "../../packages/static-site/scripts/texts.js";
 
 const [input, output] = process.argv.slice(2);
 const text = readFileSync(input, "utf-8").replaceAll("\r\n", "\n");

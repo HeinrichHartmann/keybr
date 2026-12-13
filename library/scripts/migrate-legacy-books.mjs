@@ -13,7 +13,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildLibrary, loadTexts, renderText, textsDir } from "./texts.js";
+import { buildLibrary, loadTexts, renderText, textsDir } from "../../packages/static-site/scripts/texts.js";
 
 const args = process.argv.slice(2);
 const write = args.includes("--write");

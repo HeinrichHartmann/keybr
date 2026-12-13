@@ -1,5 +1,5 @@
 // Converts Latin texts from The Latin Library (public domain) into Markdown
-// text sources in packages/static-site/texts/ (see build-books.js).
+// text sources in library/texts/ (see packages/static-site/scripts/build-books.js).
 //
 // Usage: node scripts/books-latin-library.mjs <input-dir> <texts-dir> [dictionary-words.txt]
 //   input-dir holds the downloaded pages, named like the URL path with "/"
@@ -308,38 +308,6 @@ const texts = [
         `Liber ${roman[i - 1]}`,
         verseParagraphs(page(`horace_carm${i}.shtml`), 260),
       ]),
-  },
-  {
-    id: "la-vulgate-matthaeus",
-    title: "Evangelium secundum Matthaeum",
-    author: "Vulgata (Hieronymus)",
-    collection: "bible/new-testament",
-    source: `${SITE}/bible/matthew.shtml`,
-    chapters: () => chunk(proseParagraphs(page("bible_matthew.shtml")), "Pars", 6),
-  },
-  {
-    id: "la-vulgate-marcus",
-    title: "Evangelium secundum Marcum",
-    author: "Vulgata (Hieronymus)",
-    collection: "bible/new-testament",
-    source: `${SITE}/bible/mark.shtml`,
-    chapters: () => chunk(proseParagraphs(page("bible_mark.shtml")), "Pars", 6),
-  },
-  {
-    id: "la-vulgate-lucas",
-    title: "Evangelium secundum Lucam",
-    author: "Vulgata (Hieronymus)",
-    collection: "bible/new-testament",
-    source: `${SITE}/bible/luke.shtml`,
-    chapters: () => chunk(proseParagraphs(page("bible_luke.shtml")), "Pars", 6),
-  },
-  {
-    id: "la-vulgate-iohannes",
-    title: "Evangelium secundum Iohannem",
-    author: "Vulgata (Hieronymus)",
-    collection: "bible/new-testament",
-    source: `${SITE}/bible/john.shtml`,
-    chapters: () => chunk(proseParagraphs(page("bible_john.shtml")), "Pars", 6),
   },
   {
     id: "la-newton-principia",

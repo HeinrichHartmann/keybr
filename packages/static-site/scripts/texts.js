@@ -1,5 +1,5 @@
 // The library source format: one flat Markdown file with YAML front matter per
-// book, song or poem, in `texts/`. See `texts/README.md`.
+// book, song or poem, in `library/texts/`. See `library/texts/README.md`.
 //
 //   ---
 //   id: de-goethe-erlkoenig
@@ -21,7 +21,7 @@ import { parse, stringify } from "yaml";
 import { joinParagraph } from "../../keybr-content/lib/books/util.ts";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const textsDir = join(root, "texts");
+export const textsDir = join(root, "..", "..", "library", "texts");
 export const assetsDir = join(root, "..", "keybr-content", "assets");
 
 const keys = [
