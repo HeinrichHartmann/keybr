@@ -48,6 +48,13 @@ upstream files.
   fetch`, pinned by `library/sources.lock`) holds the original downloads;
   `library/scripts/` the converters that produce the texts; the `Makefile`
   has `fetch`, `texts`, `check` and `readme` targets.
+- Translations: texts with the same `work` front matter value (for example
+  `bible/john`, `bible/psalms`, `alice-wonderland`) are the same work in
+  several languages. Switching the language while reading one opens the
+  translation at the same chapter and verse (or the same relative position in
+  the chapter for texts without verse numbers):
+  `packages/static-site/lib/translation.ts`, used by `applySetup`. Upstream
+  edit: `LibraryEntry.work` in `packages/keybr-content/lib/books/library.ts`.
 - `library/texts/`: the flat source of the library texts, one
   Markdown file per text with YAML front matter (`id`, `title`, `language`,
   `author`, optional `edition`, `collection`, `source`). The `collection` field

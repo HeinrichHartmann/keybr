@@ -222,8 +222,10 @@ test("sidebar modes, book selection and language-specific resume", async () => {
   await userEvent.selectOptions(r.getByLabelText("Language"), "de");
   await userEvent.click(await r.findByRole("button", { name: /Wunderland/ }));
   await r.findByText(Book.DE_ALICE_WONDERLAND.title);
+  // German Alice has an English translation: switching the language opens it
+  // at the same place instead of the last English book.
   await userEvent.selectOptions(r.getByLabelText("Sprache"), "en");
-  await r.findByText(Book.EN_CALL_WILD.title);
+  await r.findByText(Book.EN_ALICE_WONDERLAND.title);
   const location = within(
     r.getByRole("navigation", { name: "Library location" }),
   );

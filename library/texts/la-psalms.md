@@ -5,6 +5,7 @@ language: la
 author: Vulgata Clementina (1598)
 edition: Vulgata Clementina (1598)
 collection: bible/old-testament
+work: bible/psalms
 numberedVerses: true
 source: https://ebible.org/Scriptures/latVUC_usfm.zip
 cover: en-psalms

@@ -31,6 +31,7 @@ const keys = [
   "author",
   "edition",
   "collection",
+  "work",
   "numberedVerses",
   "lineBreaks",
   "source",
@@ -48,6 +49,7 @@ const stringKeys = [
   "author",
   "edition",
   "collection",
+  "work",
   "source",
   "credits",
   "cover",
@@ -104,6 +106,9 @@ function checkMeta(meta, name) {
   }
   if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(meta.collection)) {
     throw new Error(`${name}: invalid collection "${meta.collection}"`);
+  }
+  if ("work" in meta && !/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(meta.work)) {
+    throw new Error(`${name}: invalid work "${meta.work}"`);
   }
   if ("order" in meta && !Number.isInteger(meta.order)) {
     throw new Error(`${name}: "order" must be an integer`);
@@ -370,6 +375,7 @@ export function buildLibrary(texts, { assets = assetsDir } = {}) {
       title: meta.title,
       author: meta.author,
       collection: meta.collection,
+      ...(meta.work != null ? { work: meta.work } : {}),
       ...(meta.numberedVerses ? { verseRefs } : {}),
       ...(meta.lineBreaks ? { lineBreaks: meta.lineBreaks } : {}),
       ...(meta.edition != null ? { edition: meta.edition } : {}),

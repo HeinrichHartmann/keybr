@@ -4,6 +4,7 @@ title: Alice’s Adventures in Wonderland
 language: en
 author: Lewis Carroll
 collection: fiction
+work: alice-wonderland
 source: https://www.gutenberg.org/ebooks/11
 ---
 

@@ -290,6 +290,7 @@ for (const gospel of gospels) {
     const { meta } = splitFrontMatter(readFileSync(path, "utf8"), id);
     const next = {
       ...meta,
+      work: `bible/${gospel.name}`,
       numberedVerses: true,
       lineBreaks: "preserve",
       source: `https://ebible.org/Scriptures/${edition.archive}_usfm.zip`,

@@ -5,6 +5,7 @@ language: de
 author: Lutherbibel 1912
 edition: Lutherbibel 1912
 collection: bible/old-testament
+work: bible/psalms
 numberedVerses: true
 source: https://ebible.org/Scriptures/deu1912_usfm.zip
 cover: en-psalms

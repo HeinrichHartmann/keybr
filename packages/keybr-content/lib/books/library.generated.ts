@@ -50,6 +50,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Das Evangelium nach Matthäus",
     author: "Martin Luther (Lutherbibel 1912)",
     collection: "bible/new-testament",
+    work: "bible/matthew",
     verseRefs: [
       "1-3",
       "4-6",
@@ -831,6 +832,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "The Gospel According to Matthew",
     author: "World English Bible",
     collection: "bible/new-testament",
+    work: "bible/matthew",
     verseRefs: [
       "1-2",
       "3-4",
@@ -1574,6 +1576,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Das Evangelium nach Markus",
     author: "Martin Luther (Lutherbibel 1912)",
     collection: "bible/new-testament",
+    work: "bible/mark",
     verseRefs: [
       "1-2",
       "3-4",
@@ -2057,6 +2060,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "The Gospel According to Mark",
     author: "World English Bible",
     collection: "bible/new-testament",
+    work: "bible/mark",
     verseRefs: [
       "1-2",
       "3-4",
@@ -2536,6 +2540,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Das Evangelium nach Lukas",
     author: "Martin Luther (Lutherbibel 1912)",
     collection: "bible/new-testament",
+    work: "bible/luke",
     verseRefs: [
       "1-2",
       "3-4",
@@ -3341,6 +3346,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "The Gospel According to Luke",
     author: "World English Bible",
     collection: "bible/new-testament",
+    work: "bible/luke",
     verseRefs: [
       "1-2",
       "3-4",
@@ -4104,6 +4110,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Das Evangelium nach Johannes",
     author: "Martin Luther (Lutherbibel 1912)",
     collection: "bible/new-testament",
+    work: "bible/john",
     verseRefs: [
       "1-3",
       "4-5",
@@ -4726,6 +4733,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "The Gospel According to John",
     author: "World English Bible",
     collection: "bible/new-testament",
+    work: "bible/john",
     verseRefs: [
       "1-4",
       "5-7",
@@ -5328,6 +5336,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Evangelium secundum Iohannem",
     author: "Vulgata Clementina (1598)",
     collection: "bible/new-testament",
+    work: "bible/john",
     verseRefs: [
       "1-4",
       "5-8",
@@ -5884,6 +5893,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Evangelium secundum Lucam",
     author: "Vulgata Clementina (1598)",
     collection: "bible/new-testament",
+    work: "bible/luke",
     verseRefs: [
       "1-3",
       "4-5",
@@ -6604,6 +6614,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Evangelium secundum Marcum",
     author: "Vulgata Clementina (1598)",
     collection: "bible/new-testament",
+    work: "bible/mark",
     verseRefs: [
       "1-3",
       "4-5",
@@ -7041,6 +7052,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Evangelium secundum Matthaeum",
     author: "Vulgata Clementina (1598)",
     collection: "bible/new-testament",
+    work: "bible/matthew",
     verseRefs: [
       "1-3",
       "4-6",
@@ -7742,6 +7754,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Die Psalmen",
     author: "Lutherbibel 1912",
     collection: "bible/old-testament",
+    work: "bible/psalms",
     verseRefs: [
       "1",
       "2",
@@ -10966,6 +10979,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "The Psalms",
     author: "World English Bible Classic",
     collection: "bible/old-testament",
+    work: "bible/psalms",
     verseRefs: [
       "1",
       "2",
@@ -14191,6 +14205,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Liber Psalmorum",
     author: "Vulgata Clementina (1598)",
     collection: "bible/old-testament",
+    work: "bible/psalms",
     verseRefs: [
       "1",
       "2",
@@ -18031,6 +18046,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Alice’s Abenteuer im Wunderland",
     author: "Lewis Carroll, Antonie Zimmermann",
     collection: "fiction",
+    work: "alice-wonderland",
     source: "https://www.gutenberg.org/ebooks/19778",
     chapters: [
       {
@@ -18101,6 +18117,7 @@ export const libraryEntries: readonly LibraryEntry[] = [
     title: "Alice’s Adventures in Wonderland",
     author: "Lewis Carroll",
     collection: "fiction",
+    work: "alice-wonderland",
     source: "https://www.gutenberg.org/ebooks/11",
     chapters: [
       {

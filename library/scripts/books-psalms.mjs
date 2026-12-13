@@ -110,6 +110,7 @@ for (const [
     author: edition,
     edition,
     collection: "bible/old-testament",
+    work: "bible/psalms",
     numberedVerses: true,
     ...(language === "en" && { lineBreaks: "preserve" }),
     source: `https://ebible.org/Scriptures/${archive}_usfm.zip`,

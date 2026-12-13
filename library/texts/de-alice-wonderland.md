@@ -4,6 +4,7 @@ title: Alice’s Abenteuer im Wunderland
 language: de
 author: Lewis Carroll, Antonie Zimmermann
 collection: fiction
+work: alice-wonderland
 source: https://www.gutenberg.org/ebooks/19778
 cover: en-alice-wonderland
 ---

@@ -2,7 +2,7 @@ export { libraryEntries } from "./library.generated.ts";
 
 /**
  * A book, song or poem of the library catalog. The entries are generated from
- * the source texts of `packages/static-site/texts`, see `libraryEntries`.
+ * the source texts of `library/texts`, see `libraryEntries`.
  */
 export type LibraryEntry = {
   /** The id of the `Book`, also the name of the source file. */
@@ -13,6 +13,11 @@ export type LibraryEntry = {
   readonly author: string;
   /** The logical path of the collection, for example `songs/christmas`. */
   readonly collection: string;
+  /**
+   * The same work in other languages has the same value, for example
+   * `bible/john`. Switching the language opens the translation there.
+   */
+  readonly work?: string;
   /** Source verse numbers or ranges, one per translated passage. */
   readonly verseRefs?: readonly string[];
   readonly lineBreaks?: "preserve" | "flow";

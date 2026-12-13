@@ -5,6 +5,7 @@ language: en
 author: World English Bible
 edition: World English Bible
 collection: bible/new-testament
+work: bible/john
 numberedVerses: true
 lineBreaks: preserve
 source: https://ebible.org/Scriptures/eng-web_usfm.zip

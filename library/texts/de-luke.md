@@ -5,6 +5,7 @@ language: de
 author: Martin Luther (Lutherbibel 1912)
 edition: Lutherbibel 1912
 collection: bible/new-testament
+work: bible/luke
 numberedVerses: true
 lineBreaks: preserve
 source: https://ebible.org/Scriptures/deu1912_usfm.zip

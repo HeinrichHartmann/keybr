@@ -5,6 +5,7 @@ language: en
 author: World English Bible Classic
 edition: World English Bible Classic
 collection: bible/old-testament
+work: bible/psalms
 numberedVerses: true
 lineBreaks: preserve
 source: https://ebible.org/Scriptures/eng-web_usfm.zip
