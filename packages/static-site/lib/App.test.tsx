@@ -290,7 +290,9 @@ test("chapter jumps reach late chapters and restart previously read chapters", a
     const select = await r.findByRole("combobox", { name: "Jump to chapter…" });
     bookmarks.save(position);
     await userEvent.selectOptions(select, chapter.id);
-    await waitFor(() => equal(r.getByRole("status").textContent, "1224"));
+    await waitFor(() =>
+      equal(r.getByRole("status").textContent, String(chapter.paragraphIndex)),
+    );
     equal(bookmarks.restore(position), 0);
     equal(
       (

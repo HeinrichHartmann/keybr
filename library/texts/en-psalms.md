@@ -149,7 +149,8 @@ You hate all workers of iniquity.
 6. You will destroy those who speak lies.
 Yahweh abhors the bloodthirsty and deceitful man.
 
-7. But as for me, in the abundance of your loving kindness I will come into your house.
+7. But as for me,
+in the abundance of your loving kindness I will come into your house.
 I will bow toward your holy temple in reverence of you.
 
 8. Lead me, Yahweh, in your righteousness because of my enemies.
@@ -1023,7 +1024,8 @@ even he who can’t keep his soul alive.
 30. Posterity shall serve him.
 Future generations shall be told about the Lord.
 
-31. They shall come and shall declare his righteousness to a people that shall be born,
+31. They shall come and shall declare his righteousness
+to a people that shall be born,
 for he has done it.
 
 # Psalm 23
@@ -1265,7 +1267,8 @@ when I lift up my hands toward your Most Holy Place.
 with the workers of iniquity who speak peace with their neighbors,
 but mischief is in their hearts.
 
-4. Give them according to their work, and according to the wickedness of their doings.
+4. Give them according to their work,
+and according to the wickedness of their doings.
 Give them according to the operation of their hands.
 Bring back on them what they deserve.
 
@@ -1403,7 +1406,8 @@ my years with sighing.
 My strength fails because of my iniquity.
 My bones are wasted away.
 
-11. Because of all my adversaries I have become utterly contemptible to my neighbors,
+11. Because of all my adversaries
+I have become utterly contemptible to my neighbors,
 a horror to my acquaintances.
 Those who saw me on the street fled from me.
 
@@ -1529,7 +1533,8 @@ the people whom he has chosen for his own inheritance.
 13. Yahweh looks from heaven.
 He sees all the sons of men.
 
-14. From the place of his habitation he looks out on all the inhabitants of the earth,
+14. From the place of his habitation
+he looks out on all the inhabitants of the earth,
 
 15. he who fashions all of their hearts;
 and he considers all of their works.
@@ -1712,7 +1717,8 @@ Let them be clothed with shame and dishonor who magnify themselves against me.
 Yes, let them say continually, “May Yahweh be magnified,
 who has pleasure in the prosperity of his servant!”
 
-28. My tongue shall talk about your righteousness and about your praise all day long.
+28. My tongue shall talk about your righteousness
+and about your praise all day long.
 
 # Psalm 36
 
@@ -2041,7 +2047,8 @@ Behold, I will not seal my lips, Yahweh, you know.
 
 10. I have not hidden your righteousness within my heart.
 I have declared your faithfulness and your salvation.
-I have not concealed your loving kindness and your truth from the great assembly.
+I have not concealed your loving kindness and your truth
+from the great assembly.
 
 11. Don’t withhold your tender mercies from me, Yahweh.
 Let your loving kindness and your truth continually preserve me.
@@ -2054,7 +2061,8 @@ My heart has failed me.
 13. Be pleased, Yahweh, to deliver me.
 Hurry to help me, Yahweh.
 
-14. Let them be disappointed and confounded together who seek after my soul to destroy it.
+14. Let them be disappointed and confounded together
+who seek after my soul to destroy it.
 Let them be turned backward and brought to dishonor who delight in my hurt.
 
 15. Let them be desolate by reason of their shame that tell me, “Aha! Aha!”
@@ -2278,7 +2286,8 @@ therefore God has blessed you forever.
 3. Strap your sword on your thigh, O mighty one,
 in your splendor and your majesty.
 
-4. In your majesty ride on victoriously on behalf of truth, humility, and righteousness.
+4. In your majesty ride on victoriously on behalf of truth,
+humility, and righteousness.
 Let your right hand display awesome deeds.
 
 5. Your arrows are sharp.
@@ -2288,7 +2297,8 @@ The nations fall under you, with arrows in the heart of the king’s enemies.
 A scepter of equity is the scepter of your kingdom.
 
 7. You have loved righteousness, and hated wickedness.
-Therefore God, your God, has anointed you with the oil of gladness above your fellows.
+Therefore God, your God,
+has anointed you with the oil of gladness above your fellows.
 
 8. All your garments smell like myrrh, aloes, and cassia.
 Out of ivory palaces stringed instruments have made you glad.
@@ -3489,7 +3499,8 @@ I became a byword to them.
 I am the song of the drunkards.
 
 13. But as for me, my prayer is to you, Yahweh, in an acceptable time.
-God, in the abundance of your loving kindness, answer me in the truth of your salvation.
+God, in the abundance of your loving kindness,
+answer me in the truth of your salvation.
 
 14. Deliver me out of the mire, and don’t let me sink.
 Let me be delivered from those who hate me, and out of the deep waters.
@@ -4272,7 +4283,8 @@ and guided them by the skillfulness of his hands.
 They have defiled your holy temple.
 They have laid Jerusalem in heaps.
 
-2. They have given the dead bodies of your servants to be food for the birds of the sky,
+2. They have given the dead bodies of your servants
+to be food for the birds of the sky,
 the flesh of your saints to the animals of the earth.
 
 3. They have shed their blood like water around Jerusalem.
@@ -4303,7 +4315,8 @@ Let it be known among the nations, before our eyes,
 that vengeance for your servants’ blood is being poured out.
 
 11. Let the sighing of the prisoner come before you.
-According to the greatness of your power, preserve those who are sentenced to death.
+According to the greatness of your power,
+preserve those who are sentenced to death.
 
 12. Pay back to our neighbors seven times into their bosom
 their reproach with which they have reproached you, Lord.
@@ -5284,7 +5297,8 @@ His right hand and his holy arm have worked salvation for him.
 2. Yahweh has made known his salvation.
 He has openly shown his righteousness in the sight of the nations.
 
-3. He has remembered his loving kindness and his faithfulness toward the house of Israel.
+3. He has remembered his loving kindness and his faithfulness
+toward the house of Israel.
 All the ends of the earth have seen the salvation of our God.
 
 4. Make a joyful noise to Yahweh, all the earth!
@@ -5530,7 +5544,8 @@ As a flower of the field, so he flourishes.
 16. For the wind passes over it, and it is gone.
 Its place remembers it no more.
 
-17. But Yahweh’s loving kindness is from everlasting to everlasting with those who fear him,
+17. But Yahweh’s loving kindness is from everlasting to everlasting
+with those who fear him,
 his righteousness to children’s children,
 
 18. to those who keep his covenant,
@@ -6816,7 +6831,8 @@ but I delight in your law.
 71. It is good for me that I have been afflicted,
 that I may learn your statutes.
 
-72. The law of your mouth is better to me than thousands of pieces of gold and silver.
+72. The law of your mouth is better to me
+than thousands of pieces of gold and silver.
 
 73. Your hands have made me and formed me.
 Give me understanding, that I may learn your commandments.

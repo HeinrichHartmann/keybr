@@ -11,6 +11,7 @@ cover: de-goethe-gedichte
 
 # Ode to Autumn
 
+<!-- lint: long -->
 Season of mists and mellow fruitfulness!
 Close bosom-friend of the maturing sun;
 Conspiring with him how to load and bless
@@ -23,6 +24,7 @@ And still more, later flowers for the bees,
 Until they think warm days will never cease;
 For Summer has o'erbrimm'd their clammy cells.
 
+<!-- lint: long -->
 Who hath not seen Thee oft amid thy store?
 Sometimes whoever seeks abroad may find
 Thee sitting careless on a granary floor,
@@ -35,6 +37,7 @@ Steady thy laden head across a brook;
 Or by a cider-press, with patient look,
 Thou watchest the last oozings, hours by hours.
 
+<!-- lint: long -->
 Where are the songs of Spring? Ay, where are they?
 Think not of them,—thou hast thy music too,
 While barred clouds bloom the soft-dying day

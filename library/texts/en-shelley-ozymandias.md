@@ -19,6 +19,7 @@ And wrinkled lip and sneer of cold command
 Tell that its sculptor well those passions read
 Which yet survive, stamp'd on these lifeless things,
 The hand that mock'd them and the heart that fed;
+
 And on the pedestal these words appear:
 "My name is Ozymandias, king of kings:
 Look on my works, ye Mighty, and despair!"
