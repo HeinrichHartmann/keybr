@@ -1,3 +1,11 @@
+import {
+  CommandLine,
+  LeaderMenu,
+  onOff,
+  useCommandOverlay,
+  useCommands,
+  useExecute,
+} from "@keybr/commands";
 import { AppearanceToolContext, LoadingProgress } from "@keybr/pages-shared";
 import { booleanProp, Preferences } from "@keybr/settings";
 import { COLORS, useTheme } from "@keybr/themes";
@@ -64,6 +72,30 @@ function ThemePicker() {
   );
 }
 
+/** Theme commands; needs the appearance workspace. */
+function ThemeCommands() {
+  const { select, workspace } = useAppearance();
+  const { color } = useTheme();
+  const de = useIntl().locale.startsWith("de");
+  const ids = [...COLORS].map(({ id }) => id);
+  useCommands([
+    {
+      name: "set-theme",
+      leader: "st",
+      description: de ? "Farbdesign wählen" : "Choose a color theme",
+      argument: {
+        label: de ? "Design" : "theme",
+        values: () => ids,
+        current: workspace.custom ? "custom" : color,
+      },
+      run: (id) => {
+        if (id && ids.includes(id)) select(id);
+      },
+    },
+  ]);
+  return null;
+}
+
 /**
  * Mounted once around the routes: the persistent navigation, the main
  * landmark that holds the active screen, and the shared overlay hosts.
@@ -96,6 +128,53 @@ export function AppShell({
       { state: { ...state, appearance: next }, replace: section != null },
     );
   }
+  const execute = useExecute();
+  // The controls show while Ctrl+P or Ctrl+J is open, so a change is visible.
+  const overlay = useCommandOverlay();
+  const setHandsFreeMode = (on: boolean) => {
+    Preferences.set(handsFreeProp, on);
+    setHandsFree(on);
+    setFaded(false);
+  };
+  useCommands([
+    {
+      name: "close-appearance",
+      leader: "",
+      description: de
+        ? "Darstellung schließen"
+        : "Close the appearance settings",
+      keys: ["Escape"],
+      priority: 10,
+      keepFocus: true,
+      enabled: section != null,
+      run: () => void navigate(-1),
+    },
+    {
+      name: "open-appearance",
+      leader: "oa",
+      description: de ? "Darstellung anpassen" : "Open the appearance settings",
+      enabled: section == null,
+      keepFocus: true,
+      run: () => show("themes"),
+    },
+    {
+      name: "set-hands-free",
+      leader: "sa",
+      description: de
+        ? "Navigation beim Tippen ausblenden"
+        : "Hide navigation and toolbar while typing",
+      argument: onOff(handsFree),
+      run: (value) => value && setHandsFreeMode(value === "on"),
+    },
+    {
+      name: "toggle-hands-free",
+      hidden: true,
+      description: de
+        ? "Navigation beim Tippen ausblenden ein/aus"
+        : "Hide navigation and toolbar while typing on/off",
+      run: () => setHandsFreeMode(!handsFree),
+    },
+  ]);
   useEffect(() => {
     if (wasOpen.current && !section) tool.current?.focus();
     wasOpen.current = section != null;
@@ -104,7 +183,7 @@ export function AppShell({
     <div
       className={styles.body}
       data-fullscreen-target=""
-      data-faded={handsFree && faded && !section ? "" : undefined}
+      data-faded={handsFree && faded && !section && !overlay ? "" : undefined}
       onInputCapture={
         handsFree && !faded
           ? (event) => {
@@ -122,10 +201,6 @@ export function AppShell({
       onKeyDown={(event) => {
         if (faded && (event.key === "Escape" || event.key === "Tab"))
           setFaded(false);
-        if (section && event.key === "Escape" && !event.defaultPrevented) {
-          event.preventDefault();
-          void navigate(-1);
-        }
       }}
     >
       <nav className={styles.nav} aria-label={section ? label : undefined}>
@@ -137,6 +212,7 @@ export function AppShell({
       </nav>
       <main className={styles.main}>
         <AppearanceWorkspace>
+          <ThemeCommands />
           <div hidden={section != null}>
             <HotkeysEnabledContext.Provider value={!section}>
               <AppearanceToolContext.Provider
@@ -151,11 +227,7 @@ export function AppShell({
                       aria-label={handsFreeLabel}
                       aria-pressed={handsFree}
                       icon={<Icon shape={mdiEyeOutline} />}
-                      onClick={() => {
-                        Preferences.set(handsFreeProp, !handsFree);
-                        setHandsFree(!handsFree);
-                        setFaded(false);
-                      }}
+                      onClick={() => execute("toggle-hands-free")}
                     />
                   ),
                   picker: <ThemePicker />,
@@ -169,7 +241,7 @@ export function AppShell({
                       }
                       aria-label={label}
                       icon={<Icon shape={mdiPaletteOutline} />}
-                      onClick={() => show("themes")}
+                      onClick={() => execute("open-appearance")}
                     />
                   ),
                 }}
@@ -204,10 +276,13 @@ export function AppShell({
           }}
         />
       )}
-      <KeyboardHelp
-        typingTest={!section && pathname === "/typing-test"}
-        onGuide={() => setGuide(0)}
+      <CommandLine
+        placeholder={de ? "Befehl eingeben" : "Type a command"}
+        noMatch={de ? "Kein passender Befehl" : "No such command"}
+        description={de ? "Befehl ausführen" : "Run a command by name"}
       />
+      <LeaderMenu locale={de ? "de" : "en"} />
+      <KeyboardHelp onGuide={() => setGuide(0)} />
     </div>
   );
 }

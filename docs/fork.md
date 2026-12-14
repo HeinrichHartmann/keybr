@@ -84,11 +84,33 @@ upstream files.
   their sources are recorded in the `source` fields.
 - `docs/fork.md` is this file.
 - `openspec/` holds the OpenSpec specs and change proposals of the fork.
+- `packages/keybr-commands/` (`@keybr/commands`, depends on `downshift`): the
+  command layer. Every user action is a named command, registered by the
+  component that owns it with `useCommands` together with its key bindings;
+  toolbar buttons and keys only run commands by name. The rule: a key with
+  Ctrl is a command, every other key is typing input and goes to the typing
+  area wherever the focus is (`isStrayTypingKey`); only Esc closes overlays.
+  After a command the focus returns to the text (`focusTyping`). Ctrl+P opens
+  the command line (`CommandLine.tsx`, Tab completes, `name value` passes an
+  argument). Ctrl+J opens the leader menu (`LeaderMenu.tsx`): letters walk a
+  tree (`r v` random passage, `s h w` hard mode retry word); a centered menu
+  shows the next layer after a short pause. Modes are offered as `set-<mode>
+  <value>`; the toggle and cycle commands are hidden and only serve the
+  toolbar buttons. The `?` cheat sheet is generated from the key bindings.
+  `packages/static-site/lib/random-passage.ts` (random passage, chapter or
+  text) backs the `random-*` commands.
 
 ## Touched upstream files
 
 - `package-lock.json` is regenerated because a workspace package was added.
   On a merge conflict, take upstream's version and run `npm install` again.
+- Command layer: `page-practice/lib/practice/Controller.tsx` (Esc no longer
+  restarts the lesson), `Controls.tsx`, `PracticePassage.tsx` and `frame.ts`
+  (commands, `navigation` slot for the chapter picker),
+  `keybr-textinput-ui/lib/TextArea.tsx` (the Enter hotkey is gone, the typing
+  rule covers it), `page-typing-test/lib/components/TestScreen.tsx` and
+  `ReportScreen.tsx` (typing rule, `next-test` on Ctrl+Enter), and the
+  `package.json` files that depend on `@keybr/commands`.
 
 - `packages/page-practice/lib/practice/Presenter.tsx`: the `View` enum and
   the `prefs.practice.view` preference moved to `keyboard-visibility.tsx`

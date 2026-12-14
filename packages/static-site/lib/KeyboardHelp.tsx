@@ -1,112 +1,62 @@
-import { useEffect, useRef, useState } from "react";
+import { formatKey, useCommandList, useCommands } from "@keybr/commands";
+import { useRef } from "react";
 import { useIntl } from "react-intl";
 import * as styles from "./AppShell.module.less";
 
-export function KeyboardHelp({
-  typingTest,
-  onGuide,
-}: {
-  typingTest: boolean;
-  onGuide: () => void;
-}) {
+export function KeyboardHelp({ onGuide }: { onGuide: () => void }) {
   const de = useIntl().locale.startsWith("de");
   const label = de ? "Tastenkürzel" : "Keyboard shortcuts";
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
-  const [practice, setPractice] = useState(false);
-  const [chapters, setChapters] = useState(false);
-
+  const list = useCommandList();
   function open() {
     if (dialog.current?.open) return;
-    const passage = document.querySelector("[data-practice-passage]");
-    setPractice(Boolean(passage && !passage.closest("[hidden]")));
-    setChapters(Boolean(passage?.hasAttribute("data-chapter-navigation")));
     dialog.current?.showModal();
   }
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      const target = event.target;
-      if (
-        event.key !== "?" ||
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        !(target instanceof HTMLElement) ||
-        target.isContentEditable ||
-        target.closest(
-          "input, textarea, select, [role=textbox], [contenteditable=true], dialog, [role=dialog]",
-        ) ||
-        document.querySelector("dialog[open]")
-      )
-        return;
-      event.preventDefault();
-      event.stopPropagation();
-      if (event.repeat) return;
-      returnTo.current = target;
-      open();
-    }
-    document.addEventListener("keydown", onKey, true);
-    return () => document.removeEventListener("keydown", onKey, true);
-  }, []);
-
+  useCommands([
+    {
+      name: "show-shortcuts",
+      leader: "oh",
+      description: de ? "Tastenkürzel anzeigen" : "Show the keyboard shortcuts",
+      keys: ["Ctrl+H"],
+      keepFocus: true,
+      run: () => {
+        returnTo.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+        open();
+      },
+    },
+  ]);
+  // The cheat sheet is generated from the key bindings of the commands.
   const rows = [
+    ...list
+      .filter(({ keys }) => keys?.length)
+      .map(({ name, keys, description, scope }) => [
+        keys!.map(formatKey).join(" / "),
+        scope === "typing"
+          ? `${description} (${de ? "im Schreibfeld" : "in the typing area"})`
+          : description,
+        name,
+      ]),
     [
-      "?",
-      de
-        ? "Tastenkürzel anzeigen (außerhalb von Textfeldern)"
-        : "Show shortcuts (outside text fields)",
+      "Ctrl+P",
+      de ? "Befehl ausführen" : "Run a command by name",
+      "execute-command",
     ],
     [
-      "Tab / Shift + Tab",
+      "Tab / Shift+Tab",
       de
         ? "Nächstes / vorheriges Bedienelement"
         : "Focus the next / previous control",
+      "",
     ],
-    ...(practice
-      ? [
-          [
-            "← / →",
-            de
-              ? "Im Schreibfeld: vorheriger / nächster Abschnitt"
-              : "In the typing area: previous / next passage",
-          ],
-          [
-            "Esc",
-            de ? "Aktuelle Lektion neu starten" : "Restart the current lesson",
-          ],
-          [
-            "Enter",
-            de
-              ? "Schreibfeld fokussieren; bei „Weiter“ fortfahren"
-              : "Focus the typing area, or activate Continue when shown",
-          ],
-        ]
-      : []),
-    ...(practice && chapters
-      ? [
-          [
-            "↑ / ↓",
-            de
-              ? "Im Schreibfeld: vorheriges / nächstes Kapitel"
-              : "In the typing area: previous / next chapter",
-          ],
-        ]
-      : []),
-    ...(typingTest
-      ? [
-          [
-            "Enter",
-            de
-              ? "Im Testergebnis: nächsten Test starten"
-              : "On the results screen: start the next test",
-          ],
-        ]
-      : []),
-    ["Esc", de ? "Diese Übersicht schließen" : "Close this cheat sheet"],
-  ];
+  ].filter(
+    (row, index, all) =>
+      all.findIndex((other) => other[2] === row[2]) === index,
+  );
   return (
     <>
       <button
@@ -150,8 +100,8 @@ export function KeyboardHelp({
       >
         <h2 id="keyboard-help-title">{label}</h2>
         <dl>
-          {rows.map(([key, description]) => (
-            <div key={description}>
+          {rows.map(([key, description, name]) => (
+            <div key={name || description} title={name}>
               <dt>
                 <kbd>{key}</kbd>
               </dt>

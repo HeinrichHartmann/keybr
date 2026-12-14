@@ -216,10 +216,9 @@ export function FontPicker() {
       label={locale.startsWith("de") ? "Schriftart" : "Font"}
       help={
         locale.startsWith("de")
-          ? "Schriftart für den Übungstext wählen."
-          : "Choose the font for the passage."
+          ? `Schriftart für den Übungstext wählen (${name}).`
+          : `Choose the font for the passage (${name}).`
       }
-      value={name}
       icon={mdiFormatFont}
     >
       {(close) => <FontMenu state={state} onClose={close} />}

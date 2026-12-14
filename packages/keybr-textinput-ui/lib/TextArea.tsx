@@ -7,7 +7,6 @@ import {
 } from "@keybr/textinput-events";
 import {
   type Focusable,
-  useHotkeys,
   useWindowEvent,
   type ZoomableProps,
 } from "@keybr/widget";
@@ -90,15 +89,6 @@ export function TextArea({
       setElementCursor(element, "default");
     }
   });
-  useHotkeys(
-    preview || (focus && poem != null)
-      ? {}
-      : {
-          ["Enter"]: () => {
-            innerRef.current?.focus();
-          },
-        },
-  );
   const handleFocus = useCallback(() => {
     setFocus(true);
     onFocus?.();

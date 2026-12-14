@@ -6,6 +6,7 @@ import {
   SpeedHistogram,
   TimeToTypeHistogram,
 } from "@keybr/chart";
+import { useCommands, useExecute } from "@keybr/commands";
 import { useIntlNumbers } from "@keybr/intl";
 import { useFormatter } from "@keybr/lesson-ui";
 import { ScreenFrame } from "@keybr/pages-shared";
@@ -21,7 +22,6 @@ import {
   NameValue,
   Para,
   Spacer,
-  useHotkeys,
   useView,
   Value,
 } from "@keybr/widget";
@@ -40,9 +40,16 @@ export function ReportScreen({ result }: { result: TestResult }) {
 
   const handleNext = () => setView("test");
 
-  useHotkeys({
-    ["Enter"]: handleNext,
-  });
+  const execute = useExecute();
+  useCommands([
+    {
+      name: "next-test",
+      leader: "ln",
+      description: "Start the next typing test",
+      keys: ["Ctrl+Enter"],
+      run: handleNext,
+    },
+  ]);
 
   const { time, speed, length, errors, accuracy } = result.stats;
 
@@ -58,7 +65,7 @@ export function ReportScreen({ result }: { result: TestResult }) {
         <Button
           label="Next test"
           icon={<Icon shape={mdiSkipNext} />}
-          onClick={handleNext}
+          onClick={() => execute("next-test")}
         />
       }
     >

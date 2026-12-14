@@ -2,7 +2,7 @@
   display: flex;
   flex: 1;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.3rem;
   align-items: center;
   min-inline-size: 0;
   padding: 0.4rem;
@@ -12,6 +12,7 @@
 }
 
 .group,
+.navigation,
 .appearance,
 .actions {
   display: flex;
@@ -35,19 +36,29 @@
   background-color: var(--secondary);
 }
 
-.actions {
-  margin-inline-start: auto;
-}
-
+/* A separator between every two groups. */
 .actions,
-.appearance {
+.appearance,
+.navigation,
+.group + .group {
   padding-inline-start: 0.5rem;
   border-inline-start: var(--separator-border);
 }
 
+/* Navigation and actions sit at the end; the first of them takes the space. */
+.navigation,
+.actions {
+  margin-inline-start: auto;
+}
+
+.navigation + .actions {
+  margin-inline-start: 0;
+}
+
 .controls select,
 .panel select {
-  padding: 0.25rem;
+  max-inline-size: 7rem;
+  padding: 0.2rem;
   border: var(--separator-border);
   border-radius: 0.3rem;
   color: var(--text-color);

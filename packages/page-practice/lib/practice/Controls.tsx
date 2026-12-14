@@ -1,3 +1,9 @@
+import {
+  onOff,
+  useCommandList,
+  useCommands,
+  useExecute,
+} from "@keybr/commands";
 import { matchingProps, practiceMatching } from "@keybr/lesson";
 import { names } from "@keybr/lesson-ui";
 import { AppearanceToolContext } from "@keybr/pages-shared";
@@ -10,6 +16,7 @@ import {
   mdiChartBar,
   mdiCog,
   mdiComma,
+  mdiDice5Outline,
   mdiFormatLetterCaseLower,
   mdiFormatLetterCaseUpper,
   mdiKeyboardOutline,
@@ -98,6 +105,218 @@ export function Controls({
   const mode = settings.get(soundProps.playSounds);
   const matching = practiceMatching(settings);
   const hardMode = settings.get(hardModeProp);
+  const letterCases = ["exact", "lowercase", "capitals"];
+  const letterCase = matching.showCapitals
+    ? "capitals"
+    : matching.acceptLowercase
+      ? "lowercase"
+      : "exact";
+  const hardModes = ["off", "word", "lesson"];
+  const setKeyboard = (on: boolean) =>
+    onChangeView(practiceView(on, hasStatistics(view)));
+  const setStatistics = (on: boolean) =>
+    onChangeView(practiceView(hasKeyboard(view), on));
+  const setSkipPunctuation = (on: boolean) => {
+    updateSettings(settings.set(matchingProps.skipPunctuation, on));
+    onResumeTyping();
+  };
+  const setLetterCase = (value: string) => {
+    if (!letterCases.includes(value)) return;
+    updateSettings(
+      settings
+        .set(matchingProps.acceptLowercase, value !== "exact")
+        .set(matchingProps.showCapitals, value === "capitals"),
+    );
+    onResumeTyping();
+  };
+  const setHardMode = (value: string) => {
+    const index = hardModes.indexOf(value);
+    if (index < 0) return;
+    updateSettings(
+      settings.set(
+        hardModeProp,
+        [HardMode.Off, HardMode.Word, HardMode.Lesson][index],
+      ),
+    );
+    onResumeTyping();
+  };
+  const setSound = (on: boolean) => {
+    if (on === (mode !== PlaySounds.None)) return;
+    updateSettings(
+      on
+        ? settings.set(
+            soundProps.playSounds,
+            settings.get(soundProps.unmutedMode),
+          )
+        : settings
+            .set(soundProps.unmutedMode, mode)
+            .set(soundProps.playSounds, PlaySounds.None),
+    );
+    onResumeTyping();
+  };
+  const execute = useExecute();
+  const list = useCommandList();
+  const available = (name: string) => list.some((c) => c.name === name);
+  const random = list.find((c) => c.name === "random-verse");
+  useCommands([
+    {
+      name: "restart-lesson",
+      leader: "lr",
+      description: de
+        ? "Aktuelle Lektion neu starten"
+        : "Restart the current lesson",
+      keys: ["Ctrl+R"],
+      run: onResetLesson,
+    },
+    {
+      name: "previous-passage",
+      leader: "np",
+      description: de ? "Vorheriger Abschnitt" : "Go to the previous passage",
+      keys: ["Ctrl+Comma"],
+      enabled: onPreviousLesson != null,
+      run: () => onPreviousLesson?.(),
+    },
+    {
+      name: "next-passage",
+      leader: "nn",
+      description: de ? "Nächster Abschnitt" : "Skip to the next passage",
+      keys: ["Ctrl+Period"],
+      run: onSkipLesson,
+    },
+    // Modes are set to a value. The toggle and cycle commands only serve the
+    // toolbar buttons and are not offered in Ctrl+P or the leader menu.
+    {
+      name: "set-keyboard",
+      leader: "sk",
+      description: de ? "Bildschirmtastatur" : "On-screen keyboard",
+      argument: onOff(hasKeyboard(view)),
+      run: (value) => value && setKeyboard(value === "on"),
+    },
+    {
+      name: "set-statistics",
+      leader: "ss",
+      description: de ? "Übungsstatistik" : "Practice metrics",
+      argument: onOff(hasStatistics(view)),
+      run: (value) => value && setStatistics(value === "on"),
+    },
+    {
+      name: "set-focus-band",
+      leader: "sf",
+      description: de ? "Wortfokus" : "Word focus band",
+      argument: onOff(focusBand),
+      run: (value) => {
+        if (value && (value === "on") !== focusBand) onToggleFocusBand();
+      },
+    },
+    {
+      name: "set-skip-punctuation",
+      leader: "sp",
+      description: de ? "Satzzeichen überspringen" : "Skip punctuation",
+      argument: onOff(matching.skipPunctuation),
+      run: (value) => value && setSkipPunctuation(value === "on"),
+    },
+    {
+      name: "set-letter-case",
+      leader: "sc",
+      description: de ? "Groß- und Kleinschreibung" : "Letter case",
+      argument: {
+        label: "exact|lowercase|capitals",
+        values: () => letterCases,
+        current: letterCase,
+      },
+      run: (value) => value && setLetterCase(value),
+    },
+    {
+      name: "set-hard-mode",
+      leader: "sh",
+      description: de ? "Fehlermodus" : "Hard mode",
+      argument: {
+        label: "off|word|lesson",
+        values: () => hardModes,
+        current: hardModes[hardMode],
+        letters: "owl",
+      },
+      run: (value) => value && setHardMode(value),
+    },
+    {
+      name: "set-sound",
+      leader: "sm",
+      description: de ? "Tastaturklänge" : "Keyboard sounds",
+      argument: onOff(mode !== PlaySounds.None),
+      run: (value) => value && setSound(value === "on"),
+    },
+    {
+      name: "toggle-keyboard",
+      hidden: true,
+      description: de
+        ? "Bildschirmtastatur ein- oder ausblenden"
+        : "Show or hide the on-screen keyboard",
+      run: () => setKeyboard(!hasKeyboard(view)),
+    },
+    {
+      name: "toggle-statistics",
+      hidden: true,
+      description: de
+        ? "Übungsstatistik ein- oder ausblenden"
+        : "Show or hide practice metrics",
+      run: () => setStatistics(!hasStatistics(view)),
+    },
+    {
+      name: "toggle-focus-band",
+      hidden: true,
+      description: de
+        ? "Das aktuelle Wort in einer eigenen Zeile hervorheben"
+        : "Highlight the current word in a reading strip",
+      run: onToggleFocusBand,
+    },
+    {
+      name: "toggle-skip-punctuation",
+      hidden: true,
+      description: de
+        ? "Satzzeichen beim Tippen überspringen"
+        : "Skip punctuation and parenthetical notes",
+      run: () => setSkipPunctuation(!matching.skipPunctuation),
+    },
+    {
+      name: "cycle-letter-case",
+      hidden: true,
+      description: de
+        ? "Originalschreibung → Kleinbuchstaben erlaubt → Großbuchstaben"
+        : "Exact case → accept lowercase → show all capitals",
+      run: () =>
+        setLetterCase(
+          letterCases[
+            (letterCases.indexOf(letterCase) + 1) % letterCases.length
+          ],
+        ),
+    },
+    {
+      name: "cycle-hard-mode",
+      hidden: true,
+      description: de
+        ? "Fehlermodus: aus → Wort wiederholen → Lektion wiederholen"
+        : "Hard mode: off → retry word → retry lesson",
+      run: () => setHardMode(hardModes[(hardMode + 1) % hardModes.length]),
+    },
+    {
+      name: "toggle-sound",
+      hidden: true,
+      description: de
+        ? "Tastaturklänge ein- oder ausschalten"
+        : "Toggle keyboard sounds",
+      run: () => setSound(mode === PlaySounds.None),
+    },
+    {
+      name: "open-lesson-settings",
+      leader: "os",
+      description: de
+        ? "Lektionseinstellungen öffnen"
+        : "Open the lesson settings",
+      enabled: appearance == null,
+      keepFocus: true,
+      run: () => setView("settings"),
+    },
+  ]);
   return (
     <div
       id={names.controls}
@@ -126,9 +345,7 @@ export function Controls({
           aria-label={s.keyboard}
           aria-pressed={hasKeyboard(view)}
           icon={<Icon shape={mdiKeyboardOutline} />}
-          onClick={() =>
-            onChangeView(practiceView(!hasKeyboard(view), hasStatistics(view)))
-          }
+          onClick={() => execute("toggle-keyboard")}
         />
         <IconButton
           title={
@@ -139,9 +356,7 @@ export function Controls({
           aria-label={s.statistics}
           aria-pressed={hasStatistics(view)}
           icon={<Icon shape={mdiChartBar} />}
-          onClick={() =>
-            onChangeView(practiceView(hasKeyboard(view), !hasStatistics(view)))
-          }
+          onClick={() => execute("toggle-statistics")}
         />
         {appearance?.handsFree}
         <IconButton
@@ -153,7 +368,7 @@ export function Controls({
           aria-label={s.focusBand}
           aria-pressed={focusBand}
           icon={<Icon shape={mdiTextBoxSearchOutline} />}
-          onClick={onToggleFocusBand}
+          onClick={() => execute("toggle-focus-band")}
         />
       </div>
       {frame.toolbar}
@@ -167,15 +382,7 @@ export function Controls({
           aria-label={s.skipPunctuation}
           aria-pressed={matching.skipPunctuation}
           icon={<Icon shape={mdiComma} />}
-          onClick={() => {
-            updateSettings(
-              settings.set(
-                matchingProps.skipPunctuation,
-                !matching.skipPunctuation,
-              ),
-            );
-            onResumeTyping();
-          }}
+          onClick={() => execute("toggle-skip-punctuation")}
         />
         <IconButton
           title={
@@ -209,17 +416,7 @@ export function Controls({
               }
             />
           }
-          onClick={() => {
-            updateSettings(
-              settings
-                .set(matchingProps.acceptLowercase, !matching.showCapitals)
-                .set(
-                  matchingProps.showCapitals,
-                  matching.acceptLowercase && !matching.showCapitals,
-                ),
-            );
-            onResumeTyping();
-          }}
+          onClick={() => execute("cycle-letter-case")}
         />
         <IconButton
           title={s.hardMode[hardMode]}
@@ -228,15 +425,7 @@ export function Controls({
           icon={
             <Icon shape={[mdiRepeatOff, mdiRepeatOnce, mdiRepeat][hardMode]} />
           }
-          onClick={() => {
-            updateSettings(
-              settings.set(
-                hardModeProp,
-                [HardMode.Word, HardMode.Lesson, HardMode.Off][hardMode],
-              ),
-            );
-            onResumeTyping();
-          }}
+          onClick={() => execute("cycle-hard-mode")}
         />
       </div>
       <div className={styles.group}>
@@ -258,19 +447,7 @@ export function Controls({
               shape={mode === PlaySounds.None ? mdiVolumeOff : mdiVolumeHigh}
             />
           }
-          onClick={() => {
-            updateSettings(
-              mode === PlaySounds.None
-                ? settings.set(
-                    soundProps.playSounds,
-                    settings.get(soundProps.unmutedMode),
-                  )
-                : settings
-                    .set(soundProps.unmutedMode, mode)
-                    .set(soundProps.playSounds, PlaySounds.None),
-            );
-            onResumeTyping();
-          }}
+          onClick={() => execute("toggle-sound")}
         />
         {appearance == null && (
           <IconButton
@@ -280,10 +457,13 @@ export function Controls({
               defaultMessage:
                 "Change lesson settings, configure language, keyboard layout, etc.",
             })}
-            onClick={() => setView("settings")}
+            onClick={() => execute("open-lesson-settings")}
           />
         )}
       </div>
+      {frame.navigation && (
+        <div className={styles.navigation}>{frame.navigation}</div>
+      )}
       <div className={styles.actions}>
         <IconButton
           title={
@@ -299,7 +479,7 @@ export function Controls({
           aria-keyshortcuts="ArrowLeft"
           icon={<Icon shape={mdiSkipPrevious} />}
           disabled={!onPreviousLesson}
-          onClick={onPreviousLesson ?? undefined}
+          onClick={() => execute("previous-passage")}
         />
         <IconButton
           icon={<Icon shape={mdiRestart} />}
@@ -309,7 +489,7 @@ export function Controls({
               ? "Aktuelle Lektion neu starten (Esc)."
               : "Reset the current lesson (Esc)."
           }
-          onClick={onResetLesson}
+          onClick={() => execute("restart-lesson")}
         />
         <IconButton
           icon={<Icon shape={mdiSkipNext} />}
@@ -319,8 +499,16 @@ export function Controls({
               ? "Zum nächsten Abschnitt wechseln (→)."
               : "Skip to the next passage (→)."
           }
-          onClick={onSkipLesson}
+          onClick={() => execute("next-passage")}
         />
+        {available("random-verse") && (
+          <IconButton
+            icon={<Icon shape={mdiDice5Outline} />}
+            title={random?.description}
+            aria-label={random?.description}
+            onClick={() => execute("random-verse")}
+          />
+        )}
       </div>
       {appearance && (
         <div className={styles.appearance}>

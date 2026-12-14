@@ -13,7 +13,7 @@ import {
 import { FakeSettingsContext, Settings } from "@keybr/settings";
 import { HardMode, hardModeProp } from "@keybr/textinput";
 import { PortalContainer } from "@keybr/widget";
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { equal, includes, isNotNull } from "rich-assert";
 import { PracticeFrameContext } from "./frame.ts";
@@ -199,17 +199,27 @@ test("render", async () => {
     name: "Previous passage",
   }) as HTMLButtonElement;
   passageInput.focus();
-  fireEvent.keyDown(passageInput, { key: "ArrowDown", repeat: true });
-  fireEvent.keyDown(passageInput, { key: "ArrowDown", ctrlKey: true });
-  await userEvent.keyboard("{ArrowUp}{ArrowDown}");
+  const ctrl = (code: string, init: Record<string, unknown> = {}) =>
+    act(() => {
+      fireEvent.keyDown(passageInput, {
+        key: code,
+        code,
+        ctrlKey: true,
+        ...init,
+      });
+    });
+  // Without Ctrl a key is typing input, never a command.
+  fireEvent.keyDown(passageInput, { key: "ArrowDown" });
+  fireEvent.keyDown(passageInput, { key: "ArrowRight" });
+  await ctrl("Period", { shiftKey: true, repeat: true });
+  await ctrl("Comma", { shiftKey: true }); // No chapter before the first.
+  await ctrl("Period", { shiftKey: true });
   equal(jumps.join(","), "2");
-  fireEvent.keyDown(passageInput, { key: "ArrowRight", ctrlKey: true });
-  fireEvent.keyDown(passageInput, { key: "ArrowRight", repeat: true });
-  fireEvent.keyDown(previous.parentElement!, { key: "ArrowRight" });
+  await ctrl("Period", { repeat: true });
   equal(previous.disabled, true);
-  await userEvent.keyboard("{ArrowRight}");
+  await ctrl("Period");
   equal(previous.disabled, false);
-  await userEvent.keyboard("{ArrowLeft}");
+  await ctrl("Comma");
   equal(previous.disabled, true);
   equal(r.queryByRole("slider", { name: "Words per lesson" }), null);
   await userEvent.click(

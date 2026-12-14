@@ -8,6 +8,7 @@
   "dependencies": {
     "@keybr/chart": "*",
     "@keybr/code": "*",
+    "@keybr/commands": "*",
     "@keybr/content": "*",
     "@keybr/debug": "*",
     "@keybr/intl": "*",

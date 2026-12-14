@@ -373,11 +373,14 @@ function PracticeLayout({
               <Indicators state={state} />
             </div>
           )}
-          <LessonReview
-            layout={state.lesson.keyboard.layout.id}
-            mode={state.settings.get(lessonProps.type).id}
-            persistent={hasStatistics(view)}
-          />
+          {/* Reserves the line, so the text does not move when it appears. */}
+          <div className={studio.review}>
+            <LessonReview
+              layout={state.lesson.keyboard.layout.id}
+              mode={state.settings.get(lessonProps.type).id}
+              persistent={hasStatistics(view)}
+            />
+          </div>
         </>
       }
     >

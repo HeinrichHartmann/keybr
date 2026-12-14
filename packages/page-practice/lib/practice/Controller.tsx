@@ -9,7 +9,7 @@ import {
 } from "@keybr/textinput";
 import { addKey, deleteKey, emulateLayout } from "@keybr/textinput-events";
 import { useSoundPlayer } from "@keybr/textinput-sounds";
-import { useDocumentEvent, useHotkeys, useWindowEvent } from "@keybr/widget";
+import { useDocumentEvent, useWindowEvent } from "@keybr/widget";
 import {
   memo,
   type ReactNode,
@@ -54,9 +54,6 @@ export const Controller = memo(function Controller({
     handleSkipLesson();
     onSkipped?.();
   };
-  useHotkeys({
-    ["Escape"]: handleResetLesson,
-  });
   useWindowEvent("focus", handleResetLesson);
   useWindowEvent("blur", handleResetLesson);
   useDocumentEvent("visibilitychange", handleResetLesson);

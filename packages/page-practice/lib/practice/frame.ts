@@ -15,6 +15,8 @@ export type PracticeFrame = {
   readonly context?: ReactNode;
   readonly toolbar?: ReactNode;
   readonly fontPicker?: ReactNode;
+  /** Shown before the passage navigation, for example a chapter picker. */
+  readonly navigation?: ReactNode;
   /** Hosts that paginate their own passages supply null at the beginning. */
   readonly previousPassage?: (() => void) | null;
   readonly readingParagraph?: string;

@@ -1,0 +1,73 @@
+.dialog {
+  inline-size: min(36rem, 90vi);
+  margin-block-start: 18vb;
+  padding: 0;
+  border: var(--separator-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  color: var(--text-color);
+  background: var(--background-color);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 35%);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 12%);
+  }
+}
+
+.prompt {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-block-end: var(--separator-border);
+  font-family: ui-monospace, monospace;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  color: inherit;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.list {
+  list-style: none;
+  max-block-size: 50vb;
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow-block: auto;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(12em, auto) 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+
+  &[data-highlighted] {
+    background: var(--hover-color, rgb(127 127 127 / 18%));
+  }
+}
+
+.name {
+  font-family: ui-monospace, monospace;
+}
+
+.description {
+  opacity: 0.75;
+}
+
+.keys {
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+.empty {
+  padding: 0.6rem 1rem;
+  opacity: 0.65;
+}

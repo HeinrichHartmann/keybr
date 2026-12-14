@@ -25,6 +25,7 @@ function inFrame(Content: ComponentType) {
     titleActions,
     context,
     toolbar,
+    navigation,
     status,
   }: PracticeFrame) {
     return (
@@ -32,7 +33,12 @@ function inFrame(Content: ComponentType) {
         title={title ?? "Practice"}
         titleActions={titleActions}
         context={context}
-        toolbar={toolbar}
+        toolbar={
+          <>
+            {toolbar}
+            {navigation}
+          </>
+        }
         bottomBar={status}
       >
         <Content />
@@ -122,7 +128,9 @@ test("corner help keeps question marks typable and restores focus on Escape", as
   isNull(r.queryByRole("dialog"));
   const help = r.getByRole("button", { name: "Keyboard shortcuts" });
   // jsdom does not implement native modal dialogs.
-  const dialog = r.container.querySelector("dialog")!;
+  const dialog = r.container.querySelector<HTMLDialogElement>(
+    "dialog[aria-labelledby=keyboard-help-title]",
+  )!;
   dialog.showModal = () => {
     dialog.open = true;
     dialog.querySelector("button")!.focus();
@@ -136,7 +144,7 @@ test("corner help keeps question marks typable and restores focus on Escape", as
   await userEvent.keyboard("{Escape}");
   await waitFor(() => equal(document.activeElement === editor, true));
   help.focus();
-  await userEvent.keyboard("?");
+  await userEvent.keyboard("{Control>}h{/Control}");
   isNotNull(r.getByRole("dialog", { name: "Keyboard shortcuts" }));
   await userEvent.click(r.getByRole("button", { name: "Close" }));
   await waitFor(() => equal(document.activeElement === help, true));

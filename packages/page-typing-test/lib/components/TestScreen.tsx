@@ -1,8 +1,9 @@
+import { isStrayTypingKey } from "@keybr/commands";
 import { ScreenFrame } from "@keybr/pages-shared";
 import { type LineList, makeStats } from "@keybr/textinput";
 import { useSoundPlayer } from "@keybr/textinput-sounds";
 import { TextArea } from "@keybr/textinput-ui";
-import { Box, type Focusable, useView } from "@keybr/widget";
+import { Box, type Focusable, useView, useWindowEvent } from "@keybr/widget";
 import { type RefObject, useRef, useState } from "react";
 import {
   type TextGenerator,
@@ -46,6 +47,14 @@ function Controller({
   const [session] = useState(() => nextTest(settings, generator));
   const [lines, setLines] = useState<LineList>(() => session.getLines());
   const [progress, setProgress] = useState(Session.emptyProgress);
+  useWindowEvent(
+    "keydown",
+    (event) => {
+      // Move focus before the browser delivers this key's native input event.
+      if (isStrayTypingKey(event)) focusRef.current?.focus();
+    },
+    true,
+  );
   return (
     <ScreenFrame
       title={typingTestTitle}

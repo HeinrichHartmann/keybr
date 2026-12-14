@@ -6,6 +6,7 @@
   "dependencies": {
     "@fastr/headers": "^0.1.4",
     "@keybr/color": "*",
+    "@keybr/commands": "*",
     "@keybr/content": "*",
     "@keybr/content-books": "*",
     "@keybr/debug": "*",
