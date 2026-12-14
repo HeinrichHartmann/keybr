@@ -64,9 +64,15 @@ export function profileAvatar(profile: Profile | undefined): string {
   return avatars[Math.abs(hash) % avatars.length];
 }
 
-/** More than one profile: the avatar menu shows on every screen. */
+/**
+ * More than one profile, or a renamed one or one with a picked avatar: the
+ * avatar menu shows on every screen.
+ */
 export function isPersonalized(registry: Registry): boolean {
-  return registry.profiles.length > 1;
+  return (
+    registry.profiles.length > 1 ||
+    registry.profiles.some(({ name, avatar }) => Boolean(name) || Boolean(avatar))
+  );
 }
 
 export function setAvatar(

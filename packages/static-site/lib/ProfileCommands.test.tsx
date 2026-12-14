@@ -23,10 +23,10 @@ test("set-profile switches to the named profile and reloads", () => {
     </FakeIntlProvider>,
   );
   const command = commands.find("set-profile")!;
-  deepEqual(command.argument?.values(), ["Me", "Anna"]);
-  equal(command.argument?.current, "Me");
+  deepEqual(command.argument?.values(), ["Default", "Anna"]);
+  equal(command.argument?.current, "Default");
   isTrue(commands.find("set-profile")?.keys == null);
-  commands.execute("set-profile", "Me"); // Already active: nothing happens.
+  commands.execute("set-profile", "Default"); // Already active: nothing happens.
   equal(reloads.length, 0);
   commands.execute("set-profile", "Anna");
   equal(reloads.length, 1);

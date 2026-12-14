@@ -6,7 +6,12 @@ import { MemoryRouter } from "react-router";
 import { equal, isNull } from "rich-assert";
 import { createPageData } from "./locale.ts";
 import { ProfileMenu } from "./ProfileMenu.tsx";
-import { addProfile, readRegistry, writeRegistry } from "./profiles.ts";
+import {
+  addProfile,
+  readRegistry,
+  renameProfile,
+  writeRegistry,
+} from "./profiles.ts";
 
 test.beforeEach(() => {
   localStorage.clear();
@@ -31,11 +36,20 @@ test("no avatar with a single profile", () => {
   isNull(r.queryByRole("button"));
 });
 
+test("a renamed single profile shows its avatar", () => {
+  writeRegistry(
+    localStorage,
+    renameProfile(readRegistry(localStorage), "default", "Anna"),
+  );
+  const r = renderMenu();
+  r.getByRole("button", { name: "Anna" });
+});
+
 test("the avatar menu switches to another person", async () => {
   writeRegistry(localStorage, addProfile(readRegistry(localStorage), "Anna"));
   const reloads: number[] = [];
   const r = renderMenu(() => reloads.push(1));
-  await userEvent.click(r.getByRole("button", { name: "Me" }));
+  await userEvent.click(r.getByRole("button", { name: "Default" }));
   await userEvent.click(r.getByRole("menuitem", { name: /Anna/ }));
   equal(reloads.length, 1);
   const registry = readRegistry(localStorage);

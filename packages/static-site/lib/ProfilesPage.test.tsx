@@ -27,7 +27,7 @@ function renderPage(confirmed = true) {
 
 test("add a profile, switch to it, rename the default one", async () => {
   const { r, reloads } = renderPage();
-  r.getByText("Me");
+  r.getByText("Default");
   r.getByText("Typing now");
   await userEvent.type(
     r.getByPlaceholderText("Name of a new profile"),
@@ -43,7 +43,7 @@ test("add a profile, switch to it, rename the default one", async () => {
     "Anna",
   );
   // Rename the default profile.
-  await userEvent.click(r.getByRole("button", { name: "Me" }));
+  await userEvent.click(r.getByRole("button", { name: "Default" }));
   const field = r.getByRole("textbox", { name: "Click to rename" });
   await userEvent.clear(field);
   await userEvent.type(field, "Dad{Enter}");
@@ -81,7 +81,9 @@ test("nothing is deleted without confirmation", async () => {
 
 test("pick an avatar", async () => {
   const { r } = renderPage();
-  await userEvent.click(r.getByRole("button", { name: "Pick a picture: Me" }));
+  await userEvent.click(
+    r.getByRole("button", { name: "Pick a picture: Default" }),
+  );
   await userEvent.click(r.getByRole("button", { name: "🦄" }));
   equal(readRegistry(localStorage).profiles[0].avatar, "🦄");
 });

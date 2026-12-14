@@ -107,7 +107,7 @@ const en: ShellStrings = {
   hello: "Hi, {name}!",
   switchTo: "Switch to",
   pickAvatar: "Pick a picture",
-  defaultProfileName: "Me",
+  defaultProfileName: "Default",
   profilesNote:
     "Each profile keeps its own settings, progress and reading positions. Everything is stored only in this browser: there is no account and no password, anyone can switch to any profile, and clearing the browser data deletes all profiles.",
   profileInUse: "Typing now",
@@ -182,7 +182,7 @@ const de: ShellStrings = {
   hello: "Hallo, {name}!",
   switchTo: "Wechseln zu",
   pickAvatar: "Bild wählen",
-  defaultProfileName: "Ich",
+  defaultProfileName: "Standard",
   profilesNote:
     "Jedes Profil hat eigene Einstellungen, eigenen Fortschritt und eigene Lesepositionen. Alles bleibt nur in diesem Browser: Es gibt kein Konto und kein Passwort, jeder kann zu jedem Profil wechseln, und wenn die Browserdaten gelöscht werden, sind alle Profile weg.",
   profileInUse: "Tippt gerade",

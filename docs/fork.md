@@ -48,7 +48,7 @@ upstream files.
   becomes the default profile without a migration); another profile prefixes
   its keys with `profile:<id>:`, suffixes its databases with `@<id>` and has
   its own theme cookie `prefs-<id>`. The profile list lives in the raw
-  `localStorage` key `static-site.profiles`. Two modes: with one profile
+  `localStorage` key `static-site.profiles`. Two modes: with one untouched profile
   (the default) nothing about profiles shows outside the Profile page; with
   more, `ProfileMenu.tsx` shows the person's emoji avatar at the top right
   of the window, fixed in the corner like a Google account avatar, and a
