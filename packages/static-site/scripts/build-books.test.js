@@ -7,6 +7,7 @@ import { generate, staleFiles } from "./build-books.js";
 import {
   buildLibrary,
   chapterIds,
+  lintText,
   loadTexts,
   parseText,
   renderJson,
@@ -64,6 +65,33 @@ includes: [de-a, de-b]
   assert.equal(meta.author, "Quote's");
   assert.equal(meta.hidden, true);
   assert.deepEqual(meta.includes, ["de-a", "de-b"]);
+});
+
+test("the lint pass warns about long stanzas, lines and paragraphs", () => {
+  const stanza = (n, width = 10) =>
+    Array.from({ length: n }, () => "x".repeat(width)).join("\n");
+  const poem = parseText(
+    front + `\n# Poem\n\n${stanza(7)}\n\n${stanza(8)}\n\n${stanza(2, 81)}\n`,
+  );
+  assert.deepEqual(lintText(poem), [
+    'de-test: 1 stanza over 7 lines, longest 8 lines, first in "Poem" paragraph 2',
+    'de-test: 2 lines over 80 characters, longest 81 characters, first in "Poem" paragraph 3',
+  ]);
+  const prose = parseText(
+    front.replace("poetry/test", "fiction") +
+      `\n# Chapter\n\n${"x".repeat(800)}\n\n${"x".repeat(801)}\n`,
+  );
+  assert.deepEqual(lintText(prose), [
+    'de-test: 1 paragraph over 800 characters (10 lines), longest 801 characters, first in "Chapter" paragraph 2',
+  ]);
+  // The verse reference is not part of the typed line.
+  const verses = parseText(
+    front.replace(
+      "collection: poetry/test",
+      "collection: bible/test\nlineBreaks: preserve\nnumberedVerses: true",
+    ) + `\n# Chapter\n\n12. ${"x".repeat(80)}\n`,
+  );
+  assert.deepEqual(lintText(verses), []);
 });
 
 test("the text can preserve or flow source lines independently of its collection", () => {

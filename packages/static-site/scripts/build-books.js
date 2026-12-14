@@ -12,6 +12,10 @@
 // Usage:
 //   node scripts/build-books.js           # write the generated files
 //   node scripts/build-books.js --check   # fail if a generated file is outdated
+//
+// Both also lint the layout of the texts (see `lintText()` in texts.js) and
+// print warnings for stanzas, lines or paragraphs that are too long. The
+// warnings never fail the build.
 
 import {
   existsSync,
@@ -23,7 +27,13 @@ import {
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import prettier from "prettier";
-import { buildLibrary, loadTexts, renderJson, root } from "./texts.js";
+import {
+  buildLibrary,
+  lintText,
+  loadTexts,
+  renderJson,
+  root,
+} from "./texts.js";
 
 export const dataDir = join(root, "..", "keybr-content-books", "lib", "data");
 export const loadersFile = join(
@@ -144,7 +154,13 @@ function read(path) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes("--check");
-  const { files } = await generate();
+  const texts = loadTexts();
+  const { files } = await generate(texts);
+  // The lint pass only warns, it never fails the build or the check.
+  const warnings = texts.flatMap((text) => lintText(text));
+  for (const warning of warnings) {
+    console.warn(`build-books: warning: ${warning}`);
+  }
   const stale = staleFiles(files);
   const rel = (path) => relative(process.cwd(), path);
   let problems = 0;
@@ -177,5 +193,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`build-books: OK (${files.size} files up to date)`);
   } else {
     console.log(`build-books: ${files.size} files up to date`);
+  }
+  if (warnings.length > 0) {
+    console.warn(
+      `build-books: ${warnings.length} layout warnings (not errors)`,
+    );
   }
 }

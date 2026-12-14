@@ -294,6 +294,85 @@ export function chapterIds(chapters, name = "text") {
   });
 }
 
+/**
+ * The layout limits of the lint pass. A text with preserved line breaks (a
+ * poem, a song, a gospel passage) should have stanzas of at most `maxLines`
+ * lines of at most `maxLineLength` characters. Flowing prose should have
+ * paragraphs of at most `maxProseLines` lines of `maxLineLength` characters.
+ */
+export const lintLimits = { maxLines: 7, maxLineLength: 80, maxProseLines: 10 };
+
+/**
+ * Lints the layout of a parsed text: stanzas or paragraphs that are too long
+ * to show well on one page. Returns warnings, one per rule, and never throws;
+ * the build reports them but does not fail. A verse reference is not counted.
+ */
+export function lintText(
+  { meta, chapters, name = meta.id },
+  limits = lintLimits,
+) {
+  const { maxLines, maxLineLength, maxProseLines } = limits;
+  const maxChars = maxProseLines * maxLineLength;
+  const preserve = preserveLines(meta);
+  const rules = preserve
+    ? [
+        [
+          "stanza",
+          `over ${maxLines} lines`,
+          (p) => p.split("\n").length,
+          maxLines,
+          "lines",
+        ],
+        [
+          "line",
+          `over ${maxLineLength} characters`,
+          null,
+          maxLineLength,
+          "characters",
+        ],
+      ]
+    : [
+        [
+          "paragraph",
+          `over ${maxChars} characters (${maxProseLines} lines)`,
+          (p) => p.length,
+          maxChars,
+          "characters",
+        ],
+      ];
+  const found = rules.map(() => ({ count: 0, worst: 0, first: null }));
+  const note = (index, size, where) => {
+    const f = found[index];
+    if (size > rules[index][3]) {
+      f.count += 1;
+      if (f.first == null) f.first = where;
+      f.worst = Math.max(f.worst, size);
+    }
+  };
+  for (const { title, paragraphs } of chapters) {
+    paragraphs.forEach((raw, index) => {
+      const paragraph = meta.numberedVerses
+        ? raw.replace(/^\d+(?:-\d+)?\. /, "")
+        : raw;
+      const where = `"${title}" paragraph ${index + 1}`;
+      if (preserve) {
+        note(0, rules[0][2](paragraph), where);
+        for (const line of paragraph.split("\n")) note(1, line.length, where);
+      } else {
+        note(0, rules[0][2](paragraph), where);
+      }
+    });
+  }
+  return found.flatMap(({ count, worst, first }, index) => {
+    if (count === 0) return [];
+    const [what, limit, , , unit] = rules[index];
+    const plural = count === 1 ? what : `${what}s`;
+    return [
+      `${name}: ${count} ${plural} ${limit}, longest ${worst} ${unit}, first in ${first}`,
+    ];
+  });
+}
+
 /** Reads, parses and validates all the text files of a directory. */
 export function loadTexts(dir = textsDir) {
   const texts = [];
