@@ -69,11 +69,56 @@ export function buildPassages(
         joinParagraph(paragraph.split("\n")),
         options.codePoints,
       );
-      if (cleaned) passages.push({ chapter, text: cleaned });
+      for (const text of splitLongParagraph(cleaned)) {
+        passages.push({ chapter, text });
+      }
     }
     if (passages.length > start) chapter++;
   }
   return passages;
+}
+
+/** About ten lines of 80 characters, the box of the library lint. */
+export const maxPassageLength = 720;
+
+/**
+ * Splits a paragraph that does not fit the box at sentence ends into parts
+ * of similar size. A paragraph without a sentence end stays whole.
+ */
+export function splitLongParagraph(
+  text: string,
+  max = maxPassageLength,
+): string[] {
+  if (text.length <= max) {
+    return text ? [text] : [];
+  }
+  // Possible cuts: after sentence ends only, so the parts join to the text.
+  const cuts = [...text.matchAll(/[.!?]+["'”’»)\]]*\s+/g)].map(
+    (end) => end.index + end[0].length,
+  );
+  const parts = Math.ceil(text.length / max);
+  const chosen: number[] = [];
+  for (let k = 1; k < parts; k++) {
+    const target = (text.length * k) / parts;
+    let best = -1;
+    for (const cut of cuts) {
+      if (
+        cut > (chosen.at(-1) ?? 0) &&
+        (best < 0 || Math.abs(cut - target) < Math.abs(best - target))
+      ) {
+        best = cut;
+      }
+    }
+    if (best > 0 && best < text.length) chosen.push(best);
+  }
+  const result: string[] = [];
+  let start = 0;
+  for (const cut of [...chosen, text.length]) {
+    const part = text.slice(start, cut).trim();
+    if (part !== "") result.push(part);
+    start = cut;
+  }
+  return result;
 }
 
 /** A short title from the first heading or nonempty line. */

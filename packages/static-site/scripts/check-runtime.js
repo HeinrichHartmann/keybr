@@ -456,17 +456,14 @@ async function run({ mapData }) {
       await step(
         "pasted text: type a paragraph with a hard break",
         async () => {
-          await clickNav("#/custom");
-          const editor = `document.querySelector('textarea[aria-label="Paste your text here"]')`;
-          await waitFor("paste editor", `!!${editor}`);
+          // Pasting anywhere outside a text field opens the scratch pad.
           await evaluate(`(() => {
+          document.activeElement?.blur();
           const clipboardData = new DataTransfer();
           clipboardData.setData("text/plain", "one\\ntwo \\nthree\\n\\nfour");
-          ${editor}.dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles: true, cancelable: true}));
+          document.body.dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles: true, cancelable: true}));
         })()`);
-          await evaluate(
-            `[...document.querySelectorAll("main button")].find(b => b.textContent === "Start typing").click()`,
-          );
+          await waitFor("scratch pad", `location.hash === "#/scratch"`);
           const text = `document.querySelector("[data-poem-page] [dir]")`;
           await waitFor(
             "only the first paragraph, with its hard break",

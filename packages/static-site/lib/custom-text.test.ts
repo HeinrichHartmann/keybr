@@ -6,6 +6,7 @@ import {
   type CleanupOptions,
   cleanWords,
   splitChapters,
+  splitLongParagraph,
   titleOf,
 } from "./custom-text.ts";
 
@@ -78,4 +79,21 @@ test("title", () => {
   equal(titleOf("\n\n## The  Title\nbody"), "The Title");
   equal(titleOf("x".repeat(100)).length, 60);
   equal(titleOf("  \n "), "");
+});
+
+test("a long paragraph is split at sentence ends, losing nothing", () => {
+  const sentence = (n: number) => `Sentence ${n} has some words in it here.`;
+  const text = Array.from({ length: 40 }, (_, i) => sentence(i)).join(" ");
+  const parts = splitLongParagraph(text, 720);
+  equal(parts.length, Math.ceil(text.length / 720));
+  equal(parts.join(" "), text);
+  for (const part of parts) {
+    equal(part.length <= 900, true);
+    equal(part.endsWith("."), true);
+  }
+  // Short paragraphs and paragraphs without a sentence end stay whole.
+  deepEqual(splitLongParagraph("Short."), ["Short."]);
+  const run = "word ".repeat(300).trim();
+  deepEqual(splitLongParagraph(run), [run]);
+  deepEqual(splitLongParagraph(""), []);
 });

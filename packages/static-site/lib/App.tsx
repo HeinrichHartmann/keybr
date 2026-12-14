@@ -24,7 +24,6 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { AppShell } from "./AppShell.tsx";
 import { type BuildInfo } from "./build-info.ts";
-import { CustomTextPage } from "./CustomTextPage.tsx";
 import { FirstVisitLanguage } from "./LanguageSwitch.tsx";
 import { LibraryBrowser } from "./LibraryBrowser.tsx";
 import {
@@ -38,6 +37,7 @@ import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
 import { PracticeContent } from "./PracticeContent.tsx";
 import { ProfileSwitcher } from "./ProfilesPage.tsx";
+import { CustomTextRoute, PasteAnywhere, ScratchPage } from "./ScratchPage.tsx";
 import { SessionMatching } from "./SessionMatching.tsx";
 import { BookPracticeRoute, SharedPractice } from "./SharedPractice.tsx";
 import { Title } from "./Title.tsx";
@@ -138,6 +138,7 @@ function PageRoutes({
   return (
     <HashRouter>
       <AppShell buildInfo={buildInfo}>
+        <PasteAnywhere />
         <Routes>
           {["share", ...setupIds].map((slug) => (
             <Route key={slug} path={`/${slug}`} element={<SharedPractice />} />
@@ -158,14 +159,28 @@ function PageRoutes({
           <Route path="/guided" element={practice(LessonType.GUIDED)} />
           <Route path="/words" element={practice(LessonType.WORDLIST)} />
           <Route
-            path="/custom"
+            path="/scratch"
             element={route(
               {
                 ...Pages.practice,
                 title: { id: "t_Custom_text", defaultMessage: "Custom text" },
               },
-              <CustomTextPage practice={pages.customPractice} />,
+              <ScratchPage practice={pages.customPractice} />,
             )}
+          />
+          <Route
+            path="/custom/:id"
+            element={route(
+              {
+                ...Pages.practice,
+                title: { id: "t_Custom_text", defaultMessage: "Custom text" },
+              },
+              <CustomTextRoute practice={pages.customPractice} />,
+            )}
+          />
+          <Route
+            path="/custom"
+            element={<Navigate to="/books/pick" replace={true} />}
           />
           <Route
             path="/books"

@@ -20,15 +20,24 @@ upstream files.
   "Show the keyboard" checkbox in the keyboard settings. Hiding switches to
   upstream's compact layout (`prefs.practice.view`); its English and German
   texts live in that file, not in the translation files.
-- `packages/static-site/lib/CustomTextPage.tsx`, `custom-text.ts`,
-  `custom-text-history.ts` and `pages/custom-text.tsx` (with tests): the
-  Custom Text page. A paste is split into chapters (Markdown headings and two
-  or more blank lines) and cut into passages of "words per lesson".
-  Punctuation and casing stay visible; the practice toolbar controls which
-  keystrokes are required.
+- `packages/static-site/lib/TextPractice.tsx`, `ScratchPage.tsx`,
+  `CustomShelf.tsx`, `custom-library.ts`, `text-import.ts`, `custom-text.ts`,
+  `custom-text-history.ts` and `pages/custom-text.tsx` (with tests): own
+  texts. Pasting anywhere outside a text field opens the scratch pad
+  (`#/scratch`, text in `sessionStorage` `static-site.scratch`), which types
+  the text one paragraph at a time: Markdown headings and two or more blank
+  lines start chapters, and paragraphs longer than about ten lines of 80
+  characters are split at sentence ends. "Save to library" names it and puts
+  it on the Custom shelf at the bottom of the library root, which also
+  imports `.md`/`.txt` files and links (raw files, gists, GitHub files and
+  folders, GitHub Pages; other sites usually refuse cross-site reads, then
+  the file has to be downloaded first). Imported links can be updated.
+  Custom texts live in IndexedDB (`static-site-custom`, per profile) and open
+  at `#/custom/<id>` with their position in `static-site.custom.position.<id>`.
   Each passage runs in the normal trainer as a scoped custom lesson; the
-  overridden settings are never persisted. Texts are remembered only in
-  `localStorage` (`static-site.customText.history`), never in Books.
+  overridden settings are never persisted. The former Custom Text page and
+  its rail entry are gone; its "Past texts"
+  (`static-site.customText.history`) move to the Custom shelf once.
 - `packages/static-site/lib/profiles.ts`, `profile-boot.ts`,
   `ProfilesPage.tsx` and `ProfilesPage.module.less` (with tests): local
   profiles, so several people can share one browser without an account
@@ -140,8 +149,8 @@ upstream files.
 - `packages/page-practice/lib/practice/PracticeScreen.tsx` also calls the
   optional `LessonCompletedContext` (new file `practice/completed.ts`,
   exported by `lib/index.ts`) when a lesson is finished, before the result is
-  validated, so a too short passage still counts as completed. Custom Text
-  uses it to move on to the next passage. `LessonSkippedContext` (same file),
+  validated, so a too short passage still counts as completed. Custom texts
+  use it to move on to the next passage. `LessonSkippedContext` (same file),
   called from `Controller.tsx`, does the same for the forward button and
   Ctrl+Right.
 
@@ -175,7 +184,7 @@ instead of copying it, so a change there applies to the static app too.
   extra toolbar elements and status through `PracticeFrameContext` (new
   `page-practice/lib/practice/frame.ts`, exported by `lib/index.ts`): Books
   show the book title with its library location, the chapter jump and "Choose
-  another text"; Custom Text shows the text with its actions and passage
+  another text"; custom texts show the text with its actions and passage
   status. Without a provider the title is "Practice". The upstream app uses
   the same frames; upstream's `Screen` is no longer used by these pages. On a
   merge conflict, keep upstream's version and re-apply the frame composition.
@@ -189,7 +198,7 @@ instead of copying it, so a change there applies to the static app too.
   `packages/page-practice/lib/settings/lesson/LessonLengthProp.tsx` ("Words
   per lesson" slider with the number shown; English and German texts in the
   file). The practice toolbar's `WordCountDial.tsx` adjusts the same setting.
-  Custom Text shows the configured size even when its last passage is shorter.
+  Custom texts show the configured size even when the last passage is shorter.
   Upstream's `lesson.length` setting is no longer used.
 
 - `packages/keybr-content/lib/books/book.ts` and

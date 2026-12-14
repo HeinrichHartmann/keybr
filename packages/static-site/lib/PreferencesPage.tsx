@@ -24,7 +24,9 @@ export default function PreferencesPage() {
   const [tab, select] = useState(from === "/typing-test" ? 1 : 0);
   const { settings, updateSettings } = useSettings();
   const [mode, setMode] = useState(() => {
-    switch (from) {
+    switch (
+      from === "/scratch" || from?.startsWith("/custom/") ? "/custom" : from
+    ) {
       case "/guided":
         return LessonType.GUIDED;
       case "/words":

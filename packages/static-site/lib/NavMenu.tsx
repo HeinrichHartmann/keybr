@@ -5,7 +5,6 @@ import { type Settings, useSettings } from "@keybr/settings";
 import { Icon } from "@keybr/widget";
 import {
   mdiBookOpenPageVariantOutline,
-  mdiClipboardTextOutline,
   mdiFormatListBulleted,
   mdiKeyboardOutline,
   mdiTune,
@@ -53,13 +52,6 @@ export function NavMenu({
           to="/words"
           label={strings.words}
           icon={mdiFormatListBulleted}
-        />
-      </MenuItem>
-      <MenuItem>
-        <RailLink
-          to="/custom"
-          label={strings.customText}
-          icon={mdiClipboardTextOutline}
         />
       </MenuItem>
       <MenuItem>

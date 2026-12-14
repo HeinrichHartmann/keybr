@@ -1,0 +1,97 @@
+.shelf {
+  margin-block-start: 3rem;
+  padding-block-start: 1.5rem;
+  border-block-start: var(--separator-border);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.heading h2 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.count,
+.note,
+.origin {
+  opacity: 0.65;
+}
+
+.importPanel {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  padding: 1rem;
+  border: var(--separator-border);
+  border-radius: 0.75rem;
+  background: var(--studio-surface, var(--primary-l1));
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.link {
+  flex: 1;
+  min-inline-size: 16rem;
+}
+
+.help pre {
+  overflow: auto;
+  font-size: 0.9em;
+}
+
+.message {
+  font-weight: bold;
+}
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.open {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  align-items: center;
+  min-inline-size: 0;
+  padding: 0.75rem 1rem;
+  border: var(--separator-border);
+  border-radius: 0.6rem;
+  color: inherit;
+  background: var(--studio-surface, var(--primary-l1));
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.title {
+  font-weight: bold;
+}
+
+.origin {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

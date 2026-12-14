@@ -1,5 +1,3 @@
-import { titleOf } from "./custom-text.ts";
-
 export type HistoryEntry = {
   readonly id: string;
   readonly title: string;
@@ -7,12 +5,13 @@ export type HistoryEntry = {
   readonly savedAt: number;
 };
 
-/** Pasted texts stay in this browser, under a fork-specific key. */
+/**
+ * The "Past texts" of the former Custom Text page. They are only read once,
+ * to move them to the Custom shelf (see `migrateHistory()`).
+ */
 export const historyKey = "static-site.customText.history";
 
-const limit = 30;
-
-type Store = Pick<Storage, "getItem" | "setItem">;
+type Store = Pick<Storage, "getItem">;
 
 export function readHistory(storage: Store | null): HistoryEntry[] {
   try {
@@ -29,46 +28,5 @@ export function readHistory(storage: Store | null): HistoryEntry[] {
       : [];
   } catch {
     return [];
-  }
-}
-
-/** Returns the new list, and whether it was saved. */
-export function addToHistory(
-  storage: Store | null,
-  text: string,
-  now = Date.now(),
-): { readonly entries: HistoryEntry[]; readonly saved: boolean } {
-  const previous = readHistory(storage);
-  const entry = {
-    id: String(now),
-    title: titleOf(text),
-    text,
-    savedAt: now,
-  };
-  const entries = [entry, ...previous.filter((e) => e.text !== text)].slice(
-    0,
-    limit,
-  );
-  return { entries, saved: writeHistory(storage, entries) };
-}
-
-export function removeFromHistory(
-  storage: Store | null,
-  id: string,
-): HistoryEntry[] {
-  const entries = readHistory(storage).filter((entry) => entry.id !== id);
-  writeHistory(storage, entries);
-  return entries;
-}
-
-function writeHistory(storage: Store | null, entries: HistoryEntry[]) {
-  try {
-    if (storage == null) {
-      return false;
-    }
-    storage.setItem(historyKey, JSON.stringify(entries));
-    return true;
-  } catch {
-    return false;
   }
 }

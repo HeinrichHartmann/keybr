@@ -16,6 +16,7 @@ import {
   libraryTexts,
   searchLibrary,
 } from "./collections.ts";
+import { CustomShelf } from "./CustomShelf.tsx";
 import { selectBook, selectedBook } from "./library.ts";
 import * as styles from "./LibraryBrowser.module.less";
 import { getShellStrings } from "./strings.ts";
@@ -164,6 +165,7 @@ export function LibraryBrowser() {
             {searching ? strings.noSearchResults : strings.emptyLibrary}
           </p>
         )}
+        {!collection && !searching && <CustomShelf />}
       </div>
     </ScreenFrame>
   );

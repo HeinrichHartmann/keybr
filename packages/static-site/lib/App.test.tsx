@@ -12,7 +12,8 @@ import { type ComponentType, useState } from "react";
 import { equal, isNotNull, isNull } from "rich-assert";
 import { App } from "./App.tsx";
 import { bookmarks } from "./bookmarks.ts";
-import { historyKey, readHistory } from "./custom-text-history.ts";
+import { listTexts } from "./custom-library.ts";
+import { historyKey } from "./custom-text-history.ts";
 import { localeStorageKey } from "./locale.ts";
 import { lazyPages } from "./pages/index.ts";
 
@@ -56,7 +57,11 @@ const pages = {
   layouts: () => <div>layouts-page</div>,
 };
 
-test.beforeEach(() => {
+test.beforeEach(async () => {
+  await new Promise((resolve) => {
+    const request = indexedDB.deleteDatabase("static-site-custom");
+    request.onsuccess = request.onerror = request.onblocked = resolve;
+  });
   window.matchMedia = (query) => {
     return new (class extends EventTarget {
       matches = false;
@@ -106,22 +111,21 @@ test("Preferences opens on the active test and keeps appearance controls out of 
   isNotNull(r.queryByRole("button", { name: "Appearance" }));
 });
 
-test("Custom Text opens a focused paste area and its own history section", async () => {
+test("the rail has no Custom Text page; the old address opens the library", async () => {
+  window.location.hash = "#/custom";
   const r = render(
     <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
   );
-  await userEvent.click(await r.findByRole("link", { name: "Custom Text" }));
-  const input = await r.findByRole("textbox", { name: "Paste your text here" });
-  equal(document.activeElement, input);
-  isNotNull(r.queryByRole("heading", { name: "Past texts" }));
-  equal(window.location.hash, "#/custom");
+  await r.findByRole("heading", { name: "Library", level: 1 });
+  isNull(r.queryByRole("link", { name: "Custom Text" }));
+  isNotNull(await r.findByRole("heading", { name: /Custom/, level: 2 }));
 });
 
 test("corner help keeps question marks typable and restores focus on Escape", async () => {
-  window.location.hash = "#/custom";
+  window.location.hash = "#/books/pick";
   const r = render(<App pages={pages} initial={() => "en"} />);
-  const editor = await r.findByRole("textbox", {
-    name: "Paste your text here",
+  const editor = await r.findByRole("searchbox", {
+    name: "Search the library by title, author or collection…",
   });
   await userEvent.type(editor, "?");
   equal((editor as HTMLTextAreaElement).value, "?");
@@ -150,53 +154,68 @@ test("corner help keeps question marks typable and restores focus on Escape", as
   await waitFor(() => equal(document.activeElement === help, true));
 });
 
-test("Custom Text starts practice on paste and remembers the text", async () => {
+test("pasting anywhere opens the scratch pad, which saves to the library", async () => {
   const r = render(
     <App pages={pages} buildInfo={buildInfo} initial={() => "en"} />,
   );
-  await userEvent.click(await r.findByRole("link", { name: "Custom Text" }));
-  const input = await r.findByRole("textbox", { name: "Paste your text here" });
-
+  await r.findByText("practice-page");
+  document.body.focus();
   await userEvent.paste("\u{1F33B}");
+  await waitFor(() => equal(window.location.hash, "#/scratch"));
   isNotNull(await r.findByText(/Nothing to type/));
-  equal(localStorage.getItem(historyKey), null);
 
   await userEvent.paste("\u201cHello\u201d \u{1F33B} world");
-  equal((input as HTMLTextAreaElement).value, "“Hello” world");
-  isNull(r.queryByText("custom-practice-page"));
-  equal(localStorage.getItem(historyKey), null);
-
-  await userEvent.click(r.getByRole("button", { name: "Start typing" }));
   await waitFor(() => isNotNull(r.queryByText("custom-practice-page")));
-  equal(readHistory(localStorage).length, 1);
-  equal(readHistory(localStorage)[0].title, "“Hello” world");
+  isNotNull(r.queryByRole("heading", { name: "“Hello” 🌻 world" }));
   isNull(r.queryByRole("combobox", { name: "Jump to chapter…" }));
 
-  const titleRow = within(
-    r.getByRole("heading", { name: "“Hello” world" }).parentElement!
-      .parentElement!,
-  );
-  await userEvent.click(
-    titleRow.getByRole("button", { name: "Paste another text" }),
-  );
-  isNotNull(r.queryByRole("button", { name: "Remove" }));
-  await userEvent.click(r.getByRole("button", { name: "Remove" }));
-  equal(readHistory(localStorage).length, 0);
+  await userEvent.click(r.getByRole("button", { name: "Save to library" }));
+  const name = r.getByRole("textbox", { name: "Name of the text" });
+  await userEvent.clear(name);
+  await userEvent.type(name, "Greeting");
+  await userEvent.click(r.getByRole("button", { name: "Save" }));
+  isNotNull(await r.findByText("Saved to the Custom shelf of the library."));
+  const saved = await listTexts();
+  equal(saved.length, 1);
+  equal(saved[0].title, "Greeting");
+
+  // A paste into a text field stays in the field.
+  window.location.hash = "#/books/pick";
+  const search = await r.findByRole("searchbox", {
+    name: "Search the library by title, author or collection…",
+  });
+  await userEvent.click(search);
+  await userEvent.paste("Alice");
+  equal((search as HTMLInputElement).value, "Alice");
+  equal(window.location.hash.startsWith("#/books/pick"), true);
 });
 
-test("custom text jumps to the first passage of each chapter", async () => {
-  window.location.hash = "#/custom";
+test("the scratch pad jumps to the first passage of each chapter", async () => {
   const r = render(<App pages={pages} initial={() => "en"} />);
-  await r.findByRole("textbox", { name: "Paste your text here" });
+  await r.findByText("practice-page");
+  document.body.focus();
   await userEvent.paste(
     "First\n\nsecond paragraph\n\n\nNext chapter\n\nlast paragraph",
   );
-  await userEvent.click(r.getByRole("button", { name: "Start typing" }));
   const jump = () => r.getByRole("combobox", { name: "Jump to chapter…" });
+  await waitFor(() => jump());
   await userEvent.selectOptions(jump(), "2. Next chapter");
   isNotNull(r.queryByText("Passage 3/4 · 2/2"));
   await userEvent.selectOptions(jump(), "1. First");
   isNotNull(r.queryByText("Passage 1/4 · 1/2"));
+});
+
+test("past texts of the former Custom Text page move to the Custom shelf", async () => {
+  localStorage.setItem(
+    historyKey,
+    JSON.stringify([{ id: "1", title: "Old text", text: "Old", savedAt: 1 }]),
+  );
+  window.location.hash = "#/books/pick";
+  const r = render(<App pages={pages} initial={() => "en"} />);
+  await userEvent.click(await r.findByRole("button", { name: /Old text/ }));
+  await waitFor(() => isNotNull(r.queryByText("custom-practice-page")));
+  equal(localStorage.getItem(historyKey), null);
+  equal(window.location.hash.startsWith("#/custom/"), true);
 });
 
 test("sidebar modes, book selection and language-specific resume", async () => {
@@ -503,7 +522,6 @@ test("the shell stays mounted across routes and each screen has one title", asyn
   const main = r.getByRole("main");
   const sidebarLink = r.getByRole("link", { name: "Help" });
   for (const [link, title] of [
-    ["Custom Text", "Custom Text"],
     ["Common words", "Common words"],
     ["Guided lessons", "Guided lessons"],
     ["Help", "Help"],

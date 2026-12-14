@@ -5,16 +5,8 @@ import { type LocaleId } from "@keybr/intl";
  * messages, see design decision D8.
  */
 export type ShellStrings = {
-  readonly customText: string;
-  readonly pasteText: string;
-  readonly pastTexts: string;
-  readonly noPastTexts: string;
   readonly nothingTypeable: string;
-  readonly notSaved: string;
-  readonly practiceText: string;
-  readonly startTyping: string;
   readonly removeText: string;
-  readonly pasteAnother: string;
   readonly practiceAgain: string;
   readonly textDone: string;
   readonly passage: string;
@@ -50,20 +42,38 @@ export type ShellStrings = {
   readonly confirmRemoveProfile: string;
   readonly newProfileName: string;
   readonly addProfile: string;
+  readonly scratchPad: string;
+  readonly scratchEmpty: string;
+  readonly saveToLibrary: string;
+  readonly textName: string;
+  readonly savedToLibrary: string;
+  readonly customShelf: string;
+  readonly customShelfNote: string;
+  readonly noCustomTexts: string;
+  readonly importTexts: string;
+  readonly importFile: string;
+  readonly importLink: string;
+  readonly linkPlaceholder: string;
+  readonly importAction: string;
+  readonly importing: string;
+  /** `{count}` is replaced by the number of texts. */
+  readonly imported: string;
+  /** `{name}` is replaced by the title. */
+  readonly updated: string;
+  readonly importBlocked: string;
+  /** `{message}` is replaced by the error. */
+  readonly importFailed: string;
+  readonly formatHelp: string;
+  readonly formatHelpText: string;
+  readonly updateText: string;
+  /** `{name}` is replaced by the title. */
+  readonly confirmDeleteText: string;
 };
 
 const en: ShellStrings = {
-  customText: "Custom Text",
-  pasteText: "Paste your text here",
-  pastTexts: "Past texts",
-  noPastTexts: "No past texts yet.",
   nothingTypeable:
     "Nothing to type in this text. Check that it has letters your keyboard can type, then paste again.",
-  notSaved: "This text could not be saved in this browser.",
-  practiceText: "Practice",
-  startTyping: "Start typing",
   removeText: "Remove",
-  pasteAnother: "Paste another text",
   practiceAgain: "Practice again",
   textDone: "You have typed the whole text.",
   passage: "Passage",
@@ -101,20 +111,39 @@ const en: ShellStrings = {
     "Delete the profile {name} with all its settings and progress? This cannot be undone.",
   newProfileName: "Name of a new profile",
   addProfile: "Add profile",
+  scratchPad: "Scratch pad",
+  scratchEmpty:
+    "Paste a text anywhere in the app to type it here, one paragraph at a time.",
+  saveToLibrary: "Save to library",
+  textName: "Name of the text",
+  savedToLibrary: "Saved to the Custom shelf of the library.",
+  customShelf: "Custom",
+  customShelfNote:
+    "Your own texts. They are stored only in this browser, for this profile; clearing the browser data deletes them.",
+  noCustomTexts:
+    "No texts yet. Import a file or a link, or paste a text anywhere and save it to the library.",
+  importTexts: "Import…",
+  importFile: "From a file",
+  importLink: "From a link",
+  linkPlaceholder: "https://gist.github.com/… or a GitHub file or folder",
+  importAction: "Import",
+  importing: "Importing…",
+  imported: "{count} added to the Custom shelf.",
+  updated: "{name} is up to date.",
+  importBlocked:
+    "This site does not let other sites read its files. Download the file and import it from your computer.",
+  importFailed: "Could not import: {message}",
+  formatHelp: "Text format",
+  formatHelpText:
+    "Plain text or Markdown (.md, .txt). A line starting with # begins a chapter, a blank line separates paragraphs, and long paragraphs are split at sentence ends. Optional front matter between two --- lines sets the title. A link can point to a file, a GitHub file or folder, a gist, or a GitHub Pages site.",
+  updateText: "Update",
+  confirmDeleteText: "Delete {name} from the Custom shelf?",
 };
 
 const de: ShellStrings = {
-  customText: "Eigener Text",
-  pasteText: "Text hier einfügen",
-  pastTexts: "Frühere Texte",
-  noPastTexts: "Noch keine früheren Texte.",
   nothingTypeable:
     "In diesem Text gibt es nichts zu schreiben. Prüfe, ob er Buchstaben enthält, die deine Tastatur kennt, und füge ihn erneut ein.",
-  notSaved: "Dieser Text konnte in diesem Browser nicht gespeichert werden.",
-  practiceText: "Üben",
-  startTyping: "Losschreiben",
   removeText: "Entfernen",
-  pasteAnother: "Anderen Text einfügen",
   practiceAgain: "Nochmal üben",
   textDone: "Du hast den ganzen Text geschrieben.",
   passage: "Abschnitt",
@@ -152,6 +181,34 @@ const de: ShellStrings = {
     "Das Profil {name} mit allen Einstellungen und allem Fortschritt löschen? Das lässt sich nicht rückgängig machen.",
   newProfileName: "Name eines neuen Profils",
   addProfile: "Profil hinzufügen",
+  scratchPad: "Notizblock",
+  scratchEmpty:
+    "Füge irgendwo in der App einen Text ein, um ihn hier Absatz für Absatz abzutippen.",
+  saveToLibrary: "In die Bibliothek",
+  textName: "Name des Textes",
+  savedToLibrary: "Im Regal „Eigene Texte“ der Bibliothek gespeichert.",
+  customShelf: "Eigene Texte",
+  customShelfNote:
+    "Deine eigenen Texte. Sie bleiben nur in diesem Browser, für dieses Profil; wenn die Browserdaten gelöscht werden, sind sie weg.",
+  noCustomTexts:
+    "Noch keine Texte. Importiere eine Datei oder einen Link, oder füge irgendwo einen Text ein und speichere ihn in der Bibliothek.",
+  importTexts: "Importieren…",
+  importFile: "Aus einer Datei",
+  importLink: "Von einem Link",
+  linkPlaceholder:
+    "https://gist.github.com/… oder eine GitHub-Datei oder ein Ordner",
+  importAction: "Importieren",
+  importing: "Wird importiert…",
+  imported: "{count} zu „Eigene Texte“ hinzugefügt.",
+  updated: "{name} ist aktuell.",
+  importBlocked:
+    "Diese Seite erlaubt anderen Seiten nicht, ihre Dateien zu lesen. Lade die Datei herunter und importiere sie von deinem Computer.",
+  importFailed: "Import fehlgeschlagen: {message}",
+  formatHelp: "Textformat",
+  formatHelpText:
+    "Text oder Markdown (.md, .txt). Eine Zeile mit # am Anfang beginnt ein Kapitel, eine Leerzeile trennt Absätze, lange Absätze werden an Satzenden geteilt. Ein optionaler Kopf zwischen zwei Zeilen mit --- setzt den Titel. Ein Link kann auf eine Datei, eine GitHub-Datei oder einen Ordner, ein Gist oder eine GitHub-Pages-Seite zeigen.",
+  updateText: "Aktualisieren",
+  confirmDeleteText: "{name} aus „Eigene Texte“ löschen?",
 };
 
 const table: Readonly<Record<LocaleId, ShellStrings>> = { en, de };
