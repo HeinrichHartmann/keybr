@@ -39,6 +39,7 @@ import { type BuildInfo } from "./build-info.ts";
 import { GettingStarted } from "./GettingStarted.tsx";
 import { KeyboardHelp } from "./KeyboardHelp.tsx";
 import { NavMenu } from "./NavMenu.tsx";
+import { ProfileCommands } from "./ProfileCommands.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
 const handsFreeProp = booleanProp("prefs.practice.handsFree", true);
@@ -213,6 +214,7 @@ export function AppShell({
       <main className={styles.main}>
         <AppearanceWorkspace>
           <ThemeCommands />
+          <ProfileCommands />
           <div hidden={section != null}>
             <HotkeysEnabledContext.Provider value={!section}>
               <AppearanceToolContext.Provider
