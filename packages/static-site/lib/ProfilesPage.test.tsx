@@ -4,13 +4,8 @@ import { cleanup, render } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { deepEqual, equal, isNull } from "rich-assert";
 import { createPageData } from "./locale.ts";
-import {
-  addProfile,
-  ProfileStorage,
-  readRegistry,
-  writeRegistry,
-} from "./profiles.ts";
-import ProfilesPage, { ProfileSwitcher } from "./ProfilesPage.tsx";
+import { ProfileStorage, readRegistry } from "./profiles.ts";
+import ProfilesPage from "./ProfilesPage.tsx";
 
 test.beforeEach(() => {
   localStorage.clear();
@@ -48,8 +43,8 @@ test("add a profile, switch to it, rename the default one", async () => {
     "Anna",
   );
   // Rename the default profile.
-  await userEvent.click(r.getAllByRole("button", { name: "Rename" })[0]);
-  const field = r.getByTitle("Rename");
+  await userEvent.click(r.getByRole("button", { name: "Me" }));
+  const field = r.getByRole("textbox", { name: "Click to rename" });
   await userEvent.clear(field);
   await userEvent.type(field, "Dad{Enter}");
   deepEqual(
@@ -84,19 +79,9 @@ test("nothing is deleted without confirmation", async () => {
   r.getByText("Ben");
 });
 
-test("the switcher on the profile page switches the person", async () => {
-  writeRegistry(localStorage, addProfile(readRegistry(localStorage), "Anna"));
-  const reloads: number[] = [];
-  const r = render(
-    <PageDataContext.Provider value={createPageData("en")}>
-      <ProfileSwitcher reload={() => reloads.push(1)} />
-    </PageDataContext.Provider>,
-  );
-  await userEvent.selectOptions(r.getByRole("combobox"), "Anna");
-  equal(reloads.length, 1);
-  const registry = readRegistry(localStorage);
-  equal(
-    registry.profiles.find(({ id }) => id === registry.current)?.name,
-    "Anna",
-  );
+test("pick an avatar", async () => {
+  const { r } = renderPage();
+  await userEvent.click(r.getByRole("button", { name: "Pick a picture: Me" }));
+  await userEvent.click(r.getByRole("button", { name: "🦄" }));
+  equal(readRegistry(localStorage).profiles[0].avatar, "🦄");
 });

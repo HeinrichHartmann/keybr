@@ -30,6 +30,7 @@ export type ShellStrings = {
   readonly anonymous: string;
   readonly whoIsTyping: string;
   readonly manageProfiles: string;
+  readonly pickAvatar: string;
   readonly defaultProfileName: string;
   readonly profilesNote: string;
   readonly profileInUse: string;
@@ -97,13 +98,14 @@ const en: ShellStrings = {
   language: "Language",
   anonymous: "Anonymous",
   whoIsTyping: "Who is typing?",
-  manageProfiles: "Add, rename or delete profiles",
+  manageProfiles: "Profiles",
+  pickAvatar: "Pick a picture",
   defaultProfileName: "Me",
   profilesNote:
     "Each profile keeps its own settings, progress and reading positions. Everything is stored only in this browser: there is no account and no password, anyone can switch to any profile, and clearing the browser data deletes all profiles.",
   profileInUse: "Typing now",
   switchProfile: "Switch",
-  renameProfile: "Rename",
+  renameProfile: "Click to rename",
   saveName: "Save",
   cancel: "Cancel",
   removeProfile: "Delete",
@@ -167,13 +169,14 @@ const de: ShellStrings = {
   language: "Sprache",
   anonymous: "Anonym",
   whoIsTyping: "Wer tippt?",
-  manageProfiles: "Profile hinzufügen, umbenennen oder löschen",
+  manageProfiles: "Profile",
+  pickAvatar: "Bild wählen",
   defaultProfileName: "Ich",
   profilesNote:
     "Jedes Profil hat eigene Einstellungen, eigenen Fortschritt und eigene Lesepositionen. Alles bleibt nur in diesem Browser: Es gibt kein Konto und kein Passwort, jeder kann zu jedem Profil wechseln, und wenn die Browserdaten gelöscht werden, sind alle Profile weg.",
   profileInUse: "Tippt gerade",
   switchProfile: "Wechseln",
-  renameProfile: "Umbenennen",
+  renameProfile: "Zum Umbenennen klicken",
   saveName: "Speichern",
   cancel: "Abbrechen",
   removeProfile: "Löschen",

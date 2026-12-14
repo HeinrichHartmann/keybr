@@ -36,7 +36,7 @@ import {
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
 import { PracticeContent } from "./PracticeContent.tsx";
-import { ProfileSwitcher } from "./ProfilesPage.tsx";
+import { ProfileList } from "./ProfilesPage.tsx";
 import { CustomTextRoute, PasteAnywhere, ScratchPage } from "./ScratchPage.tsx";
 import { SessionMatching } from "./SessionMatching.tsx";
 import { BookPracticeRoute, SharedPractice } from "./SharedPractice.tsx";
@@ -202,7 +202,7 @@ function PageRoutes({
             path={Pages.profile.path}
             element={route(
               Pages.profile,
-              <ScreenPrefaceContext.Provider value={<ProfileSwitcher />}>
+              <ScreenPrefaceContext.Provider value={<ProfileList />}>
                 <pages.profile />
               </ScreenPrefaceContext.Provider>,
             )}

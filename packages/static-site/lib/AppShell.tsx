@@ -41,6 +41,7 @@ import { KeyboardHelp } from "./KeyboardHelp.tsx";
 import { LanguageCommands } from "./LanguageSwitch.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 import { ProfileCommands } from "./ProfileCommands.tsx";
+import { ProfileMenu } from "./ProfileMenu.tsx";
 
 const AppearancePage = lazy(() => import("./AppearancePage.tsx"));
 const handsFreeProp = booleanProp("prefs.practice.handsFree", true);
@@ -235,6 +236,7 @@ export function AppShell({
                     />
                   ),
                   picker: <ThemePicker />,
+                  profile: <ProfileMenu />,
                   settings: (
                     <IconButton
                       ref={tool}

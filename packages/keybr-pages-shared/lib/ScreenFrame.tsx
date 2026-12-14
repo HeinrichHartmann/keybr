@@ -6,6 +6,8 @@ export const AppearanceToolContext = createContext<{
   readonly handsFree?: ReactNode;
   readonly picker: ReactNode;
   readonly settings: ReactNode;
+  /** The avatar of the person typing, at the top right. */
+  readonly profile?: ReactNode;
 } | null>(null);
 
 /**
@@ -68,7 +70,11 @@ export function ScreenFrame({
             {toolbar}
             {appearance?.picker}
             {appearance?.settings}
+            {appearance?.profile}
           </div>
+        )}
+        {appearance == null && present(tool?.profile) && (
+          <div className={styles.toolbar}>{tool?.profile}</div>
         )}
       </header>
       <div className={styles.content}>{children}</div>

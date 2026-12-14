@@ -48,10 +48,15 @@ upstream files.
   becomes the default profile without a migration); another profile prefixes
   its keys with `profile:<id>:`, suffixes its databases with `@<id>` and has
   its own theme cookie `prefs-<id>`. The profile list lives in the raw
-  `localStorage` key `static-site.profiles`. The top of the Profile page
-  has a "Who is typing?" selector that switches profiles (a switch reloads
-  the app) and a folded list to add, rename and delete them; `#/profiles`
-  redirects there. `set-profile` and `set-language` are commands too.
+  `localStorage` key `static-site.profiles`. Two modes: with one profile
+  (the default) nothing about profiles shows outside the Profile page; with
+  more, `ProfileMenu.tsx` shows the person's emoji avatar at the top right
+  of every screen (the `profile` slot of `AppearanceToolContext`), and a
+  click lists the others to switch to (a switch reloads the app). The top
+  of the Profile page (`ScreenPrefaceContext`) lists all profiles: click
+  the name to rename, the avatar to pick another; `#/profiles` redirects
+  there. `page-profile/lib/ProfilePage.tsx` moves the download and reset
+  buttons from the bottom to the top. `set-profile` and `set-language` are commands too.
   There is no full-screen button: that is a browser setting.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in

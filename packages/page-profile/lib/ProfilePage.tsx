@@ -48,6 +48,9 @@ function Content({ keyStatsMap }: { keyStatsMap: KeyStatsMap }) {
 
   return (
     <>
+      {/* Fork: the data of this profile first, see docs/fork.md. */}
+      <FooterSection />
+
       <DataScript stats={stats} dailyStatsMap={dailyStatsMap} />
       <LessonReview
         layout={layout.id}
@@ -80,8 +83,6 @@ function Content({ keyStatsMap }: { keyStatsMap: KeyStatsMap }) {
       {publicUser.id != null && (
         <ShareProfileLink user={publicUser as NamedUser} />
       )}
-
-      <FooterSection />
     </>
   );
 }

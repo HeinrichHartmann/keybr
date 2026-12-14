@@ -24,7 +24,63 @@ export type Profile = {
   readonly id: string;
   /** Null for the default profile until it is renamed. */
   readonly name: string | null;
+  /** An emoji the person picked, see `avatars`. */
+  readonly avatar?: string | null;
 };
+
+/** The avatars to pick from, made for kids. */
+export const avatars: readonly string[] = [
+  "🐱",
+  "🐶",
+  "🦊",
+  "🐼",
+  "🐸",
+  "🦁",
+  "🐵",
+  "🐰",
+  "🐻",
+  "🐯",
+  "🐨",
+  "🐷",
+  "🦄",
+  "🐙",
+  "🐢",
+  "🐝",
+  "🦉",
+  "🐳",
+  "🦖",
+  "🚀",
+  "⚽",
+  "🌻",
+  "🎸",
+  "⭐",
+];
+
+/** The avatar of a profile; one is chosen from the id until one is picked. */
+export function profileAvatar(profile: Profile | undefined): string {
+  if (profile?.avatar) return profile.avatar;
+  let hash = 0;
+  for (const c of profile?.id ?? "") hash = (hash * 31 + c.charCodeAt(0)) | 0;
+  return avatars[Math.abs(hash) % avatars.length];
+}
+
+/** More than one profile: the avatar menu shows on every screen. */
+export function isPersonalized(registry: Registry): boolean {
+  return registry.profiles.length > 1;
+}
+
+export function setAvatar(
+  registry: Registry,
+  id: string,
+  avatar: string,
+): Registry {
+  return {
+    ...registry,
+    profiles: registry.profiles.map((profile) =>
+      profile.id === id ? { ...profile, avatar } : profile,
+    ),
+  };
+}
 
 export type Registry = {
   readonly current: string;
@@ -53,14 +109,18 @@ export function readRegistry(
   const { current, profiles } = value as Partial<Registry>;
   const valid: Profile[] = [];
   for (const profile of Array.isArray(profiles) ? profiles : []) {
-    const { id, name } = (profile ?? {}) as Partial<Profile>;
+    const { id, name, avatar } = (profile ?? {}) as Partial<Profile>;
     if (
       typeof id === "string" &&
       idPattern.test(id) &&
       (name == null || typeof name === "string") &&
       !valid.some((other) => other.id === id)
     ) {
-      valid.push({ id, name: name ?? null });
+      valid.push({
+        id,
+        name: name ?? null,
+        ...(typeof avatar === "string" ? { avatar } : {}),
+      });
     }
   }
   if (!valid.some(({ id }) => id === defaultProfileId)) {
@@ -104,7 +164,7 @@ export function renameProfile(
   return {
     ...registry,
     profiles: registry.profiles.map((profile) =>
-      profile.id === id ? { id, name: cleanName(name) } : profile,
+      profile.id === id ? { ...profile, name: cleanName(name) } : profile,
     ),
   };
 }

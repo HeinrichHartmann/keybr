@@ -3,16 +3,19 @@ import { Button, Field, FieldList, TextField } from "@keybr/widget";
 import { useEffect, useState } from "react";
 import {
   addProfile,
+  avatars,
   canRemoveProfile,
   cleanName,
   deleteProfileData,
   type Profile,
+  profileAvatar,
   rawStorage,
   readRegistry,
   type Registry,
   removeProfile,
   renameProfile,
   selectProfile,
+  setAvatar,
   writeRegistry,
 } from "./profiles.ts";
 import * as styles from "./ProfilesPage.module.less";
@@ -26,11 +29,12 @@ export function profileName(
   return profile?.name || strings.defaultProfileName;
 }
 
-/**
- * Lists the local profiles of this browser: switch to another person, add,
- * rename or delete a profile. Switching reloads the app, so that every part
- * of it reads the storage of the new profile from the start.
- */
+/** Reloads the app on the current page with the new profile's storage. */
+export function reloadHere() {
+  window.location.reload();
+}
+
+/** A standalone page with the profile list, used by the tests. */
 export default function ProfilesPage(props: {
   readonly reload?: () => void;
   readonly confirm?: (message: string) => boolean;
@@ -41,61 +45,18 @@ export default function ProfilesPage(props: {
   }, [strings]);
   return (
     <ScreenFrame title={strings.whoIsTyping}>
-      <ProfileManager {...props} />
+      <ProfileList {...props} />
     </ScreenFrame>
   );
 }
 
-/** Reloads the app on the current page with the new profile's storage. */
-function reloadHere() {
-  window.location.reload();
-}
-
 /**
- * The top of the profile page: who is typing, switch to another person, and
- * (folded) add, rename or delete profiles.
+ * The top of the profile page: every profile of this browser, to switch to
+ * another person, add, rename (click the name), pick an avatar (click the
+ * avatar) or delete one. Switching reloads the app, so that every part of
+ * it reads the storage of the new profile from the start.
  */
-export function ProfileSwitcher({
-  reload = reloadHere,
-}: {
-  readonly reload?: () => void;
-}) {
-  const strings = getShellStrings(usePageData().locale);
-  const raw = rawStorage();
-  const registry = readRegistry(raw.local);
-  return (
-    <section className={styles.switcher} aria-label={strings.whoIsTyping}>
-      <label className={styles.row}>
-        <span className={styles.name}>{strings.whoIsTyping}</span>
-        <select
-          value={registry.current}
-          disabled={raw.local == null || registry.profiles.length < 2}
-          onChange={(event) => {
-            if (raw.local == null) return;
-            writeRegistry(
-              raw.local,
-              selectProfile(registry, event.currentTarget.value),
-            );
-            reload();
-          }}
-        >
-          {registry.profiles.map((profile) => (
-            <option key={profile.id} value={profile.id}>
-              {profileName(profile, strings)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <details className={styles.manage}>
-        <summary>{strings.manageProfiles}</summary>
-        <ProfileManager reload={reload} />
-      </details>
-    </section>
-  );
-}
-
-/** Lists the profiles to switch, add, rename or delete them. */
-export function ProfileManager({
+export function ProfileList({
   reload = reloadHere,
   confirm = (message: string) => window.confirm(message),
 }: {
@@ -106,6 +67,7 @@ export function ProfileManager({
   const raw = rawStorage();
   const [registry, setRegistry] = useState(() => readRegistry(raw.local));
   const [editing, setEditing] = useState<string | null>(null);
+  const [picking, setPicking] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [newName, setNewName] = useState("");
 
@@ -148,68 +110,98 @@ export function ProfileManager({
   };
 
   return (
-    <>
-      <p className={styles.note}>{strings.profilesNote}</p>
+    <section className={styles.profiles} aria-label={strings.whoIsTyping}>
+      <h2 className={styles.heading}>{strings.whoIsTyping}</h2>
       <ul className={styles.list}>
         {registry.profiles.map((profile) => {
           const current = profile.id === registry.current;
+          const name = profileName(profile, strings);
           return (
             <li
               key={profile.id}
               className={styles.profile}
               aria-current={current ? "true" : undefined}
             >
-              {editing === profile.id ? (
-                <form
-                  className={styles.row}
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    rename(profile.id);
-                  }}
+              <div className={styles.row}>
+                <button
+                  type="button"
+                  className={styles.avatar}
+                  title={strings.pickAvatar}
+                  aria-label={`${strings.pickAvatar}: ${name}`}
+                  aria-expanded={picking === profile.id}
+                  onClick={() =>
+                    setPicking(picking === profile.id ? null : profile.id)
+                  }
                 >
-                  <TextField
-                    size={16}
-                    value={draft}
-                    title={strings.renameProfile}
-                    onChange={setDraft}
-                  />
-                  <Button
-                    label={strings.saveName}
-                    onClick={() => rename(profile.id)}
-                  />
-                  <Button
-                    label={strings.cancel}
-                    onClick={() => setEditing(null)}
-                  />
-                </form>
-              ) : (
-                <div className={styles.row}>
-                  <span className={styles.name}>
-                    {profileName(profile, strings)}
-                  </span>
-                  {current ? (
-                    <span className={styles.current}>
-                      {strings.profileInUse}
-                    </span>
-                  ) : (
-                    <Button
-                      label={strings.switchProfile}
-                      onClick={() => switchTo(profile.id)}
+                  {profileAvatar(profile)}
+                </button>
+                {editing === profile.id ? (
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      rename(profile.id);
+                    }}
+                  >
+                    <input
+                      className={styles.rename}
+                      size={16}
+                      value={draft}
+                      title={strings.renameProfile}
+                      autoFocus={true}
+                      onChange={(event) => setDraft(event.currentTarget.value)}
+                      onBlur={() => rename(profile.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Escape") {
+                          event.preventDefault();
+                          setEditing(null);
+                        }
+                      }}
                     />
-                  )}
-                  <Button
-                    label={strings.renameProfile}
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.name}
+                    title={strings.renameProfile}
                     onClick={() => {
-                      setDraft(profileName(profile, strings));
+                      setDraft(name);
                       setEditing(profile.id);
                     }}
+                  >
+                    {name}
+                  </button>
+                )}
+                {current ? (
+                  <span className={styles.current}>{strings.profileInUse}</span>
+                ) : (
+                  <Button
+                    label={strings.switchProfile}
+                    onClick={() => switchTo(profile.id)}
                   />
-                  {canRemoveProfile(registry, profile.id) && (
-                    <Button
-                      label={strings.removeProfile}
-                      onClick={() => void remove(profile)}
-                    />
-                  )}
+                )}
+                {canRemoveProfile(registry, profile.id) && (
+                  <Button
+                    label={strings.removeProfile}
+                    onClick={() => void remove(profile)}
+                  />
+                )}
+              </div>
+              {picking === profile.id && (
+                <div className={styles.avatars} role="group">
+                  {avatars.map((avatar) => (
+                    <button
+                      key={avatar}
+                      type="button"
+                      className={styles.avatar}
+                      aria-pressed={profileAvatar(profile) === avatar}
+                      onClick={() => {
+                        save(setAvatar(registry, profile.id, avatar));
+                        setPicking(null);
+                      }}
+                    >
+                      {avatar}
+                    </button>
+                  ))}
                 </div>
               )}
             </li>
@@ -241,6 +233,7 @@ export function ProfileManager({
           </Field>
         </FieldList>
       </form>
-    </>
+      <p className={styles.note}>{strings.profilesNote}</p>
+    </section>
   );
 }

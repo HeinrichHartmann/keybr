@@ -1,0 +1,77 @@
+.root {
+  position: relative;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  padding: 0;
+  border: 2px solid color-mix(in srgb, var(--text-color) 25%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-color) 8%, transparent);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu {
+  display: grid;
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 0.4rem);
+  z-index: 10;
+  gap: 0.15rem;
+  min-inline-size: 12rem;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--text-color) 20%, transparent);
+  border-radius: 0.6rem;
+  background: var(--background-color);
+  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 20%);
+}
+
+.current {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.3rem 0.5rem 0.6rem;
+  border-block-end: 1px solid
+    color-mix(in srgb, var(--text-color) 15%, transparent);
+}
+
+.big {
+  font-size: 1.8rem;
+}
+
+.manage {
+  margin-block-start: 0.2rem;
+  opacity: 0.8;
+  font-size: 0.9em;
+}
+
+.item,
+.manage {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: inherit;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.item > span {
+  font-size: 1.3rem;
+}
+
+.item:hover,
+.item:focus-visible,
+.manage:hover,
+.manage:focus-visible {
+  background: color-mix(in srgb, var(--text-color) 10%, transparent);
+}
