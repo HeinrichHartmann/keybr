@@ -2,7 +2,7 @@ import { Icon } from "@keybr/widget";
 import { mdiArrowRight, mdiFolderOutline } from "@mdi/js";
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import { useIntl } from "react-intl";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import {
   addText,
   type CustomText,
@@ -37,7 +37,10 @@ export function CustomShelf({
   const [importing, setImporting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [link, setLink] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const { state } = useLocation();
+  const [message, setMessage] = useState<string | null>(
+    state?.saved != null ? strings.savedToLibrary : null,
+  );
   const reload = useCallback(async () => {
     setTexts(await listTexts());
   }, []);

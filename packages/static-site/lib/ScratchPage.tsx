@@ -93,14 +93,8 @@ export function ScratchPage({
 }) {
   const strings = getShellStrings(useIntl().locale);
   const location = useLocation();
+  const navigate = useNavigate();
   const text = readScratch();
-  const [naming, setNaming] = useState(false);
-  const [name, setName] = useState("");
-  const [notice, setNotice] = useState<string | null>(null);
-  useEffect(() => {
-    setNaming(false);
-    setNotice(null);
-  }, [location.key]);
   if (text == null || text.trim() === "") {
     return (
       <ScreenFrame title={strings.scratchPad}>
@@ -108,13 +102,59 @@ export function ScratchPage({
       </ScreenFrame>
     );
   }
+  // Back to the page where the text was pasted.
+  const back = (
+    <button
+      type="button"
+      onClick={() =>
+        location.key !== "default" ? navigate(-1) : navigate("/")
+      }
+    >
+      {strings.back}
+    </button>
+  );
+  return (
+    <TextPractice
+      key={location.key}
+      source={text}
+      context={strings.scratchPad}
+      practice={practice}
+      actions={<SaveToLibrary text={text} />}
+      doneActions={
+        <>
+          {back}
+          <SaveToLibrary text={text} />
+        </>
+      }
+    />
+  );
+}
+
+/** Names the scratch text and puts it on the Custom shelf of the library. */
+function SaveToLibrary({ text }: { readonly text: string }) {
+  const strings = getShellStrings(useIntl().locale);
+  const navigate = useNavigate();
+  const [naming, setNaming] = useState(false);
+  const [name, setName] = useState("");
   const save = async () => {
     const title = name.trim() || titleOf(text);
     await addText({ title, source: text, origin: null });
-    setNaming(false);
-    setNotice(strings.savedToLibrary);
+    navigate("/books/pick", { state: { saved: title } });
   };
-  const actions = naming ? (
+  if (!naming) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setName(titleOf(text));
+          setNaming(true);
+        }}
+      >
+        {strings.saveToLibrary}
+      </button>
+    );
+  }
+  return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
@@ -134,26 +174,6 @@ export function ScratchPage({
         {strings.cancel}
       </button>
     </form>
-  ) : (
-    <button
-      type="button"
-      onClick={() => {
-        setName(titleOf(text));
-        setNaming(true);
-      }}
-    >
-      {strings.saveToLibrary}
-    </button>
-  );
-  return (
-    <TextPractice
-      key={location.key}
-      source={text}
-      context={strings.scratchPad}
-      practice={practice}
-      actions={actions}
-      notice={notice}
-    />
   );
 }
 
@@ -164,6 +184,7 @@ export function CustomTextRoute({
   readonly practice: ComponentType<CustomPracticeProps>;
 }) {
   const strings = getShellStrings(useIntl().locale);
+  const navigate = useNavigate();
   const { id = "" } = useParams();
   const [text, setText] = useState<CustomText | null | undefined>(undefined);
   useEffect(() => {
@@ -186,6 +207,11 @@ export function CustomTextRoute({
       context={<Link to="/books/pick">{strings.customShelf}</Link>}
       practice={practice}
       positionKey={positionKey(text.id)}
+      doneActions={
+        <button type="button" onClick={() => navigate("/books/pick")}>
+          {strings.backToLibrary}
+        </button>
+      }
     />
   );
 }

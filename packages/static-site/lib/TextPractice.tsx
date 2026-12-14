@@ -28,6 +28,8 @@ export type TextPracticeProps = {
   readonly practice: ComponentType<CustomPracticeProps>;
   /** More buttons next to the chapter jump. */
   readonly actions?: ReactNode;
+  /** Main actions at the end of the text, before "Practice again". */
+  readonly doneActions?: ReactNode;
   /** A message in the status bar. */
   readonly notice?: string | null;
   /** Where to remember the position; none for the scratch pad. */
@@ -52,6 +54,7 @@ function Content({
   context,
   practice: Practice,
   actions,
+  doneActions,
   notice = null,
   positionKey,
 }: TextPracticeProps) {
@@ -158,12 +161,18 @@ function Content({
         bottomBar={status}
       >
         <p role="status">{strings.textDone}</p>
-        <LessonReview mode={LessonType.CUSTOM.id} layout={keyboard.layout.id} />
-        <div>
+        <div className={styles.doneActions}>
+          {doneActions}
           <button type="button" onClick={() => setIndex(0)}>
             {strings.practiceAgain}
           </button>
         </div>
+        <section className={styles.review}>
+          <LessonReview
+            mode={LessonType.CUSTOM.id}
+            layout={keyboard.layout.id}
+          />
+        </section>
       </ScreenFrame>
     );
   }

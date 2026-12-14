@@ -46,6 +46,8 @@ export type ShellStrings = {
   readonly scratchPad: string;
   readonly scratchEmpty: string;
   readonly saveToLibrary: string;
+  readonly back: string;
+  readonly backToLibrary: string;
   readonly textName: string;
   readonly savedToLibrary: string;
   readonly customShelf: string;
@@ -117,6 +119,8 @@ const en: ShellStrings = {
   scratchEmpty:
     "Paste a text anywhere in the app to type it here, one paragraph at a time.",
   saveToLibrary: "Save to library",
+  back: "Back",
+  backToLibrary: "Back to the library",
   textName: "Name of the text",
   savedToLibrary: "Saved to the Custom shelf of the library.",
   customShelf: "Custom",
@@ -188,6 +192,8 @@ const de: ShellStrings = {
   scratchEmpty:
     "Füge irgendwo in der App einen Text ein, um ihn hier Absatz für Absatz abzutippen.",
   saveToLibrary: "In die Bibliothek",
+  back: "Zurück",
+  backToLibrary: "Zurück zur Bibliothek",
   textName: "Name des Textes",
   savedToLibrary: "Im Regal „Eigene Texte“ der Bibliothek gespeichert.",
   customShelf: "Eigene Texte",

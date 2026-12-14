@@ -235,7 +235,12 @@ export function AppShell({
                       onClick={() => execute("toggle-hands-free")}
                     />
                   ),
-                  picker: <ThemePicker />,
+                  // Not on own texts: the scratch pad and the Custom shelf.
+                  picker:
+                    pathname === "/scratch" ||
+                    pathname.startsWith("/custom/") ? null : (
+                      <ThemePicker />
+                    ),
                   profile: <ProfileMenu />,
                   settings: (
                     <IconButton
