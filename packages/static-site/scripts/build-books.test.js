@@ -7,6 +7,7 @@ import { generate, staleFiles } from "./build-books.js";
 import {
   buildLibrary,
   chapterIds,
+  lintLongMarker,
   lintText,
   loadTexts,
   parseText,
@@ -67,22 +68,24 @@ includes: [de-a, de-b]
   assert.deepEqual(meta.includes, ["de-a", "de-b"]);
 });
 
-test("the lint pass warns about long stanzas, lines and paragraphs", () => {
+test("the lint pass warns about paragraphs that do not fit the box", () => {
   const stanza = (n, width = 10) =>
     Array.from({ length: n }, () => "x".repeat(width)).join("\n");
   const poem = parseText(
     front + `\n# Poem\n\n${stanza(10)}\n\n${stanza(11)}\n\n${stanza(2, 81)}\n`,
   );
   assert.deepEqual(lintText(poem), [
-    'de-test: 1 stanza over 10 lines, longest 11 lines, first in "Poem" paragraph 2',
-    'de-test: 2 lines over 80 characters, longest 81 characters, first in "Poem" paragraph 3',
+    'de-test: 2 paragraphs do not fit 10 lines of 80 characters (up to 11 lines, a line of 81 characters), first in "Poem" paragraph 2',
   ]);
+  // Prose is wrapped at word boundaries: ten words of 79 fill ten lines.
+  const words = (n) =>
+    Array.from({ length: n }, () => "x".repeat(79)).join(" ");
   const prose = parseText(
     front.replace("poetry/test", "fiction") +
-      `\n# Chapter\n\n${"x".repeat(800)}\n\n${"x".repeat(801)}\n`,
+      `\n# Chapter\n\n${words(10)}\n\n${words(11)}\n`,
   );
   assert.deepEqual(lintText(prose), [
-    'de-test: 1 paragraph over 800 characters (10 lines), longest 801 characters, first in "Chapter" paragraph 2',
+    'de-test: 1 paragraph does not fit 10 lines of 80 characters (up to 11 lines), first in "Chapter" paragraph 2',
   ]);
   // The verse reference is not part of the typed line.
   const verses = parseText(
@@ -92,6 +95,25 @@ test("the lint pass warns about long stanzas, lines and paragraphs", () => {
     ) + `\n# Chapter\n\n12. ${"x".repeat(80)}\n`,
   );
   assert.deepEqual(lintText(verses), []);
+});
+
+test("a lint marker accepts the next paragraph as long", () => {
+  const source =
+    front + `\n# Poem\n\n${lintLongMarker}\n${"x\n".repeat(11)}\nshort\n`;
+  const text = parseText(source);
+  assert.deepEqual(text.chapters[0].long, [0]);
+  assert.deepEqual(text.chapters[0].paragraphs[1], "short");
+  assert.deepEqual(lintText(text), []);
+  assert.equal(renderText(text.meta, text.chapters), source);
+  assert.deepEqual(parseText(renderText(text.meta, text.chapters)), text);
+  for (const body of [
+    `\n# Poem\n\n${lintLongMarker}\n`,
+    `\n# Poem\n\n${lintLongMarker}\n\n# Next\n\ntext\n`,
+    `\n# Poem\n\n${lintLongMarker}\n${lintLongMarker}\ntext\n`,
+    `\n# Poem\n\n<!-- note -->\ntext\n`,
+  ]) {
+    assert.throws(() => parseText(front + body), /comment|without a paragraph/);
+  }
 });
 
 test("the text can preserve or flow source lines independently of its collection", () => {

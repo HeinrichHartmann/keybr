@@ -141,25 +141,45 @@ const headingIdPattern = /[ \t]*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}$/;
  * paragraphs, the lines of a paragraph are trimmed and joined by spaces. A
  * paragraph that starts with `#` or `\` is written with a leading `\`.
  * A heading may end with `{#chapter-id}` to fix the id of the chapter.
+ * A `<!-- lint: long -->` line accepts the next paragraph as long, its index
+ * goes into the `long` list of the chapter (see `lintText()`).
  */
 export function parseBody(body, name = "text", separator = " ") {
   const chapters = [];
   let lines = [];
+  let long = null;
   const flush = () => {
     if (lines.length > 0) {
       if (chapters.length === 0) {
         throw new Error(`${name}: text before the first "# " chapter heading`);
       }
       const paragraph = joinParagraph(lines, separator === "\n");
-      chapters.at(-1).paragraphs.push(paragraph.replace(/^\\(?=[#\\])/, ""));
+      const chapter = chapters.at(-1);
+      if (long != null) {
+        (chapter.long ??= []).push(chapter.paragraphs.length);
+        long = null;
+      }
+      chapter.paragraphs.push(paragraph.replace(/^\\(?=[#\\])/, ""));
       lines = [];
     }
   };
   for (const [index, raw] of body.split("\n").entries()) {
     const line = raw.trim();
+    const unclaimed = () =>
+      new Error(`${name}:${long + 1}: "${lintLongMarker}" without a paragraph`);
     if (line === "") {
       flush();
+    } else if (line === lintLongMarker) {
+      flush();
+      if (long != null) throw unclaimed();
+      long = index;
+    } else if (line.startsWith("<!--")) {
+      throw new Error(
+        `${name}:${index + 1}: unknown comment "${line}" (only ` +
+          `"${lintLongMarker}" is allowed)`,
+      );
     } else if (line.startsWith("#")) {
+      if (long != null && lines.length === 0) throw unclaimed();
       const match = headingPattern.exec(line);
       if (match == null || match[1] === "") {
         throw new Error(
@@ -184,8 +204,16 @@ export function parseBody(body, name = "text", separator = " ") {
     }
   }
   flush();
+  if (long != null) {
+    throw new Error(
+      `${name}:${long + 1}: "${lintLongMarker}" without a paragraph`,
+    );
+  }
   return chapters;
 }
+
+/** The line that accepts the next paragraph as too long for the lint box. */
+export const lintLongMarker = "<!-- lint: long -->";
 
 /** Parses one source file. */
 export function parseText(source, name = "text") {
@@ -222,12 +250,12 @@ export function renderText(meta, chapters) {
   }
   const front = stringify(ordered, { lineWidth: 0 }).trimEnd();
   const parts = [`---\n${front}\n---\n`];
-  for (const { title, id, paragraphs } of chapters) {
+  for (const { title, id, paragraphs, long = [] } of chapters) {
     if (title === "" || title !== title.trim() || /\n/.test(title)) {
       throw new Error(`${meta.id}: cannot render chapter title "${title}"`);
     }
     parts.push(`# ${title}${id != null ? ` {#${id}}` : ""}\n`);
-    for (const paragraph of paragraphs) {
+    for (const [index, paragraph] of paragraphs.entries()) {
       const lines = Array.isArray(paragraph)
         ? paragraph
         : paragraph.split("\n");
@@ -244,8 +272,9 @@ export function renderText(meta, chapters) {
         throw new Error(`${meta.id}: cannot render paragraph "${paragraph}"`);
       }
       const escape = /^[#\\]/.test(lines[0]) ? "\\" : "";
+      const marker = long.includes(index) ? `${lintLongMarker}\n` : "";
       parts.push(
-        `${escape}${lines.join(preserveLines(meta) ? "\n" : " \n")}\n`,
+        marker + `${escape}${lines.join(preserveLines(meta) ? "\n" : " \n")}\n`,
       );
     }
   }
@@ -295,86 +324,77 @@ export function chapterIds(chapters, name = "text") {
 }
 
 /**
- * The layout limits of the lint pass. A text with preserved line breaks (a
- * poem, a song, a gospel passage) should have stanzas of at most `maxLines`
- * lines of at most `maxLineLength` characters. Flowing prose should have
- * paragraphs of at most `maxProseLines` lines of `maxLineLength` characters.
+ * The box of the lint pass: every paragraph should fit into `lines` lines of
+ * `columns` characters. Prose is word-wrapped to the width of the box; a text
+ * with preserved line breaks (a poem, a song, a gospel passage) keeps its own
+ * lines, so each must fit the width. A paragraph written right after a
+ * `<!-- lint: long -->` line is accepted as long.
  */
-export const lintLimits = {
-  maxLines: 10,
-  maxLineLength: 80,
-  maxProseLines: 10,
-};
+export const lintBox = { lines: 10, columns: 80 };
+
+/** Wraps a line at word boundaries, returns the number of lines it takes. */
+function wrappedLines(line, columns) {
+  let lines = 1;
+  let width = 0;
+  for (const word of line.split(" ")) {
+    const length = [...word].length;
+    if (width > 0 && width + 1 + length > columns) {
+      lines += 1;
+      width = 0;
+    }
+    width += (width > 0 ? 1 : 0) + length;
+    while (width > columns) {
+      lines += 1;
+      width -= columns;
+    }
+  }
+  return lines;
+}
 
 /**
- * Lints the layout of a parsed text: stanzas or paragraphs that are too long
- * to show well on one page. Returns warnings, one per rule, and never throws;
- * the build reports them but does not fail. A verse reference is not counted.
+ * Lints the layout of a parsed text: paragraphs that do not fit the box.
+ * Returns at most one warning per text and never throws; the build reports it
+ * but does not fail. A verse reference is not counted.
  */
-export function lintText(
-  { meta, chapters, name = meta.id },
-  limits = lintLimits,
-) {
-  const { maxLines, maxLineLength, maxProseLines } = limits;
-  const maxChars = maxProseLines * maxLineLength;
+export function lintText({ meta, chapters, name = meta.id }, box = lintBox) {
   const preserve = preserveLines(meta);
-  const rules = preserve
-    ? [
-        [
-          "stanza",
-          `over ${maxLines} lines`,
-          (p) => p.split("\n").length,
-          maxLines,
-          "lines",
-        ],
-        [
-          "line",
-          `over ${maxLineLength} characters`,
-          null,
-          maxLineLength,
-          "characters",
-        ],
-      ]
-    : [
-        [
-          "paragraph",
-          `over ${maxChars} characters (${maxProseLines} lines)`,
-          (p) => p.length,
-          maxChars,
-          "characters",
-        ],
-      ];
-  const found = rules.map(() => ({ count: 0, worst: 0, first: null }));
-  const note = (index, size, where) => {
-    const f = found[index];
-    if (size > rules[index][3]) {
-      f.count += 1;
-      if (f.first == null) f.first = where;
-      f.worst = Math.max(f.worst, size);
-    }
-  };
-  for (const { title, paragraphs } of chapters) {
+  let count = 0;
+  let first = null;
+  let maxLines = 0;
+  let maxColumns = 0;
+  for (const { title, paragraphs, long = [] } of chapters) {
     paragraphs.forEach((raw, index) => {
+      if (long.includes(index)) return;
       const paragraph = meta.numberedVerses
         ? raw.replace(/^\d+(?:-\d+)?\. /, "")
         : raw;
-      const where = `"${title}" paragraph ${index + 1}`;
-      if (preserve) {
-        note(0, rules[0][2](paragraph), where);
-        for (const line of paragraph.split("\n")) note(1, line.length, where);
-      } else {
-        note(0, rules[0][2](paragraph), where);
+      const source = paragraph.split("\n");
+      const lines = preserve
+        ? source.length
+        : source.reduce((n, line) => n + wrappedLines(line, box.columns), 0);
+      const columns = preserve
+        ? Math.max(...source.map((line) => [...line].length))
+        : 0;
+      if (lines > box.lines || columns > box.columns) {
+        count += 1;
+        first ??= `"${title}" paragraph ${index + 1}`;
+        maxLines = Math.max(maxLines, lines);
+        maxColumns = Math.max(maxColumns, columns);
       }
     });
   }
-  return found.flatMap(({ count, worst, first }, index) => {
-    if (count === 0) return [];
-    const [what, limit, , , unit] = rules[index];
-    const plural = count === 1 ? what : `${what}s`;
-    return [
-      `${name}: ${count} ${plural} ${limit}, longest ${worst} ${unit}, first in ${first}`,
-    ];
-  });
+  if (count === 0) return [];
+  const worst = [
+    maxLines > box.lines ? `${maxLines} lines` : null,
+    maxColumns > box.columns ? `a line of ${maxColumns} characters` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const what = count === 1 ? "paragraph does" : "paragraphs do";
+  return [
+    `${name}: ${count} ${what} not fit ${box.lines} lines of ${box.columns} ` +
+      `characters (up to ${worst}), first in ${first}`,
+  ];
 }
 
 /** Reads, parses and validates all the text files of a directory. */
