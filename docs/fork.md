@@ -29,6 +29,19 @@ upstream files.
   Each passage runs in the normal trainer as a scoped custom lesson; the
   overridden settings are never persisted. Texts are remembered only in
   `localStorage` (`static-site.customText.history`), never in Books.
+- `packages/static-site/lib/profiles.ts`, `profile-boot.ts`,
+  `ProfilesPage.tsx` and `ProfilesPage.module.less` (with tests): local
+  profiles, so several people can share one browser without an account
+  (issue #7). `entry.ts` imports `profile-boot.ts` first; it replaces
+  `window.localStorage`, `sessionStorage` and `indexedDB` by views of the
+  active profile before any other code runs, so upstream code is unchanged.
+  The default profile uses the keys and databases as they are (existing data
+  becomes the default profile without a migration); another profile prefixes
+  its keys with `profile:<id>:`, suffixes its databases with `@<id>` and has
+  its own theme cookie `prefs-<id>`. The profile list lives in the raw
+  `localStorage` key `static-site.profiles`. The "Who is typing?" page
+  (`#/profiles`, linked from the rail by the active name) adds, renames,
+  deletes and switches profiles; a switch reloads the app.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
   fonts and curated Google Fonts in one grouped list. Google fonts
@@ -308,6 +321,8 @@ stored under `static-site.locale`; the setup's typing settings are stored in the
 regular `settings` entry. Library selections and saved positions use
 `static-site.library.*` keys (positions are keyed by text ID and paragraph), so
 the names must stay stable for resume and bookmarks to keep working.
+All of this is per local profile (see `profiles.ts`): the keys above are those
+of the default profile, other profiles store the same keys with a prefix.
 
 ## Deployment policy before branding
 

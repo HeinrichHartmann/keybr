@@ -1,6 +1,7 @@
 // Copied from packages/keybr-pages-browser/lib/themes/ThemeProvider.tsx at upstream commit a5b1c67a.
 // Import paths were adjusted, and the interface font is always the default
-// (fork change, see withDefaultFont). See docs/fork.md.
+// (fork change, see withDefaultFont). The cookie is per local profile (fork
+// change, see profiles.ts). See docs/fork.md.
 import { Cookie, SetCookie } from "@fastr/headers";
 import {
   ThemeContext,
@@ -9,6 +10,7 @@ import {
 } from "@keybr/themes";
 import { useFullscreen } from "@keybr/widget";
 import { type ReactNode, useState } from "react";
+import { activeProfileId, themeCookieKey } from "../profiles.ts";
 import { withDefaultFont } from "../theme.ts";
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
@@ -64,16 +66,20 @@ function switchTheme(prefs: ThemePrefs) {
 function readPrefs() {
   return withDefaultFont(
     ThemePrefs.deserialize(
-      Cookie.parse(document.cookie).get(ThemePrefs.cookieKey),
+      Cookie.parse(document.cookie).get(themeCookieKey(activeProfileId())),
     ),
   );
 }
 
 function storePrefs(prefs: ThemePrefs) {
   document.cookie = String(
-    new SetCookie(ThemePrefs.cookieKey, ThemePrefs.serialize(prefs), {
-      maxAge: 100 * 24 * 60 * 60,
-      sameSite: "Lax",
-    }),
+    new SetCookie(
+      themeCookieKey(activeProfileId()),
+      ThemePrefs.serialize(prefs),
+      {
+        maxAge: 100 * 24 * 60 * 60,
+        sameSite: "Lax",
+      },
+    ),
   );
 }

@@ -9,9 +9,10 @@ import { ThemePrefs } from "@keybr/themes";
 export function applyThemeAttributes(
   element: HTMLElement,
   cookie: string,
+  key: string = ThemePrefs.cookieKey,
 ): ThemePrefs {
   const prefs = withDefaultFont(
-    ThemePrefs.deserialize(Cookie.parse(cookie).get(ThemePrefs.cookieKey)),
+    ThemePrefs.deserialize(Cookie.parse(cookie).get(key)),
   );
   for (const [name, value] of Object.entries(
     ThemePrefs.dataAttributes(prefs),

@@ -36,6 +36,19 @@ export type ShellStrings = {
   readonly modification: string;
   readonly language: string;
   readonly anonymous: string;
+  readonly whoIsTyping: string;
+  readonly defaultProfileName: string;
+  readonly profilesNote: string;
+  readonly profileInUse: string;
+  readonly switchProfile: string;
+  readonly renameProfile: string;
+  readonly saveName: string;
+  readonly cancel: string;
+  readonly removeProfile: string;
+  /** `{name}` is replaced by the name of the profile. */
+  readonly confirmRemoveProfile: string;
+  readonly newProfileName: string;
+  readonly addProfile: string;
 };
 
 const en: ShellStrings = {
@@ -72,6 +85,20 @@ const en: ShellStrings = {
   modification: "Modified version of keybr.com · AGPL-3.0",
   language: "Language",
   anonymous: "Anonymous",
+  whoIsTyping: "Who is typing?",
+  defaultProfileName: "Me",
+  profilesNote:
+    "Each profile keeps its own settings, progress and reading positions. Everything is stored only in this browser: there is no account and no password, anyone can switch to any profile, and clearing the browser data deletes all profiles.",
+  profileInUse: "Typing now",
+  switchProfile: "Switch",
+  renameProfile: "Rename",
+  saveName: "Save",
+  cancel: "Cancel",
+  removeProfile: "Delete",
+  confirmRemoveProfile:
+    "Delete the profile {name} with all its settings and progress? This cannot be undone.",
+  newProfileName: "Name of a new profile",
+  addProfile: "Add profile",
 };
 
 const de: ShellStrings = {
@@ -108,6 +135,20 @@ const de: ShellStrings = {
   modification: "Geänderte Version von keybr.com · AGPL-3.0",
   language: "Sprache",
   anonymous: "Anonym",
+  whoIsTyping: "Wer tippt?",
+  defaultProfileName: "Ich",
+  profilesNote:
+    "Jedes Profil hat eigene Einstellungen, eigenen Fortschritt und eigene Lesepositionen. Alles bleibt nur in diesem Browser: Es gibt kein Konto und kein Passwort, jeder kann zu jedem Profil wechseln, und wenn die Browserdaten gelöscht werden, sind alle Profile weg.",
+  profileInUse: "Tippt gerade",
+  switchProfile: "Wechseln",
+  renameProfile: "Umbenennen",
+  saveName: "Speichern",
+  cancel: "Abbrechen",
+  removeProfile: "Löschen",
+  confirmRemoveProfile:
+    "Das Profil {name} mit allen Einstellungen und allem Fortschritt löschen? Das lässt sich nicht rückgängig machen.",
+  newProfileName: "Name eines neuen Profils",
+  addProfile: "Profil hinzufügen",
 };
 
 const table: Readonly<Record<LocaleId, ShellStrings>> = { en, de };

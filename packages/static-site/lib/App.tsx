@@ -43,6 +43,7 @@ import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
 
 const PreferencesPage = lazy(() => import("./PreferencesPage.tsx"));
+const ProfilesPage = lazy(() => import("./ProfilesPage.tsx"));
 
 export function App({
   pages = lazyPages,
@@ -145,6 +146,14 @@ function PageRoutes({
             element={
               <Suspense fallback={<LoadingProgress />}>
                 <PreferencesPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/profiles"
+            element={
+              <Suspense fallback={<LoadingProgress />}>
+                <ProfilesPage />
               </Suspense>
             }
           />
