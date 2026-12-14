@@ -44,6 +44,7 @@ export function ProfileMenu({
     <div
       ref={root}
       className={styles.root}
+      data-profile-menu=""
       onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.stopPropagation();
@@ -66,8 +67,21 @@ export function ProfileMenu({
         <div className={styles.menu} role="menu">
           <div className={styles.current}>
             <span className={styles.big}>{profileAvatar(current)}</span>
-            <strong>{profileName(current, strings)}</strong>
+            <span className={styles.hello}>
+              {strings.hello.replace("{name}", profileName(current, strings))}
+            </span>
+            <Link
+              role="menuitem"
+              className={styles.manage}
+              to={Pages.profile.path}
+              onClick={() => setOpen(false)}
+            >
+              {strings.manageProfiles}
+            </Link>
           </div>
+          {others.length > 0 && (
+            <div className={styles.others}>{strings.switchTo}</div>
+          )}
           {others.map((profile) => (
             <button
               key={profile.id}
@@ -84,14 +98,6 @@ export function ProfileMenu({
               {profileName(profile, strings)}
             </button>
           ))}
-          <Link
-            role="menuitem"
-            className={styles.manage}
-            to={Pages.profile.path}
-            onClick={() => setOpen(false)}
-          >
-            {strings.manageProfiles}…
-          </Link>
         </div>
       )}
     </div>

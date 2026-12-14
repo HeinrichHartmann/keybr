@@ -241,7 +241,6 @@ export function AppShell({
                     pathname.startsWith("/custom/") ? null : (
                       <ThemePicker />
                     ),
-                  profile: <ProfileMenu />,
                   settings: (
                     <IconButton
                       ref={tool}
@@ -292,6 +291,7 @@ export function AppShell({
         noMatch={de ? "Kein passender Befehl" : "No such command"}
         description={de ? "Befehl ausführen" : "Run a command by name"}
       />
+      <ProfileMenu />
       <LeaderMenu locale={de ? "de" : "en"} />
       <KeyboardHelp onGuide={() => setGuide(0)} />
     </div>

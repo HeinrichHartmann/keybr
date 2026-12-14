@@ -51,7 +51,7 @@ upstream files.
   `localStorage` key `static-site.profiles`. Two modes: with one profile
   (the default) nothing about profiles shows outside the Profile page; with
   more, `ProfileMenu.tsx` shows the person's emoji avatar at the top right
-  of every screen (the `profile` slot of `AppearanceToolContext`), and a
+  of the window, fixed in the corner like a Google account avatar, and a
   click lists the others to switch to (a switch reloads the app). The top
   of the Profile page (`ScreenPrefaceContext`) lists all profiles: click
   the name to rename, the avatar to pick another; `#/profiles` redirects

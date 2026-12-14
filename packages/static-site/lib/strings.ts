@@ -31,6 +31,9 @@ export type ShellStrings = {
   readonly whoIsTyping: string;
   readonly manageProfiles: string;
   readonly pickAvatar: string;
+  /** `{name}` is replaced by the name of the profile. */
+  readonly hello: string;
+  readonly switchTo: string;
   readonly defaultProfileName: string;
   readonly profilesNote: string;
   readonly profileInUse: string;
@@ -100,7 +103,9 @@ const en: ShellStrings = {
   language: "Language",
   anonymous: "Anonymous",
   whoIsTyping: "Who is typing?",
-  manageProfiles: "Profiles",
+  manageProfiles: "Manage profiles",
+  hello: "Hi, {name}!",
+  switchTo: "Switch to",
   pickAvatar: "Pick a picture",
   defaultProfileName: "Me",
   profilesNote:
@@ -173,7 +178,9 @@ const de: ShellStrings = {
   language: "Sprache",
   anonymous: "Anonym",
   whoIsTyping: "Wer tippt?",
-  manageProfiles: "Profile",
+  manageProfiles: "Profile verwalten",
+  hello: "Hallo, {name}!",
+  switchTo: "Wechseln zu",
   pickAvatar: "Bild wählen",
   defaultProfileName: "Ich",
   profilesNote:

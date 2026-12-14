@@ -1,77 +1,111 @@
+/* Like a Google account avatar: fixed in the very top right corner. */
 .root {
-  position: relative;
+  position: fixed;
+  inset-inline-end: 0.9rem;
+  inset-block-start: 0.6rem;
+  z-index: 20;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  inline-size: 2.2rem;
-  block-size: 2.2rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   padding: 0;
-  border: 2px solid color-mix(in srgb, var(--text-color) 25%, transparent);
+  border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--text-color) 8%, transparent);
-  font-size: 1.3rem;
+  background: color-mix(in srgb, var(--text-color) 10%, transparent);
+  font-size: 1.65rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.avatar:hover,
+.avatar[aria-expanded="true"] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text-color) 15%, transparent);
 }
 
 .menu {
   display: grid;
   position: absolute;
   inset-inline-end: 0;
-  inset-block-start: calc(100% + 0.4rem);
-  z-index: 10;
+  inset-block-start: calc(100% + 0.5rem);
   gap: 0.15rem;
-  min-inline-size: 12rem;
-  padding: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--text-color) 20%, transparent);
-  border-radius: 0.6rem;
+  inline-size: 18rem;
+  padding: 0.75rem;
+  border-radius: 1.4rem;
   background: var(--background-color);
-  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 20%);
+  box-shadow:
+    0 0.2rem 0.4rem rgb(0 0 0 / 15%),
+    0 0.6rem 1.6rem rgb(0 0 0 / 20%);
 }
 
 .current {
-  display: flex;
+  display: grid;
   gap: 0.6rem;
-  align-items: center;
-  padding: 0.3rem 0.5rem 0.6rem;
-  border-block-end: 1px solid
-    color-mix(in srgb, var(--text-color) 15%, transparent);
+  justify-items: center;
+  padding: 1rem 0.5rem 1.1rem;
 }
 
 .big {
-  font-size: 1.8rem;
+  display: grid;
+  place-items: center;
+  inline-size: 5rem;
+  block-size: 5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-color) 10%, transparent);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.hello {
+  font-size: 1.3rem;
 }
 
 .manage {
-  margin-block-start: 0.2rem;
-  opacity: 0.8;
-  font-size: 0.9em;
+  padding: 0.45rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--text-color) 35%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.item,
-.manage {
+.others {
+  padding: 0.6rem 0.75rem 0.3rem;
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--text-color) 15%, transparent);
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+.item {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.75rem;
   align-items: center;
-  padding: 0.35rem 0.5rem;
+  padding: 0.5rem 0.75rem;
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: 0.8rem;
   color: inherit;
   background: none;
   font-family: inherit;
+  font-size: 1rem;
   text-align: start;
   cursor: pointer;
 }
 
 .item > span {
-  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-color) 10%, transparent);
+  font-size: 1.2rem;
 }
 
-.item:hover,
-.item:focus-visible,
 .manage:hover,
-.manage:focus-visible {
+.manage:focus-visible,
+.item:hover,
+.item:focus-visible {
   background: color-mix(in srgb, var(--text-color) 10%, transparent);
 }
