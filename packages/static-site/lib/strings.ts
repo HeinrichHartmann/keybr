@@ -7,6 +7,10 @@ import { type LocaleId } from "@keybr/intl";
 export type ShellStrings = {
   readonly nothingTypeable: string;
   readonly removeText: string;
+  readonly copyText: string;
+  /** `{name}` is replaced by the title of the text. */
+  readonly copiedText: string;
+  readonly copyFailed: string;
   readonly practiceAgain: string;
   readonly textDone: string;
   readonly passage: string;
@@ -80,6 +84,11 @@ const en: ShellStrings = {
   nothingTypeable:
     "Nothing to type in this text. Check that it has letters your keyboard can type, then paste again.",
   removeText: "Remove",
+  copyText: "Copy",
+  copiedText:
+    "Copied {name}. Paste it anywhere in the app, in any profile, to open it on the scratch pad.",
+  copyFailed:
+    "Could not copy: the browser did not allow access to the clipboard.",
   practiceAgain: "Practice again",
   textDone: "You have typed the whole text.",
   passage: "Passage",
@@ -155,6 +164,11 @@ const de: ShellStrings = {
   nothingTypeable:
     "In diesem Text gibt es nichts zu schreiben. Prüfe, ob er Buchstaben enthält, die deine Tastatur kennt, und füge ihn erneut ein.",
   removeText: "Entfernen",
+  copyText: "Kopieren",
+  copiedText:
+    "{name} kopiert. Irgendwo in der App einfügen, in jedem Profil, um den Text auf dem Notizblock zu öffnen.",
+  copyFailed:
+    "Kopieren fehlgeschlagen: Der Browser erlaubt keinen Zugriff auf die Zwischenablage.",
   practiceAgain: "Nochmal üben",
   textDone: "Du hast den ganzen Text geschrieben.",
   passage: "Abschnitt",

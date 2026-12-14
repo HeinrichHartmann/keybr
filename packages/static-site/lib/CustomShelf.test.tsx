@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { IntlProvider } from "react-intl";
 import { MemoryRouter } from "react-router";
 import { equal, isNotNull, isNull } from "rich-assert";
-import { listTexts } from "./custom-library.ts";
+import { addText, listTexts } from "./custom-library.ts";
 import { CustomShelf } from "./CustomShelf.tsx";
 
 test.beforeEach(async () => {
@@ -61,6 +61,19 @@ test("import from a link, update it, report blocked sites, delete", async () => 
   await userEvent.click(r.getByRole("button", { name: "Remove" }));
   await waitFor(() => isNull(r.queryByRole("button", { name: /Rain/ })));
   equal((await listTexts()).length, 0);
+});
+
+test("copy the whole source of a text", async () => {
+  await addText({ title: "Rain", source: "# Rain\n\nIt rains.", origin: null });
+  let copied = "";
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: async (text: string) => void (copied = text) },
+  });
+  const r = renderShelf(async () => new Response(""));
+  await userEvent.click(await r.findByRole("button", { name: "Copy" }));
+  equal(copied, "# Rain\n\nIt rains.");
+  isNotNull(await r.findByText(/Copied Rain/));
 });
 
 test("import from files", async () => {

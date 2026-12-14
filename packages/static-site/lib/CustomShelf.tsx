@@ -109,6 +109,16 @@ export function CustomShelf({
     }
   };
 
+  /** The whole source, to paste into another profile or elsewhere. */
+  const copy = async (text: CustomText) => {
+    try {
+      await navigator.clipboard.writeText(text.source);
+      setMessage(strings.copiedText.replace("{name}", text.title));
+    } catch {
+      setMessage(strings.copyFailed);
+    }
+  };
+
   const remove = async (text: CustomText) => {
     if (confirm(strings.confirmDeleteText.replace("{name}", text.title))) {
       await deleteText(text.id);
@@ -211,6 +221,9 @@ export function CustomShelf({
                   {strings.updateText}
                 </button>
               )}
+              <button type="button" onClick={() => void copy(text)}>
+                {strings.copyText}
+              </button>
               <button type="button" onClick={() => void remove(text)}>
                 {strings.removeText}
               </button>
