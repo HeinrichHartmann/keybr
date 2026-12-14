@@ -57,8 +57,8 @@ turn a source into a text, for example \`books-gospels.mjs\`.
     make readme   # regenerate this list
 
 \`make texts\` and \`make check\` also lint the layout and print warnings, never
-errors: a poem, song or gospel passage should have stanzas of at most 7 lines
-of at most 80 characters, and a prose paragraph should have at most 800
+errors: a poem, song or gospel passage should have stanzas of at most 10
+lines of at most 80 characters, and a prose paragraph should have at most 800
 characters (10 lines of 80). The limits are \`lintLimits\` in
 \`packages/static-site/scripts/texts.js\`.
 

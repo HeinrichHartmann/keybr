@@ -71,10 +71,10 @@ test("the lint pass warns about long stanzas, lines and paragraphs", () => {
   const stanza = (n, width = 10) =>
     Array.from({ length: n }, () => "x".repeat(width)).join("\n");
   const poem = parseText(
-    front + `\n# Poem\n\n${stanza(7)}\n\n${stanza(8)}\n\n${stanza(2, 81)}\n`,
+    front + `\n# Poem\n\n${stanza(10)}\n\n${stanza(11)}\n\n${stanza(2, 81)}\n`,
   );
   assert.deepEqual(lintText(poem), [
-    'de-test: 1 stanza over 7 lines, longest 8 lines, first in "Poem" paragraph 2',
+    'de-test: 1 stanza over 10 lines, longest 11 lines, first in "Poem" paragraph 2',
     'de-test: 2 lines over 80 characters, longest 81 characters, first in "Poem" paragraph 3',
   ]);
   const prose = parseText(

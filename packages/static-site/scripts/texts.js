@@ -300,7 +300,11 @@ export function chapterIds(chapters, name = "text") {
  * lines of at most `maxLineLength` characters. Flowing prose should have
  * paragraphs of at most `maxProseLines` lines of `maxLineLength` characters.
  */
-export const lintLimits = { maxLines: 7, maxLineLength: 80, maxProseLines: 10 };
+export const lintLimits = {
+  maxLines: 10,
+  maxLineLength: 80,
+  maxProseLines: 10,
+};
 
 /**
  * Lints the layout of a parsed text: stanzas or paragraphs that are too long
