@@ -7,6 +7,7 @@ import {
   type Command,
   commandOverlay,
   commands as registry,
+  focusTyping,
 } from "./registry.ts";
 import { useCommandList, useCommands } from "./use-commands.ts";
 
@@ -66,7 +67,10 @@ export function CommandLine({
       ref={dialog}
       className={styles.dialog}
       aria-label={description}
-      onClose={() => setOpen(false)}
+      onClose={() => {
+        setOpen(false);
+        focusTyping(); // Also after Esc, when no command runs.
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) setOpen(false);
       }}

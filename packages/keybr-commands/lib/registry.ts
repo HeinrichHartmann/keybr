@@ -213,18 +213,25 @@ export function focusTyping() {
     requestAnimationFrame(() => {
       const active = document.activeElement;
       if (document.querySelector("dialog[open]")) return;
-      if (
-        active != null &&
-        active !== document.body &&
-        !active.closest("[role=toolbar], button")
-      )
-        return;
       const typing = [
         ...document.querySelectorAll<HTMLTextAreaElement>(
           "[data-practice-passage] textarea",
         ),
       ].find((element) => !element.closest("[hidden]"));
-      typing?.focus({ preventScroll: true });
+      if (typing == null) return;
+      if (active === typing) {
+        // A closing modal dialog restores the focus without a focus event
+        // reaching the app, which then ignores the keys as typed while
+        // unfocused. Focus again so the practice screen sees the focus.
+        typing.blur();
+      } else if (
+        active != null &&
+        active !== document.body &&
+        !active.closest("[role=toolbar], button")
+      ) {
+        return;
+      }
+      typing.focus({ preventScroll: true });
     });
   }, 0);
 }
