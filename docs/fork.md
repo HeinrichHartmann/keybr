@@ -39,9 +39,11 @@ upstream files.
   becomes the default profile without a migration); another profile prefixes
   its keys with `profile:<id>:`, suffixes its databases with `@<id>` and has
   its own theme cookie `prefs-<id>`. The profile list lives in the raw
-  `localStorage` key `static-site.profiles`. The "Who is typing?" page
-  (`#/profiles`, linked from the rail by the active name) adds, renames,
-  deletes and switches profiles; a switch reloads the app.
+  `localStorage` key `static-site.profiles`. The top of the Profile page
+  has a "Who is typing?" selector that switches profiles (a switch reloads
+  the app) and a folded list to add, rename and delete them; `#/profiles`
+  redirects there. `set-profile` and `set-language` are commands too.
+  There is no full-screen button: that is a browser setting.
 - `packages/static-site/lib/FontMenu.tsx`, `FontMenu.module.less` and
   `fonts.ts` (with tests): the typing text font menu. It lists the built-in
   fonts and curated Google Fonts in one grouped list. Google fonts

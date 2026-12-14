@@ -4,8 +4,13 @@ import { cleanup, render } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { deepEqual, equal, isNull } from "rich-assert";
 import { createPageData } from "./locale.ts";
-import { ProfileStorage, readRegistry } from "./profiles.ts";
-import ProfilesPage from "./ProfilesPage.tsx";
+import {
+  addProfile,
+  ProfileStorage,
+  readRegistry,
+  writeRegistry,
+} from "./profiles.ts";
+import ProfilesPage, { ProfileSwitcher } from "./ProfilesPage.tsx";
 
 test.beforeEach(() => {
   localStorage.clear();
@@ -77,4 +82,21 @@ test("nothing is deleted without confirmation", async () => {
   );
   await userEvent.click(r.getByRole("button", { name: "Delete" }));
   r.getByText("Ben");
+});
+
+test("the switcher on the profile page switches the person", async () => {
+  writeRegistry(localStorage, addProfile(readRegistry(localStorage), "Anna"));
+  const reloads: number[] = [];
+  const r = render(
+    <PageDataContext.Provider value={createPageData("en")}>
+      <ProfileSwitcher reload={() => reloads.push(1)} />
+    </PageDataContext.Provider>,
+  );
+  await userEvent.selectOptions(r.getByRole("combobox"), "Anna");
+  equal(reloads.length, 1);
+  const registry = readRegistry(localStorage);
+  equal(
+    registry.profiles.find(({ id }) => id === registry.current)?.name,
+    "Anna",
+  );
 });

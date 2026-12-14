@@ -4,7 +4,6 @@ import { type PageInfo, Pages, usePageData } from "@keybr/pages-shared";
 import { type Settings, useSettings } from "@keybr/settings";
 import { Icon } from "@keybr/widget";
 import {
-  mdiAccountSwitchOutline,
   mdiBookOpenPageVariantOutline,
   mdiClipboardTextOutline,
   mdiFormatListBulleted,
@@ -20,12 +19,10 @@ import {
   buildInfo as defaultBuildInfo,
   sourceUrl,
 } from "./build-info.ts";
-import { FullscreenButton } from "./FullscreenButton.tsx";
 import { languageSetups } from "./language-setups.ts";
 import { useSwitchLanguage } from "./LanguageSwitch.tsx";
 import { useLocaleControl } from "./LocaleContext.tsx";
 import * as extra from "./NavMenu.module.less";
-import { useActiveProfileName } from "./ProfilesPage.tsx";
 import { getShellStrings } from "./strings.ts";
 
 export function NavMenu({
@@ -35,20 +32,8 @@ export function NavMenu({
 }) {
   const strings = getShellStrings(usePageData().locale);
   const de = useIntl().locale.startsWith("de");
-  const profile = useActiveProfileName();
   return (
     <div className={extra.rail}>
-      <MenuItem>
-        <FullscreenButton />
-      </MenuItem>
-      <MenuItem>
-        <RailLink
-          to="/profiles"
-          label={profile}
-          title={strings.whoIsTyping}
-          icon={mdiAccountSwitchOutline}
-        />
-      </MenuItem>
       <MenuItem>
         <RailLink
           to="/guided"

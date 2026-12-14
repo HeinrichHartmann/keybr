@@ -1,8 +1,11 @@
-import { type LocaleId } from "@keybr/intl";
+import { useCommands } from "@keybr/commands";
+import { type LocaleId, useIntlDisplayNames } from "@keybr/intl";
+import { KeyboardOptions } from "@keybr/keyboard";
 import { usePageData } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { useCallback, useEffect } from "react";
-import { applySetup, findSetup } from "./language-setups.ts";
+import { useIntl } from "react-intl";
+import { applySetup, findSetup, languageSetups } from "./language-setups.ts";
 import { readStoredLocale } from "./locale.ts";
 import { useLocaleControl } from "./LocaleContext.tsx";
 
@@ -52,4 +55,41 @@ function safeLocalStorage(): Storage | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * `set-language <name>` (Ctrl+J s l): the same switch as the language
+ * dropdown, by the language's own name.
+ */
+export function LanguageCommands() {
+  const { locale } = usePageData();
+  const { available } = useLocaleControl();
+  const { settings } = useSettings();
+  const switchLanguage = useSwitchLanguage();
+  const { formatLocalLanguageName } = useIntlDisplayNames();
+  const de = useIntl().locale.startsWith("de");
+  const names = available.map((id) => formatLocalLanguageName(id as LocaleId));
+  const { language } = KeyboardOptions.from(settings);
+  const current =
+    languageSetups.find((setup) => setup.language === language)?.id ?? locale;
+  useCommands([
+    {
+      name: "set-language",
+      leader: "sl",
+      description: de
+        ? "Sprache wählen (Oberfläche, Texte, Tastatur)"
+        : "Choose the language (interface, texts, keyboard)",
+      enabled: available.length > 1,
+      argument: {
+        label: de ? "Sprache" : "language",
+        values: () => names,
+        current: names[available.indexOf(current)],
+      },
+      run: (name) => {
+        const id = available[names.indexOf(name ?? "")];
+        if (id != null && id !== current) switchLanguage(id);
+      },
+    },
+  ]);
+  return null;
 }

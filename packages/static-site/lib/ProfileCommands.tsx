@@ -1,4 +1,5 @@
 import { useCommands } from "@keybr/commands";
+import { Pages } from "@keybr/pages-shared";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
 import {
@@ -64,7 +65,7 @@ export function ProfileCommands({
         ? "Profile verwalten (Wer tippt?)"
         : "Manage profiles (Who is typing?)",
       keepFocus: true,
-      run: () => void navigate("/profiles"),
+      run: () => void navigate(Pages.profile.path),
     },
   ]);
   return null;

@@ -38,6 +38,7 @@ import * as styles from "./AppShell.module.less";
 import { type BuildInfo } from "./build-info.ts";
 import { GettingStarted } from "./GettingStarted.tsx";
 import { KeyboardHelp } from "./KeyboardHelp.tsx";
+import { LanguageCommands } from "./LanguageSwitch.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 import { ProfileCommands } from "./ProfileCommands.tsx";
 
@@ -215,6 +216,7 @@ export function AppShell({
         <AppearanceWorkspace>
           <ThemeCommands />
           <ProfileCommands />
+          <LanguageCommands />
           <div hidden={section != null}>
             <HotkeysEnabledContext.Provider value={!section}>
               <AppearanceToolContext.Provider

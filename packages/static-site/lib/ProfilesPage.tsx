@@ -26,26 +26,77 @@ export function profileName(
   return profile?.name || strings.defaultProfileName;
 }
 
-/** The name of the active profile, for the navigation rail. */
-export function useActiveProfileName(): string {
-  const strings = getShellStrings(usePageData().locale);
-  const registry = readRegistry(rawStorage().local);
-  return profileName(
-    registry.profiles.find(({ id }) => id === registry.current),
-    strings,
-  );
-}
-
 /**
  * Lists the local profiles of this browser: switch to another person, add,
  * rename or delete a profile. Switching reloads the app, so that every part
  * of it reads the storage of the new profile from the start.
  */
-export default function ProfilesPage({
-  reload = () => {
-    window.location.hash = "#/";
-    window.location.reload();
-  },
+export default function ProfilesPage(props: {
+  readonly reload?: () => void;
+  readonly confirm?: (message: string) => boolean;
+}) {
+  const strings = getShellStrings(usePageData().locale);
+  useEffect(() => {
+    document.title = strings.whoIsTyping;
+  }, [strings]);
+  return (
+    <ScreenFrame title={strings.whoIsTyping}>
+      <ProfileManager {...props} />
+    </ScreenFrame>
+  );
+}
+
+/** Reloads the app on the current page with the new profile's storage. */
+function reloadHere() {
+  window.location.reload();
+}
+
+/**
+ * The top of the profile page: who is typing, switch to another person, and
+ * (folded) add, rename or delete profiles.
+ */
+export function ProfileSwitcher({
+  reload = reloadHere,
+}: {
+  readonly reload?: () => void;
+}) {
+  const strings = getShellStrings(usePageData().locale);
+  const raw = rawStorage();
+  const registry = readRegistry(raw.local);
+  return (
+    <section className={styles.switcher} aria-label={strings.whoIsTyping}>
+      <label className={styles.row}>
+        <span className={styles.name}>{strings.whoIsTyping}</span>
+        <select
+          value={registry.current}
+          disabled={raw.local == null || registry.profiles.length < 2}
+          onChange={(event) => {
+            if (raw.local == null) return;
+            writeRegistry(
+              raw.local,
+              selectProfile(registry, event.currentTarget.value),
+            );
+            reload();
+          }}
+        >
+          {registry.profiles.map((profile) => (
+            <option key={profile.id} value={profile.id}>
+              {profileName(profile, strings)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <details className={styles.manage}>
+        <summary>{strings.manageProfiles}</summary>
+        <ProfileManager reload={reload} />
+      </details>
+    </section>
+  );
+}
+
+/** Lists the profiles to switch, add, rename or delete them. */
+export function ProfileManager({
+  reload = reloadHere,
   confirm = (message: string) => window.confirm(message),
 }: {
   readonly reload?: () => void;
@@ -57,9 +108,6 @@ export default function ProfilesPage({
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [newName, setNewName] = useState("");
-  useEffect(() => {
-    document.title = strings.whoIsTyping;
-  }, [strings]);
 
   const save = (next: Registry) => {
     if (raw.local != null) {
@@ -100,7 +148,7 @@ export default function ProfilesPage({
   };
 
   return (
-    <ScreenFrame title={strings.whoIsTyping}>
+    <>
       <p className={styles.note}>{strings.profilesNote}</p>
       <ul className={styles.list}>
         {registry.profiles.map((profile) => {
@@ -193,6 +241,6 @@ export default function ProfilesPage({
           </Field>
         </FieldList>
       </form>
-    </ScreenFrame>
+    </>
   );
 }

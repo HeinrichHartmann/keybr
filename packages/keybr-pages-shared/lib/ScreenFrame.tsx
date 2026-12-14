@@ -9,6 +9,12 @@ export const AppearanceToolContext = createContext<{
 } | null>(null);
 
 /**
+ * Shown at the very top of the screen frame, above the title, for example
+ * the "Who is typing?" selector of the profile page.
+ */
+export const ScreenPrefaceContext = createContext<ReactNode>(null);
+
+/**
  * The shared layout of a routed screen: a required title (with optional
  * context such as a breadcrumb), an optional toolbar, the required content,
  * and an optional bottom bar for status and progress. The frame owns the
@@ -35,6 +41,7 @@ export function ScreenFrame({
   readonly children: ReactNode;
 }): ReactNode {
   const tool = useContext(AppearanceToolContext);
+  const preface = useContext(ScreenPrefaceContext);
   const appearance = includesAppearanceTool ? null : tool;
   const heading = (
     <div className={styles.heading}>
@@ -46,6 +53,7 @@ export function ScreenFrame({
   // removing an optional region never remounts the content.
   return (
     <section className={[styles.frame, className].filter(Boolean).join(" ")}>
+      {present(preface) && <div className={styles.preface}>{preface}</div>}
       <header className={styles.header}>
         {present(titleActions) ? (
           <div className={styles.titleRow}>

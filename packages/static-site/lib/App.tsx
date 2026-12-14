@@ -8,6 +8,7 @@ import {
   type PageInfo,
   Pages,
   Root,
+  ScreenPrefaceContext,
 } from "@keybr/pages-shared";
 import { PracticeHistory } from "@keybr/result-loader";
 import { SettingsLoader } from "@keybr/settings-loader";
@@ -36,6 +37,7 @@ import {
 import { LocaleControlContext } from "./LocaleContext.tsx";
 import { lazyPages, type PageComponents } from "./pages/index.ts";
 import { PracticeContent } from "./PracticeContent.tsx";
+import { ProfileSwitcher } from "./ProfilesPage.tsx";
 import { SessionMatching } from "./SessionMatching.tsx";
 import { BookPracticeRoute, SharedPractice } from "./SharedPractice.tsx";
 import { Title } from "./Title.tsx";
@@ -43,7 +45,6 @@ import { IntlLoader } from "./upstream/IntlLoader.tsx";
 import { ThemeProvider } from "./upstream/ThemeProvider.tsx";
 
 const PreferencesPage = lazy(() => import("./PreferencesPage.tsx"));
-const ProfilesPage = lazy(() => import("./ProfilesPage.tsx"));
 
 export function App({
   pages = lazyPages,
@@ -151,11 +152,7 @@ function PageRoutes({
           />
           <Route
             path="/profiles"
-            element={
-              <Suspense fallback={<LoadingProgress />}>
-                <ProfilesPage />
-              </Suspense>
-            }
+            element={<Navigate to={Pages.profile.path} replace={true} />}
           />
           <Route index={true} path={Pages.practice.path} element={practice()} />
           <Route path="/guided" element={practice(LessonType.GUIDED)} />
@@ -188,7 +185,12 @@ function PageRoutes({
           />
           <Route
             path={Pages.profile.path}
-            element={route(Pages.profile, <pages.profile />)}
+            element={route(
+              Pages.profile,
+              <ScreenPrefaceContext.Provider value={<ProfileSwitcher />}>
+                <pages.profile />
+              </ScreenPrefaceContext.Provider>,
+            )}
           />
           <Route
             path={Pages.typingTest.path}
