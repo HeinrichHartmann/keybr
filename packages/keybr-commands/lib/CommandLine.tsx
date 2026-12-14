@@ -152,20 +152,23 @@ function Prompt({
       }));
   const choose = (item: Item) => {
     if (item.argument == null && item.command.argument) {
-      setInput(`${item.command.name} `); // Ask for the argument next.
+      setText.current(`${item.command.name} `); // Ask for the argument next.
     } else {
       onRun(item.command, item.argument);
     }
   };
+  // Downshift owns the text of the input: a controlled `inputValue` loses
+  // keys typed faster than React renders. `input` only mirrors the text.
+  const setText = useRef<(text: string) => void>(() => {});
   const {
     getInputProps,
     getMenuProps,
     getItemProps,
     highlightedIndex,
     setHighlightedIndex,
+    setInputValue,
   } = useCombobox<Item>({
     items,
-    inputValue: input,
     isOpen: true,
     selectedItem: null,
     defaultHighlightedIndex: 0,
@@ -175,6 +178,7 @@ function Prompt({
       if (selectedItem) choose(selectedItem);
     },
   });
+  setText.current = setInputValue;
   return (
     <>
       <div className={styles.prompt}>
@@ -197,7 +201,7 @@ function Prompt({
                     )}`
                   : completePrefix(all, input);
                 if (completed !== input) {
-                  setInput(completed);
+                  setInputValue(completed);
                 } else if (items.length > 0) {
                   // Nothing left to complete: cycle through the matches.
                   const step = event.shiftKey ? items.length - 1 : 1;
