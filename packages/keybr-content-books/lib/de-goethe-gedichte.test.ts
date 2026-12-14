@@ -26,6 +26,9 @@ test("one chapter per poem", async () => {
       "Ein Gleiches (Über allen Gipfeln)",
       "Erlkönig",
       "Der Zauberlehrling",
+      "Meeresstille",
+      "Glückliche Fahrt",
+      "Der König in Thule",
     ],
   );
 });

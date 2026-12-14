@@ -21,4 +21,4 @@ Es rührt sich der Schiffer,
 Geschwinde! Geschwinde!
 Es theilt sich die Welle,
 Es naht sich die Ferne,
-Schon seh’ ich das Land.
+Schon seh' ich das Land.
