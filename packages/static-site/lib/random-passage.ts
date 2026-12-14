@@ -45,7 +45,11 @@ export function chapterRanges(
   ]);
 }
 
-function randomIn([start, end]: [number, number], rng: Rng, avoid: number) {
+export function randomIn(
+  [start, end]: [number, number],
+  rng: Rng,
+  avoid: number,
+) {
   if (end - start <= 1) return start;
   let index = avoid;
   while (index === avoid) index = start + Math.floor(rng() * (end - start));
@@ -94,4 +98,32 @@ export async function randomPassage(
       return { book, index: pick(others, rng)[0] };
     }
   }
+}
+
+/**
+ * A random passage within one text whose chapters start at `starts`:
+ * anywhere (`book`), in the current chapter (`chapter`), or the start of
+ * another chapter (`chapters`).
+ */
+export function randomInText(
+  scope: "book" | "chapter" | "chapters",
+  index: number,
+  starts: readonly number[],
+  total: number,
+  rng: Rng = Math.random,
+): number {
+  if (total <= 0) return 0;
+  const ranges: [number, number][] = (starts.length > 0 ? starts : [0]).map(
+    (start, i, all) => [start, all[i + 1] ?? total],
+  );
+  const current = Math.max(
+    0,
+    ranges.findIndex(([start, end]) => index >= start && index < end),
+  );
+  if (scope === "book") return randomIn([0, total], rng, index);
+  if (scope === "chapter") return randomIn(ranges[current], rng, index);
+  if (ranges.length <= 1) return ranges[0][0];
+  let next = current;
+  while (next === current) next = Math.floor(rng() * ranges.length);
+  return ranges[next][0];
 }

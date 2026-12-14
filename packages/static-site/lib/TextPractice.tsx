@@ -1,3 +1,4 @@
+import { focusTyping, useCommands } from "@keybr/commands";
 import { KeyboardProvider, useKeyboard } from "@keybr/keyboard";
 import { lessonProps, LessonType } from "@keybr/lesson";
 import { LessonReview } from "@keybr/lesson-ui";
@@ -17,6 +18,7 @@ import { useNavigate } from "react-router";
 import { ChapterJump } from "./ChapterJump.tsx";
 import { buildPassages, titleOf } from "./custom-text.ts";
 import { type CustomPracticeProps } from "./pages/custom-text.tsx";
+import { randomInText } from "./random-passage.ts";
 import { getShellStrings } from "./strings.ts";
 import * as styles from "./TextPractice.module.less";
 
@@ -113,6 +115,49 @@ function Content({
     setIndex((index) => index + 1);
   }, []);
 
+  const jump = (scope: "book" | "chapter" | "chapters") => {
+    const next = randomInText(
+      scope,
+      Math.min(index, passages.length - 1),
+      chapters.map(({ paragraphIndex }) => paragraphIndex),
+      passages.length,
+    );
+    if (next === index) setRestart((n) => n + 1);
+    setIndex(next);
+    focusTyping();
+  };
+  const de = useIntl().locale.startsWith("de");
+  // The same random jumps as in the books of the library.
+  useCommands([
+    {
+      name: "random-verse",
+      leader: "rv",
+      description: de
+        ? "Zufälliger Abschnitt in diesem Text"
+        : "Random passage in this text",
+      keys: ["Ctrl+D"],
+      enabled: passages.length > 1,
+      run: () => jump("book"),
+    },
+    {
+      name: "random-verse-in-chapter",
+      leader: "ri",
+      description: de
+        ? "Zufälliger Abschnitt in diesem Kapitel"
+        : "Random passage in this chapter",
+      enabled: chapters.length > 1,
+      run: () => jump("chapter"),
+    },
+    {
+      name: "random-chapter",
+      leader: "rc",
+      description: de
+        ? "Zufälliges Kapitel dieses Texts, von Anfang an"
+        : "Start a random chapter of this text",
+      enabled: chapters.length > 1,
+      run: () => jump("chapters"),
+    },
+  ]);
   const passage = passages[Math.min(index, passages.length)];
   const titleActions = (
     <>
